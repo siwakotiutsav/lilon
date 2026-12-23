@@ -6,7 +6,7 @@ import '../models/curriculum_models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../utils/answer_checker.dart';
-import '../widgets/mascot_widget.dart';
+import '../widgets/mascot_avatar.dart';
 import '../widgets/spanish_accent_bar.dart';
 import '../widgets/tactile_button.dart';
 
@@ -36,7 +36,7 @@ class PracticeScreen extends StatelessWidget {
           ),
           child: Row(
             children: [
-              const MascotWidget(mood: MascotMood.excited, size: 74),
+              const MascotAvatar(mood: MascotMood.happy, size: 78),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -306,7 +306,7 @@ class _SrsQuizScreenState extends State<_SrsQuizScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const MascotWidget(mood: MascotMood.celebrating, size: 120),
+              const MascotAvatar(mood: MascotMood.celebrating, size: 124),
               const SizedBox(height: 18),
               Text(
                 '$_score / ${_items.length} Correct!',

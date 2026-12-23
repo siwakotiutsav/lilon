@@ -1,18 +1,32 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:spanish_lingo_offline/models/curriculum_models.dart';
 import 'package:spanish_lingo_offline/models/user_progress_models.dart';
+import 'package:spanish_lingo_offline/screens/lesson_screen.dart';
+import 'package:spanish_lingo_offline/services/audio_service.dart';
+import 'package:spanish_lingo_offline/services/curriculum_repository.dart';
+import 'package:spanish_lingo_offline/services/database_service.dart';
+import 'package:spanish_lingo_offline/state/app_state.dart';
 import 'package:spanish_lingo_offline/theme/app_theme.dart';
 import 'package:spanish_lingo_offline/utils/answer_checker.dart';
-import 'package:spanish_lingo_offline/widgets/mascot_widget.dart';
+import 'package:spanish_lingo_offline/utils/lesson_vocab_helper.dart';
+import 'package:spanish_lingo_offline/widgets/mascot_avatar.dart';
 import 'package:spanish_lingo_offline/widgets/tactile_button.dart';
 
+class _SilentAudioService extends AudioService {
+  @override
+  Future<void> speak(String text, {bool slow = false}) async {}
+
+  @override
+  Future<void> stopSpeaking() async {}
+}
+
 void main() {
-  group('Offline A1–C1 Curriculum Validation', () {
-    test('all 5 CEFR JSON files parse with 25+ units and all 7 exercise types', () {
+  group('Offline A1–C1 Curriculum & Learn-First Vocab Validation', () {
+    test('all 5 CEFR JSON files parse with 25+ units, 7 types, and teach cards', () {
       const files = [
         'assets/curriculum/section_a1.json',
         'assets/curriculum/section_a2.json',
@@ -44,6 +58,13 @@ void main() {
 
           for (final lesson in unit.lessons) {
             totalLessons++;
+            final teachCards = LessonVocabHelper.buildTeachCards(unit, lesson);
+            expect(teachCards.length, inInclusiveRange(3, 6));
+            for (final card in teachCards) {
+              expect(card.vocab.spanish, isNotEmpty);
+              expect(card.vocab.english, isNotEmpty);
+            }
+
             expect(lesson.exercises.length, greaterThanOrEqualTo(6));
             for (final ex in lesson.exercises) {
               seenTypes.add(ex.type);
@@ -115,8 +136,8 @@ void main() {
     });
   });
 
-  group('Core Widgets', () {
-    testWidgets('TactileButton and MascotWidget render in light & dark themes',
+  group('MascotAvatar & 2-Phase Learn-First Lesson Flow', () {
+    testWidgets('MascotAvatar renders all 4 emotional states and TactileButton works',
         (tester) async {
       bool tapped = false;
       await tester.pumpWidget(
@@ -127,7 +148,14 @@ void main() {
           home: Scaffold(
             body: Column(
               children: [
-                const MascotWidget(mood: MascotMood.celebrating),
+                const Row(
+                  children: [
+                    MascotAvatar(mood: MascotMood.idle, size: 60),
+                    MascotAvatar(mood: MascotMood.happy, size: 60),
+                    MascotAvatar(mood: MascotMood.encouraging, size: 60),
+                    MascotAvatar(mood: MascotMood.celebrating, size: 60),
+                  ],
+                ),
                 TactileButton(
                   onPressed: () => tapped = true,
                   child: const Text('START'),
@@ -138,10 +166,64 @@ void main() {
         ),
       );
 
-      expect(find.text('START'), findsOneWidget);
+      expect(find.byType(MascotAvatar), findsNWidgets(4));
       await tester.tap(find.text('START'));
       await tester.pump(const Duration(milliseconds: 200));
       expect(tapped, isTrue);
+    });
+
+    testWidgets('LessonScreen teaches words first, supports Skip to Quiz and Vocab Peek',
+        (tester) async {
+      final raw = File('assets/curriculum/section_a1.json').readAsStringSync();
+      final section = CefrSection.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+      final unit = section.units.first;
+      final lesson = unit.lessons.first;
+
+      final appState = AppState(
+        db: DatabaseService(),
+        curriculum: CurriculumRepository(),
+        audio: _SilentAudioService(),
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light(),
+          home: LessonScreen(
+            appState: appState,
+            unit: unit,
+            lesson: lesson,
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 400));
+
+      // Phase 1: Learn New Words cards appear BEFORE quiz!
+      expect(find.textContaining('LEARN NEW WORDS'), findsOneWidget);
+      expect(find.text('Listen 1.0x'), findsOneWidget);
+      expect(find.text('Slow 0.65x'), findsOneWidget);
+      expect(find.text('GOT IT → NEXT'), findsOneWidget);
+      expect(find.text('Skip to Quiz'), findsOneWidget);
+
+      // Advance one teaching card
+      await tester.tap(find.text('GOT IT → NEXT'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 350));
+      expect(find.textContaining('2/5'), findsOneWidget);
+
+      // Skip straight to Phase 2: Quiz
+      await tester.tap(find.text('Skip to Quiz'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+
+      // Now in Phase 2 Quiz with Vocab Cards book icon in top bar
+      expect(find.text('CHECK'), findsOneWidget);
+      expect(find.byIcon(Icons.menu_book_rounded), findsOneWidget);
+
+      // Peek back at Vocab Cards without losing quiz progress
+      await tester.tap(find.byIcon(Icons.menu_book_rounded));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 350));
+      expect(find.text('Lesson Vocab Cards'), findsOneWidget);
     });
   });
 }

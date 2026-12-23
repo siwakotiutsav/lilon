@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
-import '../widgets/mascot_widget.dart';
+import '../widgets/mascot_avatar.dart';
 import '../widgets/tactile_button.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -282,7 +282,7 @@ class ProfileScreen extends StatelessWidget {
             padding: const EdgeInsets.all(18),
             child: Row(
               children: [
-                const MascotWidget(mood: MascotMood.happy, size: 78),
+                const MascotAvatar(mood: MascotMood.idle, size: 82),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(

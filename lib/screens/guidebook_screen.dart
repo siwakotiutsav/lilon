@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/curriculum_models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
-import '../widgets/mascot_widget.dart';
+import '../widgets/mascot_avatar.dart';
 
 class GuidebookScreen extends StatelessWidget {
   final AppState appState;
@@ -37,7 +37,7 @@ class GuidebookScreen extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const MascotWidget(mood: MascotMood.happy, size: 68),
+                const MascotAvatar(mood: MascotMood.idle, size: 72),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(

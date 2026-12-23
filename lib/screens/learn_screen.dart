@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/curriculum_models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
-import '../widgets/mascot_widget.dart';
+import '../widgets/mascot_avatar.dart';
 import '../widgets/tactile_button.dart';
 import 'guidebook_screen.dart';
 import 'lesson_screen.dart';
@@ -270,7 +270,7 @@ class LearnScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '${lesson.exercises.length} exercises • +${lesson.xpReward} XP • Unlimited tries',
+                  'Learn new words → ${lesson.exercises.length} quiz exercises • +${lesson.xpReward} XP',
                   style: Theme.of(ctx).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 18),
@@ -556,9 +556,9 @@ class LearnScreen extends StatelessWidget {
                           if (lIdx == 1 && uIdx % 2 == 0)
                             const Padding(
                               padding: EdgeInsets.only(right: 12),
-                              child: MascotWidget(
-                                mood: MascotMood.happy,
-                                size: 64,
+                              child: MascotAvatar(
+                                mood: MascotMood.idle,
+                                size: 68,
                               ),
                             ),
                           Transform.translate(
@@ -624,9 +624,9 @@ class LearnScreen extends StatelessWidget {
                           if (lIdx == 2 && uIdx % 2 == 1)
                             const Padding(
                               padding: EdgeInsets.only(left: 12),
-                              child: MascotWidget(
-                                mood: MascotMood.excited,
-                                size: 64,
+                              child: MascotAvatar(
+                                mood: MascotMood.happy,
+                                size: 68,
                               ),
                             ),
                         ],

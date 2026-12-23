@@ -6,7 +6,7 @@ import 'services/curriculum_repository.dart';
 import 'services/database_service.dart';
 import 'state/app_state.dart';
 import 'theme/app_theme.dart';
-import 'widgets/mascot_widget.dart';
+import 'widgets/mascot_avatar.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -67,7 +67,7 @@ class _SpanishLingoAppState extends State<SpanishLingoApp> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const MascotWidget(mood: MascotMood.oops, size: 96),
+                const MascotAvatar(mood: MascotMood.encouraging, size: 100),
                 const SizedBox(height: 16),
                 const Text(
                   'Could not load offline curriculum',
@@ -88,7 +88,7 @@ class _SpanishLingoAppState extends State<SpanishLingoApp> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              MascotWidget(mood: MascotMood.excited, size: 112),
+              MascotAvatar(mood: MascotMood.happy, size: 118),
               SizedBox(height: 18),
               Text(
                 'SpanishLingo',
