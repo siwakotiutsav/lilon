@@ -60,15 +60,28 @@ class StickyTopBar extends StatelessWidget {
             ),
           ),
           const Spacer(),
-          // Streak Flame Counter
+          // Streak Flame Counter + Streak Freeze shield
           _StatPill(
             icon: Icons.local_fire_department_rounded,
             color: profile.currentStreak > 0
                 ? AppColors.streakOrange
                 : AppColors.lightSubtext,
             label: '${profile.currentStreak}',
-            tooltip: 'Day streak',
+            tooltip:
+                'Day streak (${profile.streakFreezes} Streak Freeze${profile.streakFreezes == 1 ? '' : 's'} ready)',
           ),
+          if (profile.streakFreezes > 0) ...[
+            const SizedBox(width: 4),
+            Tooltip(
+              message:
+                  '${profile.streakFreezes} Streak Freeze${profile.streakFreezes == 1 ? '' : 's'} active',
+              child: const Icon(
+                Icons.ac_unit_rounded,
+                color: AppColors.sky,
+                size: 16,
+              ),
+            ),
+          ],
           const SizedBox(width: 12),
           // Total XP Counter
           _StatPill(

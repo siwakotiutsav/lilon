@@ -78,7 +78,7 @@ class PracticeScreen extends StatelessWidget {
           icon: Icons.psychology_rounded,
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
-              builder: (_) => _SrsQuizScreen(appState: appState),
+              builder: (_) => SrsQuizScreen(appState: appState),
             ),
           ),
         ),
@@ -221,16 +221,16 @@ class _PracticeCard extends StatelessWidget {
 // ============================================================================
 // 1. SRS WEAK-WORD QUIZ SCREEN
 // ============================================================================
-class _SrsQuizScreen extends StatefulWidget {
+class SrsQuizScreen extends StatefulWidget {
   final AppState appState;
 
-  const _SrsQuizScreen({required this.appState});
+  const SrsQuizScreen({super.key, required this.appState});
 
   @override
-  State<_SrsQuizScreen> createState() => _SrsQuizScreenState();
+  State<SrsQuizScreen> createState() => _SrsQuizScreenState();
 }
 
-class _SrsQuizScreenState extends State<_SrsQuizScreen> {
+class _SrsQuizScreenState extends State<SrsQuizScreen> {
   late List<VocabItem> _items;
   int _index = 0;
   int _score = 0;

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 class UserProfile {
   final int totalXp;
   final int currentStreak;
@@ -9,6 +11,10 @@ class UserProfile {
   final bool darkMode;
   final String ttsLocale; // 'es-MX' or 'es-ES'
   final bool hapticsEnabled;
+  final int lastSectionIndex;
+  final String? lastUnitId;
+  final int streakFreezes;
+  final String? lastFreezeUsedDate; // YYYY-MM-DD
 
   const UserProfile({
     this.totalXp = 0,
@@ -21,6 +27,10 @@ class UserProfile {
     this.darkMode = false,
     this.ttsLocale = 'es-MX',
     this.hapticsEnabled = true,
+    this.lastSectionIndex = 0,
+    this.lastUnitId,
+    this.streakFreezes = 2,
+    this.lastFreezeUsedDate,
   });
 
   double get accuracyPercent {
@@ -39,6 +49,10 @@ class UserProfile {
     bool? darkMode,
     String? ttsLocale,
     bool? hapticsEnabled,
+    int? lastSectionIndex,
+    String? lastUnitId,
+    int? streakFreezes,
+    String? lastFreezeUsedDate,
   }) {
     return UserProfile(
       totalXp: totalXp ?? this.totalXp,
@@ -51,6 +65,10 @@ class UserProfile {
       darkMode: darkMode ?? this.darkMode,
       ttsLocale: ttsLocale ?? this.ttsLocale,
       hapticsEnabled: hapticsEnabled ?? this.hapticsEnabled,
+      lastSectionIndex: lastSectionIndex ?? this.lastSectionIndex,
+      lastUnitId: lastUnitId ?? this.lastUnitId,
+      streakFreezes: streakFreezes ?? this.streakFreezes,
+      lastFreezeUsedDate: lastFreezeUsedDate ?? this.lastFreezeUsedDate,
     );
   }
 
@@ -67,6 +85,10 @@ class UserProfile {
       'dark_mode': darkMode ? 1 : 0,
       'tts_locale': ttsLocale,
       'haptics_enabled': hapticsEnabled ? 1 : 0,
+      'last_section_index': lastSectionIndex,
+      'last_unit_id': lastUnitId,
+      'streak_freezes': streakFreezes,
+      'last_freeze_used_date': lastFreezeUsedDate,
     };
   }
 
@@ -82,6 +104,86 @@ class UserProfile {
       darkMode: ((map['dark_mode'] as int?) ?? 0) == 1,
       ttsLocale: (map['tts_locale'] as String?) ?? 'es-MX',
       hapticsEnabled: ((map['haptics_enabled'] as int?) ?? 1) == 1,
+      lastSectionIndex: (map['last_section_index'] as int?) ?? 0,
+      lastUnitId: map['last_unit_id'] as String?,
+      streakFreezes: (map['streak_freezes'] as int?) ?? 2,
+      lastFreezeUsedDate: map['last_freeze_used_date'] as String?,
+    );
+  }
+}
+
+/// Persistent mid-lesson checkpoint saved on every single step & lifecycle pause
+/// so learners never lose their place even after a force-close.
+class ActiveLessonSession {
+  static const String phaseLearnWords = 'learn_words';
+  static const String phaseQuiz = 'quiz';
+
+  final String unitId;
+  final String lessonId;
+  final String phase; // 'learn_words' or 'quiz'
+  final int currentIndex;
+  final List<String> answeredCorrectly;
+  final List<String> answeredIncorrectly;
+  final List<String> retryExerciseIds;
+  final int sessionXpEarned;
+  final int lastUpdated; // epoch ms
+
+  const ActiveLessonSession({
+    required this.unitId,
+    required this.lessonId,
+    required this.phase,
+    required this.currentIndex,
+    this.answeredCorrectly = const [],
+    this.answeredIncorrectly = const [],
+    this.retryExerciseIds = const [],
+    this.sessionXpEarned = 0,
+    required this.lastUpdated,
+  });
+
+  bool get isLearnWordsPhase => phase == phaseLearnWords;
+  bool get isQuizPhase => phase == phaseQuiz;
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': 1,
+      'unit_id': unitId,
+      'lesson_id': lessonId,
+      'phase': phase,
+      'current_index': currentIndex,
+      'answered_correctly': jsonEncode(answeredCorrectly),
+      'answered_incorrectly': jsonEncode(answeredIncorrectly),
+      'retry_exercise_ids': jsonEncode(retryExerciseIds),
+      'session_xp_earned': sessionXpEarned,
+      'last_updated': lastUpdated,
+    };
+  }
+
+  factory ActiveLessonSession.fromMap(Map<String, dynamic> map) {
+    List<String> decodeList(dynamic raw) {
+      if (raw is List) {
+        return raw.map((e) => e.toString()).toList();
+      }
+      if (raw is String && raw.isNotEmpty) {
+        try {
+          final parsed = jsonDecode(raw);
+          if (parsed is List) {
+            return parsed.map((e) => e.toString()).toList();
+          }
+        } catch (_) {}
+      }
+      return [];
+    }
+
+    return ActiveLessonSession(
+      unitId: (map['unit_id'] as String?) ?? '',
+      lessonId: (map['lesson_id'] as String?) ?? '',
+      phase: (map['phase'] as String?) ?? phaseLearnWords,
+      currentIndex: (map['current_index'] as int?) ?? 0,
+      answeredCorrectly: decodeList(map['answered_correctly']),
+      answeredIncorrectly: decodeList(map['answered_incorrectly']),
+      retryExerciseIds: decodeList(map['retry_exercise_ids']),
+      sessionXpEarned: (map['session_xp_earned'] as int?) ?? 0,
+      lastUpdated: (map['last_updated'] as int?) ?? 0,
     );
   }
 }
@@ -179,6 +281,7 @@ class SrsRecord {
 
   bool get isWeak =>
       wrongCount > correctCount ||
+      (wrongCount > 0 && repetitions <= 1) ||
       (repetitions <= 1 && (correctCount + wrongCount) > 0);
 
   /// SM-2 spaced repetition algorithm (quality: 0..5)

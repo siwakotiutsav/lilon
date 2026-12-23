@@ -28,6 +28,14 @@ jobs:
           channel: 'stable'
           cache: true
 
+      - name: Extract app version from pubspec.yaml
+        id: version
+        run: |
+          RAW_VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}')
+          SEMVER=$(echo "$RAW_VERSION" | cut -d'+' -f1)
+          echo "raw=$RAW_VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$SEMVER" >> "$GITHUB_OUTPUT"
+
       - name: Install dependencies
         run: flutter pub get
 
@@ -47,7 +55,7 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
 
-      - name: Create or update GitHub Release (latest)
+      - name: Create or update private repo Release (latest)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -59,10 +67,32 @@ jobs:
           if gh release view latest >/dev/null 2>&1; then
             gh release upload latest build/app/outputs/flutter-apk/app-release.apk --clobber
             gh release edit latest \
-              --title "SpanishLingo Offline (Latest APK)" \
-              --notes "100% offline-first Spanish learning Android app (A1–C1 curriculum, 27 units, 116 lessons, 812 exercises, SM-2 SRS, offline TTS). Built from commit \`${{ github.sha }}\`."
+              --title "SpanishLingo Offline (${{ steps.version.outputs.tag }})" \
+              --notes "100% offline-first Spanish learning Android app (A1–C1 curriculum, mid-lesson checkpointing, Learn-Words-First flow, SM-2 SRS, offline TTS). Built from commit \`${{ github.sha }}\`."
           else
             gh release create latest build/app/outputs/flutter-apk/app-release.apk \
-              --title "SpanishLingo Offline (Latest APK)" \
-              --notes "100% offline-first Spanish learning Android app (A1–C1 curriculum, 27 units, 116 lessons, 812 exercises, SM-2 SRS, offline TTS). Built from commit \`${{ github.sha }}\`."
+              --title "SpanishLingo Offline (${{ steps.version.outputs.tag }})" \
+              --notes "100% offline-first Spanish learning Android app (A1–C1 curriculum, mid-lesson checkpointing, Learn-Words-First flow, SM-2 SRS, offline TTS). Built from commit \`${{ github.sha }}\`."
           fi
+
+      - name: Publish binary-only APK to public spanish-lingo-releases repo
+        if: ${{ secrets.RELEASE_REPO_TOKEN != '' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          repository: siwakotiutsav/spanish-lingo-releases
+          token: ${{ secrets.RELEASE_REPO_TOKEN }}
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: "SpanishLingo Offline ${{ steps.version.outputs.tag }}"
+          body: |
+            ## SpanishLingo Offline ${{ steps.version.outputs.tag }}
+            - Mid-lesson & section progress checkpointing with instant auto-resume
+            - Zero-token manual GitHub Releases APK updater
+            - Learn-Words-First 2-phase lessons, mistake review loop, quick accent bar (`á é í ó ú ñ ü ¿ ¡`), pulsing TTS audio, and daily Streak Freeze protection
+            - Built from private commit `${{ github.sha }}` (binary APK only — no source code)
+          files: build/app/outputs/flutter-apk/app-release.apk
+          make_latest: true
+
+      - name: Remind if RELEASE_REPO_TOKEN secret is not configured
+        if: ${{ secrets.RELEASE_REPO_TOKEN == '' }}
+        run: |
+          echo "::notice::Set repository secret RELEASE_REPO_TOKEN (a fine-grained PAT with Contents: Read & Write on siwakotiutsav/spanish-lingo-releases) to enable automatic publishing to the public releases repo."

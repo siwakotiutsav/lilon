@@ -4,12 +4,14 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/curriculum_models.dart';
+import '../models/user_progress_models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../utils/answer_checker.dart';
 import '../utils/lesson_vocab_helper.dart';
 import '../widgets/confetti_overlay.dart';
 import '../widgets/mascot_avatar.dart';
+import '../widgets/pulsing_audio_button.dart';
 import '../widgets/spanish_accent_bar.dart';
 import '../widgets/tactile_button.dart';
 
@@ -35,11 +37,12 @@ class LessonScreen extends StatefulWidget {
   State<LessonScreen> createState() => _LessonScreenState();
 }
 
-class _LessonScreenState extends State<LessonScreen> {
+class _LessonScreenState extends State<LessonScreen>
+    with WidgetsBindingObserver {
   // 2-Phase flow state: Phase 1 (Learn Words) -> Phase 2 (Quiz) -> Completed
   _LessonPhase _phase = _LessonPhase.learnWords;
   late List<LessonTeachCard> _teachCards;
-  late final PageController _teachPageController;
+  late PageController _teachPageController;
   int _teachIndex = 0;
   bool _teachAudioPulse = false;
 
@@ -47,8 +50,13 @@ class _LessonScreenState extends State<LessonScreen> {
   late List<Exercise> _queue;
   int _currentIndex = 0;
   int _firstPassTotal = 0;
-  int _answeredCount = 0;
-  int _correctCount = 0;
+  final List<String> _answeredCorrectly = [];
+  final List<String> _answeredIncorrectly = [];
+  final List<String> _retryExerciseIds = [];
+  int _sessionXpEarned = 0;
+
+  // Resume banner chip
+  String? _resumeBannerText;
 
   // Feedback drawer state
   bool _checked = false;
@@ -88,26 +96,89 @@ class _LessonScreenState extends State<LessonScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+
     _teachCards = LessonVocabHelper.buildTeachCards(widget.unit, widget.lesson);
-    _teachPageController = PageController();
     _queue = List<Exercise>.from(widget.lesson.exercises);
     _firstPassTotal = _queue.length;
 
-    if (_teachCards.isEmpty) {
+    final saved = widget.appState.activeSession;
+    final canResume = saved != null &&
+        saved.unitId == widget.unit.id &&
+        saved.lessonId == widget.lesson.id;
+
+    if (canResume) {
+      _restoreFromSession(saved);
+    } else {
+      _teachPageController = PageController(initialPage: 0);
+      if (_teachCards.isEmpty) {
+        _phase = _LessonPhase.quiz;
+        _prepareExercise();
+      } else {
+        Future.delayed(const Duration(milliseconds: 350), () {
+          if (mounted && _phase == _LessonPhase.learnWords) {
+            widget.appState.audio.speak(_teachCards.first.vocab.spanish);
+          }
+        });
+      }
+      // Persist initial session right away so even immediate exits are tracked
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _saveCheckpoint();
+      });
+    }
+  }
+
+  void _restoreFromSession(ActiveLessonSession saved) {
+    _answeredCorrectly
+      ..clear()
+      ..addAll(saved.answeredCorrectly);
+    _answeredIncorrectly
+      ..clear()
+      ..addAll(saved.answeredIncorrectly);
+    _retryExerciseIds
+      ..clear()
+      ..addAll(saved.retryExerciseIds);
+    _sessionXpEarned = saved.sessionXpEarned;
+
+    // Rebuild retry queue for mistake review loop
+    final exById = {for (final e in widget.lesson.exercises) e.id: e};
+    for (final retryId in _retryExerciseIds) {
+      final ex = exById[retryId];
+      if (ex != null) _queue.add(ex);
+    }
+
+    if (saved.isQuizPhase || _teachCards.isEmpty) {
       _phase = _LessonPhase.quiz;
+      _teachPageController = PageController(initialPage: 0);
+      _currentIndex = saved.currentIndex.clamp(0, _queue.length - 1);
+      _resumeBannerText =
+          'Resumed at Step ${_currentIndex + 1} of ${_queue.length}';
       _prepareExercise();
     } else {
-      // Gently pronounce the first taught word when entering Phase 1
-      Future.delayed(const Duration(milliseconds: 350), () {
-        if (mounted && _phase == _LessonPhase.learnWords) {
-          widget.appState.audio.speak(_teachCards.first.vocab.spanish);
-        }
-      });
+      _phase = _LessonPhase.learnWords;
+      _teachIndex = saved.currentIndex.clamp(0, _teachCards.length - 1);
+      _teachPageController = PageController(initialPage: _teachIndex);
+      if (_teachIndex > 0) {
+        _resumeBannerText =
+            'Resumed at Word ${_teachIndex + 1} of ${_teachCards.length}';
+      }
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (_phase == _LessonPhase.completed) return;
+    if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.detached ||
+        state == AppLifecycleState.hidden) {
+      _saveCheckpoint();
     }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _matchTimer?.cancel();
     _teachPageController.dispose();
     _textController.dispose();
@@ -116,6 +187,55 @@ class _LessonScreenState extends State<LessonScreen> {
   }
 
   Exercise get _exercise => _queue[_currentIndex];
+  bool get _isMistakeReview => _currentIndex >= _firstPassTotal;
+
+  Future<void> _saveCheckpoint({int? overrideIndex, _LessonPhase? overridePhase}) async {
+    final phase = overridePhase ?? _phase;
+    if (phase == _LessonPhase.completed) return;
+
+    final idx = overrideIndex ??
+        (phase == _LessonPhase.learnWords ? _teachIndex : _currentIndex);
+
+    final session = ActiveLessonSession(
+      unitId: widget.unit.id,
+      lessonId: widget.lesson.id,
+      phase: phase == _LessonPhase.learnWords
+          ? ActiveLessonSession.phaseLearnWords
+          : ActiveLessonSession.phaseQuiz,
+      currentIndex: idx,
+      answeredCorrectly: List<String>.from(_answeredCorrectly),
+      answeredIncorrectly: List<String>.from(_answeredIncorrectly),
+      retryExerciseIds: List<String>.from(_retryExerciseIds),
+      sessionXpEarned: _sessionXpEarned,
+      lastUpdated: DateTime.now().millisecondsSinceEpoch,
+    );
+    await widget.appState.saveActiveSession(session);
+  }
+
+  Future<void> _restartLesson() async {
+    widget.appState.hapticLight();
+    widget.appState.audio.stopSpeaking();
+    await widget.appState.clearActiveSession();
+
+    setState(() {
+      _queue = List<Exercise>.from(widget.lesson.exercises);
+      _firstPassTotal = _queue.length;
+      _answeredCorrectly.clear();
+      _answeredIncorrectly.clear();
+      _retryExerciseIds.clear();
+      _sessionXpEarned = 0;
+      _resumeBannerText = null;
+      _currentIndex = 0;
+      _teachIndex = 0;
+      _phase = _teachCards.isEmpty ? _LessonPhase.quiz : _LessonPhase.learnWords;
+      if (_phase == _LessonPhase.quiz) {
+        _prepareExercise();
+      } else if (_teachPageController.hasClients) {
+        _teachPageController.jumpToPage(0);
+      }
+    });
+    await _saveCheckpoint();
+  }
 
   void _startQuizPhase() {
     widget.appState.hapticLight();
@@ -123,15 +243,27 @@ class _LessonScreenState extends State<LessonScreen> {
     setState(() {
       _phase = _LessonPhase.quiz;
       _currentIndex = 0;
+      _resumeBannerText = null;
       _prepareExercise();
     });
+    _saveCheckpoint(overridePhase: _LessonPhase.quiz, overrideIndex: 0);
   }
 
   void _advanceTeachCard() {
     widget.appState.hapticLight();
     SystemSound.play(SystemSoundType.click);
     if (_teachIndex + 1 < _teachCards.length) {
-      _teachPageController.nextPage(
+      final nextIdx = _teachIndex + 1;
+      setState(() {
+        _teachIndex = nextIdx;
+        _resumeBannerText = null;
+      });
+      _saveCheckpoint(
+        overridePhase: _LessonPhase.learnWords,
+        overrideIndex: nextIdx,
+      );
+      _teachPageController.animateToPage(
+        nextIdx,
         duration: const Duration(milliseconds: 280),
         curve: Curves.easeOutCubic,
       );
@@ -322,6 +454,30 @@ class _LessonScreenState extends State<LessonScreen> {
     );
   }
 
+  Widget _buildOverflowMenu() {
+    return PopupMenuButton<String>(
+      icon: const Icon(Icons.more_vert_rounded),
+      tooltip: 'Lesson options',
+      onSelected: (val) {
+        if (val == 'restart') {
+          _restartLesson();
+        }
+      },
+      itemBuilder: (_) => const [
+        PopupMenuItem<String>(
+          value: 'restart',
+          child: Row(
+            children: [
+              Icon(Icons.refresh_rounded, size: 20),
+              SizedBox(width: 8),
+              Text('Restart Lesson'),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   void _prepareExercise() {
     _matchTimer?.cancel();
     _checked = false;
@@ -464,9 +620,12 @@ class _LessonScreenState extends State<LessonScreen> {
   }
 
   void _submitMatchPairsSuccess() {
-    _answeredCount++;
-    final clean = _matchMistakes <= 1;
-    if (clean) _correctCount++;
+    if (_matchMistakes <= 1) {
+      _answeredCorrectly.add(_exercise.id);
+      _sessionXpEarned += 3;
+    } else {
+      _answeredIncorrectly.add(_exercise.id);
+    }
     widget.appState.recordExerciseAnswer(
       isCorrect: true,
       vocabId: _exercise.vocabId,
@@ -475,12 +634,21 @@ class _LessonScreenState extends State<LessonScreen> {
     setState(() {
       _checked = true;
       _lastCorrect = true;
+      _resumeBannerText = null;
       _feedbackHeading = _matchTimerEnabled
           ? 'All pairs matched in ${_matchSecondsElapsed}s!'
           : 'All pairs matched!';
       _feedbackDetail = _exercise.explanation;
       _correctDisplay = '';
     });
+    _saveCheckpoint();
+  }
+
+  /// "Can't listen now" graceful skip for listening exercises.
+  void _skipListeningExercise() {
+    widget.appState.hapticLight();
+    widget.appState.audio.stopSpeaking();
+    _continueNext();
   }
 
   void _checkAnswer() {
@@ -554,18 +722,20 @@ class _LessonScreenState extends State<LessonScreen> {
         break;
     }
 
-    _answeredCount++;
     if (isCorrect) {
-      _correctCount++;
+      _answeredCorrectly.add(ex.id);
+      _sessionXpEarned += 3;
       widget.appState.hapticMedium();
       SystemSound.play(SystemSoundType.click);
       if (ex.audioText.isNotEmpty) {
         widget.appState.audio.speak(ex.audioText);
       }
     } else {
+      _answeredIncorrectly.add(ex.id);
       widget.appState.hapticHeavy();
-      // Re-queue missed exercise at end for mastery (no hearts lost!)
+      // Mistake review loop: keep missed question in session queue for end-of-lesson review
       _queue.add(ex);
+      _retryExerciseIds.add(ex.id);
     }
 
     widget.appState.recordExerciseAnswer(
@@ -578,25 +748,34 @@ class _LessonScreenState extends State<LessonScreen> {
       _checked = true;
       _lastCorrect = isCorrect;
       _accentNote = accentWarn;
+      _resumeBannerText = null;
       _feedbackHeading = isCorrect
-          ? (accentWarn ? 'Correct! Watch the accents' : '¡Excelente!')
-          : 'Good try — we will review this again!';
+          ? (accentWarn ? 'Correct! Pay attention to accents' : '¡Excelente!')
+          : 'Good try — we will review this at the end!';
       _correctDisplay = correctText;
       _feedbackDetail = ex.explanation;
     });
+
+    // Save checkpoint immediately with updated queue/answers
+    _saveCheckpoint();
   }
 
   Future<void> _continueNext() async {
     widget.appState.hapticLight();
     if (_currentIndex + 1 < _queue.length) {
+      final nextIdx = _currentIndex + 1;
       setState(() {
-        _currentIndex++;
+        _currentIndex = nextIdx;
+        _resumeBannerText = null;
         _prepareExercise();
       });
+      await _saveCheckpoint(overrideIndex: nextIdx);
     } else {
-      final accuracy = _answeredCount == 0
+      final totalAnswered =
+          _answeredCorrectly.length + _answeredIncorrectly.length;
+      final accuracy = totalAnswered == 0
           ? 100.0
-          : (_correctCount / _answeredCount) * 100.0;
+          : (_answeredCorrectly.length / totalAnswered) * 100.0;
       await widget.appState.completeLesson(
         lesson: widget.lesson,
         accuracy: accuracy,
@@ -620,6 +799,42 @@ class _LessonScreenState extends State<LessonScreen> {
     );
   }
 
+  Widget _buildResumeChip() {
+    if (_resumeBannerText == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 0, 18, 8),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: AppColors.emerald.withValues(alpha: 0.14),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: AppColors.emerald.withValues(alpha: 0.45),
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.history_rounded,
+              color: AppColors.emerald,
+              size: 16,
+            ),
+            const SizedBox(width: 6),
+            Text(
+              _resumeBannerText!,
+              style: const TextStyle(
+                color: AppColors.emeraldDark,
+                fontWeight: FontWeight.w800,
+                fontSize: 12,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   // ===========================================================================
   // PHASE 1: INTERACTIVE "LEARN NEW WORDS" CARDS (TEACHING FIRST)
   // ===========================================================================
@@ -635,16 +850,19 @@ class _LessonScreenState extends State<LessonScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            // Top bar with progress + subtle "Skip to Quiz" option
+            // Top bar with progress + "Skip to Quiz" + Restart menu
             Padding(
-              padding: const EdgeInsets.fromLTRB(8, 10, 12, 6),
+              padding: const EdgeInsets.fromLTRB(6, 8, 6, 4),
               child: Row(
                 children: [
                   IconButton(
                     icon: const Icon(Icons.close_rounded, size: 28),
-                    onPressed: () => Navigator.of(context).pop(),
+                    onPressed: () async {
+                      await _saveCheckpoint();
+                      if (context.mounted) Navigator.of(context).pop();
+                    },
                   ),
-                  const SizedBox(width: 4),
+                  const SizedBox(width: 2),
                   Expanded(
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(12),
@@ -668,12 +886,12 @@ class _LessonScreenState extends State<LessonScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 4),
                   TextButton(
                     onPressed: _startQuizPhase,
                     style: TextButton.styleFrom(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
+                        horizontal: 8,
                         vertical: 6,
                       ),
                     ),
@@ -685,13 +903,16 @@ class _LessonScreenState extends State<LessonScreen> {
                       ),
                     ),
                   ),
+                  _buildOverflowMenu(),
                 ],
               ),
             ),
 
+            _buildResumeChip(),
+
             // Mascot + Phase 1 banner
             Padding(
-              padding: const EdgeInsets.fromLTRB(18, 4, 18, 8),
+              padding: const EdgeInsets.fromLTRB(18, 2, 18, 6),
               child: Row(
                 children: [
                   MascotAvatar(
@@ -743,7 +964,14 @@ class _LessonScreenState extends State<LessonScreen> {
                 controller: _teachPageController,
                 itemCount: total,
                 onPageChanged: (idx) {
-                  setState(() => _teachIndex = idx);
+                  setState(() {
+                    _teachIndex = idx;
+                    _resumeBannerText = null;
+                  });
+                  _saveCheckpoint(
+                    overridePhase: _LessonPhase.learnWords,
+                    overrideIndex: idx,
+                  );
                   widget.appState.audio.speak(_teachCards[idx].vocab.spanish);
                 },
                 itemBuilder: (context, idx) {
@@ -765,14 +993,10 @@ class _LessonScreenState extends State<LessonScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            // CEFR + Part of speech badges
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                _MiniBadge(
-                                  label: v.cefr,
-                                  color: unitColor,
-                                ),
+                                _MiniBadge(label: v.cefr, color: unitColor),
                                 const SizedBox(width: 8),
                                 _MiniBadge(
                                   label: v.partOfSpeech.toUpperCase(),
@@ -781,8 +1005,6 @@ class _LessonScreenState extends State<LessonScreen> {
                               ],
                             ),
                             const SizedBox(height: 18),
-
-                            // Large Bold Spanish Word / Phrase
                             GestureDetector(
                               onTap: () => _playTeachAudio(v.spanish),
                               child: Text(
@@ -796,8 +1018,6 @@ class _LessonScreenState extends State<LessonScreen> {
                               ),
                             ),
                             const SizedBox(height: 8),
-
-                            // English Translation
                             Text(
                               v.english,
                               textAlign: TextAlign.center,
@@ -807,8 +1027,6 @@ class _LessonScreenState extends State<LessonScreen> {
                                 color: unitColor,
                               ),
                             ),
-
-                            // Phonetic Pronunciation Tip
                             if (v.pronunciation.isNotEmpty) ...[
                               const SizedBox(height: 8),
                               Container(
@@ -834,57 +1052,24 @@ class _LessonScreenState extends State<LessonScreen> {
                                 ),
                               ),
                             ],
-
                             const SizedBox(height: 18),
-
-                            // Tap-to-hear Offline TTS Buttons (1.0x Normal & 0.65x Turtle)
+                            // Pulsing 1.0x and 0.65x TTS Buttons
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                TactileButton(
-                                  expand: false,
-                                  color: AppColors.sky,
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 18,
-                                    vertical: 11,
-                                  ),
+                                PulsingAudioButton(
+                                  label: 'Listen 1.0x',
                                   onPressed: () => _playTeachAudio(v.spanish),
-                                  child: const Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Icon(
-                                        Icons.volume_up_rounded,
-                                        color: Colors.white,
-                                        size: 22,
-                                      ),
-                                      SizedBox(width: 6),
-                                      Text('Listen 1.0x'),
-                                    ],
-                                  ),
                                 ),
                                 const SizedBox(width: 12),
-                                TactileButton(
-                                  expand: false,
-                                  color: AppColors.teal,
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
-                                    vertical: 11,
-                                  ),
+                                PulsingAudioButton(
+                                  slow: true,
+                                  label: 'Slow 0.65x',
                                   onPressed: () =>
                                       _playTeachAudio(v.spanish, slow: true),
-                                  child: const Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text('🐢', style: TextStyle(fontSize: 17)),
-                                      SizedBox(width: 6),
-                                      Text('Slow 0.65x'),
-                                    ],
-                                  ),
                                 ),
                               ],
                             ),
-
-                            // Example Sentence (Spanish + English)
                             if (v.exampleEs.isNotEmpty) ...[
                               const SizedBox(height: 20),
                               InkWell(
@@ -941,8 +1126,6 @@ class _LessonScreenState extends State<LessonScreen> {
                                 ),
                               ),
                             ],
-
-                            // Brief 1-line Grammar Note
                             if (card.grammarNote != null) ...[
                               const SizedBox(height: 14),
                               Container(
@@ -1018,7 +1201,6 @@ class _LessonScreenState extends State<LessonScreen> {
               ),
             ),
 
-            // Bottom 3D Tactile "Got it -> Next" / "Start Quiz!" Button
             Padding(
               padding: const EdgeInsets.fromLTRB(18, 4, 18, 16),
               child: TactileButton(
@@ -1036,7 +1218,7 @@ class _LessonScreenState extends State<LessonScreen> {
   }
 
   // ===========================================================================
-  // PHASE 2: GAMIFIED QUIZ WITH VOCAB PEEK & MASCOT REACTIONS
+  // PHASE 2: GAMIFIED QUIZ WITH VOCAB PEEK, MISTAKE REVIEW & CHECKPOINTING
   // ===========================================================================
   Widget _buildQuizPhase(BuildContext context) {
     final progress = (_currentIndex + (_checked && _lastCorrect ? 1 : 0)) /
@@ -1050,14 +1232,17 @@ class _LessonScreenState extends State<LessonScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            // Top Animated Progress Bar + Quick "Vocab Cards" Book Button
+            // Top Animated Progress Bar + Vocab Cards Book Icon + Restart Menu
             Padding(
-              padding: const EdgeInsets.fromLTRB(8, 10, 10, 8),
+              padding: const EdgeInsets.fromLTRB(6, 8, 4, 6),
               child: Row(
                 children: [
                   IconButton(
                     icon: const Icon(Icons.close_rounded, size: 28),
-                    onPressed: () => Navigator.of(context).pop(),
+                    onPressed: () async {
+                      await _saveCheckpoint();
+                      if (context.mounted) Navigator.of(context).pop();
+                    },
                   ),
                   const SizedBox(width: 2),
                   Expanded(
@@ -1075,8 +1260,10 @@ class _LessonScreenState extends State<LessonScreen> {
                                 .colorScheme
                                 .outline
                                 .withValues(alpha: 0.45),
-                            valueColor: const AlwaysStoppedAnimation(
-                              AppColors.emerald,
+                            valueColor: AlwaysStoppedAnimation(
+                              _isMistakeReview
+                                  ? AppColors.streakOrange
+                                  : AppColors.emerald,
                             ),
                           );
                         },
@@ -1090,15 +1277,20 @@ class _LessonScreenState extends State<LessonScreen> {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.emerald.withValues(alpha: 0.14),
+                      color: (_isMistakeReview
+                              ? AppColors.streakOrange
+                              : AppColors.emerald)
+                          .withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(
                       '${_currentIndex + 1}/${_queue.length}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 12,
-                        color: AppColors.emerald,
+                        color: _isMistakeReview
+                            ? AppColors.streakOrange
+                            : AppColors.emerald,
                       ),
                     ),
                   ),
@@ -1109,20 +1301,57 @@ class _LessonScreenState extends State<LessonScreen> {
                       icon: const Icon(
                         Icons.menu_book_rounded,
                         color: AppColors.sky,
-                        size: 25,
+                        size: 24,
                       ),
                     ),
+                  _buildOverflowMenu(),
                 ],
               ),
             ),
 
+            _buildResumeChip(),
+
             // Exercise Body
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(18, 6, 18, 18),
+                padding: const EdgeInsets.fromLTRB(18, 4, 18, 18),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    if (_isMistakeReview)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.streakOrange.withValues(alpha: 0.16),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.replay_rounded,
+                                size: 16,
+                                color: AppColors.streakOrange,
+                              ),
+                              SizedBox(width: 6),
+                              Text(
+                                'MISTAKE REVIEW • LET\'S MASTER THIS ONE!',
+                                style: TextStyle(
+                                  color: AppColors.streakOrangeDark,
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 11,
+                                  letterSpacing: 0.4,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     Row(
                       children: [
                         MascotAvatar(mood: mood, size: 58),
@@ -1193,35 +1422,16 @@ class _LessonScreenState extends State<LessonScreen> {
   Widget _buildAudioPromptRow(String spanishText) {
     return Row(
       children: [
-        TactileButton(
-          expand: false,
-          color: AppColors.sky,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        PulsingAudioButton(
+          label: '1.0x',
           onPressed: () => widget.appState.audio.speak(spanishText),
-          child: const Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.volume_up_rounded, color: Colors.white, size: 22),
-              SizedBox(width: 6),
-              Text('1.0x'),
-            ],
-          ),
         ),
         const SizedBox(width: 10),
-        TactileButton(
-          expand: false,
-          color: AppColors.teal,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        PulsingAudioButton(
+          slow: true,
+          label: '0.65x',
           onPressed: () =>
               widget.appState.audio.speak(spanishText, slow: true),
-          child: const Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text('🐢', style: TextStyle(fontSize: 16)),
-              SizedBox(width: 6),
-              Text('0.65x'),
-            ],
-          ),
         ),
       ],
     );
@@ -1460,55 +1670,49 @@ class _LessonScreenState extends State<LessonScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            TactileButton(
-              expand: false,
-              color: AppColors.sky,
-              borderRadius: 24,
-              padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 20),
+            PulsingAudioButton(
+              large: true,
+              label: 'NORMAL 1.0x',
               onPressed: () => widget.appState.audio.speak(ex.audioText),
-              child: const Column(
-                children: [
-                  Icon(Icons.volume_up_rounded, color: Colors.white, size: 38),
-                  SizedBox(height: 4),
-                  Text('NORMAL 1.0x', style: TextStyle(fontSize: 11)),
-                ],
-              ),
             ),
             const SizedBox(width: 14),
-            TactileButton(
-              expand: false,
-              color: AppColors.teal,
-              borderRadius: 24,
-              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 20),
+            PulsingAudioButton(
+              large: true,
+              slow: true,
+              label: 'SLOW 0.65x',
               onPressed: () =>
                   widget.appState.audio.speak(ex.audioText, slow: true),
-              child: const Column(
-                children: [
-                  Text('🐢', style: TextStyle(fontSize: 32)),
-                  SizedBox(height: 4),
-                  Text('SLOW 0.65x', style: TextStyle(fontSize: 11)),
-                ],
-              ),
             ),
           ],
         ),
-        const SizedBox(height: 14),
-        TextButton.icon(
-          onPressed: _checked
-              ? null
-              : () => setState(
-                    () => _listeningKeyboardMode = !_listeningKeyboardMode,
-                  ),
-          icon: Icon(
-            _listeningKeyboardMode
-                ? Icons.grid_view_rounded
-                : Icons.keyboard_rounded,
-          ),
-          label: Text(
-            _listeningKeyboardMode ? 'Use Word Bank' : 'Use Keyboard Instead',
-          ),
+        const SizedBox(height: 12),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          children: [
+            TextButton.icon(
+              onPressed: _checked
+                  ? null
+                  : () => setState(
+                        () => _listeningKeyboardMode = !_listeningKeyboardMode,
+                      ),
+              icon: Icon(
+                _listeningKeyboardMode
+                    ? Icons.grid_view_rounded
+                    : Icons.keyboard_rounded,
+              ),
+              label: Text(
+                _listeningKeyboardMode ? 'Use Word Bank' : 'Use Keyboard',
+              ),
+            ),
+            TextButton.icon(
+              onPressed: _checked ? null : _skipListeningExercise,
+              icon: const Icon(Icons.volume_off_rounded, size: 18),
+              label: const Text("Can't listen now"),
+            ),
+          ],
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 8),
         if (_listeningKeyboardMode) ...[
           TextField(
             controller: _textController,
@@ -2094,7 +2298,17 @@ class _LessonScreenState extends State<LessonScreen> {
                 ),
             ],
           ),
-          if ((!_lastCorrect || _accentNote) && _correctDisplay.isNotEmpty) ...[
+          if (_accentNote && _correctDisplay.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              'Pay attention to accents: $_correctDisplay',
+              style: const TextStyle(
+                fontWeight: FontWeight.w800,
+                fontSize: 14,
+                color: AppColors.streakOrangeDark,
+              ),
+            ),
+          ] else if (!_lastCorrect && _correctDisplay.isNotEmpty) ...[
             const SizedBox(height: 6),
             Text(
               'Correct answer: $_correctDisplay',
@@ -2124,9 +2338,11 @@ class _LessonScreenState extends State<LessonScreen> {
   }
 
   Widget _buildCompletionScreen(BuildContext context) {
-    final accuracy = _answeredCount == 0
+    final totalAnswered =
+        _answeredCorrectly.length + _answeredIncorrectly.length;
+    final accuracy = totalAnswered == 0
         ? 100
-        : ((_correctCount / _answeredCount) * 100).round();
+        : ((_answeredCorrectly.length / totalAnswered) * 100).round();
 
     return Scaffold(
       key: const ValueKey('phase_completed'),

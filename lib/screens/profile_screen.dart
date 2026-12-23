@@ -1,15 +1,110 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
+import '../services/update_service.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/mascot_avatar.dart';
 import '../widgets/tactile_button.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   final AppState appState;
+  final UpdateService? updateService;
 
-  const ProfileScreen({super.key, required this.appState});
+  const ProfileScreen({
+    super.key,
+    required this.appState,
+    this.updateService,
+  });
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  late final UpdateService _updateService;
+
+  String _installedVersion = '1.1.0';
+  bool _checkingUpdates = false;
+  UpdateCheckResult? _updateResult;
+  bool _downloadingApk = false;
+  double _downloadProgress = 0.0;
+  String? _downloadStatusText;
+
+  AppState get appState => widget.appState;
+
+  @override
+  void initState() {
+    super.initState();
+    _updateService = widget.updateService ?? UpdateService();
+    _loadInstalledVersion();
+  }
+
+  Future<void> _loadInstalledVersion() async {
+    final ver = await _updateService.getInstalledVersion();
+    if (mounted) {
+      setState(() => _installedVersion = ver);
+    }
+  }
+
+  Future<void> _checkForUpdatesManually() async {
+    appState.hapticLight();
+    setState(() {
+      _checkingUpdates = true;
+      _downloadStatusText = null;
+    });
+    final res = await _updateService.checkForUpdates();
+    if (mounted) {
+      setState(() {
+        _checkingUpdates = false;
+        _updateResult = res;
+      });
+    }
+  }
+
+  Future<void> _downloadAndInstall(ReleaseInfo release) async {
+    appState.hapticMedium();
+    setState(() {
+      _downloadingApk = true;
+      _downloadProgress = 0.0;
+      _downloadStatusText = 'Downloading ${release.apkFileName}...';
+    });
+
+    try {
+      final path = await _updateService.downloadApk(
+        release: release,
+        onProgress: (ratio, received, total) {
+          if (!mounted) return;
+          final mbDone = (received / (1024 * 1024)).toStringAsFixed(1);
+          final mbTotal =
+              total > 0 ? (total / (1024 * 1024)).toStringAsFixed(1) : '?';
+          setState(() {
+            _downloadProgress = ratio;
+            _downloadStatusText = 'Downloading: $mbDone MB / $mbTotal MB';
+          });
+        },
+      );
+      if (!mounted) return;
+      setState(() {
+        _downloadingApk = false;
+        _downloadStatusText = 'Download complete! Opening Android installer...';
+      });
+      final openRes = await _updateService.installApk(path);
+      if (!mounted) return;
+      if (openRes.message != 'done' && openRes.message.isNotEmpty) {
+        setState(() {
+          _downloadStatusText =
+              'Saved APK to $path (${openRes.message}). Tap it in Files to install.';
+        });
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _downloadingApk = false;
+        _downloadStatusText = 'Download failed: $e';
+      });
+    }
+  }
 
   void _showDailyGoalSheet(BuildContext context) {
     final goals = [
@@ -80,7 +175,7 @@ class ProfileScreen extends StatelessWidget {
       context: context,
       builder: (ctx) {
         return AlertDialog(
-          title: const Text('Export Progress Backup (JSON)'),
+          title: const Text('Export Progress Backup (.json)'),
           content: SizedBox(
             width: double.maxFinite,
             child: Column(
@@ -88,7 +183,7 @@ class ProfileScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Save your complete offline progress (XP, streaks, lessons, SRS intervals, and settings) as a JSON file or copy it to clipboard.',
+                  'Save your complete offline progress (XP, streaks, streak freezes, lessons, mid-lesson checkpoints, SRS intervals, and settings) as a JSON file or copy it to clipboard.',
                   style: TextStyle(fontSize: 13),
                 ),
                 const SizedBox(height: 12),
@@ -152,7 +247,7 @@ class ProfileScreen extends StatelessWidget {
       context: context,
       builder: (ctx) {
         return AlertDialog(
-          title: const Text('Import Progress Backup (JSON)'),
+          title: const Text('Import Progress Backup (.json)'),
           content: SizedBox(
             width: double.maxFinite,
             child: SingleChildScrollView(
@@ -431,6 +526,53 @@ class ProfileScreen extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 10),
+
+        // Gentle Streak Freeze Protection Card
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: AppColors.sky.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Icon(
+                    Icons.ac_unit_rounded,
+                    color: AppColors.sky,
+                    size: 22,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Streak Freeze Protection: ${profile.streakFreezes} / 2 ready',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 14,
+                        ),
+                      ),
+                      Text(
+                        'Automatically saves your streak if you miss 1 day. Refills every 7-day streak!',
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodyMedium
+                            ?.copyWith(fontSize: 12),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(14),
@@ -530,9 +672,174 @@ class ProfileScreen extends StatelessWidget {
         ),
         const SizedBox(height: 18),
 
+        // APP UPDATES (Zero-Token Public Releases-Only Updater — Strictly Manual)
+        const Text(
+          'APP UPDATES',
+          style: TextStyle(
+            fontWeight: FontWeight.w900,
+            fontSize: 12,
+            letterSpacing: 0.8,
+            color: AppColors.purple,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.system_update_rounded,
+                      color: AppColors.purple,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Installed Version: v$_installedVersion',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w800,
+                              fontSize: 15,
+                            ),
+                          ),
+                          Text(
+                            'Manual check only • Zero tokens • Public releases channel',
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                TactileButton(
+                  color: AppColors.purple,
+                  onPressed: (_checkingUpdates || _downloadingApk)
+                      ? null
+                      : _checkForUpdatesManually,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (_checkingUpdates)
+                        const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.5,
+                            color: Colors.white,
+                          ),
+                        )
+                      else
+                        const Icon(
+                          Icons.refresh_rounded,
+                          color: Colors.white,
+                          size: 20,
+                        ),
+                      const SizedBox(width: 8),
+                      Text(
+                        _checkingUpdates
+                            ? 'CHECKING GITHUB RELEASES...'
+                            : 'CHECK FOR UPDATES',
+                      ),
+                    ],
+                  ),
+                ),
+                if (_updateResult != null) ...[
+                  const SizedBox(height: 12),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: (_updateResult!.status ==
+                                  UpdateCheckStatus.updateAvailable
+                              ? AppColors.emerald
+                              : _updateResult!.status ==
+                                      UpdateCheckStatus.upToDate
+                                  ? AppColors.sky
+                                  : AppColors.streakOrange)
+                          .withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          _updateResult!.message,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w800,
+                            fontSize: 14,
+                          ),
+                        ),
+                        if (_updateResult!.release != null) ...[
+                          const SizedBox(height: 6),
+                          Text(
+                            _updateResult!.release!.releaseNotes,
+                            style: const TextStyle(fontSize: 13, height: 1.35),
+                          ),
+                          const SizedBox(height: 12),
+                          if (_downloadingApk) ...[
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: LinearProgressIndicator(
+                                value: _downloadProgress > 0
+                                    ? _downloadProgress
+                                    : null,
+                                minHeight: 10,
+                                valueColor: const AlwaysStoppedAnimation(
+                                  AppColors.emerald,
+                                ),
+                              ),
+                            ),
+                            if (_downloadStatusText != null)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 6),
+                                child: Text(
+                                  _downloadStatusText!,
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                          ] else
+                            TactileButton(
+                              color: AppColors.emerald,
+                              onPressed: () =>
+                                  _downloadAndInstall(_updateResult!.release!),
+                              child: Text(
+                                'DOWNLOAD & INSTALL ${_updateResult!.release!.tagName}',
+                              ),
+                            ),
+                        ],
+                        if (!_downloadingApk && _downloadStatusText != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: Text(
+                              _downloadStatusText!,
+                              style: const TextStyle(fontSize: 12.5),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 18),
+
         // Offline JSON Backup Card
         const Text(
-          'OFFLINE BACKUP (JSON)',
+          'OFFLINE DATA BACKUP (.JSON)',
           style: TextStyle(
             fontWeight: FontWeight.w900,
             fontSize: 12,
@@ -550,7 +857,11 @@ class ProfileScreen extends StatelessWidget {
                 child: const Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.upload_file_rounded, color: Colors.white, size: 20),
+                    Icon(
+                      Icons.upload_file_rounded,
+                      color: Colors.white,
+                      size: 20,
+                    ),
                     SizedBox(width: 6),
                     Text('EXPORT JSON'),
                   ],
@@ -578,7 +889,10 @@ class ProfileScreen extends StatelessWidget {
         Center(
           child: TextButton.icon(
             onPressed: () => _confirmReset(context),
-            icon: const Icon(Icons.delete_outline_rounded, color: AppColors.coral),
+            icon: const Icon(
+              Icons.delete_outline_rounded,
+              color: AppColors.coral,
+            ),
             label: const Text(
               'Reset Local Progress',
               style: TextStyle(color: AppColors.coral),
@@ -674,7 +988,8 @@ class _StreakCalendarGrid extends StatelessWidget {
         final metGoal = xp >= appState.profile.dailyGoalXp;
         final isToday = idx == 34;
 
-        Color fill = Theme.of(context).colorScheme.outline.withValues(alpha: 0.25);
+        Color fill =
+            Theme.of(context).colorScheme.outline.withValues(alpha: 0.25);
         if (metGoal) {
           fill = AppColors.streakOrange;
         } else if (xp > 0) {

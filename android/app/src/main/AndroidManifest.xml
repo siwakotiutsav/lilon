@@ -2,6 +2,9 @@
     <!-- Optional microphone permission for on-device Spanish speaking drills -->
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.VIBRATE"/>
+    <!-- Used strictly for manual Settings -> Check for Updates & APK install (never background) -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
 
     <application
         android:label="SpanishLingo"

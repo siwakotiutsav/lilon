@@ -1,14 +1,25 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_theme.dart';
 
-/// Quick-tap toolbar for Spanish special characters: á é í ó ú ñ ¿ ¡
+/// Quick-tap toolbar right above the keyboard for Spanish special characters:
+/// á é í ó ú ñ ü ¿ ¡
 class SpanishAccentBar extends StatelessWidget {
   final TextEditingController controller;
   final VoidCallback? onChanged;
 
-  static const List<String> accents = ['á', 'é', 'í', 'ó', 'ú', 'ñ', '¿', '¡'];
+  static const List<String> accents = [
+    'á',
+    'é',
+    'í',
+    'ó',
+    'ú',
+    'ñ',
+    'ü',
+    '¿',
+    '¡',
+  ];
 
   const SpanishAccentBar({
     super.key,
@@ -34,15 +45,15 @@ class SpanishAccentBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Wrap(
-      spacing: 8,
-      runSpacing: 8,
+      spacing: 7,
+      runSpacing: 7,
       alignment: WrapAlignment.center,
       children: accents.map((ch) {
         return InkWell(
           onTap: () => _insertChar(ch),
           borderRadius: BorderRadius.circular(10),
           child: Container(
-            width: 38,
+            width: 36,
             height: 38,
             alignment: Alignment.center,
             decoration: BoxDecoration(

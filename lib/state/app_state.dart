@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/curriculum_models.dart';
 import '../models/user_progress_models.dart';
@@ -18,11 +18,13 @@ class AppState extends ChangeNotifier {
   String? _loadError;
 
   UserProfile _profile = const UserProfile();
+  ActiveLessonSession? _activeSession;
   Map<String, DailyActivity> _dailyActivities = {};
   Map<String, LessonProgress> _lessonProgress = {};
   Map<String, SrsRecord> _srsRecords = {};
 
   int _selectedSectionIndex = 0;
+  String? _streakFreezeNotice;
 
   AppState({
     required this.db,
@@ -33,10 +35,12 @@ class AppState extends ChangeNotifier {
   bool get isLoaded => _isLoaded;
   String? get loadError => _loadError;
   UserProfile get profile => _profile;
+  ActiveLessonSession? get activeSession => _activeSession;
   Map<String, DailyActivity> get dailyActivities => _dailyActivities;
   Map<String, LessonProgress> get lessonProgress => _lessonProgress;
   Map<String, SrsRecord> get srsRecords => _srsRecords;
   int get selectedSectionIndex => _selectedSectionIndex;
+  String? get streakFreezeNotice => _streakFreezeNotice;
 
   CefrSection? get currentSection => curriculum.sections.isEmpty
       ? null
@@ -58,6 +62,9 @@ class AppState extends ChangeNotifier {
 
   int get dueSrsCount => getDueSrsVocab().length;
 
+  int get weakVocabCount =>
+      _srsRecords.values.where((r) => r.isWeak).length;
+
   Future<void> init() async {
     try {
       await curriculum.loadAll();
@@ -73,29 +80,132 @@ class AppState extends ChangeNotifier {
 
   Future<void> _reloadFromDb() async {
     _profile = await db.loadProfile();
+    _activeSession = await db.loadActiveLessonSession();
     _dailyActivities = await db.loadDailyActivities();
     _lessonProgress = await db.loadLessonProgress();
     _srsRecords = await db.loadSrsRecords();
+
+    // Restore last active section (prioritize unfinished lesson's section if present)
+    int restoredSection = _profile.lastSectionIndex;
+    if (_activeSession != null) {
+      final idx = sectionIndexForUnit(_activeSession!.unitId);
+      if (idx != null) restoredSection = idx;
+    } else if (_profile.lastUnitId != null) {
+      final idx = sectionIndexForUnit(_profile.lastUnitId!);
+      if (idx != null) restoredSection = idx;
+    }
+    if (curriculum.sections.isNotEmpty) {
+      _selectedSectionIndex =
+          restoredSection.clamp(0, curriculum.sections.length - 1);
+    }
+
     _reconcileStreakOnLoad();
   }
 
-  void _reconcileStreakOnLoad() {
-    final last = _profile.lastActiveDate;
-    if (last == null) return;
-    final today = todayKey;
-    final yesterday = _formatDate(
-      DateTime.now().subtract(const Duration(days: 1)),
-    );
-    if (last != today && last != yesterday && _profile.currentStreak > 0) {
-      _profile = _profile.copyWith(currentStreak: 0);
-      db.saveProfile(_profile);
+  int? sectionIndexForUnit(String unitId) {
+    for (int i = 0; i < curriculum.sections.length; i++) {
+      if (curriculum.sections[i].units.any((u) => u.id == unitId)) {
+        return i;
+      }
     }
+    return null;
+  }
+
+  /// Gentle Streak Freeze protection: if the user missed exactly 1 day and has
+  /// a Streak Freeze available, automatically preserve their streak!
+  void _reconcileStreakOnLoad({DateTime? nowOverride}) {
+    final last = _profile.lastActiveDate;
+    if (last == null || _profile.currentStreak <= 0) return;
+
+    final now = nowOverride ?? DateTime.now();
+    final todayDate = DateTime(now.year, now.month, now.day);
+    final lastDate = _parseDate(last);
+    if (lastDate == null) return;
+
+    final dayGap = todayDate.difference(lastDate).inDays;
+    if (dayGap <= 1) {
+      return; // Active today or yesterday — streak is safe!
+    }
+
+    if (dayGap == 2 && _profile.streakFreezes > 0) {
+      // Exactly 1 missed day -> apply gentle Streak Freeze automatically!
+      final yesterdayKey = _formatDate(
+        todayDate.subtract(const Duration(days: 1)),
+      );
+      _profile = _profile.copyWith(
+        streakFreezes: _profile.streakFreezes - 1,
+        lastActiveDate: yesterdayKey,
+        lastFreezeUsedDate: yesterdayKey,
+      );
+      _streakFreezeNotice =
+          'Streak Freeze protected your ${_profile.currentStreak}-day streak! (${_profile.streakFreezes} left)';
+      db.saveProfile(_profile);
+      return;
+    }
+
+    // More than 1 missed day (or no freezes remaining) -> reset cleanly
+    _profile = _profile.copyWith(currentStreak: 0);
+    db.saveProfile(_profile);
+  }
+
+  /// Public helper for unit testing streak freeze logic deterministically.
+  @visibleForTesting
+  void reconcileStreakForTest({
+    required UserProfile profile,
+    DateTime? nowOverride,
+  }) {
+    _profile = profile;
+    _streakFreezeNotice = null;
+    _reconcileStreakOnLoad(nowOverride: nowOverride);
+  }
+
+  void dismissStreakFreezeNotice() {
+    _streakFreezeNotice = null;
+    notifyListeners();
   }
 
   void selectSection(int index) {
     if (index < 0 || index >= curriculum.sections.length) return;
     _selectedSectionIndex = index;
+    final firstUnitId = curriculum.sections[index].units.isNotEmpty
+        ? curriculum.sections[index].units.first.id
+        : _profile.lastUnitId;
+    _profile = _profile.copyWith(
+      lastSectionIndex: index,
+      lastUnitId: firstUnitId,
+    );
+    db.saveProfile(_profile);
     hapticLight();
+    notifyListeners();
+  }
+
+  Future<void> rememberActiveUnit(String unitId) async {
+    final secIdx = sectionIndexForUnit(unitId) ?? _selectedSectionIndex;
+    _selectedSectionIndex = secIdx;
+    _profile = _profile.copyWith(
+      lastSectionIndex: secIdx,
+      lastUnitId: unitId,
+    );
+    await db.saveProfile(_profile);
+  }
+
+  Future<void> saveActiveSession(ActiveLessonSession session) async {
+    _activeSession = session;
+    final secIdx = sectionIndexForUnit(session.unitId) ?? _selectedSectionIndex;
+    _selectedSectionIndex = secIdx;
+    _profile = _profile.copyWith(
+      lastSectionIndex: secIdx,
+      lastUnitId: session.unitId,
+    );
+    await db.saveActiveLessonSession(session);
+    await db.saveProfile(_profile);
+    notifyListeners();
+  }
+
+  Future<void> clearActiveSession() async {
+    if (_activeSession == null) return;
+    _activeSession = null;
+    await db.clearActiveLessonSession();
     notifyListeners();
   }
 
@@ -121,6 +231,10 @@ class AppState extends ChangeNotifier {
     return (_lessonProgress[lessonId]?.completedCount ?? 0) > 0;
   }
 
+  bool isLessonInProgress(String lessonId) {
+    return _activeSession?.lessonId == lessonId;
+  }
+
   double unitCompletionRatio(CurriculumUnit unit) {
     if (unit.lessons.isEmpty) return 0;
     final done = unit.lessons.where((l) => isLessonCompleted(l.id)).length;
@@ -131,12 +245,15 @@ class AppState extends ChangeNotifier {
     return _srsRecords[vocabId]?.masteryLevel ?? 0;
   }
 
-  /// Returns vocabulary due for SRS review, prioritizing weak words first.
-  /// If user hasn't studied any words yet, returns starter vocabulary from A1.
+  /// Returns vocabulary due for SRS review, prioritizing recently missed/weak words first.
   List<VocabItem> getDueSrsVocab({int limit = 20}) {
-    final dueRecords = _srsRecords.values.where((r) => r.isDue || r.isWeak).toList();
+    final dueRecords =
+        _srsRecords.values.where((r) => r.isDue || r.isWeak).toList();
     dueRecords.sort((a, b) {
       if (a.isWeak != b.isWeak) return a.isWeak ? -1 : 1;
+      if (a.wrongCount != b.wrongCount) {
+        return b.wrongCount.compareTo(a.wrongCount);
+      }
       return a.nextReviewAt.compareTo(b.nextReviewAt);
     });
 
@@ -151,7 +268,7 @@ class AppState extends ChangeNotifier {
     return result;
   }
 
-  /// Returns practice vocabulary: due SRS words first, padded with unit/curriculum words.
+  /// Returns practice vocabulary: weak/due SRS words first, padded with curriculum words.
   List<VocabItem> getPracticeVocabPool({int count = 12, String? cefrFilter}) {
     final pool = <VocabItem>[];
     final seen = <String>{};
@@ -234,7 +351,7 @@ class AppState extends ChangeNotifier {
     _lessonProgress[lesson.id] = updated;
     await db.saveLessonProgress(updated);
 
-    // Seed unit vocabulary into SRS if not yet present so Practice Hub always has rich cards
+    // Seed unit vocabulary into SRS if not yet present
     final unit = curriculum.unitById(lesson.unitId);
     if (unit != null) {
       final now = DateTime.now().millisecondsSinceEpoch;
@@ -257,6 +374,13 @@ class AppState extends ChangeNotifier {
     }
 
     await _addXpAndStreak(xp: earnedXp, incrementLessonCount: true);
+
+    // Clear ActiveLessonSession ONLY after XP, streak & mastery are committed!
+    if (_activeSession?.lessonId == lesson.id) {
+      _activeSession = null;
+      await db.clearActiveLessonSession();
+    }
+
     notifyListeners();
   }
 
@@ -283,11 +407,21 @@ class AppState extends ChangeNotifier {
     final newLongest =
         newStreak > _profile.longestStreak ? newStreak : _profile.longestStreak;
 
+    // Reward consistency: earn +1 Streak Freeze (up to max 2) every 7-day milestone
+    int freezes = _profile.streakFreezes;
+    if (newStreak > 0 &&
+        newStreak % 7 == 0 &&
+        _profile.lastActiveDate != today &&
+        freezes < 2) {
+      freezes = (freezes + 1).clamp(0, 2);
+    }
+
     _profile = _profile.copyWith(
       totalXp: _profile.totalXp + xp,
       currentStreak: newStreak,
       longestStreak: newLongest,
       lastActiveDate: today,
+      streakFreezes: freezes,
     );
     await db.saveProfile(_profile);
 
@@ -351,5 +485,15 @@ class AppState extends ChangeNotifier {
     final m = dt.month.toString().padLeft(2, '0');
     final d = dt.day.toString().padLeft(2, '0');
     return '$y-$m-$d';
+  }
+
+  static DateTime? _parseDate(String raw) {
+    final parts = raw.split('-');
+    if (parts.length != 3) return null;
+    final y = int.tryParse(parts[0]);
+    final m = int.tryParse(parts[1]);
+    final d = int.tryParse(parts[2]);
+    if (y == null || m == null || d == null) return null;
+    return DateTime(y, m, d);
   }
 }

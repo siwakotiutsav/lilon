@@ -5,12 +5,14 @@ import 'package:material_ui/material_ui.dart';
 import '../models/curriculum_models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
+import '../utils/lesson_vocab_helper.dart';
 import '../widgets/mascot_avatar.dart';
 import '../widgets/tactile_button.dart';
 import 'guidebook_screen.dart';
 import 'lesson_screen.dart';
+import 'practice_screen.dart';
 
-class LearnScreen extends StatelessWidget {
+class LearnScreen extends StatefulWidget {
   final AppState appState;
 
   const LearnScreen({super.key, required this.appState});
@@ -76,6 +78,68 @@ class LearnScreen extends StatelessWidget {
     }
   }
 
+  @override
+  State<LearnScreen> createState() => _LearnScreenState();
+}
+
+class _LearnScreenState extends State<LearnScreen> {
+  final ScrollController _scrollController = ScrollController();
+  final Map<String, GlobalKey> _unitKeys = {};
+  bool _hasAutoScrolled = false;
+
+  AppState get appState => widget.appState;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToLastUnit());
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _scrollToLastUnit() {
+    if (_hasAutoScrolled || !mounted) return;
+    final targetUnitId =
+        appState.activeSession?.unitId ?? appState.profile.lastUnitId;
+    if (targetUnitId == null) return;
+
+    final section = appState.currentSection;
+    if (section == null) return;
+    // Skip scrolling if already at the first unit in the section
+    if (section.units.isNotEmpty && section.units.first.id == targetUnitId) {
+      _hasAutoScrolled = true;
+      return;
+    }
+
+    final key = _unitKeys[targetUnitId];
+    if (key?.currentContext != null) {
+      _hasAutoScrolled = true;
+      Scrollable.ensureVisible(
+        key!.currentContext!,
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.easeOutCubic,
+        alignment: 0.08,
+      );
+    }
+  }
+
+  void _openLesson(BuildContext context, CurriculumUnit unit, Lesson lesson) {
+    appState.rememberActiveUnit(unit.id);
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => LessonScreen(
+          appState: appState,
+          unit: unit,
+          lesson: lesson,
+        ),
+      ),
+    );
+  }
+
   void _openSectionPicker(BuildContext context) {
     appState.hapticLight();
     showModalBottomSheet<void>(
@@ -127,6 +191,9 @@ class LearnScreen extends StatelessWidget {
                         onTap: () {
                           appState.selectSection(idx);
                           Navigator.pop(ctx);
+                          if (_scrollController.hasClients) {
+                            _scrollController.jumpTo(0);
+                          }
                         },
                         borderRadius: BorderRadius.circular(18),
                         child: Container(
@@ -206,6 +273,7 @@ class LearnScreen extends StatelessWidget {
   ) {
     final color = AppColors.fromHex(unit.colorHex);
     final progress = appState.lessonProgress[lesson.id];
+    final inProgress = appState.isLessonInProgress(lesson.id);
 
     showModalBottomSheet<void>(
       context: context,
@@ -242,7 +310,26 @@ class LearnScreen extends StatelessWidget {
                       ),
                     ),
                     const Spacer(),
-                    if (progress != null && progress.isCompleted)
+                    if (inProgress)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.sky.withValues(alpha: 0.15),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: const Text(
+                          'IN PROGRESS',
+                          style: TextStyle(
+                            color: AppColors.skyDark,
+                            fontWeight: FontWeight.w900,
+                            fontSize: 11,
+                          ),
+                        ),
+                      )
+                    else if (progress != null && progress.isCompleted)
                       Row(
                         children: [
                           const Icon(
@@ -270,28 +357,24 @@ class LearnScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Learn new words → ${lesson.exercises.length} quiz exercises • +${lesson.xpReward} XP',
+                  inProgress
+                      ? 'Resume right where you left off • +${lesson.xpReward} XP'
+                      : 'Learn new words → ${lesson.exercises.length} quiz exercises • +${lesson.xpReward} XP',
                   style: Theme.of(ctx).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 18),
                 TactileButton(
-                  color: color,
+                  color: inProgress ? AppColors.sky : color,
                   onPressed: () {
                     Navigator.pop(ctx);
-                    Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => LessonScreen(
-                          appState: appState,
-                          unit: unit,
-                          lesson: lesson,
-                        ),
-                      ),
-                    );
+                    _openLesson(context, unit, lesson);
                   },
                   child: Text(
-                    progress != null && progress.isCompleted
-                        ? 'PRACTICE AGAIN (+${lesson.xpReward} XP)'
-                        : 'START LESSON (+${lesson.xpReward} XP)',
+                    inProgress
+                        ? 'RESUME LESSON (+${lesson.xpReward} XP)'
+                        : (progress != null && progress.isCompleted
+                            ? 'PRACTICE AGAIN (+${lesson.xpReward} XP)'
+                            : 'START LESSON (+${lesson.xpReward} XP)'),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -320,6 +403,173 @@ class LearnScreen extends StatelessWidget {
     );
   }
 
+  Widget _buildContinueCard(BuildContext context) {
+    final session = appState.activeSession;
+    if (session == null) return const SizedBox.shrink();
+    final unit = appState.curriculum.unitById(session.unitId);
+    final lesson = appState.curriculum.lessonById(session.lessonId);
+    if (unit == null || lesson == null) return const SizedBox.shrink();
+
+    final teachCount = LessonVocabHelper.buildTeachCards(unit, lesson).length;
+    final totalQuiz = lesson.exercises.length + session.retryExerciseIds.length;
+    final stepText = session.isLearnWordsPhase
+        ? 'Learn Words • Word ${session.currentIndex + 1} of $teachCount'
+        : 'Quiz • Step ${session.currentIndex + 1} of $totalQuiz';
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Card(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: const BorderSide(color: AppColors.emerald, width: 2.2),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: AppColors.emerald.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: const Icon(
+                  Icons.play_arrow_rounded,
+                  color: AppColors.emerald,
+                  size: 32,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'CONTINUE WHERE YOU LEFT OFF',
+                      style: TextStyle(
+                        color: AppColors.emeraldDark,
+                        fontWeight: FontWeight.w900,
+                        fontSize: 10,
+                        letterSpacing: 0.6,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Unit ${unit.order}: ${lesson.title}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w900,
+                        fontSize: 15,
+                      ),
+                    ),
+                    Text(
+                      stepText,
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyMedium
+                          ?.copyWith(fontSize: 12.5, fontWeight: FontWeight.w600),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              TactileButton(
+                expand: false,
+                color: AppColors.emerald,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 10,
+                ),
+                onPressed: () => _openLesson(context, unit, lesson),
+                child: const Text('RESUME', style: TextStyle(fontSize: 12)),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildWeakWordsShortcut(BuildContext context) {
+    final weakCount = appState.weakVocabCount;
+    final dueCount = appState.dueSrsCount;
+    final badgeCount = weakCount > 0 ? weakCount : dueCount;
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: InkWell(
+        onTap: () {
+          appState.hapticLight();
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => SrsQuizScreen(appState: appState),
+            ),
+          );
+        },
+        borderRadius: BorderRadius.circular(18),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+          decoration: BoxDecoration(
+            color: AppColors.coral.withValues(alpha: 0.10),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(
+              color: AppColors.coral.withValues(alpha: 0.35),
+              width: 1.6,
+            ),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 38,
+                height: 38,
+                decoration: BoxDecoration(
+                  color: AppColors.coral,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.psychology_rounded,
+                  color: Colors.white,
+                  size: 22,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Practice Weak Words',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w900,
+                        fontSize: 14.5,
+                      ),
+                    ),
+                    Text(
+                      badgeCount > 0
+                          ? '$badgeCount words ready for smart SRS review'
+                          : 'Quick spaced-repetition drill for tricky words',
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyMedium
+                          ?.copyWith(fontSize: 12),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(
+                Icons.chevron_right_rounded,
+                color: AppColors.coral,
+                size: 26,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final section = appState.currentSection;
@@ -329,15 +579,17 @@ class LearnScreen extends StatelessWidget {
     final sectionColor = AppColors.fromHex(section.colorHex);
 
     // Find the first uncompleted lesson in this section to highlight as "Current"
-    String? nextLessonId;
-    for (final u in section.units) {
-      for (final l in u.lessons) {
-        if (!appState.isLessonCompleted(l.id)) {
-          nextLessonId = l.id;
-          break;
+    String? nextLessonId = appState.activeSession?.lessonId;
+    if (nextLessonId == null) {
+      for (final u in section.units) {
+        for (final l in u.lessons) {
+          if (!appState.isLessonCompleted(l.id)) {
+            nextLessonId = l.id;
+            break;
+          }
         }
+        if (nextLessonId != null) break;
       }
-      if (nextLessonId != null) break;
     }
 
     return Column(
@@ -410,232 +662,282 @@ class LearnScreen extends StatelessWidget {
             ),
           ),
         ),
-        // Vertical Winding Skill-Tree Path
-        Expanded(
-          child: ListView.builder(
-            padding: const EdgeInsets.fromLTRB(14, 6, 14, 32),
-            itemCount: section.units.length,
-            itemBuilder: (context, uIdx) {
-              final unit = section.units[uIdx];
-              final unitColor = AppColors.fromHex(unit.colorHex);
-              final ratio = appState.unitCompletionRatio(unit);
 
-              return Column(
-                children: [
-                  // Vibrant Unit Header Banner with Guidebook Button
-                  Container(
-                    margin: const EdgeInsets.only(top: 12, bottom: 20),
-                    padding: const EdgeInsets.all(16),
+        // Vertical Winding Skill-Tree Path with Continue + Weak Words shortcuts
+        Expanded(
+          child: ListView(
+            controller: _scrollController,
+            padding: const EdgeInsets.fromLTRB(14, 6, 14, 32),
+            children: [
+              if (appState.streakFreezeNotice != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 10,
+                    ),
                     decoration: BoxDecoration(
-                      color: unitColor,
-                      borderRadius: BorderRadius.circular(20),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.darken(unitColor, 0.16),
-                          offset: const Offset(0, 5),
-                        ),
-                      ],
+                      color: AppColors.sky.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                        color: AppColors.sky.withValues(alpha: 0.45),
+                      ),
                     ),
                     child: Row(
                       children: [
+                        const Icon(Icons.ac_unit_rounded, color: AppColors.sky),
+                        const SizedBox(width: 10),
                         Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'SECTION ${section.code} • UNIT ${unit.order}',
-                                style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.88),
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 11,
-                                  letterSpacing: 0.7,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                unit.title,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: 19,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                unit.description,
-                                style: TextStyle(
-                                  color: Colors.white.withValues(alpha: 0.92),
-                                  fontSize: 13,
-                                ),
-                              ),
-                              const SizedBox(height: 10),
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(8),
-                                child: LinearProgressIndicator(
-                                  value: ratio,
-                                  minHeight: 7,
-                                  backgroundColor:
-                                      Colors.white.withValues(alpha: 0.28),
-                                  valueColor: const AlwaysStoppedAnimation(
-                                    Colors.white,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        // Guidebook button
-                        Material(
-                          color: Colors.white.withValues(alpha: 0.22),
-                          borderRadius: BorderRadius.circular(14),
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(14),
-                            onTap: () {
-                              appState.hapticLight();
-                              Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => GuidebookScreen(
-                                    appState: appState,
-                                    unit: unit,
-                                  ),
-                                ),
-                              );
-                            },
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 10,
-                              ),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(14),
-                                border: Border.all(
-                                  color: Colors.white.withValues(alpha: 0.45),
-                                  width: 1.5,
-                                ),
-                              ),
-                              child: const Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    Icons.menu_book_rounded,
-                                    color: Colors.white,
-                                    size: 24,
-                                  ),
-                                  SizedBox(height: 2),
-                                  Text(
-                                    'GUIDE',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w900,
-                                      fontSize: 10,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                          child: Text(
+                            appState.streakFreezeNotice!,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 13,
                             ),
                           ),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.close_rounded, size: 18),
+                          onPressed: appState.dismissStreakFreezeNotice,
                         ),
                       ],
                     ),
                   ),
+                ),
 
-                  // Winding S-Curve Lesson Nodes
-                  ...List.generate(unit.lessons.length, (lIdx) {
-                    final lesson = unit.lessons[lIdx];
-                    final completed = appState.isLessonCompleted(lesson.id);
-                    final isCurrent = lesson.id == nextLessonId;
-                    // Smooth S-curve offset
-                    final double wave = math.sin((lIdx + 0.3) * 1.15) * 68.0;
+              _buildContinueCard(context),
+              _buildWeakWordsShortcut(context),
 
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
+              ...List.generate(section.units.length, (uIdx) {
+                final unit = section.units[uIdx];
+                final unitColor = AppColors.fromHex(unit.colorHex);
+                final ratio = appState.unitCompletionRatio(unit);
+                final unitKey = _unitKeys.putIfAbsent(unit.id, GlobalKey.new);
+
+                return Column(
+                  key: unitKey,
+                  children: [
+                    // Vibrant Unit Header Banner with Guidebook Button
+                    Container(
+                      margin: const EdgeInsets.only(top: 12, bottom: 20),
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: unitColor,
+                        borderRadius: BorderRadius.circular(20),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.darken(unitColor, 0.16),
+                            offset: const Offset(0, 5),
+                          ),
+                        ],
+                      ),
                       child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          if (lIdx == 1 && uIdx % 2 == 0)
-                            const Padding(
-                              padding: EdgeInsets.only(right: 12),
-                              child: MascotAvatar(
-                                mood: MascotMood.idle,
-                                size: 68,
-                              ),
-                            ),
-                          Transform.translate(
-                            offset: Offset(wave, 0),
+                          Expanded(
                             child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                if (isCurrent)
-                                  Container(
-                                    margin: const EdgeInsets.only(bottom: 4),
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                      vertical: 4,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: Theme.of(context)
-                                          .colorScheme
-                                          .surface,
-                                      borderRadius: BorderRadius.circular(12),
-                                      border: Border.all(
-                                        color: unitColor,
-                                        width: 2,
-                                      ),
-                                    ),
-                                    child: Text(
-                                      'START',
-                                      style: TextStyle(
-                                        color: unitColor,
-                                        fontWeight: FontWeight.w900,
-                                        fontSize: 11,
-                                        letterSpacing: 0.6,
-                                      ),
-                                    ),
+                                Text(
+                                  'SECTION ${section.code} • UNIT ${unit.order}',
+                                  style: TextStyle(
+                                    color: Colors.white.withValues(alpha: 0.88),
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 11,
+                                    letterSpacing: 0.7,
                                   ),
-                                TactilePathNode(
-                                  color: unitColor,
-                                  icon: lIdx == unit.lessons.length - 1
-                                      ? Icons.emoji_events_rounded
-                                      : unitIcon(unit.icon),
-                                  completed: completed,
-                                  isCurrent: isCurrent,
-                                  progress: completed ? 1.0 : 0.0,
-                                  badgeText: 'L${lesson.order}',
-                                  onTap: () =>
-                                      _openLessonSheet(context, unit, lesson),
                                 ),
                                 const SizedBox(height: 4),
-                                SizedBox(
-                                  width: 150,
-                                  child: Text(
-                                    lesson.title,
-                                    textAlign: TextAlign.center,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 12,
+                                Text(
+                                  unit.title,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w900,
+                                    fontSize: 19,
+                                  ),
+                                ),
+                                const SizedBox(height: 4),
+                                Text(
+                                  unit.description,
+                                  style: TextStyle(
+                                    color: Colors.white.withValues(alpha: 0.92),
+                                    fontSize: 13,
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: LinearProgressIndicator(
+                                    value: ratio,
+                                    minHeight: 7,
+                                    backgroundColor:
+                                        Colors.white.withValues(alpha: 0.28),
+                                    valueColor: const AlwaysStoppedAnimation(
+                                      Colors.white,
                                     ),
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                          if (lIdx == 2 && uIdx % 2 == 1)
-                            const Padding(
-                              padding: EdgeInsets.only(left: 12),
-                              child: MascotAvatar(
-                                mood: MascotMood.happy,
-                                size: 68,
+                          const SizedBox(width: 12),
+                          Material(
+                            color: Colors.white.withValues(alpha: 0.22),
+                            borderRadius: BorderRadius.circular(14),
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(14),
+                              onTap: () {
+                                appState.hapticLight();
+                                Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => GuidebookScreen(
+                                      appState: appState,
+                                      unit: unit,
+                                    ),
+                                  ),
+                                );
+                              },
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 10,
+                                ),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(14),
+                                  border: Border.all(
+                                    color: Colors.white.withValues(alpha: 0.45),
+                                    width: 1.5,
+                                  ),
+                                ),
+                                child: const Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      Icons.menu_book_rounded,
+                                      color: Colors.white,
+                                      size: 24,
+                                    ),
+                                    SizedBox(height: 2),
+                                    Text(
+                                      'GUIDE',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w900,
+                                        fontSize: 10,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
+                          ),
                         ],
                       ),
-                    );
-                  }),
-                ],
-              );
-            },
+                    ),
+
+                    // Winding S-Curve Lesson Nodes
+                    ...List.generate(unit.lessons.length, (lIdx) {
+                      final lesson = unit.lessons[lIdx];
+                      final completed = appState.isLessonCompleted(lesson.id);
+                      final inProgress = appState.isLessonInProgress(lesson.id);
+                      final isCurrent = lesson.id == nextLessonId;
+                      final double wave = math.sin((lIdx + 0.3) * 1.15) * 68.0;
+
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            if (lIdx == 1 && uIdx % 2 == 0)
+                              const Padding(
+                                padding: EdgeInsets.only(right: 12),
+                                child: MascotAvatar(
+                                  mood: MascotMood.idle,
+                                  size: 68,
+                                ),
+                              ),
+                            Transform.translate(
+                              offset: Offset(wave, 0),
+                              child: Column(
+                                children: [
+                                  if (inProgress || isCurrent)
+                                    Container(
+                                      margin: const EdgeInsets.only(bottom: 4),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                        vertical: 4,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .surface,
+                                        borderRadius: BorderRadius.circular(12),
+                                        border: Border.all(
+                                          color: inProgress
+                                              ? AppColors.sky
+                                              : unitColor,
+                                          width: 2,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        inProgress ? 'RESUME' : 'START',
+                                        style: TextStyle(
+                                          color: inProgress
+                                              ? AppColors.sky
+                                              : unitColor,
+                                          fontWeight: FontWeight.w900,
+                                          fontSize: 11,
+                                          letterSpacing: 0.6,
+                                        ),
+                                      ),
+                                    ),
+                                  TactilePathNode(
+                                    color: unitColor,
+                                    icon: lIdx == unit.lessons.length - 1
+                                        ? Icons.emoji_events_rounded
+                                        : LearnScreen.unitIcon(unit.icon),
+                                    completed: completed,
+                                    isCurrent: isCurrent || inProgress,
+                                    progress: completed
+                                        ? 1.0
+                                        : (inProgress ? 0.5 : 0.0),
+                                    badgeText: 'L${lesson.order}',
+                                    onTap: () =>
+                                        _openLessonSheet(context, unit, lesson),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  SizedBox(
+                                    width: 150,
+                                    child: Text(
+                                      lesson.title,
+                                      textAlign: TextAlign.center,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            if (lIdx == 2 && uIdx % 2 == 1)
+                              const Padding(
+                                padding: EdgeInsets.only(left: 12),
+                                child: MascotAvatar(
+                                  mood: MascotMood.happy,
+                                  size: 68,
+                                ),
+                              ),
+                          ],
+                        ),
+                      );
+                    }),
+                  ],
+                );
+              }),
+            ],
           ),
         ),
       ],
