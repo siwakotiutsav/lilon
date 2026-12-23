@@ -1,0 +1,68 @@
+name: Build & Release Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze Dart code
+        run: flutter analyze
+
+      - name: Run automated tests
+        run: flutter test
+
+      - name: Build signed release Android APK
+        run: flutter build apk --release
+
+      - name: Upload APK workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: spanish-lingo-offline-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
+      - name: Create or update GitHub Release (latest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag -f latest
+          git push origin -f refs/tags/latest
+
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest build/app/outputs/flutter-apk/app-release.apk --clobber
+            gh release edit latest \
+              --title "SpanishLingo Offline (Latest APK)" \
+              --notes "100% offline-first Spanish learning Android app (A1–C1 curriculum, 27 units, 116 lessons, 812 exercises, SM-2 SRS, offline TTS). Built from commit \`${{ github.sha }}\`."
+          else
+            gh release create latest build/app/outputs/flutter-apk/app-release.apk \
+              --title "SpanishLingo Offline (Latest APK)" \
+              --notes "100% offline-first Spanish learning Android app (A1–C1 curriculum, 27 units, 116 lessons, 812 exercises, SM-2 SRS, offline TTS). Built from commit \`${{ github.sha }}\`."
+          fi

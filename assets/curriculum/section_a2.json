@@ -1,0 +1,5504 @@
+{
+  "id": "sec_a2",
+  "code": "A2",
+  "title": "Section 2: Everyday Life",
+  "subtitle": "Navigate shops, cities, health, home life, and tell stories in the past tense.",
+  "color": "#1CB0F6",
+  "units": [
+    {
+      "id": "a2_u1",
+      "order": 7,
+      "title": "Shopping & Money",
+      "description": "Ask prices, compare items, pay with cash or card, and shop confidently.",
+      "icon": "shopping_bag",
+      "color": "#1CB0F6",
+      "guidebook": {
+        "overview": "When shopping in Spanish, use \"¿Cuánto cuesta?\" (singular) or \"¿Cuánto cuestan?\" (plural). Demonstratives (este/esta, ese/esa) let you point to items near or far.",
+        "grammar_rules": [
+          {
+            "title": "Asking Prices with COSTAR",
+            "explanation": "Costar has an o -> ue stem change: cuesta (singular) / cuestan (plural).",
+            "example_es": "¿Cuánto cuestan estos zapatos?",
+            "example_en": "How much do these shoes cost?"
+          },
+          {
+            "title": "Demonstrative Adjectives",
+            "explanation": "Use este/esta (this), ese/esa (that), estos/estas (these), esos/esas (those).",
+            "example_es": "Prefiero esa camisa azul.",
+            "example_en": "I prefer that blue shirt."
+          }
+        ],
+        "conjugation_tables": [
+          {
+            "verb": "comprar",
+            "meaning": "to buy",
+            "tense": "Present",
+            "rows": [
+              {
+                "pronoun": "yo",
+                "form": "compro"
+              },
+              {
+                "pronoun": "tú",
+                "form": "compras"
+              },
+              {
+                "pronoun": "él/ella/Ud.",
+                "form": "compra"
+              },
+              {
+                "pronoun": "nosotros",
+                "form": "compramos"
+              },
+              {
+                "pronoun": "ellos/Uds.",
+                "form": "compran"
+              }
+            ]
+          },
+          {
+            "verb": "pagar",
+            "meaning": "to pay",
+            "tense": "Present",
+            "rows": [
+              {
+                "pronoun": "yo",
+                "form": "pago"
+              },
+              {
+                "pronoun": "tú",
+                "form": "pagas"
+              },
+              {
+                "pronoun": "él/ella/Ud.",
+                "form": "paga"
+              },
+              {
+                "pronoun": "nosotros",
+                "form": "pagamos"
+              },
+              {
+                "pronoun": "ellos/Uds.",
+                "form": "pagan"
+              }
+            ]
+          }
+        ],
+        "key_phrases": [
+          {
+            "es": "¿Cuánto cuesta esto?",
+            "en": "How much does this cost?",
+            "note": "Use \"esto\" for an unnamed object"
+          },
+          {
+            "es": "¿Aceptan tarjeta?",
+            "en": "Do you accept card?",
+            "note": "Plural \"aceptan\" addresses the store"
+          },
+          {
+            "es": "Solo estoy mirando.",
+            "en": "I am just looking.",
+            "note": "Useful with helpful shopkeepers"
+          },
+          {
+            "es": "¿Tiene descuento?",
+            "en": "Does it have a discount?",
+            "note": "Handy at markets"
+          }
+        ],
+        "tips": [
+          "Remember the rhyme: \"This and these have T's\" (este, esta, estos, estas); \"That and those don't\" (ese, esa, esos, esas).",
+          "\"En efectivo\" means \"in cash\" and \"con tarjeta\" means \"by card\"."
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "a2_u1_v1",
+          "es": "la tienda",
+          "en": "the store / shop",
+          "pos": "noun",
+          "phonetic": "lah TYEHN-dah",
+          "example_es": "La tienda abre a las diez.",
+          "example_en": "The store opens at ten."
+        },
+        {
+          "id": "a2_u1_v2",
+          "es": "el precio",
+          "en": "the price",
+          "pos": "noun",
+          "phonetic": "ehl PREH-syoh",
+          "example_es": "El precio es muy razonable.",
+          "example_en": "The price is very reasonable."
+        },
+        {
+          "id": "a2_u1_v3",
+          "es": "barato",
+          "en": "cheap / inexpensive",
+          "pos": "adjective",
+          "phonetic": "bah-RAH-toh",
+          "example_es": "La fruta del mercado es barata.",
+          "example_en": "Fruit from the market is cheap."
+        },
+        {
+          "id": "a2_u1_v4",
+          "es": "caro",
+          "en": "expensive",
+          "pos": "adjective",
+          "phonetic": "KAH-roh",
+          "example_es": "Este abrigo es demasiado caro.",
+          "example_en": "This coat is too expensive."
+        },
+        {
+          "id": "a2_u1_v5",
+          "es": "la tarjeta",
+          "en": "the card",
+          "pos": "noun",
+          "phonetic": "lah tahr-HEH-tah",
+          "example_es": "Prefiero pagar con tarjeta.",
+          "example_en": "I prefer to pay by card."
+        },
+        {
+          "id": "a2_u1_v6",
+          "es": "el efectivo",
+          "en": "cash",
+          "pos": "noun",
+          "phonetic": "ehl eh-fehk-TEE-boh",
+          "example_es": "No tengo suficiente efectivo.",
+          "example_en": "I do not have enough cash."
+        },
+        {
+          "id": "a2_u1_v7",
+          "es": "el recibo",
+          "en": "the receipt",
+          "pos": "noun",
+          "phonetic": "ehl reh-SEE-boh",
+          "example_es": "¿Necesita el recibo?",
+          "example_en": "Do you need the receipt?"
+        },
+        {
+          "id": "a2_u1_v8",
+          "es": "el descuento",
+          "en": "the discount",
+          "pos": "noun",
+          "phonetic": "ehl dehs-KWEHN-toh",
+          "example_es": "Hoy hay un veinte por ciento de descuento.",
+          "example_en": "Today there is a twenty percent discount."
+        },
+        {
+          "id": "a2_u1_v9",
+          "es": "el mercado",
+          "en": "the market",
+          "pos": "noun",
+          "phonetic": "ehl mehr-KAH-doh",
+          "example_es": "Compramos verduras en el mercado.",
+          "example_en": "We buy vegetables at the market."
+        },
+        {
+          "id": "a2_u1_v10",
+          "es": "la talla",
+          "en": "the clothing size",
+          "pos": "noun",
+          "phonetic": "lah TAH-yah",
+          "example_es": "¿Tiene una talla más grande?",
+          "example_en": "Do you have a larger size?"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a2_u1_l1",
+          "order": 1,
+          "title": "Prices & Numbers",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "a2_u1_l1_e1",
+              "type": "multiple_choice",
+              "prompt": "¿Cuánto cuesta esta chaqueta verde?",
+              "prompt_lang": "es",
+              "audio_text": "¿Cuánto cuesta esta chaqueta verde?",
+              "emoji": "🧥",
+              "options": [
+                "Where did you buy that jacket?",
+                "Do you have this coat in blue?",
+                "This green shirt is very cheap.",
+                "How much does this green jacket cost?"
+              ],
+              "correct_index": 3,
+              "explanation": "Singular \"chaqueta\" takes singular \"cuesta\".",
+              "vocab_id": "a2_u1_v1"
+            },
+            {
+              "id": "a2_u1_l1_e2",
+              "type": "word_bank",
+              "prompt": "Prefiero pagar en efectivo hoy.",
+              "prompt_lang": "es",
+              "audio_text": "Prefiero pagar en efectivo hoy.",
+              "answer": "I prefer to pay in cash today.",
+              "accepted": [
+                "I prefer paying in cash today"
+              ],
+              "word_bank": [
+                "prefer",
+                "pay",
+                "/",
+                "I",
+                "today",
+                "to",
+                "store",
+                "shop",
+                "cash",
+                "in"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"En efectivo\" is the standard phrase for paying in cash.",
+              "vocab_id": "a2_u1_v2"
+            },
+            {
+              "id": "a2_u1_l1_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Compramos fruta fresca en el mercado.",
+              "answer": "Compramos fruta fresca en el mercado.",
+              "accepted": [
+                "Nosotros compramos fruta fresca en el mercado"
+              ],
+              "word_bank": [
+                "tienda",
+                "Compramos",
+                "en",
+                "mercado",
+                "fruta",
+                "precio",
+                "el",
+                "barato",
+                "fresca"
+              ],
+              "translation": "We buy fresh fruit at the market.",
+              "explanation": "Compramos fruta fresca en el mercado. = \"We buy fresh fruit at the market.\". \"Compramos\" is the nosotros form of \"comprar\".",
+              "vocab_id": "a2_u1_v1"
+            },
+            {
+              "id": "a2_u1_l1_e4",
+              "type": "fill_blank",
+              "before": "¿Cuánto ",
+              "after": " esta chaqueta verde?",
+              "translation": "How much does this green jacket cost?",
+              "audio_text": "¿Cuánto cuesta esta chaqueta verde?",
+              "options": [
+                "compra",
+                "paga",
+                "cuesta",
+                "cuestan"
+              ],
+              "answer": "cuesta",
+              "explanation": "Singular \"chaqueta\" takes singular \"cuesta\".",
+              "vocab_id": "a2_u1_v2"
+            },
+            {
+              "id": "a2_u1_l1_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "la tienda",
+                  "en": "the store / shop"
+                },
+                {
+                  "es": "el precio",
+                  "en": "the price"
+                },
+                {
+                  "es": "barato",
+                  "en": "cheap / inexpensive"
+                },
+                {
+                  "es": "caro",
+                  "en": "expensive"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u1_v1"
+            },
+            {
+              "id": "a2_u1_l1_e6",
+              "type": "conjugation",
+              "verb": "comprar",
+              "verb_meaning": "to buy",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "compro"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "compras"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "compra"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "compramos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "compran"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                4
+              ],
+              "choices": [
+                "compra",
+                "compras",
+                "compran",
+                "compro",
+                "compramos"
+              ],
+              "explanation": "comprar (to buy) in Present: yo compro, tú compras, él/ella/Ud. compra, nosotros compramos, ellos/Uds. compran."
+            },
+            {
+              "id": "a2_u1_l1_e7",
+              "type": "free_text",
+              "prompt": "I prefer to pay in cash today.",
+              "prompt_lang": "en",
+              "audio_text": "Prefiero pagar en efectivo hoy.",
+              "answer": "Prefiero pagar en efectivo hoy.",
+              "accepted": [
+                "Prefiero pagar en efectivo hoy"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"En efectivo\" is the standard phrase for paying in cash.",
+              "vocab_id": "a2_u1_v2"
+            }
+          ]
+        },
+        {
+          "id": "a2_u1_l2",
+          "order": 2,
+          "title": "At the Market",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "a2_u1_l2_e1",
+              "type": "multiple_choice",
+              "prompt": "Compramos fruta fresca en el mercado.",
+              "prompt_lang": "es",
+              "audio_text": "Compramos fruta fresca en el mercado.",
+              "emoji": "🧺",
+              "options": [
+                "We buy fresh fruit at the market.",
+                "They sell cheap clothes downtown.",
+                "I look for gifts at the mall.",
+                "We eat lunch near the market."
+              ],
+              "correct_index": 0,
+              "explanation": "\"Compramos\" is the nosotros form of \"comprar\".",
+              "vocab_id": "a2_u1_v3"
+            },
+            {
+              "id": "a2_u1_l2_e2",
+              "type": "word_bank",
+              "prompt": "That watch is cheaper than this one.",
+              "prompt_lang": "en",
+              "audio_text": "Ese reloj es más barato que este.",
+              "answer": "Ese reloj es más barato que este.",
+              "accepted": [
+                "Ese reloj es mas barato que este"
+              ],
+              "word_bank": [
+                "Ese",
+                "es",
+                "más",
+                "que",
+                "este",
+                "tarjeta",
+                "barato",
+                "efectivo",
+                "reloj",
+                "recibo"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "Comparisons use \"más + adjective + que\". \"Barato\" agrees with masculine \"reloj\".",
+              "vocab_id": "a2_u1_v4"
+            },
+            {
+              "id": "a2_u1_l2_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "¿Tiene esta camisa en talla mediana?",
+              "answer": "¿Tiene esta camisa en talla mediana?",
+              "accepted": [
+                "Tiene esta camisa en talla mediana"
+              ],
+              "word_bank": [
+                "Tiene",
+                "talla",
+                "mediana",
+                "en",
+                "la",
+                "el",
+                "camisa",
+                "tienda",
+                "esta"
+              ],
+              "translation": "Do you have this shirt in a medium size?",
+              "explanation": "¿Tiene esta camisa en talla mediana? = \"Do you have this shirt in a medium size?\". \"La talla\" specifically refers to clothing size.",
+              "vocab_id": "a2_u1_v3"
+            },
+            {
+              "id": "a2_u1_l2_e4",
+              "type": "fill_blank",
+              "before": "",
+              "after": " fruta fresca en el mercado.",
+              "translation": "We buy fresh fruit at the market.",
+              "audio_text": "Compramos fruta fresca en el mercado.",
+              "options": [
+                "Compro",
+                "Compra",
+                "Compran",
+                "Compramos"
+              ],
+              "answer": "Compramos",
+              "explanation": "\"Compramos\" is the nosotros form of \"comprar\".",
+              "vocab_id": "a2_u1_v4"
+            },
+            {
+              "id": "a2_u1_l2_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "barato",
+                  "en": "cheap / inexpensive"
+                },
+                {
+                  "es": "caro",
+                  "en": "expensive"
+                },
+                {
+                  "es": "la tarjeta",
+                  "en": "the card"
+                },
+                {
+                  "es": "el efectivo",
+                  "en": "cash"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u1_v3"
+            },
+            {
+              "id": "a2_u1_l2_e6",
+              "type": "conjugation",
+              "verb": "pagar",
+              "verb_meaning": "to pay",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "pago"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "pagas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "paga"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "pagamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "pagan"
+                }
+              ],
+              "blanks": [
+                0,
+                1,
+                3
+              ],
+              "choices": [
+                "pagan",
+                "paga",
+                "pago",
+                "pagas",
+                "pagamos"
+              ],
+              "explanation": "pagar (to pay) in Present: yo pago, tú pagas, él/ella/Ud. paga, nosotros pagamos, ellos/Uds. pagan."
+            },
+            {
+              "id": "a2_u1_l2_e7",
+              "type": "free_text",
+              "prompt": "That watch is cheaper than this one.",
+              "prompt_lang": "en",
+              "audio_text": "Ese reloj es más barato que este.",
+              "answer": "Ese reloj es más barato que este.",
+              "accepted": [
+                "Ese reloj es mas barato que este"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "Comparisons use \"más + adjective + que\". \"Barato\" agrees with masculine \"reloj\".",
+              "vocab_id": "a2_u1_v4"
+            }
+          ]
+        },
+        {
+          "id": "a2_u1_l3",
+          "order": 3,
+          "title": "Sizes & Comparisons",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "a2_u1_l3_e1",
+              "type": "multiple_choice",
+              "prompt": "¿Tiene esta camisa en talla mediana?",
+              "prompt_lang": "es",
+              "audio_text": "¿Tiene esta camisa en talla mediana?",
+              "emoji": "👕",
+              "options": [
+                "Can I return this shirt?",
+                "Do you have this shirt in a medium size?",
+                "Is this shirt on sale today?",
+                "How much is the blue shirt?"
+              ],
+              "correct_index": 1,
+              "explanation": "\"La talla\" specifically refers to clothing size.",
+              "vocab_id": "a2_u1_v5"
+            },
+            {
+              "id": "a2_u1_l3_e2",
+              "type": "word_bank",
+              "prompt": "Guardo siempre el recibo por si acaso.",
+              "prompt_lang": "es",
+              "audio_text": "Guardo siempre el recibo por si acaso.",
+              "answer": "I always keep the receipt just in case.",
+              "accepted": [
+                "I always save the receipt just in case"
+              ],
+              "word_bank": [
+                "clothing",
+                "the",
+                "just",
+                "case",
+                "market",
+                "discount",
+                "in",
+                "keep",
+                "I",
+                "receipt",
+                "always"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"Por si acaso\" is a handy idiom meaning \"just in case\".",
+              "vocab_id": "a2_u1_v6"
+            },
+            {
+              "id": "a2_u1_l3_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "¿Cuánto cuesta esta chaqueta verde?",
+              "answer": "¿Cuánto cuesta esta chaqueta verde?",
+              "accepted": [
+                "Cuanto cuesta esta chaqueta verde"
+              ],
+              "word_bank": [
+                "cuesta",
+                "esta",
+                "tienda",
+                "talla",
+                "chaqueta",
+                "la",
+                "Cuánto",
+                "verde"
+              ],
+              "translation": "How much does this green jacket cost?",
+              "explanation": "¿Cuánto cuesta esta chaqueta verde? = \"How much does this green jacket cost?\". Singular \"chaqueta\" takes singular \"cuesta\".",
+              "vocab_id": "a2_u1_v5"
+            },
+            {
+              "id": "a2_u1_l3_e4",
+              "type": "fill_blank",
+              "before": "¿Tiene esta camisa en ",
+              "after": " mediana?",
+              "translation": "Do you have this shirt in a medium size?",
+              "audio_text": "¿Tiene esta camisa en talla mediana?",
+              "options": [
+                "talla",
+                "precio",
+                "tienda",
+                "cuenta"
+              ],
+              "answer": "talla",
+              "explanation": "\"La talla\" specifically refers to clothing size.",
+              "vocab_id": "a2_u1_v6"
+            },
+            {
+              "id": "a2_u1_l3_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "la tarjeta",
+                  "en": "the card"
+                },
+                {
+                  "es": "el efectivo",
+                  "en": "cash"
+                },
+                {
+                  "es": "el recibo",
+                  "en": "the receipt"
+                },
+                {
+                  "es": "el descuento",
+                  "en": "the discount"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u1_v5"
+            },
+            {
+              "id": "a2_u1_l3_e6",
+              "type": "conjugation",
+              "verb": "comprar",
+              "verb_meaning": "to buy",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "compro"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "compras"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "compra"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "compramos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "compran"
+                }
+              ],
+              "blanks": [
+                1,
+                2,
+                4
+              ],
+              "choices": [
+                "compro",
+                "compramos",
+                "compra",
+                "compran",
+                "compras"
+              ],
+              "explanation": "comprar (to buy) in Present: yo compro, tú compras, él/ella/Ud. compra, nosotros compramos, ellos/Uds. compran."
+            },
+            {
+              "id": "a2_u1_l3_e7",
+              "type": "free_text",
+              "prompt": "I always keep the receipt just in case.",
+              "prompt_lang": "en",
+              "audio_text": "Guardo siempre el recibo por si acaso.",
+              "answer": "Guardo siempre el recibo por si acaso.",
+              "accepted": [
+                "Siempre guardo el recibo por si acaso"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Por si acaso\" is a handy idiom meaning \"just in case\".",
+              "vocab_id": "a2_u1_v6"
+            }
+          ]
+        },
+        {
+          "id": "a2_u1_l4",
+          "order": 4,
+          "title": "Paying & Receipts",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 30,
+          "exercises": [
+            {
+              "id": "a2_u1_l4_e1",
+              "type": "multiple_choice",
+              "prompt": "¿Cuánto cuesta esta chaqueta verde?",
+              "prompt_lang": "es",
+              "audio_text": "¿Cuánto cuesta esta chaqueta verde?",
+              "emoji": "🧥",
+              "options": [
+                "Do you have this coat in blue?",
+                "This green shirt is very cheap.",
+                "How much does this green jacket cost?",
+                "Where did you buy that jacket?"
+              ],
+              "correct_index": 2,
+              "explanation": "Singular \"chaqueta\" takes singular \"cuesta\".",
+              "vocab_id": "a2_u1_v7"
+            },
+            {
+              "id": "a2_u1_l4_e2",
+              "type": "word_bank",
+              "prompt": "I prefer to pay in cash today.",
+              "prompt_lang": "en",
+              "audio_text": "Prefiero pagar en efectivo hoy.",
+              "answer": "Prefiero pagar en efectivo hoy.",
+              "accepted": [
+                "Prefiero pagar en efectivo hoy"
+              ],
+              "word_bank": [
+                "en",
+                "pagar",
+                "Prefiero",
+                "descuento",
+                "recibo",
+                "mercado",
+                "hoy",
+                "efectivo"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "\"En efectivo\" is the standard phrase for paying in cash.",
+              "vocab_id": "a2_u1_v8"
+            },
+            {
+              "id": "a2_u1_l4_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Compramos fruta fresca en el mercado.",
+              "answer": "Compramos fruta fresca en el mercado.",
+              "accepted": [
+                "Nosotros compramos fruta fresca en el mercado"
+              ],
+              "word_bank": [
+                "Compramos",
+                "en",
+                "fresca",
+                "la",
+                "el",
+                "talla",
+                "mercado",
+                "fruta",
+                "tienda"
+              ],
+              "translation": "We buy fresh fruit at the market.",
+              "explanation": "Compramos fruta fresca en el mercado. = \"We buy fresh fruit at the market.\". \"Compramos\" is the nosotros form of \"comprar\".",
+              "vocab_id": "a2_u1_v7"
+            },
+            {
+              "id": "a2_u1_l4_e4",
+              "type": "fill_blank",
+              "before": "¿Cuánto ",
+              "after": " esta chaqueta verde?",
+              "translation": "How much does this green jacket cost?",
+              "audio_text": "¿Cuánto cuesta esta chaqueta verde?",
+              "options": [
+                "paga",
+                "cuesta",
+                "cuestan",
+                "compra"
+              ],
+              "answer": "cuesta",
+              "explanation": "Singular \"chaqueta\" takes singular \"cuesta\".",
+              "vocab_id": "a2_u1_v8"
+            },
+            {
+              "id": "a2_u1_l4_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "el recibo",
+                  "en": "the receipt"
+                },
+                {
+                  "es": "el descuento",
+                  "en": "the discount"
+                },
+                {
+                  "es": "el mercado",
+                  "en": "the market"
+                },
+                {
+                  "es": "la talla",
+                  "en": "the clothing size"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u1_v7"
+            },
+            {
+              "id": "a2_u1_l4_e6",
+              "type": "conjugation",
+              "verb": "pagar",
+              "verb_meaning": "to pay",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "pago"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "pagas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "paga"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "pagamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "pagan"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                3
+              ],
+              "choices": [
+                "pago",
+                "paga",
+                "pagamos",
+                "pagan",
+                "pagas"
+              ],
+              "explanation": "pagar (to pay) in Present: yo pago, tú pagas, él/ella/Ud. paga, nosotros pagamos, ellos/Uds. pagan."
+            },
+            {
+              "id": "a2_u1_l4_e7",
+              "type": "free_text",
+              "prompt": "I prefer to pay in cash today.",
+              "prompt_lang": "en",
+              "audio_text": "Prefiero pagar en efectivo hoy.",
+              "answer": "Prefiero pagar en efectivo hoy.",
+              "accepted": [
+                "Prefiero pagar en efectivo hoy"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"En efectivo\" is the standard phrase for paying in cash.",
+              "vocab_id": "a2_u1_v8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_u2",
+      "order": 8,
+      "title": "Directions & Travel",
+      "description": "Navigate cities, read transit signs, and ask for directions politely.",
+      "icon": "explore",
+      "color": "#1CB0F6",
+      "guidebook": {
+        "overview": "When getting around a Spanish-speaking city, combine ESTAR (for locations) with prepositions like \"al lado de\" (next to), \"enfrente de\" (across from), and \"cerca de\" (near).",
+        "grammar_rules": [
+          {
+            "title": "Location Prepositions + DE",
+            "explanation": "Many location phrases require \"de\": cerca de (near), lejos de (far from), al lado de (next to). Remember de + el = del.",
+            "example_es": "El hotel está al lado del museo.",
+            "example_en": "The hotel is next to the museum."
+          },
+          {
+            "title": "Simple Direction Commands (usted)",
+            "explanation": "Listen for \"siga derecho\" (go straight), \"doble/gire a la izquierda\" (turn left), \"cruce la calle\" (cross the street).",
+            "example_es": "Siga derecho dos cuadras.",
+            "example_en": "Go straight two blocks."
+          }
+        ],
+        "conjugation_tables": [
+          {
+            "verb": "tomar",
+            "meaning": "to take (transport)",
+            "tense": "Present",
+            "rows": [
+              {
+                "pronoun": "yo",
+                "form": "tomo"
+              },
+              {
+                "pronoun": "tú",
+                "form": "tomas"
+              },
+              {
+                "pronoun": "él/ella/Ud.",
+                "form": "toma"
+              },
+              {
+                "pronoun": "nosotros",
+                "form": "tomamos"
+              },
+              {
+                "pronoun": "ellos/Uds.",
+                "form": "toman"
+              }
+            ]
+          }
+        ],
+        "key_phrases": [
+          {
+            "es": "Siga todo recto / derecho.",
+            "en": "Go straight ahead.",
+            "note": "Recto (Spain), derecho (LatAm)"
+          },
+          {
+            "es": "Gire a la izquierda.",
+            "en": "Turn left.",
+            "note": "Derecha = right"
+          },
+          {
+            "es": "¿Dónde está la estación de tren?",
+            "en": "Where is the train station?",
+            "note": "Uses estar"
+          },
+          {
+            "es": "Un boleto de ida y vuelta.",
+            "en": "A round-trip ticket.",
+            "note": "Billete in Spain, boleto in LatAm"
+          }
+        ],
+        "tips": [
+          "Notice the false friend: \"derecho\" (straight ahead) vs. \"a la derecha\" (to the right)!",
+          "In Spain you will hear \"coger el autobús\" and \"billete\"; in Latin America use \"tomar el autobús\" and \"boleto\"."
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "a2_u2_v1",
+          "es": "la calle",
+          "en": "the street",
+          "pos": "noun",
+          "phonetic": "lah KAH-yeh",
+          "example_es": "Cruza esta calle con cuidado.",
+          "example_en": "Cross this street carefully."
+        },
+        {
+          "id": "a2_u2_v2",
+          "es": "la esquina",
+          "en": "the corner",
+          "pos": "noun",
+          "phonetic": "lah ehs-KEE-nah",
+          "example_es": "La farmacia está en la esquina.",
+          "example_en": "The pharmacy is on the corner."
+        },
+        {
+          "id": "a2_u2_v3",
+          "es": "a la izquierda",
+          "en": "to the left",
+          "pos": "phrase",
+          "phonetic": "ah lah ees-KYEHR-dah",
+          "example_es": "Dobla a la izquierda aquí.",
+          "example_en": "Turn left here."
+        },
+        {
+          "id": "a2_u2_v4",
+          "es": "a la derecha",
+          "en": "to the right",
+          "pos": "phrase",
+          "phonetic": "ah lah deh-REH-chah",
+          "example_es": "El banco está a la derecha.",
+          "example_en": "The bank is on the right."
+        },
+        {
+          "id": "a2_u2_v5",
+          "es": "el aeropuerto",
+          "en": "the airport",
+          "pos": "noun",
+          "phonetic": "ehl ah-eh-roh-PWEHR-toh",
+          "example_es": "El taxi va al aeropuerto.",
+          "example_en": "The taxi goes to the airport."
+        },
+        {
+          "id": "a2_u2_v6",
+          "es": "el boleto",
+          "en": "the ticket",
+          "pos": "noun",
+          "phonetic": "ehl boh-LEH-toh",
+          "example_es": "Compré un boleto de tren.",
+          "example_en": "I bought a train ticket."
+        },
+        {
+          "id": "a2_u2_v7",
+          "es": "la maleta",
+          "en": "the suitcase",
+          "pos": "noun",
+          "phonetic": "lah mah-LEH-tah",
+          "example_es": "Mi maleta es demasiado pesada.",
+          "example_en": "My suitcase is too heavy."
+        },
+        {
+          "id": "a2_u2_v8",
+          "es": "cerca de",
+          "en": "near / close to",
+          "pos": "preposition",
+          "phonetic": "SEHR-kah deh",
+          "example_es": "Vivimos cerca del parque.",
+          "example_en": "We live near the park."
+        },
+        {
+          "id": "a2_u2_v9",
+          "es": "lejos de",
+          "en": "far from",
+          "pos": "preposition",
+          "phonetic": "LEH-hohs deh",
+          "example_es": "El museo está lejos de aquí.",
+          "example_en": "The museum is far from here."
+        },
+        {
+          "id": "a2_u2_v10",
+          "es": "el pasaporte",
+          "en": "the passport",
+          "pos": "noun",
+          "phonetic": "ehl pah-sah-POHR-teh",
+          "example_es": "No olvides tu pasaporte.",
+          "example_en": "Do not forget your passport."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a2_u2_l1",
+          "order": 1,
+          "title": "Around the City",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "a2_u2_l1_e1",
+              "type": "multiple_choice",
+              "prompt": "La estación está cerca del hotel.",
+              "prompt_lang": "es",
+              "audio_text": "La estación está cerca del hotel.",
+              "emoji": "🚉",
+              "options": [
+                "The station is near the hotel.",
+                "The hotel is far from the airport.",
+                "The bank is on the corner.",
+                "The train arrives at five."
+              ],
+              "correct_index": 0,
+              "explanation": "\"de + el\" contracts to \"del\" before masculine singular \"hotel\".",
+              "vocab_id": "a2_u2_v1"
+            },
+            {
+              "id": "a2_u2_l1_e2",
+              "type": "word_bank",
+              "prompt": "Siga derecho y gire a la izquierda.",
+              "prompt_lang": "es",
+              "audio_text": "Siga derecho y gire a la izquierda.",
+              "answer": "Go straight and turn left.",
+              "accepted": [
+                "Go straight ahead and turn left"
+              ],
+              "word_bank": [
+                "left",
+                "the",
+                "Go",
+                "passport",
+                "and",
+                "turn",
+                "straight",
+                "street"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"A la izquierda\" means \"to the left\".",
+              "vocab_id": "a2_u2_v2"
+            },
+            {
+              "id": "a2_u2_l1_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Tomo el metro para ir al centro.",
+              "answer": "Tomo el metro para ir al centro.",
+              "accepted": [
+                "Yo tomo el metro para ir al centro"
+              ],
+              "word_bank": [
+                "metro",
+                "el",
+                "ir",
+                "pasaporte",
+                "Tomo",
+                "para",
+                "la",
+                "lejos",
+                "centro",
+                "al"
+              ],
+              "translation": "I take the subway to go downtown.",
+              "explanation": "Tomo el metro para ir al centro. = \"I take the subway to go downtown.\". \"Tomo\" is the yo form of \"tomar\" (to take transportation).",
+              "vocab_id": "a2_u2_v1"
+            },
+            {
+              "id": "a2_u2_l1_e4",
+              "type": "fill_blank",
+              "before": "La estación está cerca ",
+              "after": " hotel.",
+              "translation": "The station is near the hotel.",
+              "audio_text": "La estación está cerca del hotel.",
+              "options": [
+                "en",
+                "del",
+                "al",
+                "de la"
+              ],
+              "answer": "del",
+              "explanation": "\"de + el\" contracts to \"del\" before masculine singular \"hotel\".",
+              "vocab_id": "a2_u2_v2"
+            },
+            {
+              "id": "a2_u2_l1_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "la calle",
+                  "en": "the street"
+                },
+                {
+                  "es": "la esquina",
+                  "en": "the corner"
+                },
+                {
+                  "es": "a la izquierda",
+                  "en": "to the left"
+                },
+                {
+                  "es": "a la derecha",
+                  "en": "to the right"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u2_v1"
+            },
+            {
+              "id": "a2_u2_l1_e6",
+              "type": "conjugation",
+              "verb": "tomar",
+              "verb_meaning": "to take (transport)",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "tomo"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "tomas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "toma"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "tomamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "toman"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                4
+              ],
+              "choices": [
+                "toman",
+                "tomamos",
+                "tomo",
+                "tomas",
+                "toma"
+              ],
+              "explanation": "tomar (to take (transport)) in Present: yo tomo, tú tomas, él/ella/Ud. toma, nosotros tomamos, ellos/Uds. toman."
+            },
+            {
+              "id": "a2_u2_l1_e7",
+              "type": "free_text",
+              "prompt": "Go straight and turn left.",
+              "prompt_lang": "en",
+              "audio_text": "Siga derecho y gire a la izquierda.",
+              "answer": "Siga derecho y gire a la izquierda.",
+              "accepted": [
+                "Siga derecho y gire a la izquierda"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"A la izquierda\" means \"to the left\".",
+              "vocab_id": "a2_u2_v2"
+            }
+          ]
+        },
+        {
+          "id": "a2_u2_l2",
+          "order": 2,
+          "title": "Giving Directions",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "a2_u2_l2_e1",
+              "type": "multiple_choice",
+              "prompt": "Tomo el metro para ir al centro.",
+              "prompt_lang": "es",
+              "audio_text": "Tomo el metro para ir al centro.",
+              "emoji": "🚇",
+              "options": [
+                "They take a taxi home.",
+                "I take the subway to go downtown.",
+                "We walk to the train station.",
+                "She drives to the airport."
+              ],
+              "correct_index": 1,
+              "explanation": "\"Tomo\" is the yo form of \"tomar\" (to take transportation).",
+              "vocab_id": "a2_u2_v3"
+            },
+            {
+              "id": "a2_u2_l2_e2",
+              "type": "word_bank",
+              "prompt": "I need my passport and my ticket.",
+              "prompt_lang": "en",
+              "audio_text": "Necesito mi pasaporte y mi boleto.",
+              "answer": "Necesito mi pasaporte y mi boleto.",
+              "accepted": [
+                "Necesito mi pasaporte y mi boleto"
+              ],
+              "word_bank": [
+                "mi",
+                "pasaporte",
+                "y",
+                "boleto",
+                "mi",
+                "izquierda",
+                "derecha",
+                "Necesito",
+                "a"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "\"El pasaporte\" is masculine, and \"mi\" works for both genders.",
+              "vocab_id": "a2_u2_v4"
+            },
+            {
+              "id": "a2_u2_l2_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "La farmacia está en la esquina a la derecha.",
+              "answer": "La farmacia está en la esquina a la derecha.",
+              "accepted": [
+                "La farmacia esta en la esquina a la derecha"
+              ],
+              "word_bank": [
+                "la",
+                "cerca",
+                "de",
+                "La",
+                "farmacia",
+                "está",
+                "en",
+                "la",
+                "esquina",
+                "a",
+                "maleta",
+                "derecha"
+              ],
+              "translation": "The pharmacy is on the corner on the right.",
+              "explanation": "La farmacia está en la esquina a la derecha. = \"The pharmacy is on the corner on the right.\". \"En la esquina\" means \"on the corner\".",
+              "vocab_id": "a2_u2_v3"
+            },
+            {
+              "id": "a2_u2_l2_e4",
+              "type": "fill_blank",
+              "before": "",
+              "after": " el metro para ir al centro.",
+              "translation": "I take the subway to go downtown.",
+              "audio_text": "Tomo el metro para ir al centro.",
+              "options": [
+                "Toma",
+                "Tomamos",
+                "Tomo",
+                "Tomas"
+              ],
+              "answer": "Tomo",
+              "explanation": "\"Tomo\" is the yo form of \"tomar\" (to take transportation).",
+              "vocab_id": "a2_u2_v4"
+            },
+            {
+              "id": "a2_u2_l2_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "a la izquierda",
+                  "en": "to the left"
+                },
+                {
+                  "es": "a la derecha",
+                  "en": "to the right"
+                },
+                {
+                  "es": "el aeropuerto",
+                  "en": "the airport"
+                },
+                {
+                  "es": "el boleto",
+                  "en": "the ticket"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u2_v3"
+            },
+            {
+              "id": "a2_u2_l2_e6",
+              "type": "conjugation",
+              "verb": "tomar",
+              "verb_meaning": "to take (transport)",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "tomo"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "tomas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "toma"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "tomamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "toman"
+                }
+              ],
+              "blanks": [
+                0,
+                1,
+                3
+              ],
+              "choices": [
+                "tomamos",
+                "toma",
+                "tomas",
+                "tomo",
+                "toman"
+              ],
+              "explanation": "tomar (to take (transport)) in Present: yo tomo, tú tomas, él/ella/Ud. toma, nosotros tomamos, ellos/Uds. toman."
+            },
+            {
+              "id": "a2_u2_l2_e7",
+              "type": "free_text",
+              "prompt": "I need my passport and my ticket.",
+              "prompt_lang": "en",
+              "audio_text": "Necesito mi pasaporte y mi boleto.",
+              "answer": "Necesito mi pasaporte y mi boleto.",
+              "accepted": [
+                "Necesito mi pasaporte y mi boleto"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"El pasaporte\" is masculine, and \"mi\" works for both genders.",
+              "vocab_id": "a2_u2_v4"
+            }
+          ]
+        },
+        {
+          "id": "a2_u2_l3",
+          "order": 3,
+          "title": "Public Transit",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "a2_u2_l3_e1",
+              "type": "multiple_choice",
+              "prompt": "La farmacia está en la esquina a la derecha.",
+              "prompt_lang": "es",
+              "audio_text": "La farmacia está en la esquina a la derecha.",
+              "emoji": "📍",
+              "options": [
+                "The airport is far from here.",
+                "Turn left after the bridge.",
+                "The pharmacy is on the corner on the right.",
+                "The museum is next to the park."
+              ],
+              "correct_index": 2,
+              "explanation": "\"En la esquina\" means \"on the corner\".",
+              "vocab_id": "a2_u2_v5"
+            },
+            {
+              "id": "a2_u2_l3_e2",
+              "type": "word_bank",
+              "prompt": "¿A qué hora sale el próximo autobús?",
+              "prompt_lang": "es",
+              "audio_text": "¿A qué hora sale el próximo autobús?",
+              "answer": "What time does the next bus leave?",
+              "accepted": [
+                "When does the next bus leave"
+              ],
+              "word_bank": [
+                "What",
+                "next",
+                "leave",
+                "/",
+                "does",
+                "time",
+                "the",
+                "bus",
+                "close",
+                "near"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"Sale\" is the third-person singular of \"salir\" (to leave/depart).",
+              "vocab_id": "a2_u2_v6"
+            },
+            {
+              "id": "a2_u2_l3_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "La estación está cerca del hotel.",
+              "answer": "La estación está cerca del hotel.",
+              "accepted": [
+                "La estacion esta cerca del hotel"
+              ],
+              "word_bank": [
+                "La",
+                "boleto",
+                "cerca",
+                "hotel",
+                "está",
+                "el",
+                "aeropuerto",
+                "estación",
+                "del"
+              ],
+              "translation": "The station is near the hotel.",
+              "explanation": "La estación está cerca del hotel. = \"The station is near the hotel.\". \"de + el\" contracts to \"del\" before masculine singular \"hotel\".",
+              "vocab_id": "a2_u2_v5"
+            },
+            {
+              "id": "a2_u2_l3_e4",
+              "type": "fill_blank",
+              "before": "La farmacia está en la ",
+              "after": " a la derecha.",
+              "translation": "The pharmacy is on the corner on the right.",
+              "audio_text": "La farmacia está en la esquina a la derecha.",
+              "options": [
+                "maleta",
+                "calle",
+                "estación",
+                "esquina"
+              ],
+              "answer": "esquina",
+              "explanation": "\"En la esquina\" means \"on the corner\".",
+              "vocab_id": "a2_u2_v6"
+            },
+            {
+              "id": "a2_u2_l3_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "el aeropuerto",
+                  "en": "the airport"
+                },
+                {
+                  "es": "el boleto",
+                  "en": "the ticket"
+                },
+                {
+                  "es": "la maleta",
+                  "en": "the suitcase"
+                },
+                {
+                  "es": "cerca de",
+                  "en": "near / close to"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u2_v5"
+            },
+            {
+              "id": "a2_u2_l3_e6",
+              "type": "conjugation",
+              "verb": "tomar",
+              "verb_meaning": "to take (transport)",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "tomo"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "tomas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "toma"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "tomamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "toman"
+                }
+              ],
+              "blanks": [
+                1,
+                2,
+                4
+              ],
+              "choices": [
+                "tomas",
+                "tomo",
+                "tomamos",
+                "toma",
+                "toman"
+              ],
+              "explanation": "tomar (to take (transport)) in Present: yo tomo, tú tomas, él/ella/Ud. toma, nosotros tomamos, ellos/Uds. toman."
+            },
+            {
+              "id": "a2_u2_l3_e7",
+              "type": "free_text",
+              "prompt": "What time does the next bus leave?",
+              "prompt_lang": "en",
+              "audio_text": "¿A qué hora sale el próximo autobús?",
+              "answer": "¿A qué hora sale el próximo autobús?",
+              "accepted": [
+                "A que hora sale el proximo autobus"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Sale\" is the third-person singular of \"salir\" (to leave/depart).",
+              "vocab_id": "a2_u2_v6"
+            }
+          ]
+        },
+        {
+          "id": "a2_u2_l4",
+          "order": 4,
+          "title": "At the Airport",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 30,
+          "exercises": [
+            {
+              "id": "a2_u2_l4_e1",
+              "type": "multiple_choice",
+              "prompt": "La estación está cerca del hotel.",
+              "prompt_lang": "es",
+              "audio_text": "La estación está cerca del hotel.",
+              "emoji": "🚉",
+              "options": [
+                "The hotel is far from the airport.",
+                "The bank is on the corner.",
+                "The train arrives at five.",
+                "The station is near the hotel."
+              ],
+              "correct_index": 3,
+              "explanation": "\"de + el\" contracts to \"del\" before masculine singular \"hotel\".",
+              "vocab_id": "a2_u2_v7"
+            },
+            {
+              "id": "a2_u2_l4_e2",
+              "type": "word_bank",
+              "prompt": "Go straight and turn left.",
+              "prompt_lang": "en",
+              "audio_text": "Siga derecho y gire a la izquierda.",
+              "answer": "Siga derecho y gire a la izquierda.",
+              "accepted": [
+                "Siga derecho y gire a la izquierda"
+              ],
+              "word_bank": [
+                "derecho",
+                "a",
+                "gire",
+                "la",
+                "aeropuerto",
+                "derecha",
+                "izquierda",
+                "y",
+                "el",
+                "Siga"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "\"A la izquierda\" means \"to the left\".",
+              "vocab_id": "a2_u2_v8"
+            },
+            {
+              "id": "a2_u2_l4_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Tomo el metro para ir al centro.",
+              "answer": "Tomo el metro para ir al centro.",
+              "accepted": [
+                "Yo tomo el metro para ir al centro"
+              ],
+              "word_bank": [
+                "el",
+                "ir",
+                "al",
+                "metro",
+                "derecha",
+                "Tomo",
+                "a",
+                "centro",
+                "para",
+                "izquierda"
+              ],
+              "translation": "I take the subway to go downtown.",
+              "explanation": "Tomo el metro para ir al centro. = \"I take the subway to go downtown.\". \"Tomo\" is the yo form of \"tomar\" (to take transportation).",
+              "vocab_id": "a2_u2_v7"
+            },
+            {
+              "id": "a2_u2_l4_e4",
+              "type": "fill_blank",
+              "before": "La estación está cerca ",
+              "after": " hotel.",
+              "translation": "The station is near the hotel.",
+              "audio_text": "La estación está cerca del hotel.",
+              "options": [
+                "del",
+                "al",
+                "de la",
+                "en"
+              ],
+              "answer": "del",
+              "explanation": "\"de + el\" contracts to \"del\" before masculine singular \"hotel\".",
+              "vocab_id": "a2_u2_v8"
+            },
+            {
+              "id": "a2_u2_l4_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "la maleta",
+                  "en": "the suitcase"
+                },
+                {
+                  "es": "cerca de",
+                  "en": "near / close to"
+                },
+                {
+                  "es": "lejos de",
+                  "en": "far from"
+                },
+                {
+                  "es": "el pasaporte",
+                  "en": "the passport"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u2_v7"
+            },
+            {
+              "id": "a2_u2_l4_e6",
+              "type": "conjugation",
+              "verb": "tomar",
+              "verb_meaning": "to take (transport)",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "tomo"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "tomas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "toma"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "tomamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "toman"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                3
+              ],
+              "choices": [
+                "toma",
+                "tomas",
+                "toman",
+                "tomamos",
+                "tomo"
+              ],
+              "explanation": "tomar (to take (transport)) in Present: yo tomo, tú tomas, él/ella/Ud. toma, nosotros tomamos, ellos/Uds. toman."
+            },
+            {
+              "id": "a2_u2_l4_e7",
+              "type": "free_text",
+              "prompt": "Go straight and turn left.",
+              "prompt_lang": "en",
+              "audio_text": "Siga derecho y gire a la izquierda.",
+              "answer": "Siga derecho y gire a la izquierda.",
+              "accepted": [
+                "Siga derecho y gire a la izquierda"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"A la izquierda\" means \"to the left\".",
+              "vocab_id": "a2_u2_v8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_u3",
+      "order": 9,
+      "title": "Weather & Clothing",
+      "description": "Discuss the forecast, seasons, and choose the right outfit for every climate.",
+      "icon": "cloud",
+      "color": "#1CB0F6",
+      "guidebook": {
+        "overview": "Spanish uses the verb HACER for many weather expressions: \"Hace calor\" (It is hot), \"Hace frío\" (It is cold), \"Hace sol\" (It is sunny). For rain and snow, use dedicated verbs: \"llueve\" and \"nieva\".",
+        "grammar_rules": [
+          {
+            "title": "Weather with HACER vs. ESTAR",
+            "explanation": "Use \"hace + noun\" (hace calor, hace viento), and \"está + adjective\" (está nublado, está despejado).",
+            "example_es": "Hoy hace frío y está nublado.",
+            "example_en": "Today it is cold and cloudy."
+          },
+          {
+            "title": "Wearing Clothes with LLEVAR",
+            "explanation": "Use \"llevar\" or \"llevar puesto\" to say what someone is wearing.",
+            "example_es": "Llevo un abrigo porque nieva.",
+            "example_en": "I am wearing a coat because it is snowing."
+          }
+        ],
+        "conjugation_tables": [
+          {
+            "verb": "llevar",
+            "meaning": "to wear / carry",
+            "tense": "Present",
+            "rows": [
+              {
+                "pronoun": "yo",
+                "form": "llevo"
+              },
+              {
+                "pronoun": "tú",
+                "form": "llevas"
+              },
+              {
+                "pronoun": "él/ella/Ud.",
+                "form": "lleva"
+              },
+              {
+                "pronoun": "nosotros",
+                "form": "llevamos"
+              },
+              {
+                "pronoun": "ellos/Uds.",
+                "form": "llevan"
+              }
+            ]
+          }
+        ],
+        "key_phrases": [
+          {
+            "es": "¿Qué tiempo hace hoy?",
+            "en": "What is the weather like today?",
+            "note": "Literally \"what weather does it make?\""
+          },
+          {
+            "es": "Hace mucho calor.",
+            "en": "It is very hot.",
+            "note": "Use mucho (not muy) because calor is a noun"
+          },
+          {
+            "es": "Está lloviendo afuera.",
+            "en": "It is raining outside.",
+            "note": "Present progressive of llover"
+          },
+          {
+            "es": "Ponte una chaqueta.",
+            "en": "Put on a jacket.",
+            "note": "Informal command of ponerse"
+          }
+        ],
+        "tips": [
+          "Because \"calor\" and \"frío\" are nouns, say \"Hace MUCHO calor\" (never \"muy calor\")!",
+          "To say YOU feel cold/hot, use TENER: \"Tengo frío\" (I am cold), not \"Estoy frío\"."
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "a2_u3_v1",
+          "es": "el tiempo",
+          "en": "the weather / time",
+          "pos": "noun",
+          "phonetic": "ehl TYEHM-poh",
+          "example_es": "Hace buen tiempo en primavera.",
+          "example_en": "The weather is nice in spring."
+        },
+        {
+          "id": "a2_u3_v2",
+          "es": "el calor",
+          "en": "the heat",
+          "pos": "noun",
+          "phonetic": "ehl kah-LOHR",
+          "example_es": "En julio hace mucho calor.",
+          "example_en": "In July it is very hot."
+        },
+        {
+          "id": "a2_u3_v3",
+          "es": "el frío",
+          "en": "the cold",
+          "pos": "noun",
+          "phonetic": "ehl FREE-oh",
+          "example_es": "Tengo frío sin mi suéter.",
+          "example_en": "I am cold without my sweater."
+        },
+        {
+          "id": "a2_u3_v4",
+          "es": "llover",
+          "en": "to rain",
+          "pos": "verb",
+          "phonetic": "yoh-BEHR",
+          "example_es": "Llueve mucho en noviembre.",
+          "example_en": "It rains a lot in November."
+        },
+        {
+          "id": "a2_u3_v5",
+          "es": "el abrigo",
+          "en": "the coat",
+          "pos": "noun",
+          "phonetic": "ehl ah-BREE-goh",
+          "example_es": "Necesitas un abrigo grueso.",
+          "example_en": "You need a thick coat."
+        },
+        {
+          "id": "a2_u3_v6",
+          "es": "los zapatos",
+          "en": "the shoes",
+          "pos": "noun",
+          "phonetic": "lohs sah-PAH-tohs",
+          "example_es": "Estos zapatos son cómodos.",
+          "example_en": "These shoes are comfortable."
+        },
+        {
+          "id": "a2_u3_v7",
+          "es": "el paraguas",
+          "en": "the umbrella",
+          "pos": "noun",
+          "phonetic": "ehl pah-RAH-gwahs",
+          "example_es": "Lleva un paraguas hoy.",
+          "example_en": "Bring an umbrella today."
+        },
+        {
+          "id": "a2_u3_v8",
+          "es": "el verano",
+          "en": "summer",
+          "pos": "noun",
+          "phonetic": "ehl beh-RAH-noh",
+          "example_es": "En verano vamos a la playa.",
+          "example_en": "In summer we go to the beach."
+        },
+        {
+          "id": "a2_u3_v9",
+          "es": "el invierno",
+          "en": "winter",
+          "pos": "noun",
+          "phonetic": "ehl een-BYEHR-noh",
+          "example_es": "En invierno nieva en las montañas.",
+          "example_en": "In winter it snows in the mountains."
+        },
+        {
+          "id": "a2_u3_v10",
+          "es": "la camiseta",
+          "en": "the T-shirt",
+          "pos": "noun",
+          "phonetic": "lah kah-mee-SEH-tah",
+          "example_es": "Llevo una camiseta blanca.",
+          "example_en": "I am wearing a white T-shirt."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a2_u3_l1",
+          "order": 1,
+          "title": "Forecast & Seasons",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "a2_u3_l1_e1",
+              "type": "multiple_choice",
+              "prompt": "Hoy hace mucho frío y viento.",
+              "prompt_lang": "es",
+              "audio_text": "Hoy hace mucho frío y viento.",
+              "emoji": "🌬️",
+              "options": [
+                "I am wearing a summer shirt.",
+                "Today it is very cold and windy.",
+                "Today is sunny and warm.",
+                "It is raining in the mountains."
+              ],
+              "correct_index": 1,
+              "explanation": "Weather nouns like frío and viento take \"hace\".",
+              "vocab_id": "a2_u3_v1"
+            },
+            {
+              "id": "a2_u3_l1_e2",
+              "type": "word_bank",
+              "prompt": "Llevo un paraguas porque está lloviendo.",
+              "prompt_lang": "es",
+              "audio_text": "Llevo un paraguas porque está lloviendo.",
+              "answer": "I am carrying an umbrella because it is raining.",
+              "accepted": [
+                "I bring an umbrella because it is raining"
+              ],
+              "word_bank": [
+                "an",
+                "it",
+                "raining",
+                "is",
+                "cold",
+                "umbrella",
+                "because",
+                "rain",
+                "am",
+                "I",
+                "carrying",
+                "to"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"El paraguas\" is singular even though it ends in -s (literally \"stops waters\").",
+              "vocab_id": "a2_u3_v2"
+            },
+            {
+              "id": "a2_u3_l1_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "En verano llevamos camisetas ligeras.",
+              "answer": "En verano llevamos camisetas ligeras.",
+              "accepted": [
+                "En verano llevamos camisetas ligeras"
+              ],
+              "word_bank": [
+                "llevamos",
+                "camisetas",
+                "verano",
+                "En",
+                "calor",
+                "llover",
+                "frío",
+                "ligeras"
+              ],
+              "translation": "In summer we wear light T-shirts.",
+              "explanation": "En verano llevamos camisetas ligeras. = \"In summer we wear light T-shirts.\". \"Llevamos\" is the nosotros form of \"llevar\" (to wear).",
+              "vocab_id": "a2_u3_v1"
+            },
+            {
+              "id": "a2_u3_l1_e4",
+              "type": "fill_blank",
+              "before": "Hoy ",
+              "after": " mucho frío y viento.",
+              "translation": "Today it is very cold and windy.",
+              "audio_text": "Hoy hace mucho frío y viento.",
+              "options": [
+                "hace",
+                "está",
+                "es",
+                "tiene"
+              ],
+              "answer": "hace",
+              "explanation": "Weather nouns like frío and viento take \"hace\".",
+              "vocab_id": "a2_u3_v2"
+            },
+            {
+              "id": "a2_u3_l1_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "el tiempo",
+                  "en": "the weather / time"
+                },
+                {
+                  "es": "el calor",
+                  "en": "the heat"
+                },
+                {
+                  "es": "el frío",
+                  "en": "the cold"
+                },
+                {
+                  "es": "llover",
+                  "en": "to rain"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u3_v1"
+            },
+            {
+              "id": "a2_u3_l1_e6",
+              "type": "conjugation",
+              "verb": "llevar",
+              "verb_meaning": "to wear / carry",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "llevo"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "llevas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "lleva"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "llevamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "llevan"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                4
+              ],
+              "choices": [
+                "llevamos",
+                "llevo",
+                "lleva",
+                "llevan",
+                "llevas"
+              ],
+              "explanation": "llevar (to wear / carry) in Present: yo llevo, tú llevas, él/ella/Ud. lleva, nosotros llevamos, ellos/Uds. llevan."
+            },
+            {
+              "id": "a2_u3_l1_e7",
+              "type": "free_text",
+              "prompt": "I am carrying an umbrella because it is raining.",
+              "prompt_lang": "en",
+              "audio_text": "Llevo un paraguas porque está lloviendo.",
+              "answer": "Llevo un paraguas porque está lloviendo.",
+              "accepted": [
+                "Llevo un paraguas porque esta lloviendo"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"El paraguas\" is singular even though it ends in -s (literally \"stops waters\").",
+              "vocab_id": "a2_u3_v2"
+            }
+          ]
+        },
+        {
+          "id": "a2_u3_l2",
+          "order": 2,
+          "title": "Dressing for Weather",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "a2_u3_l2_e1",
+              "type": "multiple_choice",
+              "prompt": "En verano llevamos camisetas ligeras.",
+              "prompt_lang": "es",
+              "audio_text": "En verano llevamos camisetas ligeras.",
+              "emoji": "☀️",
+              "options": [
+                "I buy comfortable shoes.",
+                "Today it is very cloudy.",
+                "In summer we wear light T-shirts.",
+                "In winter they wear thick coats."
+              ],
+              "correct_index": 2,
+              "explanation": "\"Llevamos\" is the nosotros form of \"llevar\" (to wear).",
+              "vocab_id": "a2_u3_v3"
+            },
+            {
+              "id": "a2_u3_l2_e2",
+              "type": "word_bank",
+              "prompt": "I am cold, I need my coat.",
+              "prompt_lang": "en",
+              "audio_text": "Tengo frío, necesito mi abrigo.",
+              "answer": "Tengo frío, necesito mi abrigo.",
+              "accepted": [
+                "Tengo frio necesito mi abrigo"
+              ],
+              "word_bank": [
+                "Tengo",
+                "los",
+                "necesito",
+                "abrigo",
+                "mi",
+                "llover",
+                "frío",
+                "zapatos"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "People \"have\" cold/heat in Spanish: \"Tengo frío\".",
+              "vocab_id": "a2_u3_v4"
+            },
+            {
+              "id": "a2_u3_l2_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "En invierno nieva mucho en el norte.",
+              "answer": "En invierno nieva mucho en el norte.",
+              "accepted": [
+                "En invierno nieva mucho en el norte"
+              ],
+              "word_bank": [
+                "nieva",
+                "frío",
+                "norte",
+                "tiempo",
+                "calor",
+                "mucho",
+                "en",
+                "invierno",
+                "En",
+                "el"
+              ],
+              "translation": "In winter it snows a lot in the north.",
+              "explanation": "En invierno nieva mucho en el norte. = \"In winter it snows a lot in the north.\". \"Nevar\" (to snow) is an e->ie stem-changing verb: nieva.",
+              "vocab_id": "a2_u3_v3"
+            },
+            {
+              "id": "a2_u3_l2_e4",
+              "type": "fill_blank",
+              "before": "En verano ",
+              "after": " camisetas ligeras.",
+              "translation": "In summer we wear light T-shirts.",
+              "audio_text": "En verano llevamos camisetas ligeras.",
+              "options": [
+                "llevan",
+                "llevamos",
+                "llevo",
+                "lleva"
+              ],
+              "answer": "llevamos",
+              "explanation": "\"Llevamos\" is the nosotros form of \"llevar\" (to wear).",
+              "vocab_id": "a2_u3_v4"
+            },
+            {
+              "id": "a2_u3_l2_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "el frío",
+                  "en": "the cold"
+                },
+                {
+                  "es": "llover",
+                  "en": "to rain"
+                },
+                {
+                  "es": "el abrigo",
+                  "en": "the coat"
+                },
+                {
+                  "es": "los zapatos",
+                  "en": "the shoes"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u3_v3"
+            },
+            {
+              "id": "a2_u3_l2_e6",
+              "type": "conjugation",
+              "verb": "llevar",
+              "verb_meaning": "to wear / carry",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "llevo"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "llevas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "lleva"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "llevamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "llevan"
+                }
+              ],
+              "blanks": [
+                0,
+                1,
+                3
+              ],
+              "choices": [
+                "llevo",
+                "llevan",
+                "llevamos",
+                "lleva",
+                "llevas"
+              ],
+              "explanation": "llevar (to wear / carry) in Present: yo llevo, tú llevas, él/ella/Ud. lleva, nosotros llevamos, ellos/Uds. llevan."
+            },
+            {
+              "id": "a2_u3_l2_e7",
+              "type": "free_text",
+              "prompt": "I am cold, I need my coat.",
+              "prompt_lang": "en",
+              "audio_text": "Tengo frío, necesito mi abrigo.",
+              "answer": "Tengo frío, necesito mi abrigo.",
+              "accepted": [
+                "Tengo frio necesito mi abrigo"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "People \"have\" cold/heat in Spanish: \"Tengo frío\".",
+              "vocab_id": "a2_u3_v4"
+            }
+          ]
+        },
+        {
+          "id": "a2_u3_l3",
+          "order": 3,
+          "title": "Hacer vs. Tener",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "a2_u3_l3_e1",
+              "type": "multiple_choice",
+              "prompt": "En invierno nieva mucho en el norte.",
+              "prompt_lang": "es",
+              "audio_text": "En invierno nieva mucho en el norte.",
+              "emoji": "❄️",
+              "options": [
+                "In spring it rains in the south.",
+                "Summer is sunny and dry.",
+                "It is windy near the beach.",
+                "In winter it snows a lot in the north."
+              ],
+              "correct_index": 3,
+              "explanation": "\"Nevar\" (to snow) is an e->ie stem-changing verb: nieva.",
+              "vocab_id": "a2_u3_v5"
+            },
+            {
+              "id": "a2_u3_l3_e2",
+              "type": "word_bank",
+              "prompt": "Ella lleva unos zapatos nuevos y cómodos.",
+              "prompt_lang": "es",
+              "audio_text": "Ella lleva unos zapatos nuevos y cómodos.",
+              "answer": "She is wearing new and comfortable shoes.",
+              "accepted": [
+                "She wears some new comfortable shoes"
+              ],
+              "word_bank": [
+                "is",
+                "new",
+                "/",
+                "and",
+                "shoes",
+                "wearing",
+                "weather",
+                "time",
+                "comfortable",
+                "She"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"Lleva\" is the él/ella form of \"llevar\".",
+              "vocab_id": "a2_u3_v6"
+            },
+            {
+              "id": "a2_u3_l3_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Hoy hace mucho frío y viento.",
+              "answer": "Hoy hace mucho frío y viento.",
+              "accepted": [
+                "Hoy hace mucho frio y viento"
+              ],
+              "word_bank": [
+                "y",
+                "Hoy",
+                "frío",
+                "viento",
+                "hace",
+                "camiseta",
+                "mucho",
+                "la",
+                "el"
+              ],
+              "translation": "Today it is very cold and windy.",
+              "explanation": "Hoy hace mucho frío y viento. = \"Today it is very cold and windy.\". Weather nouns like frío and viento take \"hace\".",
+              "vocab_id": "a2_u3_v5"
+            },
+            {
+              "id": "a2_u3_l3_e4",
+              "type": "fill_blank",
+              "before": "En invierno ",
+              "after": " mucho en el norte.",
+              "translation": "In winter it snows a lot in the north.",
+              "audio_text": "En invierno nieva mucho en el norte.",
+              "options": [
+                "hace",
+                "lleva",
+                "nieva",
+                "llueve"
+              ],
+              "answer": "nieva",
+              "explanation": "\"Nevar\" (to snow) is an e->ie stem-changing verb: nieva.",
+              "vocab_id": "a2_u3_v6"
+            },
+            {
+              "id": "a2_u3_l3_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "el abrigo",
+                  "en": "the coat"
+                },
+                {
+                  "es": "los zapatos",
+                  "en": "the shoes"
+                },
+                {
+                  "es": "el paraguas",
+                  "en": "the umbrella"
+                },
+                {
+                  "es": "el verano",
+                  "en": "summer"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u3_v5"
+            },
+            {
+              "id": "a2_u3_l3_e6",
+              "type": "conjugation",
+              "verb": "llevar",
+              "verb_meaning": "to wear / carry",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "llevo"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "llevas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "lleva"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "llevamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "llevan"
+                }
+              ],
+              "blanks": [
+                1,
+                2,
+                4
+              ],
+              "choices": [
+                "lleva",
+                "llevan",
+                "llevo",
+                "llevas",
+                "llevamos"
+              ],
+              "explanation": "llevar (to wear / carry) in Present: yo llevo, tú llevas, él/ella/Ud. lleva, nosotros llevamos, ellos/Uds. llevan."
+            },
+            {
+              "id": "a2_u3_l3_e7",
+              "type": "free_text",
+              "prompt": "She is wearing new and comfortable shoes.",
+              "prompt_lang": "en",
+              "audio_text": "Ella lleva unos zapatos nuevos y cómodos.",
+              "answer": "Ella lleva unos zapatos nuevos y cómodos.",
+              "accepted": [
+                "Ella lleva unos zapatos nuevos y comodos"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Lleva\" is the él/ella form of \"llevar\".",
+              "vocab_id": "a2_u3_v6"
+            }
+          ]
+        },
+        {
+          "id": "a2_u3_l4",
+          "order": 4,
+          "title": "Weather & Outfit Review",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 30,
+          "exercises": [
+            {
+              "id": "a2_u3_l4_e1",
+              "type": "multiple_choice",
+              "prompt": "Hoy hace mucho frío y viento.",
+              "prompt_lang": "es",
+              "audio_text": "Hoy hace mucho frío y viento.",
+              "emoji": "🌬️",
+              "options": [
+                "Today it is very cold and windy.",
+                "Today is sunny and warm.",
+                "It is raining in the mountains.",
+                "I am wearing a summer shirt."
+              ],
+              "correct_index": 0,
+              "explanation": "Weather nouns like frío and viento take \"hace\".",
+              "vocab_id": "a2_u3_v7"
+            },
+            {
+              "id": "a2_u3_l4_e2",
+              "type": "word_bank",
+              "prompt": "I am carrying an umbrella because it is raining.",
+              "prompt_lang": "en",
+              "audio_text": "Llevo un paraguas porque está lloviendo.",
+              "answer": "Llevo un paraguas porque está lloviendo.",
+              "accepted": [
+                "Llevo un paraguas porque esta lloviendo"
+              ],
+              "word_bank": [
+                "Llevo",
+                "zapatos",
+                "porque",
+                "lloviendo",
+                "paraguas",
+                "abrigo",
+                "los",
+                "un",
+                "está"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "\"El paraguas\" is singular even though it ends in -s (literally \"stops waters\").",
+              "vocab_id": "a2_u3_v8"
+            },
+            {
+              "id": "a2_u3_l4_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "En verano llevamos camisetas ligeras.",
+              "answer": "En verano llevamos camisetas ligeras.",
+              "accepted": [
+                "En verano llevamos camisetas ligeras"
+              ],
+              "word_bank": [
+                "la",
+                "ligeras",
+                "invierno",
+                "camiseta",
+                "llevamos",
+                "verano",
+                "En",
+                "camisetas"
+              ],
+              "translation": "In summer we wear light T-shirts.",
+              "explanation": "En verano llevamos camisetas ligeras. = \"In summer we wear light T-shirts.\". \"Llevamos\" is the nosotros form of \"llevar\" (to wear).",
+              "vocab_id": "a2_u3_v7"
+            },
+            {
+              "id": "a2_u3_l4_e4",
+              "type": "fill_blank",
+              "before": "Hoy ",
+              "after": " mucho frío y viento.",
+              "translation": "Today it is very cold and windy.",
+              "audio_text": "Hoy hace mucho frío y viento.",
+              "options": [
+                "está",
+                "es",
+                "tiene",
+                "hace"
+              ],
+              "answer": "hace",
+              "explanation": "Weather nouns like frío and viento take \"hace\".",
+              "vocab_id": "a2_u3_v8"
+            },
+            {
+              "id": "a2_u3_l4_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "el paraguas",
+                  "en": "the umbrella"
+                },
+                {
+                  "es": "el verano",
+                  "en": "summer"
+                },
+                {
+                  "es": "el invierno",
+                  "en": "winter"
+                },
+                {
+                  "es": "la camiseta",
+                  "en": "the T-shirt"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u3_v7"
+            },
+            {
+              "id": "a2_u3_l4_e6",
+              "type": "conjugation",
+              "verb": "llevar",
+              "verb_meaning": "to wear / carry",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "llevo"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "llevas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "lleva"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "llevamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "llevan"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                3
+              ],
+              "choices": [
+                "llevo",
+                "llevan",
+                "llevas",
+                "lleva",
+                "llevamos"
+              ],
+              "explanation": "llevar (to wear / carry) in Present: yo llevo, tú llevas, él/ella/Ud. lleva, nosotros llevamos, ellos/Uds. llevan."
+            },
+            {
+              "id": "a2_u3_l4_e7",
+              "type": "free_text",
+              "prompt": "I am carrying an umbrella because it is raining.",
+              "prompt_lang": "en",
+              "audio_text": "Llevo un paraguas porque está lloviendo.",
+              "answer": "Llevo un paraguas porque está lloviendo.",
+              "accepted": [
+                "Llevo un paraguas porque esta lloviendo"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"El paraguas\" is singular even though it ends in -s (literally \"stops waters\").",
+              "vocab_id": "a2_u3_v8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_u4",
+      "order": 10,
+      "title": "Health & Body",
+      "description": "Describe symptoms, visit a doctor or pharmacy, and talk about wellness.",
+      "icon": "medical_services",
+      "color": "#1CB0F6",
+      "guidebook": {
+        "overview": "To say something hurts in Spanish, use DOLER just like GUSTAR: \"Me duele la cabeza\" (singular) or \"Me duelen los pies\" (plural). Notice Spanish uses definite articles (\"la cabeza\") instead of possessives (\"mi cabeza\") for body parts!",
+        "grammar_rules": [
+          {
+            "title": "Expressing Pain with DOLER",
+            "explanation": "Doler (o->ue) agrees with the body part that hurts: me duele (singular) / me duelen (plural).",
+            "example_es": "Me duele la garganta y me duelen los ojos.",
+            "example_en": "My throat hurts and my eyes hurt."
+          },
+          {
+            "title": "Use Articles, Not Possessives, for Body Parts",
+            "explanation": "Because the pronoun (me/te/le) already shows whose body it is, use el/la/los/las.",
+            "example_es": "Lávate las manos antes de comer.",
+            "example_en": "Wash your hands before eating."
+          }
+        ],
+        "conjugation_tables": [
+          {
+            "verb": "sentirse",
+            "meaning": "to feel (health/mood)",
+            "tense": "Present",
+            "rows": [
+              {
+                "pronoun": "yo",
+                "form": "me siento"
+              },
+              {
+                "pronoun": "tú",
+                "form": "te sientes"
+              },
+              {
+                "pronoun": "él/ella/Ud.",
+                "form": "se siente"
+              },
+              {
+                "pronoun": "nosotros",
+                "form": "nos sentimos"
+              },
+              {
+                "pronoun": "ellos/Uds.",
+                "form": "se sienten"
+              }
+            ]
+          }
+        ],
+        "key_phrases": [
+          {
+            "es": "Me duele la cabeza.",
+            "en": "My head hurts / I have a headache.",
+            "note": "Uses \"la\", not \"mi\""
+          },
+          {
+            "es": "Tengo fiebre y tos.",
+            "en": "I have a fever and a cough.",
+            "note": "Symptoms use tener"
+          },
+          {
+            "es": "Necesito una receta médica.",
+            "en": "I need a prescription.",
+            "note": "Receta also means cooking recipe"
+          },
+          {
+            "es": "¡Que te mejores pronto!",
+            "en": "Get well soon!",
+            "note": "Warm everyday wish"
+          }
+        ],
+        "tips": [
+          "Use \"sentirse\" + adverb/adjective (\"Me siento mal\", \"Me siento mejor\"), and \"tener\" + symptom noun (\"Tengo dolor de espalda\").",
+          "Pharmacies (\"farmacias\") in Spanish-speaking countries are green-cross storefronts where pharmacists can recommend remedies for minor symptoms."
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "a2_u4_v1",
+          "es": "la cabeza",
+          "en": "the head",
+          "pos": "noun",
+          "phonetic": "lah kah-BEH-sah",
+          "example_es": "Me duele mucho la cabeza.",
+          "example_en": "My head hurts a lot."
+        },
+        {
+          "id": "a2_u4_v2",
+          "es": "el estómago",
+          "en": "the stomach",
+          "pos": "noun",
+          "phonetic": "ehl ehs-TOH-mah-goh",
+          "example_es": "Tengo dolor de estómago.",
+          "example_en": "I have a stomachache."
+        },
+        {
+          "id": "a2_u4_v3",
+          "es": "la garganta",
+          "en": "the throat",
+          "pos": "noun",
+          "phonetic": "lah gahr-GAHN-tah",
+          "example_es": "Me duele la garganta al hablar.",
+          "example_en": "My throat hurts when speaking."
+        },
+        {
+          "id": "a2_u4_v4",
+          "es": "la fiebre",
+          "en": "the fever",
+          "pos": "noun",
+          "phonetic": "lah FYEH-breh",
+          "example_es": "El niño tiene fiebre alta.",
+          "example_en": "The child has a high fever."
+        },
+        {
+          "id": "a2_u4_v5",
+          "es": "la farmacia",
+          "en": "the pharmacy",
+          "pos": "noun",
+          "phonetic": "lah fahr-MAH-syah",
+          "example_es": "Voy a la farmacia por medicina.",
+          "example_en": "I am going to the pharmacy for medicine."
+        },
+        {
+          "id": "a2_u4_v6",
+          "es": "la espalda",
+          "en": "the back",
+          "pos": "noun",
+          "phonetic": "lah ehs-PAHL-dah",
+          "example_es": "Me duele la espalda hoy.",
+          "example_en": "My back hurts today."
+        },
+        {
+          "id": "a2_u4_v7",
+          "es": "la medicina",
+          "en": "the medicine",
+          "pos": "noun",
+          "phonetic": "lah meh-dee-SEE-nah",
+          "example_es": "Toma esta medicina cada ocho horas.",
+          "example_en": "Take this medicine every eight hours."
+        },
+        {
+          "id": "a2_u4_v8",
+          "es": "descansar",
+          "en": "to rest",
+          "pos": "verb",
+          "phonetic": "dehs-kahn-SAHR",
+          "example_es": "El médico recomienda descansar.",
+          "example_en": "The doctor recommends resting."
+        },
+        {
+          "id": "a2_u4_v9",
+          "es": "sano / saludable",
+          "en": "healthy",
+          "pos": "adjective",
+          "phonetic": "SAH-noh",
+          "example_es": "Caminar es muy saludable.",
+          "example_en": "Walking is very healthy."
+        },
+        {
+          "id": "a2_u4_v10",
+          "es": "el hospital",
+          "en": "the hospital",
+          "pos": "noun",
+          "phonetic": "ehl ohs-pee-TAHL",
+          "example_es": "El hospital está abierto siempre.",
+          "example_en": "The hospital is always open."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a2_u4_l1",
+          "order": 1,
+          "title": "Body Parts",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "a2_u4_l1_e1",
+              "type": "multiple_choice",
+              "prompt": "Me duele la cabeza desde ayer.",
+              "prompt_lang": "es",
+              "audio_text": "Me duele la cabeza desde ayer.",
+              "emoji": "🤕",
+              "options": [
+                "I feel much better today.",
+                "She has a sore throat.",
+                "My head has been hurting since yesterday.",
+                "My feet hurt after walking."
+              ],
+              "correct_index": 2,
+              "explanation": "Singular body part (\"la cabeza\") takes singular \"duele\".",
+              "vocab_id": "a2_u4_v1"
+            },
+            {
+              "id": "a2_u4_l1_e2",
+              "type": "word_bank",
+              "prompt": "Me duelen las piernas después de correr.",
+              "prompt_lang": "es",
+              "audio_text": "Me duelen las piernas después de correr.",
+              "answer": "My legs hurt after running.",
+              "accepted": [
+                "My legs ache after running"
+              ],
+              "word_bank": [
+                "My",
+                "running",
+                "hospital",
+                "legs",
+                "after",
+                "the",
+                "hurt",
+                "healthy"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "Plural \"las piernas\" requires plural \"duelen\".",
+              "vocab_id": "a2_u4_v2"
+            },
+            {
+              "id": "a2_u4_l1_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Hoy me siento mucho mejor, gracias.",
+              "answer": "Hoy me siento mucho mejor, gracias.",
+              "accepted": [
+                "Hoy me siento mucho mejor gracias"
+              ],
+              "word_bank": [
+                "medicina",
+                "mejor",
+                "siento",
+                "descansar",
+                "mucho",
+                "sano",
+                "Hoy",
+                "me",
+                "gracias"
+              ],
+              "translation": "Today I feel much better, thank you.",
+              "explanation": "Hoy me siento mucho mejor, gracias. = \"Today I feel much better, thank you.\". \"Sentirse\" (e->ie) in the yo form is \"me siento\".",
+              "vocab_id": "a2_u4_v1"
+            },
+            {
+              "id": "a2_u4_l1_e4",
+              "type": "fill_blank",
+              "before": "Me ",
+              "after": " la cabeza desde ayer.",
+              "translation": "My head has been hurting since yesterday.",
+              "audio_text": "Me duele la cabeza desde ayer.",
+              "options": [
+                "duelen",
+                "siento",
+                "tengo",
+                "duele"
+              ],
+              "answer": "duele",
+              "explanation": "Singular body part (\"la cabeza\") takes singular \"duele\".",
+              "vocab_id": "a2_u4_v2"
+            },
+            {
+              "id": "a2_u4_l1_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "la cabeza",
+                  "en": "the head"
+                },
+                {
+                  "es": "el estómago",
+                  "en": "the stomach"
+                },
+                {
+                  "es": "la garganta",
+                  "en": "the throat"
+                },
+                {
+                  "es": "la fiebre",
+                  "en": "the fever"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u4_v1"
+            },
+            {
+              "id": "a2_u4_l1_e6",
+              "type": "conjugation",
+              "verb": "sentirse",
+              "verb_meaning": "to feel (health/mood)",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "me siento"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "te sientes"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "se siente"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "nos sentimos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "se sienten"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                4
+              ],
+              "choices": [
+                "nos sentimos",
+                "te sientes",
+                "se sienten",
+                "se siente",
+                "me siento"
+              ],
+              "explanation": "sentirse (to feel (health/mood)) in Present: yo me siento, tú te sientes, él/ella/Ud. se siente, nosotros nos sentimos, ellos/Uds. se sienten."
+            },
+            {
+              "id": "a2_u4_l1_e7",
+              "type": "free_text",
+              "prompt": "My legs hurt after running.",
+              "prompt_lang": "en",
+              "audio_text": "Me duelen las piernas después de correr.",
+              "answer": "Me duelen las piernas después de correr.",
+              "accepted": [
+                "Me duelen las piernas despues de correr"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "Plural \"las piernas\" requires plural \"duelen\".",
+              "vocab_id": "a2_u4_v2"
+            }
+          ]
+        },
+        {
+          "id": "a2_u4_l2",
+          "order": 2,
+          "title": "What Hurts? (Doler)",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "a2_u4_l2_e1",
+              "type": "multiple_choice",
+              "prompt": "Hoy me siento mucho mejor, gracias.",
+              "prompt_lang": "es",
+              "audio_text": "Hoy me siento mucho mejor, gracias.",
+              "emoji": "💪",
+              "options": [
+                "Today I feel very dizzy.",
+                "She feels tired tonight.",
+                "We need to visit the doctor.",
+                "Today I feel much better, thank you."
+              ],
+              "correct_index": 3,
+              "explanation": "\"Sentirse\" (e->ie) in the yo form is \"me siento\".",
+              "vocab_id": "a2_u4_v3"
+            },
+            {
+              "id": "a2_u4_l2_e2",
+              "type": "word_bank",
+              "prompt": "I have a fever and I must rest at home.",
+              "prompt_lang": "en",
+              "audio_text": "Tengo fiebre y debo descansar en casa.",
+              "answer": "Tengo fiebre y debo descansar en casa.",
+              "accepted": [
+                "Tengo fiebre y debo descansar en casa"
+              ],
+              "word_bank": [
+                "/",
+                "en",
+                "fiebre",
+                "y",
+                "saludable",
+                "descansar",
+                "debo",
+                "casa",
+                "sano",
+                "Tengo"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "After \"debo\" (I must/should), use the infinitive \"descansar\".",
+              "vocab_id": "a2_u4_v4"
+            },
+            {
+              "id": "a2_u4_l2_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "El médico recomienda beber agua y dormir bien.",
+              "answer": "El médico recomienda beber agua y dormir bien.",
+              "accepted": [
+                "El medico recomienda beber agua y dormir bien"
+              ],
+              "word_bank": [
+                "beber",
+                "El",
+                "médico",
+                "recomienda",
+                "bien",
+                "fiebre",
+                "y",
+                "dormir",
+                "farmacia",
+                "agua",
+                "espalda"
+              ],
+              "translation": "The doctor recommends drinking water and sleeping well.",
+              "explanation": "El médico recomienda beber agua y dormir bien. = \"The doctor recommends drinking water and sleeping well.\". In Spanish, infinitives (\"beber\", \"dormir\") act like English \"-ing\" nouns.",
+              "vocab_id": "a2_u4_v3"
+            },
+            {
+              "id": "a2_u4_l2_e4",
+              "type": "fill_blank",
+              "before": "Hoy ",
+              "after": " mucho mejor, gracias.",
+              "translation": "Today I feel much better, thank you.",
+              "audio_text": "Hoy me siento mucho mejor, gracias.",
+              "options": [
+                "me siento",
+                "te sientes",
+                "se siente",
+                "nos sentimos"
+              ],
+              "answer": "me siento",
+              "explanation": "\"Sentirse\" (e->ie) in the yo form is \"me siento\".",
+              "vocab_id": "a2_u4_v4"
+            },
+            {
+              "id": "a2_u4_l2_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "la garganta",
+                  "en": "the throat"
+                },
+                {
+                  "es": "la fiebre",
+                  "en": "the fever"
+                },
+                {
+                  "es": "la farmacia",
+                  "en": "the pharmacy"
+                },
+                {
+                  "es": "la espalda",
+                  "en": "the back"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u4_v3"
+            },
+            {
+              "id": "a2_u4_l2_e6",
+              "type": "conjugation",
+              "verb": "sentirse",
+              "verb_meaning": "to feel (health/mood)",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "me siento"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "te sientes"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "se siente"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "nos sentimos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "se sienten"
+                }
+              ],
+              "blanks": [
+                0,
+                1,
+                3
+              ],
+              "choices": [
+                "te sientes",
+                "se sienten",
+                "me siento",
+                "nos sentimos",
+                "se siente"
+              ],
+              "explanation": "sentirse (to feel (health/mood)) in Present: yo me siento, tú te sientes, él/ella/Ud. se siente, nosotros nos sentimos, ellos/Uds. se sienten."
+            },
+            {
+              "id": "a2_u4_l2_e7",
+              "type": "free_text",
+              "prompt": "I have a fever and I must rest at home.",
+              "prompt_lang": "en",
+              "audio_text": "Tengo fiebre y debo descansar en casa.",
+              "answer": "Tengo fiebre y debo descansar en casa.",
+              "accepted": [
+                "Tengo fiebre y debo descansar en casa"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "After \"debo\" (I must/should), use the infinitive \"descansar\".",
+              "vocab_id": "a2_u4_v4"
+            }
+          ]
+        },
+        {
+          "id": "a2_u4_l3",
+          "order": 3,
+          "title": "At the Doctor",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "a2_u4_l3_e1",
+              "type": "multiple_choice",
+              "prompt": "El médico recomienda beber agua y dormir bien.",
+              "prompt_lang": "es",
+              "audio_text": "El médico recomienda beber agua y dormir bien.",
+              "emoji": "🩺",
+              "options": [
+                "The doctor recommends drinking water and sleeping well.",
+                "The pharmacy opens at nine.",
+                "Take two pills after breakfast.",
+                "My throat hurts a little."
+              ],
+              "correct_index": 0,
+              "explanation": "In Spanish, infinitives (\"beber\", \"dormir\") act like English \"-ing\" nouns.",
+              "vocab_id": "a2_u4_v5"
+            },
+            {
+              "id": "a2_u4_l3_e2",
+              "type": "word_bank",
+              "prompt": "¿Cómo te sientes esta mañana?",
+              "prompt_lang": "es",
+              "audio_text": "¿Cómo te sientes esta mañana?",
+              "answer": "How do you feel this morning?",
+              "accepted": [
+                "How are you feeling this morning"
+              ],
+              "word_bank": [
+                "you",
+                "do",
+                "How",
+                "to",
+                "morning",
+                "rest",
+                "this",
+                "healthy",
+                "feel"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"Te sientes\" is the tú form of \"sentirse\".",
+              "vocab_id": "a2_u4_v6"
+            },
+            {
+              "id": "a2_u4_l3_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Me duele la cabeza desde ayer.",
+              "answer": "Me duele la cabeza desde ayer.",
+              "accepted": [
+                "Me duele la cabeza desde ayer"
+              ],
+              "word_bank": [
+                "la",
+                "duele",
+                "desde",
+                "ayer",
+                "Me",
+                "el",
+                "estómago",
+                "garganta",
+                "cabeza"
+              ],
+              "translation": "My head has been hurting since yesterday.",
+              "explanation": "Me duele la cabeza desde ayer. = \"My head has been hurting since yesterday.\". Singular body part (\"la cabeza\") takes singular \"duele\".",
+              "vocab_id": "a2_u4_v5"
+            },
+            {
+              "id": "a2_u4_l3_e4",
+              "type": "fill_blank",
+              "before": "El ",
+              "after": " recomienda beber agua y dormir bien.",
+              "translation": "The doctor recommends drinking water and sleeping well.",
+              "audio_text": "El médico recomienda beber agua y dormir bien.",
+              "options": [
+                "recibo",
+                "médico",
+                "estómago",
+                "hospital"
+              ],
+              "answer": "médico",
+              "explanation": "In Spanish, infinitives (\"beber\", \"dormir\") act like English \"-ing\" nouns.",
+              "vocab_id": "a2_u4_v6"
+            },
+            {
+              "id": "a2_u4_l3_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "la farmacia",
+                  "en": "the pharmacy"
+                },
+                {
+                  "es": "la espalda",
+                  "en": "the back"
+                },
+                {
+                  "es": "la medicina",
+                  "en": "the medicine"
+                },
+                {
+                  "es": "descansar",
+                  "en": "to rest"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u4_v5"
+            },
+            {
+              "id": "a2_u4_l3_e6",
+              "type": "conjugation",
+              "verb": "sentirse",
+              "verb_meaning": "to feel (health/mood)",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "me siento"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "te sientes"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "se siente"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "nos sentimos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "se sienten"
+                }
+              ],
+              "blanks": [
+                1,
+                2,
+                4
+              ],
+              "choices": [
+                "te sientes",
+                "se sienten",
+                "nos sentimos",
+                "me siento",
+                "se siente"
+              ],
+              "explanation": "sentirse (to feel (health/mood)) in Present: yo me siento, tú te sientes, él/ella/Ud. se siente, nosotros nos sentimos, ellos/Uds. se sienten."
+            },
+            {
+              "id": "a2_u4_l3_e7",
+              "type": "free_text",
+              "prompt": "How do you feel this morning?",
+              "prompt_lang": "en",
+              "audio_text": "¿Cómo te sientes esta mañana?",
+              "answer": "¿Cómo te sientes esta mañana?",
+              "accepted": [
+                "Como te sientes esta manana"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Te sientes\" is the tú form of \"sentirse\".",
+              "vocab_id": "a2_u4_v6"
+            }
+          ]
+        },
+        {
+          "id": "a2_u4_l4",
+          "order": 4,
+          "title": "Healthy Habits",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 30,
+          "exercises": [
+            {
+              "id": "a2_u4_l4_e1",
+              "type": "multiple_choice",
+              "prompt": "Me duele la cabeza desde ayer.",
+              "prompt_lang": "es",
+              "audio_text": "Me duele la cabeza desde ayer.",
+              "emoji": "🤕",
+              "options": [
+                "She has a sore throat.",
+                "My head has been hurting since yesterday.",
+                "My feet hurt after walking.",
+                "I feel much better today."
+              ],
+              "correct_index": 1,
+              "explanation": "Singular body part (\"la cabeza\") takes singular \"duele\".",
+              "vocab_id": "a2_u4_v7"
+            },
+            {
+              "id": "a2_u4_l4_e2",
+              "type": "word_bank",
+              "prompt": "My legs hurt after running.",
+              "prompt_lang": "en",
+              "audio_text": "Me duelen las piernas después de correr.",
+              "answer": "Me duelen las piernas después de correr.",
+              "accepted": [
+                "Me duelen las piernas despues de correr"
+              ],
+              "word_bank": [
+                "duelen",
+                "las",
+                "correr",
+                "de",
+                "/",
+                "descansar",
+                "piernas",
+                "sano",
+                "Me",
+                "después"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "Plural \"las piernas\" requires plural \"duelen\".",
+              "vocab_id": "a2_u4_v8"
+            },
+            {
+              "id": "a2_u4_l4_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Hoy me siento mucho mejor, gracias.",
+              "answer": "Hoy me siento mucho mejor, gracias.",
+              "accepted": [
+                "Hoy me siento mucho mejor gracias"
+              ],
+              "word_bank": [
+                "mejor",
+                "mucho",
+                "gracias",
+                "la",
+                "hospital",
+                "cabeza",
+                "me",
+                "Hoy",
+                "siento"
+              ],
+              "translation": "Today I feel much better, thank you.",
+              "explanation": "Hoy me siento mucho mejor, gracias. = \"Today I feel much better, thank you.\". \"Sentirse\" (e->ie) in the yo form is \"me siento\".",
+              "vocab_id": "a2_u4_v7"
+            },
+            {
+              "id": "a2_u4_l4_e4",
+              "type": "fill_blank",
+              "before": "Me ",
+              "after": " la cabeza desde ayer.",
+              "translation": "My head has been hurting since yesterday.",
+              "audio_text": "Me duele la cabeza desde ayer.",
+              "options": [
+                "siento",
+                "tengo",
+                "duele",
+                "duelen"
+              ],
+              "answer": "duele",
+              "explanation": "Singular body part (\"la cabeza\") takes singular \"duele\".",
+              "vocab_id": "a2_u4_v8"
+            },
+            {
+              "id": "a2_u4_l4_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "la medicina",
+                  "en": "the medicine"
+                },
+                {
+                  "es": "descansar",
+                  "en": "to rest"
+                },
+                {
+                  "es": "sano / saludable",
+                  "en": "healthy"
+                },
+                {
+                  "es": "el hospital",
+                  "en": "the hospital"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u4_v7"
+            },
+            {
+              "id": "a2_u4_l4_e6",
+              "type": "conjugation",
+              "verb": "sentirse",
+              "verb_meaning": "to feel (health/mood)",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "me siento"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "te sientes"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "se siente"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "nos sentimos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "se sienten"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                3
+              ],
+              "choices": [
+                "se siente",
+                "te sientes",
+                "nos sentimos",
+                "me siento",
+                "se sienten"
+              ],
+              "explanation": "sentirse (to feel (health/mood)) in Present: yo me siento, tú te sientes, él/ella/Ud. se siente, nosotros nos sentimos, ellos/Uds. se sienten."
+            },
+            {
+              "id": "a2_u4_l4_e7",
+              "type": "free_text",
+              "prompt": "My legs hurt after running.",
+              "prompt_lang": "en",
+              "audio_text": "Me duelen las piernas después de correr.",
+              "answer": "Me duelen las piernas después de correr.",
+              "accepted": [
+                "Me duelen las piernas despues de correr"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "Plural \"las piernas\" requires plural \"duelen\".",
+              "vocab_id": "a2_u4_v8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_u5",
+      "order": 11,
+      "title": "Home & Chores",
+      "description": "Describe rooms, furniture, and household chores using hay and tener que.",
+      "icon": "home",
+      "color": "#1CB0F6",
+      "guidebook": {
+        "overview": "Use \"hay\" (there is / there are) to describe what exists in a room, and \"tener que + infinitive\" to express obligations and household chores.",
+        "grammar_rules": [
+          {
+            "title": "HAY (There is / There are)",
+            "explanation": "\"Hay\" never changes for singular or plural! Use it with un/una, numbers, or no article (never with el/la).",
+            "example_es": "Hay tres sillas en la cocina.",
+            "example_en": "There are three chairs in the kitchen."
+          },
+          {
+            "title": "Obligations with TENER QUE + Infinitive",
+            "explanation": "Conjugate \"tener\" + \"que\" + an infinitive verb to say \"have to...\".",
+            "example_es": "Tengo que limpiar el baño.",
+            "example_en": "I have to clean the bathroom."
+          }
+        ],
+        "conjugation_tables": [
+          {
+            "verb": "hacer",
+            "meaning": "to do / make",
+            "tense": "Present",
+            "rows": [
+              {
+                "pronoun": "yo",
+                "form": "hago"
+              },
+              {
+                "pronoun": "tú",
+                "form": "haces"
+              },
+              {
+                "pronoun": "él/ella/Ud.",
+                "form": "hace"
+              },
+              {
+                "pronoun": "nosotros",
+                "form": "hacemos"
+              },
+              {
+                "pronoun": "ellos/Uds.",
+                "form": "hacen"
+              }
+            ]
+          }
+        ],
+        "key_phrases": [
+          {
+            "es": "Hago la cama cada mañana.",
+            "en": "I make the bed every morning.",
+            "note": "Hacer has an irregular yo form: hago"
+          },
+          {
+            "es": "Hay que sacar la basura.",
+            "en": "One must take out the trash.",
+            "note": "\"Hay que\" is impersonal obligation"
+          },
+          {
+            "es": "La cocina es amplia y limpia.",
+            "en": "The kitchen is spacious and clean.",
+            "note": "Descriptions use SER"
+          },
+          {
+            "es": "Estoy lavando los platos.",
+            "en": "I am washing the dishes.",
+            "note": "Present progressive"
+          }
+        ],
+        "tips": [
+          "\"Hacer\" is a \"yo-go\" verb: yo hago, but all other forms are regular (haces, hace, hacemos, hacen).",
+          "Compare \"Hay un sofá en la sala\" (There is a sofa...) with \"El sofá está en la sala\" (The sofa is in the living room)."
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "a2_u5_v1",
+          "es": "la cocina",
+          "en": "the kitchen",
+          "pos": "noun",
+          "phonetic": "lah koh-SEE-nah",
+          "example_es": "Preparamos café en la cocina.",
+          "example_en": "We make coffee in the kitchen."
+        },
+        {
+          "id": "a2_u5_v2",
+          "es": "el dormitorio",
+          "en": "the bedroom",
+          "pos": "noun",
+          "phonetic": "ehl dohr-mee-TOH-ryoh",
+          "example_es": "Mi dormitorio tiene una ventana grande.",
+          "example_en": "My bedroom has a big window."
+        },
+        {
+          "id": "a2_u5_v3",
+          "es": "la sala",
+          "en": "the living room",
+          "pos": "noun",
+          "phonetic": "lah SAH-lah",
+          "example_es": "Vemos películas en la sala.",
+          "example_en": "We watch movies in the living room."
+        },
+        {
+          "id": "a2_u5_v4",
+          "es": "limpiar",
+          "en": "to clean",
+          "pos": "verb",
+          "phonetic": "leem-PYAHR",
+          "example_es": "Limpiamos el apartamento los sábados.",
+          "example_en": "We clean the apartment on Saturdays."
+        },
+        {
+          "id": "a2_u5_v5",
+          "es": "cocinar",
+          "en": "to cook",
+          "pos": "verb",
+          "phonetic": "koh-see-NAHR",
+          "example_es": "Me encanta cocinar pasta.",
+          "example_en": "I love cooking pasta."
+        },
+        {
+          "id": "a2_u5_v6",
+          "es": "la basura",
+          "en": "the trash",
+          "pos": "noun",
+          "phonetic": "lah bah-SOO-rah",
+          "example_es": "Tienes que sacar la basura.",
+          "example_en": "You have to take out the trash."
+        },
+        {
+          "id": "a2_u5_v7",
+          "es": "los platos",
+          "en": "the dishes",
+          "pos": "noun",
+          "phonetic": "lohs PLAH-tohs",
+          "example_es": "Siempre lavo los platos después de cenar.",
+          "example_en": "I always wash the dishes after dinner."
+        },
+        {
+          "id": "a2_u5_v8",
+          "es": "la mesa",
+          "en": "the table",
+          "pos": "noun",
+          "phonetic": "lah MEH-sah",
+          "example_es": "Los libros están sobre la mesa.",
+          "example_en": "The books are on the table."
+        },
+        {
+          "id": "a2_u5_v9",
+          "es": "la cama",
+          "en": "the bed",
+          "pos": "noun",
+          "phonetic": "lah KAH-mah",
+          "example_es": "Hago mi cama antes de salir.",
+          "example_en": "I make my bed before leaving."
+        },
+        {
+          "id": "a2_u5_v10",
+          "es": "la llave",
+          "en": "the key",
+          "pos": "noun",
+          "phonetic": "lah YAH-beh",
+          "example_es": "¿Dónde dejaste la llave?",
+          "example_en": "Where did you leave the key?"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a2_u5_l1",
+          "order": 1,
+          "title": "Rooms & Furniture",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "a2_u5_l1_e1",
+              "type": "multiple_choice",
+              "prompt": "Hay una mesa grande en la cocina.",
+              "prompt_lang": "es",
+              "audio_text": "Hay una mesa grande en la cocina.",
+              "emoji": "🍽️",
+              "options": [
+                "The table is inside the bedroom.",
+                "We have two small chairs.",
+                "The kitchen is very clean.",
+                "There is a big table in the kitchen."
+              ],
+              "correct_index": 3,
+              "explanation": "Use \"hay\" for \"there is / there are\" with indefinite articles.",
+              "vocab_id": "a2_u5_v1"
+            },
+            {
+              "id": "a2_u5_l1_e2",
+              "type": "word_bank",
+              "prompt": "Tengo que limpiar mi dormitorio hoy.",
+              "prompt_lang": "es",
+              "audio_text": "Tengo que limpiar mi dormitorio hoy.",
+              "answer": "I have to clean my bedroom today.",
+              "accepted": [
+                "I must clean my bedroom today"
+              ],
+              "word_bank": [
+                "my",
+                "to",
+                "clean",
+                "bedroom",
+                "have",
+                "the",
+                "kitchen",
+                "I",
+                "living",
+                "today"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"Tener que + infinitive\" means \"to have to do something\".",
+              "vocab_id": "a2_u5_v2"
+            },
+            {
+              "id": "a2_u5_l1_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Yo hago la cama y tú lavas los platos.",
+              "answer": "Yo hago la cama y tú lavas los platos.",
+              "accepted": [
+                "Hago la cama y tu lavas los platos",
+                "Yo hago la cama y tu lavas los platos"
+              ],
+              "word_bank": [
+                "los",
+                "cama",
+                "el",
+                "y",
+                "cocina",
+                "platos",
+                "hago",
+                "dormitorio",
+                "Yo",
+                "la",
+                "tú",
+                "lavas"
+              ],
+              "translation": "I make the bed and you wash the dishes.",
+              "explanation": "Yo hago la cama y tú lavas los platos. = \"I make the bed and you wash the dishes.\". Irregular yo form of \"hacer\" is \"hago\".",
+              "vocab_id": "a2_u5_v1"
+            },
+            {
+              "id": "a2_u5_l1_e4",
+              "type": "fill_blank",
+              "before": "",
+              "after": " una mesa grande en la cocina.",
+              "translation": "There is a big table in the kitchen.",
+              "audio_text": "Hay una mesa grande en la cocina.",
+              "options": [
+                "Es",
+                "Tiene",
+                "Hay",
+                "Está"
+              ],
+              "answer": "Hay",
+              "explanation": "Use \"hay\" for \"there is / there are\" with indefinite articles.",
+              "vocab_id": "a2_u5_v2"
+            },
+            {
+              "id": "a2_u5_l1_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "la cocina",
+                  "en": "the kitchen"
+                },
+                {
+                  "es": "el dormitorio",
+                  "en": "the bedroom"
+                },
+                {
+                  "es": "la sala",
+                  "en": "the living room"
+                },
+                {
+                  "es": "limpiar",
+                  "en": "to clean"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u5_v1"
+            },
+            {
+              "id": "a2_u5_l1_e6",
+              "type": "conjugation",
+              "verb": "hacer",
+              "verb_meaning": "to do / make",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "hago"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "haces"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "hace"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "hacemos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "hacen"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                4
+              ],
+              "choices": [
+                "hace",
+                "hacemos",
+                "haces",
+                "hago",
+                "hacen"
+              ],
+              "explanation": "hacer (to do / make) in Present: yo hago, tú haces, él/ella/Ud. hace, nosotros hacemos, ellos/Uds. hacen."
+            },
+            {
+              "id": "a2_u5_l1_e7",
+              "type": "free_text",
+              "prompt": "I have to clean my bedroom today.",
+              "prompt_lang": "en",
+              "audio_text": "Tengo que limpiar mi dormitorio hoy.",
+              "answer": "Tengo que limpiar mi dormitorio hoy.",
+              "accepted": [
+                "Tengo que limpiar mi dormitorio hoy"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Tener que + infinitive\" means \"to have to do something\".",
+              "vocab_id": "a2_u5_v2"
+            }
+          ]
+        },
+        {
+          "id": "a2_u5_l2",
+          "order": 2,
+          "title": "Using Hay vs. Estar",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "a2_u5_l2_e1",
+              "type": "multiple_choice",
+              "prompt": "Yo hago la cama y tú lavas los platos.",
+              "prompt_lang": "es",
+              "audio_text": "Yo hago la cama y tú lavas los platos.",
+              "emoji": "🛏️",
+              "options": [
+                "I make the bed and you wash the dishes.",
+                "We cook dinner together.",
+                "He takes out the trash.",
+                "I wash my clothes on Sunday."
+              ],
+              "correct_index": 0,
+              "explanation": "Irregular yo form of \"hacer\" is \"hago\".",
+              "vocab_id": "a2_u5_v3"
+            },
+            {
+              "id": "a2_u5_l2_e2",
+              "type": "word_bank",
+              "prompt": "Can you take out the trash tonight?",
+              "prompt_lang": "en",
+              "audio_text": "¿Puedes sacar la basura esta noche?",
+              "answer": "¿Puedes sacar la basura esta noche?",
+              "accepted": [
+                "Puedes sacar la basura esta noche"
+              ],
+              "word_bank": [
+                "esta",
+                "llave",
+                "Puedes",
+                "sacar",
+                "la",
+                "el",
+                "cocina",
+                "noche",
+                "basura"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "\"Sacar la basura\" is the standard phrase for taking out the trash.",
+              "vocab_id": "a2_u5_v4"
+            },
+            {
+              "id": "a2_u5_l2_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Nosotros hacemos la cena en casa.",
+              "answer": "Nosotros hacemos la cena en casa.",
+              "accepted": [
+                "Hacemos la cena en casa"
+              ],
+              "word_bank": [
+                "Nosotros",
+                "hacemos",
+                "la",
+                "en",
+                "cocina",
+                "casa",
+                "llave",
+                "cena",
+                "el"
+              ],
+              "translation": "We make dinner at home.",
+              "explanation": "Nosotros hacemos la cena en casa. = \"We make dinner at home.\". \"Hacemos\" is the nosotros form of \"hacer\".",
+              "vocab_id": "a2_u5_v3"
+            },
+            {
+              "id": "a2_u5_l2_e4",
+              "type": "fill_blank",
+              "before": "Yo ",
+              "after": " la cama y tú lavas los platos.",
+              "translation": "I make the bed and you wash the dishes.",
+              "audio_text": "Yo hago la cama y tú lavas los platos.",
+              "options": [
+                "hace",
+                "haces",
+                "hacemos",
+                "hago"
+              ],
+              "answer": "hago",
+              "explanation": "Irregular yo form of \"hacer\" is \"hago\".",
+              "vocab_id": "a2_u5_v4"
+            },
+            {
+              "id": "a2_u5_l2_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "la sala",
+                  "en": "the living room"
+                },
+                {
+                  "es": "limpiar",
+                  "en": "to clean"
+                },
+                {
+                  "es": "cocinar",
+                  "en": "to cook"
+                },
+                {
+                  "es": "la basura",
+                  "en": "the trash"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u5_v3"
+            },
+            {
+              "id": "a2_u5_l2_e6",
+              "type": "conjugation",
+              "verb": "hacer",
+              "verb_meaning": "to do / make",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "hago"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "haces"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "hace"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "hacemos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "hacen"
+                }
+              ],
+              "blanks": [
+                0,
+                1,
+                3
+              ],
+              "choices": [
+                "hacen",
+                "hacemos",
+                "hace",
+                "haces",
+                "hago"
+              ],
+              "explanation": "hacer (to do / make) in Present: yo hago, tú haces, él/ella/Ud. hace, nosotros hacemos, ellos/Uds. hacen."
+            },
+            {
+              "id": "a2_u5_l2_e7",
+              "type": "free_text",
+              "prompt": "Can you take out the trash tonight?",
+              "prompt_lang": "en",
+              "audio_text": "¿Puedes sacar la basura esta noche?",
+              "answer": "¿Puedes sacar la basura esta noche?",
+              "accepted": [
+                "Puedes sacar la basura esta noche"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Sacar la basura\" is the standard phrase for taking out the trash.",
+              "vocab_id": "a2_u5_v4"
+            }
+          ]
+        },
+        {
+          "id": "a2_u5_l3",
+          "order": 3,
+          "title": "Chores with Tener Que",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "a2_u5_l3_e1",
+              "type": "multiple_choice",
+              "prompt": "Nosotros hacemos la cena en casa.",
+              "prompt_lang": "es",
+              "audio_text": "Nosotros hacemos la cena en casa.",
+              "emoji": "🍳",
+              "options": [
+                "She cooks breakfast early.",
+                "We make dinner at home.",
+                "They eat dinner at a restaurant.",
+                "I clean the kitchen alone."
+              ],
+              "correct_index": 1,
+              "explanation": "\"Hacemos\" is the nosotros form of \"hacer\".",
+              "vocab_id": "a2_u5_v5"
+            },
+            {
+              "id": "a2_u5_l3_e2",
+              "type": "word_bank",
+              "prompt": "Las llaves están sobre la mesa de la sala.",
+              "prompt_lang": "es",
+              "audio_text": "Las llaves están sobre la mesa de la sala.",
+              "answer": "The keys are on the living room table.",
+              "accepted": [
+                "The keys are on top of the table in the living room"
+              ],
+              "word_bank": [
+                "on",
+                "The",
+                "living",
+                "are",
+                "kitchen",
+                "the",
+                "bed",
+                "key",
+                "keys",
+                "room",
+                "table"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "Specific items (\"las llaves\") use \"están\" for location.",
+              "vocab_id": "a2_u5_v6"
+            },
+            {
+              "id": "a2_u5_l3_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Hay una mesa grande en la cocina.",
+              "answer": "Hay una mesa grande en la cocina.",
+              "accepted": [
+                "Hay una mesa grande en la cocina"
+              ],
+              "word_bank": [
+                "mesa",
+                "grande",
+                "una",
+                "llave",
+                "la",
+                "cocina",
+                "el",
+                "Hay",
+                "cama",
+                "en"
+              ],
+              "translation": "There is a big table in the kitchen.",
+              "explanation": "Hay una mesa grande en la cocina. = \"There is a big table in the kitchen.\". Use \"hay\" for \"there is / there are\" with indefinite articles.",
+              "vocab_id": "a2_u5_v5"
+            },
+            {
+              "id": "a2_u5_l3_e4",
+              "type": "fill_blank",
+              "before": "Nosotros ",
+              "after": " la cena en casa.",
+              "translation": "We make dinner at home.",
+              "audio_text": "Nosotros hacemos la cena en casa.",
+              "options": [
+                "hacemos",
+                "hago",
+                "hace",
+                "hacen"
+              ],
+              "answer": "hacemos",
+              "explanation": "\"Hacemos\" is the nosotros form of \"hacer\".",
+              "vocab_id": "a2_u5_v6"
+            },
+            {
+              "id": "a2_u5_l3_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "cocinar",
+                  "en": "to cook"
+                },
+                {
+                  "es": "la basura",
+                  "en": "the trash"
+                },
+                {
+                  "es": "los platos",
+                  "en": "the dishes"
+                },
+                {
+                  "es": "la mesa",
+                  "en": "the table"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u5_v5"
+            },
+            {
+              "id": "a2_u5_l3_e6",
+              "type": "conjugation",
+              "verb": "hacer",
+              "verb_meaning": "to do / make",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "hago"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "haces"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "hace"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "hacemos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "hacen"
+                }
+              ],
+              "blanks": [
+                1,
+                2,
+                4
+              ],
+              "choices": [
+                "hace",
+                "haces",
+                "hacemos",
+                "hacen",
+                "hago"
+              ],
+              "explanation": "hacer (to do / make) in Present: yo hago, tú haces, él/ella/Ud. hace, nosotros hacemos, ellos/Uds. hacen."
+            },
+            {
+              "id": "a2_u5_l3_e7",
+              "type": "free_text",
+              "prompt": "The keys are on the living room table.",
+              "prompt_lang": "en",
+              "audio_text": "Las llaves están sobre la mesa de la sala.",
+              "answer": "Las llaves están sobre la mesa de la sala.",
+              "accepted": [
+                "Las llaves estan sobre la mesa de la sala"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "Specific items (\"las llaves\") use \"están\" for location.",
+              "vocab_id": "a2_u5_v6"
+            }
+          ]
+        },
+        {
+          "id": "a2_u5_l4",
+          "order": 4,
+          "title": "Home Life Review",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 30,
+          "exercises": [
+            {
+              "id": "a2_u5_l4_e1",
+              "type": "multiple_choice",
+              "prompt": "Hay una mesa grande en la cocina.",
+              "prompt_lang": "es",
+              "audio_text": "Hay una mesa grande en la cocina.",
+              "emoji": "🍽️",
+              "options": [
+                "We have two small chairs.",
+                "The kitchen is very clean.",
+                "There is a big table in the kitchen.",
+                "The table is inside the bedroom."
+              ],
+              "correct_index": 2,
+              "explanation": "Use \"hay\" for \"there is / there are\" with indefinite articles.",
+              "vocab_id": "a2_u5_v7"
+            },
+            {
+              "id": "a2_u5_l4_e2",
+              "type": "word_bank",
+              "prompt": "I have to clean my bedroom today.",
+              "prompt_lang": "en",
+              "audio_text": "Tengo que limpiar mi dormitorio hoy.",
+              "answer": "Tengo que limpiar mi dormitorio hoy.",
+              "accepted": [
+                "Tengo que limpiar mi dormitorio hoy"
+              ],
+              "word_bank": [
+                "Tengo",
+                "dormitorio",
+                "limpiar",
+                "mi",
+                "que",
+                "la",
+                "el",
+                "cocina",
+                "hoy"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "\"Tener que + infinitive\" means \"to have to do something\".",
+              "vocab_id": "a2_u5_v8"
+            },
+            {
+              "id": "a2_u5_l4_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Yo hago la cama y tú lavas los platos.",
+              "answer": "Yo hago la cama y tú lavas los platos.",
+              "accepted": [
+                "Hago la cama y tu lavas los platos",
+                "Yo hago la cama y tu lavas los platos"
+              ],
+              "word_bank": [
+                "platos",
+                "los",
+                "y",
+                "hago",
+                "Yo",
+                "cama",
+                "la",
+                "cocina",
+                "lavas",
+                "llave",
+                "tú",
+                "mesa"
+              ],
+              "translation": "I make the bed and you wash the dishes.",
+              "explanation": "Yo hago la cama y tú lavas los platos. = \"I make the bed and you wash the dishes.\". Irregular yo form of \"hacer\" is \"hago\".",
+              "vocab_id": "a2_u5_v7"
+            },
+            {
+              "id": "a2_u5_l4_e4",
+              "type": "fill_blank",
+              "before": "",
+              "after": " una mesa grande en la cocina.",
+              "translation": "There is a big table in the kitchen.",
+              "audio_text": "Hay una mesa grande en la cocina.",
+              "options": [
+                "Tiene",
+                "Hay",
+                "Está",
+                "Es"
+              ],
+              "answer": "Hay",
+              "explanation": "Use \"hay\" for \"there is / there are\" with indefinite articles.",
+              "vocab_id": "a2_u5_v8"
+            },
+            {
+              "id": "a2_u5_l4_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "los platos",
+                  "en": "the dishes"
+                },
+                {
+                  "es": "la mesa",
+                  "en": "the table"
+                },
+                {
+                  "es": "la cama",
+                  "en": "the bed"
+                },
+                {
+                  "es": "la llave",
+                  "en": "the key"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u5_v7"
+            },
+            {
+              "id": "a2_u5_l4_e6",
+              "type": "conjugation",
+              "verb": "hacer",
+              "verb_meaning": "to do / make",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "hago"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "haces"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "hace"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "hacemos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "hacen"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                3
+              ],
+              "choices": [
+                "hacemos",
+                "hacen",
+                "hago",
+                "haces",
+                "hace"
+              ],
+              "explanation": "hacer (to do / make) in Present: yo hago, tú haces, él/ella/Ud. hace, nosotros hacemos, ellos/Uds. hacen."
+            },
+            {
+              "id": "a2_u5_l4_e7",
+              "type": "free_text",
+              "prompt": "I have to clean my bedroom today.",
+              "prompt_lang": "en",
+              "audio_text": "Tengo que limpiar mi dormitorio hoy.",
+              "answer": "Tengo que limpiar mi dormitorio hoy.",
+              "accepted": [
+                "Tengo que limpiar mi dormitorio hoy"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Tener que + infinitive\" means \"to have to do something\".",
+              "vocab_id": "a2_u5_v8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2_u6",
+      "order": 12,
+      "title": "Hobbies & Past Tense (Preterite)",
+      "description": "Talk about sports, music, and completed past events using the preterite tense.",
+      "icon": "sports_soccer",
+      "color": "#1CB0F6",
+      "guidebook": {
+        "overview": "The preterite tense (\"pretérito indefinido\") describes completed actions at a specific time in the past (\"ayer\", \"anoche\", \"la semana pasada\"). Accent marks on yo (-é/-í) and él/ella (-ó/-ió) are essential!",
+        "grammar_rules": [
+          {
+            "title": "Regular -AR Preterite Endings",
+            "explanation": "Drop -ar and add: -é, -aste, -ó, -amos, -aron. Notice \"hablamos\" is identical in present and preterite—context tells you which!",
+            "example_es": "Ayer hablé con mi entrenador.",
+            "example_en": "Yesterday I spoke with my coach."
+          },
+          {
+            "title": "Regular -ER / -IR Preterite Endings",
+            "explanation": "Both -er and -ir share the exact same preterite endings: -í, -iste, -ió, -imos, -ieron.",
+            "example_es": "Comimos pizza y vimos una película.",
+            "example_en": "We ate pizza and watched a movie."
+          },
+          {
+            "title": "Irregular Preterite: IR & SER (Identical!)",
+            "explanation": "Both \"ir\" (went) and \"ser\" (was) conjugate as: fui, fuiste, fue, fuimos, fueron.",
+            "example_es": "Fui al concierto y fue increíble.",
+            "example_en": "I went to the concert and it was incredible."
+          }
+        ],
+        "conjugation_tables": [
+          {
+            "verb": "hablar",
+            "meaning": "to speak (past)",
+            "tense": "Preterite",
+            "rows": [
+              {
+                "pronoun": "yo",
+                "form": "hablé"
+              },
+              {
+                "pronoun": "tú",
+                "form": "hablaste"
+              },
+              {
+                "pronoun": "él/ella/Ud.",
+                "form": "habló"
+              },
+              {
+                "pronoun": "nosotros",
+                "form": "hablamos"
+              },
+              {
+                "pronoun": "ellos/Uds.",
+                "form": "hablaron"
+              }
+            ]
+          },
+          {
+            "verb": "ir / ser",
+            "meaning": "to go / to be (past)",
+            "tense": "Preterite",
+            "rows": [
+              {
+                "pronoun": "yo",
+                "form": "fui"
+              },
+              {
+                "pronoun": "tú",
+                "form": "fuiste"
+              },
+              {
+                "pronoun": "él/ella/Ud.",
+                "form": "fue"
+              },
+              {
+                "pronoun": "nosotros",
+                "form": "fuimos"
+              },
+              {
+                "pronoun": "ellos/Uds.",
+                "form": "fueron"
+              }
+            ]
+          }
+        ],
+        "key_phrases": [
+          {
+            "es": "Ayer jugué al fútbol.",
+            "en": "Yesterday I played soccer.",
+            "note": "Jugar changes g->gu before é"
+          },
+          {
+            "es": "La semana pasada fui al cine.",
+            "en": "Last week I went to the movies.",
+            "note": "Completed past event"
+          },
+          {
+            "es": "Anoche leí un capítulo.",
+            "en": "Last night I read a chapter.",
+            "note": "Anoche = last night"
+          },
+          {
+            "es": "¡El partido fue emocionante!",
+            "en": "The match was exciting!",
+            "note": "Fue from SER"
+          }
+        ],
+        "tips": [
+          "Never drop the accent in preterite yo/él forms: \"hablo\" = I speak, \"habló\" = he/she spoke!",
+          "Use \"tocar\" for musical instruments (\"toco la guitarra\") and \"jugar a\" for sports (\"juego al tenis\")."
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "a2_u6_v1",
+          "es": "ayer",
+          "en": "yesterday",
+          "pos": "adverb",
+          "phonetic": "ah-YEHR",
+          "example_es": "Ayer corrí cinco kilómetros.",
+          "example_en": "Yesterday I ran five kilometers."
+        },
+        {
+          "id": "a2_u6_v2",
+          "es": "anoche",
+          "en": "last night",
+          "pos": "adverb",
+          "phonetic": "ah-NOH-cheh",
+          "example_es": "Anoche cenamos fuera.",
+          "example_en": "Last night we had dinner out."
+        },
+        {
+          "id": "a2_u6_v3",
+          "es": "el deporte",
+          "en": "the sport",
+          "pos": "noun",
+          "phonetic": "ehl deh-POHR-teh",
+          "example_es": "Mi deporte favorito es el fútbol.",
+          "example_en": "My favorite sport is soccer."
+        },
+        {
+          "id": "a2_u6_v4",
+          "es": "la película",
+          "en": "the movie",
+          "pos": "noun",
+          "phonetic": "lah peh-LEE-koo-lah",
+          "example_es": "Vimos una película española.",
+          "example_en": "We watched a Spanish movie."
+        },
+        {
+          "id": "a2_u6_v5",
+          "es": "la guitarra",
+          "en": "the guitar",
+          "pos": "noun",
+          "phonetic": "lah gee-TAH-rrah",
+          "example_es": "Él tocó la guitarra en la fiesta.",
+          "example_en": "He played the guitar at the party."
+        },
+        {
+          "id": "a2_u6_v6",
+          "es": "el concierto",
+          "en": "the concert",
+          "pos": "noun",
+          "phonetic": "ehl kohn-SYEHR-toh",
+          "example_es": "Fuimos a un concierto genial.",
+          "example_en": "We went to a great concert."
+        },
+        {
+          "id": "a2_u6_v7",
+          "es": "nadar",
+          "en": "to swim",
+          "pos": "verb",
+          "phonetic": "nah-DAHR",
+          "example_es": "Nadé en la piscina por la tarde.",
+          "example_en": "I swam in the pool in the afternoon."
+        },
+        {
+          "id": "a2_u6_v8",
+          "es": "pintar",
+          "en": "to paint",
+          "pos": "verb",
+          "phonetic": "peen-TAHR",
+          "example_es": "Ella pintó un paisaje hermoso.",
+          "example_en": "She painted a beautiful landscape."
+        },
+        {
+          "id": "a2_u6_v9",
+          "es": "el partido",
+          "en": "the match / game",
+          "pos": "noun",
+          "phonetic": "ehl pahr-TEE-doh",
+          "example_es": "Nuestro equipo ganó el partido.",
+          "example_en": "Our team won the match."
+        },
+        {
+          "id": "a2_u6_v10",
+          "es": "el fin de semana",
+          "en": "the weekend",
+          "pos": "noun",
+          "phonetic": "ehl feen deh seh-MAH-nah",
+          "example_es": "El fin de semana viajamos al lago.",
+          "example_en": "On the weekend we traveled to the lake."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "a2_u6_l1",
+          "order": 1,
+          "title": "Hobbies & Sports",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "a2_u6_l1_e1",
+              "type": "multiple_choice",
+              "prompt": "Ayer hablé con mis amigos sobre el partido.",
+              "prompt_lang": "es",
+              "audio_text": "Ayer hablé con mis amigos sobre el partido.",
+              "emoji": "⚽",
+              "options": [
+                "Yesterday I spoke with my friends about the game.",
+                "Tomorrow I will play soccer.",
+                "He spoke about the concert.",
+                "We watched the game last week."
+              ],
+              "correct_index": 0,
+              "explanation": "Preterite yo form of -ar verbs ends in -é with an accent.",
+              "vocab_id": "a2_u6_v1"
+            },
+            {
+              "id": "a2_u6_l1_e2",
+              "type": "word_bank",
+              "prompt": "El sábado fuimos a un concierto de música.",
+              "prompt_lang": "es",
+              "audio_text": "El sábado fuimos a un concierto de música.",
+              "answer": "On Saturday we went to a music concert.",
+              "accepted": [
+                "Saturday we went to a music concert"
+              ],
+              "word_bank": [
+                "On",
+                "we",
+                "a",
+                "music",
+                "guitar",
+                "paint",
+                "concert",
+                "went",
+                "to",
+                "swim",
+                "Saturday"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"Fuimos\" is the nosotros preterite form of \"ir\".",
+              "vocab_id": "a2_u6_v2"
+            },
+            {
+              "id": "a2_u6_l1_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Anoche ella vio una película muy divertida.",
+              "answer": "Anoche ella vio una película muy divertida.",
+              "accepted": [
+                "Anoche ella vio una pelicula muy divertida"
+              ],
+              "word_bank": [
+                "Anoche",
+                "divertida",
+                "guitarra",
+                "la",
+                "muy",
+                "concierto",
+                "vio",
+                "una",
+                "película",
+                "ella"
+              ],
+              "translation": "Last night she watched a very funny movie.",
+              "explanation": "Anoche ella vio una película muy divertida. = \"Last night she watched a very funny movie.\". \"Vio\" is the él/ella preterite of \"ver\" (no accent on one-syllable vio/vi).",
+              "vocab_id": "a2_u6_v1"
+            },
+            {
+              "id": "a2_u6_l1_e4",
+              "type": "fill_blank",
+              "before": "Ayer ",
+              "after": " con mis amigos sobre el partido.",
+              "translation": "Yesterday I spoke with my friends about the game.",
+              "audio_text": "Ayer hablé con mis amigos sobre el partido.",
+              "options": [
+                "hablaron",
+                "hablé",
+                "hablo",
+                "habló"
+              ],
+              "answer": "hablé",
+              "explanation": "Preterite yo form of -ar verbs ends in -é with an accent.",
+              "vocab_id": "a2_u6_v2"
+            },
+            {
+              "id": "a2_u6_l1_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "ayer",
+                  "en": "yesterday"
+                },
+                {
+                  "es": "anoche",
+                  "en": "last night"
+                },
+                {
+                  "es": "el deporte",
+                  "en": "the sport"
+                },
+                {
+                  "es": "la película",
+                  "en": "the movie"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u6_v1"
+            },
+            {
+              "id": "a2_u6_l1_e6",
+              "type": "conjugation",
+              "verb": "hablar",
+              "verb_meaning": "to speak (past)",
+              "tense": "Preterite",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "hablé"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "hablaste"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "habló"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "hablamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "hablaron"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                4
+              ],
+              "choices": [
+                "hablé",
+                "hablaron",
+                "habló",
+                "hablaste",
+                "hablamos"
+              ],
+              "explanation": "hablar (to speak (past)) in Preterite: yo hablé, tú hablaste, él/ella/Ud. habló, nosotros hablamos, ellos/Uds. hablaron."
+            },
+            {
+              "id": "a2_u6_l1_e7",
+              "type": "free_text",
+              "prompt": "On Saturday we went to a music concert.",
+              "prompt_lang": "en",
+              "audio_text": "El sábado fuimos a un concierto de música.",
+              "answer": "El sábado fuimos a un concierto de música.",
+              "accepted": [
+                "El sabado fuimos a un concierto de musica"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Fuimos\" is the nosotros preterite form of \"ir\".",
+              "vocab_id": "a2_u6_v2"
+            }
+          ]
+        },
+        {
+          "id": "a2_u6_l2",
+          "order": 2,
+          "title": "Regular Preterite",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "a2_u6_l2_e1",
+              "type": "multiple_choice",
+              "prompt": "Anoche ella vio una película muy divertida.",
+              "prompt_lang": "es",
+              "audio_text": "Anoche ella vio una película muy divertida.",
+              "emoji": "🎬",
+              "options": [
+                "She paints every weekend.",
+                "Last night she watched a very funny movie.",
+                "Last night we cooked dinner.",
+                "He read a long novel."
+              ],
+              "correct_index": 1,
+              "explanation": "\"Vio\" is the él/ella preterite of \"ver\" (no accent on one-syllable vio/vi).",
+              "vocab_id": "a2_u6_v3"
+            },
+            {
+              "id": "a2_u6_l2_e2",
+              "type": "word_bank",
+              "prompt": "Did you swim at the beach on the weekend?",
+              "prompt_lang": "en",
+              "audio_text": "¿Nadaste en la playa el fin de semana?",
+              "answer": "¿Nadaste en la playa el fin de semana?",
+              "accepted": [
+                "Nadaste en la playa el fin de semana"
+              ],
+              "word_bank": [
+                "película",
+                "playa",
+                "fin",
+                "de",
+                "semana",
+                "la",
+                "Nadaste",
+                "deporte",
+                "anoche",
+                "el",
+                "en"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "Preterite tú ending for -ar verbs is -aste (never add an extra -s!).",
+              "vocab_id": "a2_u6_v4"
+            },
+            {
+              "id": "a2_u6_l2_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "La fiesta fue fantástica y bailaron mucho.",
+              "answer": "La fiesta fue fantástica y bailaron mucho.",
+              "accepted": [
+                "La fiesta fue fantastica y bailaron mucho"
+              ],
+              "word_bank": [
+                "fiesta",
+                "y",
+                "el",
+                "bailaron",
+                "deporte",
+                "mucho",
+                "anoche",
+                "La",
+                "fantástica",
+                "fue"
+              ],
+              "translation": "The party was fantastic and they danced a lot.",
+              "explanation": "La fiesta fue fantástica y bailaron mucho. = \"The party was fantastic and they danced a lot.\". \"Fue\" is the preterite of \"ser\" for evaluating a completed event.",
+              "vocab_id": "a2_u6_v3"
+            },
+            {
+              "id": "a2_u6_l2_e4",
+              "type": "fill_blank",
+              "before": "Anoche ella ",
+              "after": " una película muy divertida.",
+              "translation": "Last night she watched a very funny movie.",
+              "audio_text": "Anoche ella vio una película muy divertida.",
+              "options": [
+                "vi",
+                "vieron",
+                "vio",
+                "ve"
+              ],
+              "answer": "vio",
+              "explanation": "\"Vio\" is the él/ella preterite of \"ver\" (no accent on one-syllable vio/vi).",
+              "vocab_id": "a2_u6_v4"
+            },
+            {
+              "id": "a2_u6_l2_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "el deporte",
+                  "en": "the sport"
+                },
+                {
+                  "es": "la película",
+                  "en": "the movie"
+                },
+                {
+                  "es": "la guitarra",
+                  "en": "the guitar"
+                },
+                {
+                  "es": "el concierto",
+                  "en": "the concert"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u6_v3"
+            },
+            {
+              "id": "a2_u6_l2_e6",
+              "type": "conjugation",
+              "verb": "ir / ser",
+              "verb_meaning": "to go / to be (past)",
+              "tense": "Preterite",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "fui"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "fuiste"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "fue"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "fuimos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "fueron"
+                }
+              ],
+              "blanks": [
+                0,
+                1,
+                3
+              ],
+              "choices": [
+                "fuiste",
+                "fue",
+                "fueron",
+                "fui",
+                "fuimos"
+              ],
+              "explanation": "ir / ser (to go / to be (past)) in Preterite: yo fui, tú fuiste, él/ella/Ud. fue, nosotros fuimos, ellos/Uds. fueron."
+            },
+            {
+              "id": "a2_u6_l2_e7",
+              "type": "free_text",
+              "prompt": "Did you swim at the beach on the weekend?",
+              "prompt_lang": "en",
+              "audio_text": "¿Nadaste en la playa el fin de semana?",
+              "answer": "¿Nadaste en la playa el fin de semana?",
+              "accepted": [
+                "Nadaste en la playa el fin de semana"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "Preterite tú ending for -ar verbs is -aste (never add an extra -s!).",
+              "vocab_id": "a2_u6_v4"
+            }
+          ]
+        },
+        {
+          "id": "a2_u6_l3",
+          "order": 3,
+          "title": "Ir & Ser in the Past",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "a2_u6_l3_e1",
+              "type": "multiple_choice",
+              "prompt": "La fiesta fue fantástica y bailaron mucho.",
+              "prompt_lang": "es",
+              "audio_text": "La fiesta fue fantástica y bailaron mucho.",
+              "emoji": "💃",
+              "options": [
+                "We sang and played guitar.",
+                "I went home very early.",
+                "The party was fantastic and they danced a lot.",
+                "The concert will be tomorrow."
+              ],
+              "correct_index": 2,
+              "explanation": "\"Fue\" is the preterite of \"ser\" for evaluating a completed event.",
+              "vocab_id": "a2_u6_v5"
+            },
+            {
+              "id": "a2_u6_l3_e2",
+              "type": "word_bank",
+              "prompt": "Comimos helado después de jugar al tenis.",
+              "prompt_lang": "es",
+              "audio_text": "Comimos helado después de jugar al tenis.",
+              "answer": "We ate ice cream after playing tennis.",
+              "accepted": [
+                "We ate ice cream after playing tennis"
+              ],
+              "word_bank": [
+                "We",
+                "cream",
+                "ice",
+                "last",
+                "after",
+                "tennis",
+                "playing",
+                "ate",
+                "night",
+                "the"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "Preterite nosotros of -er/-ir verbs ends in -imos: comimos.",
+              "vocab_id": "a2_u6_v6"
+            },
+            {
+              "id": "a2_u6_l3_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Ayer hablé con mis amigos sobre el partido.",
+              "answer": "Ayer hablé con mis amigos sobre el partido.",
+              "accepted": [
+                "Ayer hable con mis amigos sobre el partido"
+              ],
+              "word_bank": [
+                "anoche",
+                "amigos",
+                "de",
+                "hablé",
+                "semana",
+                "el",
+                "partido",
+                "sobre",
+                "con",
+                "mis",
+                "Ayer"
+              ],
+              "translation": "Yesterday I spoke with my friends about the game.",
+              "explanation": "Ayer hablé con mis amigos sobre el partido. = \"Yesterday I spoke with my friends about the game.\". Preterite yo form of -ar verbs ends in -é with an accent.",
+              "vocab_id": "a2_u6_v5"
+            },
+            {
+              "id": "a2_u6_l3_e4",
+              "type": "fill_blank",
+              "before": "La fiesta ",
+              "after": " fantástica y bailaron mucho.",
+              "translation": "The party was fantastic and they danced a lot.",
+              "audio_text": "La fiesta fue fantástica y bailaron mucho.",
+              "options": [
+                "fui",
+                "fuiste",
+                "fuimos",
+                "fue"
+              ],
+              "answer": "fue",
+              "explanation": "\"Fue\" is the preterite of \"ser\" for evaluating a completed event.",
+              "vocab_id": "a2_u6_v6"
+            },
+            {
+              "id": "a2_u6_l3_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "la guitarra",
+                  "en": "the guitar"
+                },
+                {
+                  "es": "el concierto",
+                  "en": "the concert"
+                },
+                {
+                  "es": "nadar",
+                  "en": "to swim"
+                },
+                {
+                  "es": "pintar",
+                  "en": "to paint"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u6_v5"
+            },
+            {
+              "id": "a2_u6_l3_e6",
+              "type": "conjugation",
+              "verb": "hablar",
+              "verb_meaning": "to speak (past)",
+              "tense": "Preterite",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "hablé"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "hablaste"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "habló"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "hablamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "hablaron"
+                }
+              ],
+              "blanks": [
+                1,
+                2,
+                4
+              ],
+              "choices": [
+                "hablaron",
+                "hablé",
+                "hablamos",
+                "habló",
+                "hablaste"
+              ],
+              "explanation": "hablar (to speak (past)) in Preterite: yo hablé, tú hablaste, él/ella/Ud. habló, nosotros hablamos, ellos/Uds. hablaron."
+            },
+            {
+              "id": "a2_u6_l3_e7",
+              "type": "free_text",
+              "prompt": "We ate ice cream after playing tennis.",
+              "prompt_lang": "en",
+              "audio_text": "Comimos helado después de jugar al tenis.",
+              "answer": "Comimos helado después de jugar al tenis.",
+              "accepted": [
+                "Comimos helado despues de jugar al tenis"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "Preterite nosotros of -er/-ir verbs ends in -imos: comimos.",
+              "vocab_id": "a2_u6_v6"
+            }
+          ]
+        },
+        {
+          "id": "a2_u6_l4",
+          "order": 4,
+          "title": "Weekend Stories",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "a2_u6_l4_e1",
+              "type": "multiple_choice",
+              "prompt": "Ayer hablé con mis amigos sobre el partido.",
+              "prompt_lang": "es",
+              "audio_text": "Ayer hablé con mis amigos sobre el partido.",
+              "emoji": "⚽",
+              "options": [
+                "Tomorrow I will play soccer.",
+                "He spoke about the concert.",
+                "We watched the game last week.",
+                "Yesterday I spoke with my friends about the game."
+              ],
+              "correct_index": 3,
+              "explanation": "Preterite yo form of -ar verbs ends in -é with an accent.",
+              "vocab_id": "a2_u6_v7"
+            },
+            {
+              "id": "a2_u6_l4_e2",
+              "type": "word_bank",
+              "prompt": "On Saturday we went to a music concert.",
+              "prompt_lang": "en",
+              "audio_text": "El sábado fuimos a un concierto de música.",
+              "answer": "El sábado fuimos a un concierto de música.",
+              "accepted": [
+                "El sabado fuimos a un concierto de musica"
+              ],
+              "word_bank": [
+                "concierto",
+                "música",
+                "deporte",
+                "fuimos",
+                "a",
+                "un",
+                "El",
+                "la",
+                "sábado",
+                "anoche",
+                "de"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "\"Fuimos\" is the nosotros preterite form of \"ir\".",
+              "vocab_id": "a2_u6_v8"
+            },
+            {
+              "id": "a2_u6_l4_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Anoche ella vio una película muy divertida.",
+              "answer": "Anoche ella vio una película muy divertida.",
+              "accepted": [
+                "Anoche ella vio una pelicula muy divertida"
+              ],
+              "word_bank": [
+                "divertida",
+                "Anoche",
+                "partido",
+                "pintar",
+                "muy",
+                "fin",
+                "una",
+                "vio",
+                "ella",
+                "película"
+              ],
+              "translation": "Last night she watched a very funny movie.",
+              "explanation": "Anoche ella vio una película muy divertida. = \"Last night she watched a very funny movie.\". \"Vio\" is the él/ella preterite of \"ver\" (no accent on one-syllable vio/vi).",
+              "vocab_id": "a2_u6_v7"
+            },
+            {
+              "id": "a2_u6_l4_e4",
+              "type": "fill_blank",
+              "before": "Ayer ",
+              "after": " con mis amigos sobre el partido.",
+              "translation": "Yesterday I spoke with my friends about the game.",
+              "audio_text": "Ayer hablé con mis amigos sobre el partido.",
+              "options": [
+                "hablé",
+                "hablo",
+                "habló",
+                "hablaron"
+              ],
+              "answer": "hablé",
+              "explanation": "Preterite yo form of -ar verbs ends in -é with an accent.",
+              "vocab_id": "a2_u6_v8"
+            },
+            {
+              "id": "a2_u6_l4_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "nadar",
+                  "en": "to swim"
+                },
+                {
+                  "es": "pintar",
+                  "en": "to paint"
+                },
+                {
+                  "es": "el partido",
+                  "en": "the match / game"
+                },
+                {
+                  "es": "el fin de semana",
+                  "en": "the weekend"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u6_v7"
+            },
+            {
+              "id": "a2_u6_l4_e6",
+              "type": "conjugation",
+              "verb": "ir / ser",
+              "verb_meaning": "to go / to be (past)",
+              "tense": "Preterite",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "fui"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "fuiste"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "fue"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "fuimos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "fueron"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                3
+              ],
+              "choices": [
+                "fueron",
+                "fui",
+                "fue",
+                "fuimos",
+                "fuiste"
+              ],
+              "explanation": "ir / ser (to go / to be (past)) in Preterite: yo fui, tú fuiste, él/ella/Ud. fue, nosotros fuimos, ellos/Uds. fueron."
+            },
+            {
+              "id": "a2_u6_l4_e7",
+              "type": "free_text",
+              "prompt": "On Saturday we went to a music concert.",
+              "prompt_lang": "en",
+              "audio_text": "El sábado fuimos a un concierto de música.",
+              "answer": "El sábado fuimos a un concierto de música.",
+              "accepted": [
+                "El sabado fuimos a un concierto de musica"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Fuimos\" is the nosotros preterite form of \"ir\".",
+              "vocab_id": "a2_u6_v8"
+            }
+          ]
+        },
+        {
+          "id": "a2_u6_l5",
+          "order": 5,
+          "title": "A2 Section Finale",
+          "subtitle": "7 interactive exercises • A2",
+          "xp": 30,
+          "exercises": [
+            {
+              "id": "a2_u6_l5_e1",
+              "type": "multiple_choice",
+              "prompt": "Anoche ella vio una película muy divertida.",
+              "prompt_lang": "es",
+              "audio_text": "Anoche ella vio una película muy divertida.",
+              "emoji": "🎬",
+              "options": [
+                "Last night she watched a very funny movie.",
+                "Last night we cooked dinner.",
+                "He read a long novel.",
+                "She paints every weekend."
+              ],
+              "correct_index": 0,
+              "explanation": "\"Vio\" is the él/ella preterite of \"ver\" (no accent on one-syllable vio/vi).",
+              "vocab_id": "a2_u6_v9"
+            },
+            {
+              "id": "a2_u6_l5_e2",
+              "type": "word_bank",
+              "prompt": "¿Nadaste en la playa el fin de semana?",
+              "prompt_lang": "es",
+              "audio_text": "¿Nadaste en la playa el fin de semana?",
+              "answer": "Did you swim at the beach on the weekend?",
+              "accepted": [
+                "Did you swim at the beach over the weekend"
+              ],
+              "word_bank": [
+                "swim",
+                "you",
+                "on",
+                "/",
+                "the",
+                "weekend",
+                "Did",
+                "the",
+                "game",
+                "match",
+                "beach",
+                "at"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "Preterite tú ending for -ar verbs is -aste (never add an extra -s!).",
+              "vocab_id": "a2_u6_v10"
+            },
+            {
+              "id": "a2_u6_l5_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "La fiesta fue fantástica y bailaron mucho.",
+              "answer": "La fiesta fue fantástica y bailaron mucho.",
+              "accepted": [
+                "La fiesta fue fantastica y bailaron mucho"
+              ],
+              "word_bank": [
+                "fue",
+                "mucho",
+                "y",
+                "nadar",
+                "concierto",
+                "fantástica",
+                "fiesta",
+                "guitarra",
+                "La",
+                "bailaron"
+              ],
+              "translation": "The party was fantastic and they danced a lot.",
+              "explanation": "La fiesta fue fantástica y bailaron mucho. = \"The party was fantastic and they danced a lot.\". \"Fue\" is the preterite of \"ser\" for evaluating a completed event.",
+              "vocab_id": "a2_u6_v9"
+            },
+            {
+              "id": "a2_u6_l5_e4",
+              "type": "fill_blank",
+              "before": "Anoche ella ",
+              "after": " una película muy divertida.",
+              "translation": "Last night she watched a very funny movie.",
+              "audio_text": "Anoche ella vio una película muy divertida.",
+              "options": [
+                "vieron",
+                "vio",
+                "ve",
+                "vi"
+              ],
+              "answer": "vio",
+              "explanation": "\"Vio\" is the él/ella preterite of \"ver\" (no accent on one-syllable vio/vi).",
+              "vocab_id": "a2_u6_v10"
+            },
+            {
+              "id": "a2_u6_l5_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "el partido",
+                  "en": "the match / game"
+                },
+                {
+                  "es": "el fin de semana",
+                  "en": "the weekend"
+                },
+                {
+                  "es": "ayer",
+                  "en": "yesterday"
+                },
+                {
+                  "es": "anoche",
+                  "en": "last night"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "a2_u6_v9"
+            },
+            {
+              "id": "a2_u6_l5_e6",
+              "type": "conjugation",
+              "verb": "hablar",
+              "verb_meaning": "to speak (past)",
+              "tense": "Preterite",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "hablé"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "hablaste"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "habló"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "hablamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "hablaron"
+                }
+              ],
+              "blanks": [
+                1,
+                3,
+                4
+              ],
+              "choices": [
+                "hablaste",
+                "habló",
+                "hablaron",
+                "hablé",
+                "hablamos"
+              ],
+              "explanation": "hablar (to speak (past)) in Preterite: yo hablé, tú hablaste, él/ella/Ud. habló, nosotros hablamos, ellos/Uds. hablaron."
+            },
+            {
+              "id": "a2_u6_l5_e7",
+              "type": "free_text",
+              "prompt": "Did you swim at the beach on the weekend?",
+              "prompt_lang": "en",
+              "audio_text": "¿Nadaste en la playa el fin de semana?",
+              "answer": "¿Nadaste en la playa el fin de semana?",
+              "accepted": [
+                "Nadaste en la playa el fin de semana"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "Preterite tú ending for -ar verbs is -aste (never add an extra -s!).",
+              "vocab_id": "a2_u6_v10"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

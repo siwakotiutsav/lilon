@@ -1,0 +1,3572 @@
+{
+  "id": "sec_c1",
+  "code": "C1",
+  "title": "Section 5: Mastery",
+  "subtitle": "Nuanced synonyms, literary & executive register, advanced connectors, and colloquial speed.",
+  "color": "#00CD9C",
+  "units": [
+    {
+      "id": "c1_u1",
+      "order": 24,
+      "title": "Nuanced Synonyms",
+      "description": "Distinguish subtle near-synonyms like saber/conocer, pedir/preguntar, and volver/devolver.",
+      "icon": "psychology_alt",
+      "color": "#00CD9C",
+      "guidebook": {
+        "overview": "At C1 level, precision separates fluent speakers from near-native communicators. Master verbs that translate to the same English word yet carry distinct meanings in Spanish, plus \"verbs of becoming\" (ponerse, volverse, hacerse, llegar a ser).",
+        "grammar_rules": [
+          {
+            "title": "Four Ways to Say \"To Become\"",
+            "explanation": "PONERSE (sudden mood/state: se puso nervioso), VOLVERSE (lasting personality change: se volvió cínico), HACERSE (voluntary profession/ideology: se hizo médico), LLEGAR A SER (long-term achievement: llegó a ser directora).",
+            "example_es": "Con años de esfuerzo, llegó a ser una gran científica.",
+            "example_en": "With years of effort, she eventually became a great scientist."
+          },
+          {
+            "title": "Precision Pairs: Pedir vs. Preguntar, Realizar vs. Darse cuenta",
+            "explanation": "\"Pedir\" = ask for (a favor/item), \"preguntar\" = ask a question. \"Darse cuenta\" = realize (notice), whereas \"realizar\" = carry out/accomplish!",
+            "example_es": "Me di cuenta tarde de que debía pedir permiso.",
+            "example_en": "I realized late that I had to ask for permission."
+          }
+        ],
+        "conjugation_tables": [
+          {
+            "verb": "darse cuenta",
+            "meaning": "to realize / notice",
+            "tense": "Preterite",
+            "rows": [
+              {
+                "pronoun": "yo",
+                "form": "me di cuenta"
+              },
+              {
+                "pronoun": "tú",
+                "form": "te diste cuenta"
+              },
+              {
+                "pronoun": "él/ella/Ud.",
+                "form": "se dio cuenta"
+              },
+              {
+                "pronoun": "nosotros",
+                "form": "nos dimos cuenta"
+              },
+              {
+                "pronoun": "ellos/Uds.",
+                "form": "se dieron cuenta"
+              }
+            ]
+          }
+        ],
+        "key_phrases": [
+          {
+            "es": "Llegó a ser referente en su campo.",
+            "en": "She became a benchmark in her field.",
+            "note": "Hard-earned achievement"
+          },
+          {
+            "es": "Se puso pálido al oír la noticia.",
+            "en": "He turned pale upon hearing the news.",
+            "note": "Sudden involuntary change"
+          },
+          {
+            "es": "Aprovechar la oportunidad.",
+            "en": "To seize / make the most of the opportunity.",
+            "note": "Rich C1 verb"
+          },
+          {
+            "es": "No tiene nada que ver.",
+            "en": "It has nothing to do with it.",
+            "note": "Idiomatic precision"
+          }
+        ],
+        "tips": [
+          "Avoid the #1 false friend: \"realizar\" means \"to carry out/perform\", NOT \"to realize\" (use \"darse cuenta de\")!",
+          "\"Soportar\" means \"to endure/put up with\", whereas \"apoyar\" means \"to support\"."
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "c1_u1_v1",
+          "es": "darse cuenta de",
+          "en": "to realize / notice",
+          "pos": "verb",
+          "phonetic": "DAHR-seh KWEHN-tah deh",
+          "example_es": "No me di cuenta del matiz.",
+          "example_en": "I did not notice the nuance."
+        },
+        {
+          "id": "c1_u1_v2",
+          "es": "llegar a ser",
+          "en": "to eventually become",
+          "pos": "phrase",
+          "phonetic": "yeh-GAHR ah sehr",
+          "example_es": "Llegó a ser un músico célebre.",
+          "example_en": "He eventually became a renowned musician."
+        },
+        {
+          "id": "c1_u1_v3",
+          "es": "el matiz",
+          "en": "the nuance / shade",
+          "pos": "noun",
+          "phonetic": "ehl mah-TEES",
+          "example_es": "Esa palabra aporta un matiz sutil.",
+          "example_en": "That word adds a subtle nuance."
+        },
+        {
+          "id": "c1_u1_v4",
+          "es": "aprovechar",
+          "en": "to take advantage of / make the most of",
+          "pos": "verb",
+          "phonetic": "ah-proh-beh-CHAHR",
+          "example_es": "Aprovechemos el buen clima.",
+          "example_en": "Let us make the most of the good weather."
+        },
+        {
+          "id": "c1_u1_v5",
+          "es": "apoyar",
+          "en": "to support",
+          "pos": "verb",
+          "phonetic": "ah-poh-YAHR",
+          "example_es": "Apoyamos plenamente tu iniciativa.",
+          "example_en": "We fully support your initiative."
+        },
+        {
+          "id": "c1_u1_v6",
+          "es": "soportar",
+          "en": "to endure / put up with",
+          "pos": "verb",
+          "phonetic": "soh-pohr-TAHR",
+          "example_es": "No soporto el ruido constante.",
+          "example_en": "I cannot stand constant noise."
+        },
+        {
+          "id": "c1_u1_v7",
+          "es": "conllevar",
+          "en": "to entail / involve",
+          "pos": "verb",
+          "phonetic": "kohn-yeh-BAHR",
+          "example_es": "Ese cargo conlleva gran responsabilidad.",
+          "example_en": "That role entails great responsibility."
+        },
+        {
+          "id": "c1_u1_v8",
+          "es": "desempeñar",
+          "en": "to perform / play (a role)",
+          "pos": "verb",
+          "phonetic": "deh-sehm-peh-NYAHR",
+          "example_es": "Desempeña un papel clave.",
+          "example_en": "She plays a key role."
+        },
+        {
+          "id": "c1_u1_v9",
+          "es": "imprescindible",
+          "en": "indispensable",
+          "pos": "adjective",
+          "phonetic": "eem-prehs-seen-DEE-bleh",
+          "example_es": "Su aporte resultó imprescindible.",
+          "example_en": "His contribution proved indispensable."
+        },
+        {
+          "id": "c1_u1_v10",
+          "es": "sutil",
+          "en": "subtle",
+          "pos": "adjective",
+          "phonetic": "soo-TEEL",
+          "example_es": "Existe una diferencia sutil.",
+          "example_en": "There is a subtle difference."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "c1_u1_l1",
+          "order": 1,
+          "title": "Verbs of Becoming",
+          "subtitle": "7 interactive exercises • C1",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "c1_u1_l1_e1",
+              "type": "multiple_choice",
+              "prompt": "Tras diez años de estudio, llegó a ser cirujana.",
+              "prompt_lang": "es",
+              "audio_text": "Tras diez años de estudio, llegó a ser cirujana.",
+              "emoji": "🎓",
+              "options": [
+                "After ten years of study, she eventually became a surgeon.",
+                "She suddenly got nervous before speaking.",
+                "I realized my mistake immediately.",
+                "He cannot stand loud crowds."
+              ],
+              "correct_index": 0,
+              "explanation": "\"Llegar a ser\" highlights becoming something through long-term effort.",
+              "vocab_id": "c1_u1_v1"
+            },
+            {
+              "id": "c1_u1_l1_e2",
+              "type": "word_bank",
+              "prompt": "Me di cuenta enseguida del matiz en su tono.",
+              "prompt_lang": "es",
+              "audio_text": "Me di cuenta enseguida del matiz en su tono.",
+              "answer": "I noticed the nuance in her tone right away.",
+              "accepted": [
+                "I realized right away the nuance in his tone"
+              ],
+              "word_bank": [
+                "in",
+                "tone",
+                "endure",
+                "nuance",
+                "I",
+                "noticed",
+                "the",
+                "put",
+                "up",
+                "her",
+                "away",
+                "right"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"Darse cuenta de\" (not \"realizar\") means to realize or notice.",
+              "vocab_id": "c1_u1_v2"
+            },
+            {
+              "id": "c1_u1_l1_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Al escuchar la noticia, se puso increíblemente nervioso.",
+              "answer": "Al escuchar la noticia, se puso increíblemente nervioso.",
+              "accepted": [
+                "Al escuchar la noticia se puso increiblemente nervioso"
+              ],
+              "word_bank": [
+                "aprovechar",
+                "la",
+                "puso",
+                "noticia",
+                "se",
+                "escuchar",
+                "Al",
+                "el",
+                "nervioso",
+                "matiz",
+                "increíblemente"
+              ],
+              "translation": "Upon hearing the news, he became incredibly nervous.",
+              "explanation": "Al escuchar la noticia, se puso increíblemente nervioso. = \"Upon hearing the news, he became incredibly nervous.\". \"Ponerse + adjective\" describes sudden, temporary emotional or physical shifts.",
+              "vocab_id": "c1_u1_v1"
+            },
+            {
+              "id": "c1_u1_l1_e4",
+              "type": "fill_blank",
+              "before": "Tras diez años de estudio, ",
+              "after": " cirujana.",
+              "translation": "After ten years of study, she eventually became a surgeon.",
+              "audio_text": "Tras diez años de estudio, llegó a ser cirujana.",
+              "options": [
+                "realizó",
+                "llegó a ser",
+                "se puso",
+                "se volvió"
+              ],
+              "answer": "llegó a ser",
+              "explanation": "\"Llegar a ser\" highlights becoming something through long-term effort.",
+              "vocab_id": "c1_u1_v2"
+            },
+            {
+              "id": "c1_u1_l1_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "darse cuenta de",
+                  "en": "to realize / notice"
+                },
+                {
+                  "es": "llegar a ser",
+                  "en": "to eventually become"
+                },
+                {
+                  "es": "el matiz",
+                  "en": "the nuance / shade"
+                },
+                {
+                  "es": "aprovechar",
+                  "en": "to take advantage of / make the most of"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "c1_u1_v1"
+            },
+            {
+              "id": "c1_u1_l1_e6",
+              "type": "conjugation",
+              "verb": "darse cuenta",
+              "verb_meaning": "to realize / notice",
+              "tense": "Preterite",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "me di cuenta"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "te diste cuenta"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "se dio cuenta"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "nos dimos cuenta"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "se dieron cuenta"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                4
+              ],
+              "choices": [
+                "me di cuenta",
+                "se dieron cuenta",
+                "se dio cuenta",
+                "nos dimos cuenta",
+                "te diste cuenta"
+              ],
+              "explanation": "darse cuenta (to realize / notice) in Preterite: yo me di cuenta, tú te diste cuenta, él/ella/Ud. se dio cuenta, nosotros nos dimos cuenta, ellos/Uds. se dieron cuenta."
+            },
+            {
+              "id": "c1_u1_l1_e7",
+              "type": "free_text",
+              "prompt": "I noticed the nuance in her tone right away.",
+              "prompt_lang": "en",
+              "audio_text": "Me di cuenta enseguida del matiz en su tono.",
+              "answer": "Me di cuenta enseguida del matiz en su tono.",
+              "accepted": [
+                "Me di cuenta enseguida del matiz en su tono"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Darse cuenta de\" (not \"realizar\") means to realize or notice.",
+              "vocab_id": "c1_u1_v2"
+            }
+          ]
+        },
+        {
+          "id": "c1_u1_l2",
+          "order": 2,
+          "title": "False Friends Demystified",
+          "subtitle": "7 interactive exercises • C1",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "c1_u1_l2_e1",
+              "type": "multiple_choice",
+              "prompt": "Al escuchar la noticia, se puso increíblemente nervioso.",
+              "prompt_lang": "es",
+              "audio_text": "Al escuchar la noticia, se puso increíblemente nervioso.",
+              "emoji": "😬",
+              "options": [
+                "The job entails frequent travel.",
+                "Upon hearing the news, he became incredibly nervous.",
+                "He gradually became an architect.",
+                "We supported his bold decision."
+              ],
+              "correct_index": 1,
+              "explanation": "\"Ponerse + adjective\" describes sudden, temporary emotional or physical shifts.",
+              "vocab_id": "c1_u1_v3"
+            },
+            {
+              "id": "c1_u1_l2_e2",
+              "type": "word_bank",
+              "prompt": "This position entails considerable responsibility.",
+              "prompt_lang": "en",
+              "audio_text": "Este cargo conlleva una responsabilidad considerable.",
+              "answer": "Este cargo conlleva una responsabilidad considerable.",
+              "accepted": [
+                "Este cargo conlleva una responsabilidad considerable"
+              ],
+              "word_bank": [
+                "cargo",
+                "responsabilidad",
+                "desempeñar",
+                "conllevar",
+                "soportar",
+                "conlleva",
+                "una",
+                "Este",
+                "considerable"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "\"Conllevar\" is the C1 verb for \"to entail / carry with it\".",
+              "vocab_id": "c1_u1_v4"
+            },
+            {
+              "id": "c1_u1_l2_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Agradecemos que apoyen nuestra iniciativa cultural.",
+              "answer": "Agradecemos que apoyen nuestra iniciativa cultural.",
+              "accepted": [
+                "Agradecemos que apoyen nuestra iniciativa cultural"
+              ],
+              "word_bank": [
+                "que",
+                "apoyen",
+                "nuestra",
+                "llegar",
+                "a",
+                "Agradecemos",
+                "cultural",
+                "iniciativa",
+                "de"
+              ],
+              "translation": "We appreciate that you all support our cultural initiative.",
+              "explanation": "Agradecemos que apoyen nuestra iniciativa cultural. = \"We appreciate that you all support our cultural initiative.\". \"Apoyar\" means \"to support\" (whereas \"soportar\" means \"to tolerate/endure\").",
+              "vocab_id": "c1_u1_v3"
+            },
+            {
+              "id": "c1_u1_l2_e4",
+              "type": "fill_blank",
+              "before": "Al escuchar la noticia, ",
+              "after": " increíblemente nervioso.",
+              "translation": "Upon hearing the news, he became incredibly nervous.",
+              "audio_text": "Al escuchar la noticia, se puso increíblemente nervioso.",
+              "options": [
+                "llegó a ser",
+                "se volvió",
+                "se puso",
+                "se hizo"
+              ],
+              "answer": "se puso",
+              "explanation": "\"Ponerse + adjective\" describes sudden, temporary emotional or physical shifts.",
+              "vocab_id": "c1_u1_v4"
+            },
+            {
+              "id": "c1_u1_l2_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "el matiz",
+                  "en": "the nuance / shade"
+                },
+                {
+                  "es": "aprovechar",
+                  "en": "to take advantage of / make the most of"
+                },
+                {
+                  "es": "apoyar",
+                  "en": "to support"
+                },
+                {
+                  "es": "soportar",
+                  "en": "to endure / put up with"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "c1_u1_v3"
+            },
+            {
+              "id": "c1_u1_l2_e6",
+              "type": "conjugation",
+              "verb": "darse cuenta",
+              "verb_meaning": "to realize / notice",
+              "tense": "Preterite",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "me di cuenta"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "te diste cuenta"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "se dio cuenta"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "nos dimos cuenta"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "se dieron cuenta"
+                }
+              ],
+              "blanks": [
+                0,
+                1,
+                3
+              ],
+              "choices": [
+                "se dieron cuenta",
+                "se dio cuenta",
+                "nos dimos cuenta",
+                "me di cuenta",
+                "te diste cuenta"
+              ],
+              "explanation": "darse cuenta (to realize / notice) in Preterite: yo me di cuenta, tú te diste cuenta, él/ella/Ud. se dio cuenta, nosotros nos dimos cuenta, ellos/Uds. se dieron cuenta."
+            },
+            {
+              "id": "c1_u1_l2_e7",
+              "type": "free_text",
+              "prompt": "This position entails considerable responsibility.",
+              "prompt_lang": "en",
+              "audio_text": "Este cargo conlleva una responsabilidad considerable.",
+              "answer": "Este cargo conlleva una responsabilidad considerable.",
+              "accepted": [
+                "Este cargo conlleva una responsabilidad considerable"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Conllevar\" is the C1 verb for \"to entail / carry with it\".",
+              "vocab_id": "c1_u1_v4"
+            }
+          ]
+        },
+        {
+          "id": "c1_u1_l3",
+          "order": 3,
+          "title": "Precision Collocations",
+          "subtitle": "7 interactive exercises • C1",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "c1_u1_l3_e1",
+              "type": "multiple_choice",
+              "prompt": "Agradecemos que apoyen nuestra iniciativa cultural.",
+              "prompt_lang": "es",
+              "audio_text": "Agradecemos que apoyen nuestra iniciativa cultural.",
+              "emoji": "🤝",
+              "options": [
+                "They did not notice the subtle clue.",
+                "She asked a brilliant question.",
+                "We appreciate that you all support our cultural initiative.",
+                "We cannot endure the summer heat."
+              ],
+              "correct_index": 2,
+              "explanation": "\"Apoyar\" means \"to support\" (whereas \"soportar\" means \"to tolerate/endure\").",
+              "vocab_id": "c1_u1_v5"
+            },
+            {
+              "id": "c1_u1_l3_e2",
+              "type": "word_bank",
+              "prompt": "Ella desempeña un papel fundamental en la investigación.",
+              "prompt_lang": "es",
+              "audio_text": "Ella desempeña un papel fundamental en la investigación.",
+              "answer": "She plays a fundamental role in the research.",
+              "accepted": [
+                "She performs a key role in the research"
+              ],
+              "word_bank": [
+                "the",
+                "fundamental",
+                "indispensable",
+                "plays",
+                "She",
+                "research",
+                "role",
+                "subtle",
+                "a",
+                "in",
+                "to"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"Desempeñar un papel\" is the elevated collocation for \"to play a role\".",
+              "vocab_id": "c1_u1_v6"
+            },
+            {
+              "id": "c1_u1_l3_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Tras diez años de estudio, llegó a ser cirujana.",
+              "answer": "Tras diez años de estudio, llegó a ser cirujana.",
+              "accepted": [
+                "Tras diez anos de estudio llego a ser cirujana"
+              ],
+              "word_bank": [
+                "Tras",
+                "sutil",
+                "años",
+                "estudio",
+                "ser",
+                "cirujana",
+                "de",
+                "imprescindible",
+                "darse",
+                "diez",
+                "a",
+                "llegó"
+              ],
+              "translation": "After ten years of study, she eventually became a surgeon.",
+              "explanation": "Tras diez años de estudio, llegó a ser cirujana. = \"After ten years of study, she eventually became a surgeon.\". \"Llegar a ser\" highlights becoming something through long-term effort.",
+              "vocab_id": "c1_u1_v5"
+            },
+            {
+              "id": "c1_u1_l3_e4",
+              "type": "fill_blank",
+              "before": "Agradecemos que ",
+              "after": " nuestra iniciativa cultural.",
+              "translation": "We appreciate that you all support our cultural initiative.",
+              "audio_text": "Agradecemos que apoyen nuestra iniciativa cultural.",
+              "options": [
+                "soporten",
+                "realicen",
+                "pidan",
+                "apoyen"
+              ],
+              "answer": "apoyen",
+              "explanation": "\"Apoyar\" means \"to support\" (whereas \"soportar\" means \"to tolerate/endure\").",
+              "vocab_id": "c1_u1_v6"
+            },
+            {
+              "id": "c1_u1_l3_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "apoyar",
+                  "en": "to support"
+                },
+                {
+                  "es": "soportar",
+                  "en": "to endure / put up with"
+                },
+                {
+                  "es": "conllevar",
+                  "en": "to entail / involve"
+                },
+                {
+                  "es": "desempeñar",
+                  "en": "to perform / play (a role)"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "c1_u1_v5"
+            },
+            {
+              "id": "c1_u1_l3_e6",
+              "type": "conjugation",
+              "verb": "darse cuenta",
+              "verb_meaning": "to realize / notice",
+              "tense": "Preterite",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "me di cuenta"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "te diste cuenta"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "se dio cuenta"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "nos dimos cuenta"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "se dieron cuenta"
+                }
+              ],
+              "blanks": [
+                1,
+                2,
+                4
+              ],
+              "choices": [
+                "se dieron cuenta",
+                "me di cuenta",
+                "te diste cuenta",
+                "se dio cuenta",
+                "nos dimos cuenta"
+              ],
+              "explanation": "darse cuenta (to realize / notice) in Preterite: yo me di cuenta, tú te diste cuenta, él/ella/Ud. se dio cuenta, nosotros nos dimos cuenta, ellos/Uds. se dieron cuenta."
+            },
+            {
+              "id": "c1_u1_l3_e7",
+              "type": "free_text",
+              "prompt": "She plays a fundamental role in the research.",
+              "prompt_lang": "en",
+              "audio_text": "Ella desempeña un papel fundamental en la investigación.",
+              "answer": "Ella desempeña un papel fundamental en la investigación.",
+              "accepted": [
+                "Ella desempena un papel fundamental en la investigacion"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Desempeñar un papel\" is the elevated collocation for \"to play a role\".",
+              "vocab_id": "c1_u1_v6"
+            }
+          ]
+        },
+        {
+          "id": "c1_u1_l4",
+          "order": 4,
+          "title": "Nuance Challenge",
+          "subtitle": "7 interactive exercises • C1",
+          "xp": 30,
+          "exercises": [
+            {
+              "id": "c1_u1_l4_e1",
+              "type": "multiple_choice",
+              "prompt": "Tras diez años de estudio, llegó a ser cirujana.",
+              "prompt_lang": "es",
+              "audio_text": "Tras diez años de estudio, llegó a ser cirujana.",
+              "emoji": "🎓",
+              "options": [
+                "She suddenly got nervous before speaking.",
+                "I realized my mistake immediately.",
+                "He cannot stand loud crowds.",
+                "After ten years of study, she eventually became a surgeon."
+              ],
+              "correct_index": 3,
+              "explanation": "\"Llegar a ser\" highlights becoming something through long-term effort.",
+              "vocab_id": "c1_u1_v7"
+            },
+            {
+              "id": "c1_u1_l4_e2",
+              "type": "word_bank",
+              "prompt": "I noticed the nuance in her tone right away.",
+              "prompt_lang": "en",
+              "audio_text": "Me di cuenta enseguida del matiz en su tono.",
+              "answer": "Me di cuenta enseguida del matiz en su tono.",
+              "accepted": [
+                "Me di cuenta enseguida del matiz en su tono"
+              ],
+              "word_bank": [
+                "en",
+                "Me",
+                "di",
+                "conllevar",
+                "tono",
+                "del",
+                "enseguida",
+                "apoyar",
+                "su",
+                "cuenta",
+                "matiz",
+                "soportar"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "\"Darse cuenta de\" (not \"realizar\") means to realize or notice.",
+              "vocab_id": "c1_u1_v8"
+            },
+            {
+              "id": "c1_u1_l4_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Al escuchar la noticia, se puso increíblemente nervioso.",
+              "answer": "Al escuchar la noticia, se puso increíblemente nervioso.",
+              "accepted": [
+                "Al escuchar la noticia se puso increiblemente nervioso"
+              ],
+              "word_bank": [
+                "noticia",
+                "Al",
+                "nervioso",
+                "puso",
+                "soportar",
+                "apoyar",
+                "escuchar",
+                "conllevar",
+                "se",
+                "la",
+                "increíblemente"
+              ],
+              "translation": "Upon hearing the news, he became incredibly nervous.",
+              "explanation": "Al escuchar la noticia, se puso increíblemente nervioso. = \"Upon hearing the news, he became incredibly nervous.\". \"Ponerse + adjective\" describes sudden, temporary emotional or physical shifts.",
+              "vocab_id": "c1_u1_v7"
+            },
+            {
+              "id": "c1_u1_l4_e4",
+              "type": "fill_blank",
+              "before": "Tras diez años de estudio, ",
+              "after": " cirujana.",
+              "translation": "After ten years of study, she eventually became a surgeon.",
+              "audio_text": "Tras diez años de estudio, llegó a ser cirujana.",
+              "options": [
+                "llegó a ser",
+                "se puso",
+                "se volvió",
+                "realizó"
+              ],
+              "answer": "llegó a ser",
+              "explanation": "\"Llegar a ser\" highlights becoming something through long-term effort.",
+              "vocab_id": "c1_u1_v8"
+            },
+            {
+              "id": "c1_u1_l4_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "conllevar",
+                  "en": "to entail / involve"
+                },
+                {
+                  "es": "desempeñar",
+                  "en": "to perform / play (a role)"
+                },
+                {
+                  "es": "imprescindible",
+                  "en": "indispensable"
+                },
+                {
+                  "es": "sutil",
+                  "en": "subtle"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "c1_u1_v7"
+            },
+            {
+              "id": "c1_u1_l4_e6",
+              "type": "conjugation",
+              "verb": "darse cuenta",
+              "verb_meaning": "to realize / notice",
+              "tense": "Preterite",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "me di cuenta"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "te diste cuenta"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "se dio cuenta"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "nos dimos cuenta"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "se dieron cuenta"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                3
+              ],
+              "choices": [
+                "te diste cuenta",
+                "me di cuenta",
+                "se dio cuenta",
+                "se dieron cuenta",
+                "nos dimos cuenta"
+              ],
+              "explanation": "darse cuenta (to realize / notice) in Preterite: yo me di cuenta, tú te diste cuenta, él/ella/Ud. se dio cuenta, nosotros nos dimos cuenta, ellos/Uds. se dieron cuenta."
+            },
+            {
+              "id": "c1_u1_l4_e7",
+              "type": "free_text",
+              "prompt": "I noticed the nuance in her tone right away.",
+              "prompt_lang": "en",
+              "audio_text": "Me di cuenta enseguida del matiz en su tono.",
+              "answer": "Me di cuenta enseguida del matiz en su tono.",
+              "accepted": [
+                "Me di cuenta enseguida del matiz en su tono"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Darse cuenta de\" (not \"realizar\") means to realize or notice.",
+              "vocab_id": "c1_u1_v8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1_u2",
+      "order": 25,
+      "title": "Literature & Professional Register",
+      "description": "Read literary prose, master the pluperfect, and speak with executive elegance.",
+      "icon": "menu_book",
+      "color": "#00CD9C",
+      "guidebook": {
+        "overview": "Explore the language of Latin American & Spanish literature and high-level executive communication. Master the pluperfect (\"había dicho\" = had said) and past-tense sequences with effortless flow.",
+        "grammar_rules": [
+          {
+            "title": "Pluperfect (Pluscuamperfecto: Había + Participle)",
+            "explanation": "Expresses an action that happened BEFORE another past event (\"had already done\").",
+            "example_es": "Cuando llegamos, el autor ya había terminado su discurso.",
+            "example_en": "When we arrived, the author had already finished his speech."
+          },
+          {
+            "title": "Literary & Formal Synonyms",
+            "explanation": "Swap everyday verbs for sharper register: empezar -> emprender, decir -> manifestar, terminar -> culminar, mirar -> contemplar.",
+            "example_es": "Contemplaba el horizonte en absoluto silencio.",
+            "example_en": "He gazed upon the horizon in complete silence."
+          }
+        ],
+        "conjugation_tables": [
+          {
+            "verb": "haber",
+            "meaning": "had (pluperfect aux)",
+            "tense": "Pluperfect Aux",
+            "rows": [
+              {
+                "pronoun": "yo",
+                "form": "había"
+              },
+              {
+                "pronoun": "tú",
+                "form": "habías"
+              },
+              {
+                "pronoun": "él/ella/Ud.",
+                "form": "había"
+              },
+              {
+                "pronoun": "nosotros",
+                "form": "habíamos"
+              },
+              {
+                "pronoun": "ellos/Uds.",
+                "form": "habían"
+              }
+            ]
+          }
+        ],
+        "key_phrases": [
+          {
+            "es": "Nunca antes había presenciado algo así.",
+            "en": "Never before had I witnessed something like that.",
+            "note": "Pluperfect"
+          },
+          {
+            "es": "A raíz de los hallazgos...",
+            "en": "As a result of the findings...",
+            "note": "Executive & academic prose"
+          },
+          {
+            "es": "Resulta evidente que...",
+            "en": "It is evident that...",
+            "note": "Polished assertion"
+          },
+          {
+            "es": "Emprender una nueva etapa.",
+            "en": "To embark upon a new chapter.",
+            "note": "Literary & business"
+          }
+        ],
+        "tips": [
+          "In literary Spanish, placing the adjective BEFORE the noun adds poetic emphasis: \"la blanca nieve\" (the pure white snow), \"un gran escritor\" (a renowned writer).",
+          "Watch how \"había\" is identical for yo and él/ella—context clarifies the subject."
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "c1_u2_v1",
+          "es": "el hallazgo",
+          "en": "the finding / discovery",
+          "pos": "noun",
+          "phonetic": "ehl ah-YAHS-goh",
+          "example_es": "El hallazgo transformó la disciplina.",
+          "example_en": "The discovery transformed the discipline."
+        },
+        {
+          "id": "c1_u2_v2",
+          "es": "contemplar",
+          "en": "to gaze at / contemplate",
+          "pos": "verb",
+          "phonetic": "kohn-tehm-PLAHR",
+          "example_es": "Contemplábamos la ciudad al atardecer.",
+          "example_en": "We gazed at the city at dusk."
+        },
+        {
+          "id": "c1_u2_v3",
+          "es": "emprender",
+          "en": "to undertake / embark on",
+          "pos": "verb",
+          "phonetic": "ehm-prehn-DEHR",
+          "example_es": "Emprendieron una expedición audaz.",
+          "example_en": "They embarked on a bold expedition."
+        },
+        {
+          "id": "c1_u2_v4",
+          "es": "culminar",
+          "en": "to culminate / conclude",
+          "pos": "verb",
+          "phonetic": "kool-mee-NAHR",
+          "example_es": "El proyecto culminó con éxito.",
+          "example_en": "The project culminated successfully."
+        },
+        {
+          "id": "c1_u2_v5",
+          "es": "la metáfora",
+          "en": "the metaphor",
+          "pos": "noun",
+          "phonetic": "lah meh-TAH-foh-rah",
+          "example_es": "La novela abunda en metáforas.",
+          "example_en": "The novel abounds in metaphors."
+        },
+        {
+          "id": "c1_u2_v6",
+          "es": "el discurso",
+          "en": "the speech / discourse",
+          "pos": "noun",
+          "phonetic": "ehl dees-KOOR-soh",
+          "example_es": "Pronunció un discurso conmovedor.",
+          "example_en": "She delivered a moving speech."
+        },
+        {
+          "id": "c1_u2_v7",
+          "es": "presenciar",
+          "en": "to witness",
+          "pos": "verb",
+          "phonetic": "preh-sehn-SYAHR",
+          "example_es": "Presenciamos un momento histórico.",
+          "example_en": "We witnessed a historic moment."
+        },
+        {
+          "id": "c1_u2_v8",
+          "es": "a raíz de",
+          "en": "as a result of / stemming from",
+          "pos": "preposition",
+          "phonetic": "ah rah-EES deh",
+          "example_es": "A raíz de la crisis, innovaron.",
+          "example_en": "Stemming from the crisis, they innovated."
+        },
+        {
+          "id": "c1_u2_v9",
+          "es": "el enfoque",
+          "en": "the approach / focus",
+          "pos": "noun",
+          "phonetic": "ehl ehn-FOH-keh",
+          "example_es": "Propuso un enfoque interdisciplinario.",
+          "example_en": "He proposed an interdisciplinary approach."
+        },
+        {
+          "id": "c1_u2_v10",
+          "es": "elocuente",
+          "en": "eloquent",
+          "pos": "adjective",
+          "phonetic": "eh-loh-KWEHN-teh",
+          "example_es": "Su intervención fue sumamente elocuente.",
+          "example_en": "Her remarks were remarkably eloquent."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "c1_u2_l1",
+          "order": 1,
+          "title": "The Pluperfect Tense",
+          "subtitle": "7 interactive exercises • C1",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "c1_u2_l1_e1",
+              "type": "multiple_choice",
+              "prompt": "Cuando llegamos al auditorio, la conferencia ya había comenzado.",
+              "prompt_lang": "es",
+              "audio_text": "Cuando llegamos al auditorio, la conferencia ya había comenzado.",
+              "emoji": "🎤",
+              "options": [
+                "We witnessed the entire debate.",
+                "When we arrived at the auditorium, the lecture had already begun.",
+                "The lecture will begin at five.",
+                "She delivered an eloquent speech."
+              ],
+              "correct_index": 1,
+              "explanation": "Pluperfect (\"había comenzado\") places an event prior to another past action (\"llegamos\").",
+              "vocab_id": "c1_u2_v1"
+            },
+            {
+              "id": "c1_u2_l1_e2",
+              "type": "word_bank",
+              "prompt": "A raíz de los hallazgos, propusieron un enfoque distinto.",
+              "prompt_lang": "es",
+              "audio_text": "A raíz de los hallazgos, propusieron un enfoque distinto.",
+              "answer": "As a result of the findings, they proposed a different approach.",
+              "accepted": [
+                "Stemming from the findings they proposed a different approach"
+              ],
+              "word_bank": [
+                "a",
+                "As",
+                "approach",
+                "speech",
+                "of",
+                "proposed",
+                "discourse",
+                "metaphor",
+                "findings",
+                "a",
+                "the",
+                "result",
+                "different",
+                "they"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"A raíz de\" (stemming from) + \"hallazgos\" (findings) is classic academic/executive Spanish.",
+              "vocab_id": "c1_u2_v2"
+            },
+            {
+              "id": "c1_u2_l1_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Desde el balcón contemplaba el silencioso amanecer.",
+              "answer": "Desde el balcón contemplaba el silencioso amanecer.",
+              "accepted": [
+                "Desde el balcon contemplaba el silencioso amanecer"
+              ],
+              "word_bank": [
+                "amanecer",
+                "elocuente",
+                "silencioso",
+                "Desde",
+                "contemplaba",
+                "contemplar",
+                "el",
+                "el",
+                "balcón",
+                "hallazgo"
+              ],
+              "translation": "From the balcony he gazed upon the silent dawn.",
+              "explanation": "Desde el balcón contemplaba el silencioso amanecer. = \"From the balcony he gazed upon the silent dawn.\". \"Contemplar\" + pre-nominal adjective \"silencioso\" gives rich literary texture.",
+              "vocab_id": "c1_u2_v1"
+            },
+            {
+              "id": "c1_u2_l1_e4",
+              "type": "fill_blank",
+              "before": "Cuando llegamos al auditorio, la conferencia ya ",
+              "after": " comenzado.",
+              "translation": "When we arrived at the auditorium, the lecture had already begun.",
+              "audio_text": "Cuando llegamos al auditorio, la conferencia ya había comenzado.",
+              "options": [
+                "había",
+                "ha",
+                "habían",
+                "hubo"
+              ],
+              "answer": "había",
+              "explanation": "Pluperfect (\"había comenzado\") places an event prior to another past action (\"llegamos\").",
+              "vocab_id": "c1_u2_v2"
+            },
+            {
+              "id": "c1_u2_l1_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "el hallazgo",
+                  "en": "the finding / discovery"
+                },
+                {
+                  "es": "contemplar",
+                  "en": "to gaze at / contemplate"
+                },
+                {
+                  "es": "emprender",
+                  "en": "to undertake / embark on"
+                },
+                {
+                  "es": "culminar",
+                  "en": "to culminate / conclude"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "c1_u2_v1"
+            },
+            {
+              "id": "c1_u2_l1_e6",
+              "type": "conjugation",
+              "verb": "haber",
+              "verb_meaning": "had (pluperfect aux)",
+              "tense": "Pluperfect Aux",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "había"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "habías"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "había"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "habíamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "habían"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                4
+              ],
+              "choices": [
+                "había",
+                "habíamos",
+                "habías",
+                "habían",
+                "había"
+              ],
+              "explanation": "haber (had (pluperfect aux)) in Pluperfect Aux: yo había, tú habías, él/ella/Ud. había, nosotros habíamos, ellos/Uds. habían."
+            },
+            {
+              "id": "c1_u2_l1_e7",
+              "type": "free_text",
+              "prompt": "As a result of the findings, they proposed a different approach.",
+              "prompt_lang": "en",
+              "audio_text": "A raíz de los hallazgos, propusieron un enfoque distinto.",
+              "answer": "A raíz de los hallazgos, propusieron un enfoque distinto.",
+              "accepted": [
+                "A raiz de los hallazgos propusieron un enfoque distinto"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"A raíz de\" (stemming from) + \"hallazgos\" (findings) is classic academic/executive Spanish.",
+              "vocab_id": "c1_u2_v2"
+            }
+          ]
+        },
+        {
+          "id": "c1_u2_l2",
+          "order": 2,
+          "title": "Literary Imagery",
+          "subtitle": "7 interactive exercises • C1",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "c1_u2_l2_e1",
+              "type": "multiple_choice",
+              "prompt": "Desde el balcón contemplaba el silencioso amanecer.",
+              "prompt_lang": "es",
+              "audio_text": "Desde el balcón contemplaba el silencioso amanecer.",
+              "emoji": "🌄",
+              "options": [
+                "The summit concluded with an accord.",
+                "We had already read that chapter.",
+                "From the balcony he gazed upon the silent dawn.",
+                "He hurried down the crowded street."
+              ],
+              "correct_index": 2,
+              "explanation": "\"Contemplar\" + pre-nominal adjective \"silencioso\" gives rich literary texture.",
+              "vocab_id": "c1_u2_v3"
+            },
+            {
+              "id": "c1_u2_l2_e2",
+              "type": "word_bank",
+              "prompt": "Never before had we witnessed such a prolonged ovation.",
+              "prompt_lang": "en",
+              "audio_text": "Nunca antes habíamos presenciado una ovación tan prolongada.",
+              "answer": "Nunca antes habíamos presenciado una ovación tan prolongada.",
+              "accepted": [
+                "Nunca antes habiamos presenciado una ovacion tan prolongada"
+              ],
+              "word_bank": [
+                "una",
+                "habíamos",
+                "tan",
+                "presenciado",
+                "Nunca",
+                "enfoque",
+                "elocuente",
+                "prolongada",
+                "antes",
+                "ovación",
+                "el"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "\"Habíamos\" is the nosotros pluperfect auxiliary (\"we had...\").",
+              "vocab_id": "c1_u2_v4"
+            },
+            {
+              "id": "c1_u2_l2_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Su discurso culminó con una metáfora muy elocuente.",
+              "answer": "Su discurso culminó con una metáfora muy elocuente.",
+              "accepted": [
+                "Su discurso culmino con una metafora muy elocuente"
+              ],
+              "word_bank": [
+                "Su",
+                "culminó",
+                "con",
+                "metáfora",
+                "una",
+                "elocuente",
+                "muy",
+                "raíz",
+                "enfoque",
+                "de",
+                "discurso"
+              ],
+              "translation": "Her speech culminated with a very eloquent metaphor.",
+              "explanation": "Su discurso culminó con una metáfora muy elocuente. = \"Her speech culminated with a very eloquent metaphor.\". \"Elocuente\" works identically for both masculine and feminine nouns.",
+              "vocab_id": "c1_u2_v3"
+            },
+            {
+              "id": "c1_u2_l2_e4",
+              "type": "fill_blank",
+              "before": "Desde el balcón ",
+              "after": " el silencioso amanecer.",
+              "translation": "From the balcony he gazed upon the silent dawn.",
+              "audio_text": "Desde el balcón contemplaba el silencioso amanecer.",
+              "options": [
+                "solicitaba",
+                "contemplaba",
+                "emprendía",
+                "culminaba"
+              ],
+              "answer": "contemplaba",
+              "explanation": "\"Contemplar\" + pre-nominal adjective \"silencioso\" gives rich literary texture.",
+              "vocab_id": "c1_u2_v4"
+            },
+            {
+              "id": "c1_u2_l2_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "emprender",
+                  "en": "to undertake / embark on"
+                },
+                {
+                  "es": "culminar",
+                  "en": "to culminate / conclude"
+                },
+                {
+                  "es": "la metáfora",
+                  "en": "the metaphor"
+                },
+                {
+                  "es": "el discurso",
+                  "en": "the speech / discourse"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "c1_u2_v3"
+            },
+            {
+              "id": "c1_u2_l2_e6",
+              "type": "conjugation",
+              "verb": "haber",
+              "verb_meaning": "had (pluperfect aux)",
+              "tense": "Pluperfect Aux",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "había"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "habías"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "había"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "habíamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "habían"
+                }
+              ],
+              "blanks": [
+                0,
+                1,
+                3
+              ],
+              "choices": [
+                "habíamos",
+                "habías",
+                "había",
+                "habían",
+                "había"
+              ],
+              "explanation": "haber (had (pluperfect aux)) in Pluperfect Aux: yo había, tú habías, él/ella/Ud. había, nosotros habíamos, ellos/Uds. habían."
+            },
+            {
+              "id": "c1_u2_l2_e7",
+              "type": "free_text",
+              "prompt": "Never before had we witnessed such a prolonged ovation.",
+              "prompt_lang": "en",
+              "audio_text": "Nunca antes habíamos presenciado una ovación tan prolongada.",
+              "answer": "Nunca antes habíamos presenciado una ovación tan prolongada.",
+              "accepted": [
+                "Nunca antes habiamos presenciado una ovacion tan prolongada"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Habíamos\" is the nosotros pluperfect auxiliary (\"we had...\").",
+              "vocab_id": "c1_u2_v4"
+            }
+          ]
+        },
+        {
+          "id": "c1_u2_l3",
+          "order": 3,
+          "title": "Executive Prose",
+          "subtitle": "7 interactive exercises • C1",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "c1_u2_l3_e1",
+              "type": "multiple_choice",
+              "prompt": "Su discurso culminó con una metáfora muy elocuente.",
+              "prompt_lang": "es",
+              "audio_text": "Su discurso culminó con una metáfora muy elocuente.",
+              "emoji": "📜",
+              "options": [
+                "The author published a short poem.",
+                "They adopted a cautious strategy.",
+                "I had never visited that library.",
+                "Her speech culminated with a very eloquent metaphor."
+              ],
+              "correct_index": 3,
+              "explanation": "\"Elocuente\" works identically for both masculine and feminine nouns.",
+              "vocab_id": "c1_u2_v5"
+            },
+            {
+              "id": "c1_u2_l3_e2",
+              "type": "word_bank",
+              "prompt": "Decidieron emprender una nueva etapa tras años de investigación.",
+              "prompt_lang": "es",
+              "audio_text": "Decidieron emprender una nueva etapa tras años de investigación.",
+              "answer": "They decided to embark upon a new chapter after years of research.",
+              "accepted": [
+                "They decided to undertake a new stage after years of research"
+              ],
+              "word_bank": [
+                "of",
+                "to",
+                "upon",
+                "a",
+                "eloquent",
+                "approach",
+                "decided",
+                "years",
+                "research",
+                "focus",
+                "new",
+                "They",
+                "chapter",
+                "after",
+                "embark"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"Emprender\" conveys starting an ambitious journey, chapter, or business venture.",
+              "vocab_id": "c1_u2_v6"
+            },
+            {
+              "id": "c1_u2_l3_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Cuando llegamos al auditorio, la conferencia ya había comenzado.",
+              "answer": "Cuando llegamos al auditorio, la conferencia ya había comenzado.",
+              "accepted": [
+                "Cuando llegamos al auditorio la conferencia ya habia comenzado"
+              ],
+              "word_bank": [
+                "presenciar",
+                "auditorio",
+                "había",
+                "al",
+                "conferencia",
+                "comenzado",
+                "la",
+                "a",
+                "discurso",
+                "Cuando",
+                "llegamos",
+                "ya"
+              ],
+              "translation": "When we arrived at the auditorium, the lecture had already begun.",
+              "explanation": "Cuando llegamos al auditorio, la conferencia ya había comenzado. = \"When we arrived at the auditorium, the lecture had already begun.\". Pluperfect (\"había comenzado\") places an event prior to another past action (\"llegamos\").",
+              "vocab_id": "c1_u2_v5"
+            },
+            {
+              "id": "c1_u2_l3_e4",
+              "type": "fill_blank",
+              "before": "Su discurso culminó con una metáfora muy ",
+              "after": ".",
+              "translation": "Her speech culminated with a very eloquent metaphor.",
+              "audio_text": "Su discurso culminó con una metáfora muy elocuente.",
+              "options": [
+                "enfoque",
+                "sostenible",
+                "elocuente",
+                "hallazgo"
+              ],
+              "answer": "elocuente",
+              "explanation": "\"Elocuente\" works identically for both masculine and feminine nouns.",
+              "vocab_id": "c1_u2_v6"
+            },
+            {
+              "id": "c1_u2_l3_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "la metáfora",
+                  "en": "the metaphor"
+                },
+                {
+                  "es": "el discurso",
+                  "en": "the speech / discourse"
+                },
+                {
+                  "es": "presenciar",
+                  "en": "to witness"
+                },
+                {
+                  "es": "a raíz de",
+                  "en": "as a result of / stemming from"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "c1_u2_v5"
+            },
+            {
+              "id": "c1_u2_l3_e6",
+              "type": "conjugation",
+              "verb": "haber",
+              "verb_meaning": "had (pluperfect aux)",
+              "tense": "Pluperfect Aux",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "había"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "habías"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "había"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "habíamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "habían"
+                }
+              ],
+              "blanks": [
+                1,
+                2,
+                4
+              ],
+              "choices": [
+                "habían",
+                "había",
+                "habíamos",
+                "habías",
+                "había"
+              ],
+              "explanation": "haber (had (pluperfect aux)) in Pluperfect Aux: yo había, tú habías, él/ella/Ud. había, nosotros habíamos, ellos/Uds. habían."
+            },
+            {
+              "id": "c1_u2_l3_e7",
+              "type": "free_text",
+              "prompt": "They decided to embark upon a new chapter after years of research.",
+              "prompt_lang": "en",
+              "audio_text": "Decidieron emprender una nueva etapa tras años de investigación.",
+              "answer": "Decidieron emprender una nueva etapa tras años de investigación.",
+              "accepted": [
+                "Decidieron emprender una nueva etapa tras anos de investigacion"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Emprender\" conveys starting an ambitious journey, chapter, or business venture.",
+              "vocab_id": "c1_u2_v6"
+            }
+          ]
+        },
+        {
+          "id": "c1_u2_l4",
+          "order": 4,
+          "title": "Register Mastery",
+          "subtitle": "7 interactive exercises • C1",
+          "xp": 30,
+          "exercises": [
+            {
+              "id": "c1_u2_l4_e1",
+              "type": "multiple_choice",
+              "prompt": "Cuando llegamos al auditorio, la conferencia ya había comenzado.",
+              "prompt_lang": "es",
+              "audio_text": "Cuando llegamos al auditorio, la conferencia ya había comenzado.",
+              "emoji": "🎤",
+              "options": [
+                "When we arrived at the auditorium, the lecture had already begun.",
+                "The lecture will begin at five.",
+                "She delivered an eloquent speech.",
+                "We witnessed the entire debate."
+              ],
+              "correct_index": 0,
+              "explanation": "Pluperfect (\"había comenzado\") places an event prior to another past action (\"llegamos\").",
+              "vocab_id": "c1_u2_v7"
+            },
+            {
+              "id": "c1_u2_l4_e2",
+              "type": "word_bank",
+              "prompt": "As a result of the findings, they proposed a different approach.",
+              "prompt_lang": "en",
+              "audio_text": "A raíz de los hallazgos, propusieron un enfoque distinto.",
+              "answer": "A raíz de los hallazgos, propusieron un enfoque distinto.",
+              "accepted": [
+                "A raiz de los hallazgos propusieron un enfoque distinto"
+              ],
+              "word_bank": [
+                "de",
+                "un",
+                "A",
+                "enfoque",
+                "el",
+                "distinto",
+                "propusieron",
+                "raíz",
+                "los",
+                "hallazgo",
+                "hallazgos",
+                "elocuente"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "\"A raíz de\" (stemming from) + \"hallazgos\" (findings) is classic academic/executive Spanish.",
+              "vocab_id": "c1_u2_v8"
+            },
+            {
+              "id": "c1_u2_l4_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Desde el balcón contemplaba el silencioso amanecer.",
+              "answer": "Desde el balcón contemplaba el silencioso amanecer.",
+              "accepted": [
+                "Desde el balcon contemplaba el silencioso amanecer"
+              ],
+              "word_bank": [
+                "Desde",
+                "el",
+                "amanecer",
+                "culminar",
+                "metáfora",
+                "silencioso",
+                "balcón",
+                "contemplaba",
+                "la",
+                "el"
+              ],
+              "translation": "From the balcony he gazed upon the silent dawn.",
+              "explanation": "Desde el balcón contemplaba el silencioso amanecer. = \"From the balcony he gazed upon the silent dawn.\". \"Contemplar\" + pre-nominal adjective \"silencioso\" gives rich literary texture.",
+              "vocab_id": "c1_u2_v7"
+            },
+            {
+              "id": "c1_u2_l4_e4",
+              "type": "fill_blank",
+              "before": "Cuando llegamos al auditorio, la conferencia ya ",
+              "after": " comenzado.",
+              "translation": "When we arrived at the auditorium, the lecture had already begun.",
+              "audio_text": "Cuando llegamos al auditorio, la conferencia ya había comenzado.",
+              "options": [
+                "ha",
+                "habían",
+                "hubo",
+                "había"
+              ],
+              "answer": "había",
+              "explanation": "Pluperfect (\"había comenzado\") places an event prior to another past action (\"llegamos\").",
+              "vocab_id": "c1_u2_v8"
+            },
+            {
+              "id": "c1_u2_l4_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "presenciar",
+                  "en": "to witness"
+                },
+                {
+                  "es": "a raíz de",
+                  "en": "as a result of / stemming from"
+                },
+                {
+                  "es": "el enfoque",
+                  "en": "the approach / focus"
+                },
+                {
+                  "es": "elocuente",
+                  "en": "eloquent"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "c1_u2_v7"
+            },
+            {
+              "id": "c1_u2_l4_e6",
+              "type": "conjugation",
+              "verb": "haber",
+              "verb_meaning": "had (pluperfect aux)",
+              "tense": "Pluperfect Aux",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "había"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "habías"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "había"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "habíamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "habían"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                3
+              ],
+              "choices": [
+                "había",
+                "habías",
+                "habíamos",
+                "había",
+                "habían"
+              ],
+              "explanation": "haber (had (pluperfect aux)) in Pluperfect Aux: yo había, tú habías, él/ella/Ud. había, nosotros habíamos, ellos/Uds. habían."
+            },
+            {
+              "id": "c1_u2_l4_e7",
+              "type": "free_text",
+              "prompt": "As a result of the findings, they proposed a different approach.",
+              "prompt_lang": "en",
+              "audio_text": "A raíz de los hallazgos, propusieron un enfoque distinto.",
+              "answer": "A raíz de los hallazgos, propusieron un enfoque distinto.",
+              "accepted": [
+                "A raiz de los hallazgos propusieron un enfoque distinto"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"A raíz de\" (stemming from) + \"hallazgos\" (findings) is classic academic/executive Spanish.",
+              "vocab_id": "c1_u2_v8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1_u3",
+      "order": 26,
+      "title": "Complex Clauses & Connectors",
+      "description": "Link sophisticated thoughts with aunque, a pesar de que, siempre y cuando, and no obstante.",
+      "icon": "account_tree",
+      "color": "#00CD9C",
+      "guidebook": {
+        "overview": "High-level fluency depends on discourse connectors that signal contrast, condition, and consequence—especially knowing when AUNQUE takes the indicative (a known fact: \"even though it IS raining\") vs. the subjunctive (hypothetical: \"even if it rains\").",
+        "grammar_rules": [
+          {
+            "title": "AUNQUE + Indicative vs. Subjunctive",
+            "explanation": "Fact you know -> Indicative (\"Aunque llueve, salimos\" = Even though it's raining, we're going out). Hypothetical/unknown -> Subjunctive (\"Aunque llueva, saldremos\" = Even if it rains, we will go out).",
+            "example_es": "Aunque cueste esfuerzo, lo terminaremos hoy.",
+            "example_en": "Even if it takes effort, we will finish it today."
+          },
+          {
+            "title": "Condition & Concession Connectors",
+            "explanation": "\"Siempre y cuando\" (provided that) and \"con tal de que\" (as long as) ALWAYS take subjunctive; \"no obstante\" (nevertheless) and \"por consiguiente\" (consequently) link whole clauses.",
+            "example_es": "Acepto siempre y cuando respeten el calendario.",
+            "example_en": "I accept provided that they respect the schedule."
+          }
+        ],
+        "conjugation_tables": [
+          {
+            "verb": "haber (subj.)",
+            "meaning": "had (pluperfect subjunctive)",
+            "tense": "Pluperfect Subjunctive",
+            "rows": [
+              {
+                "pronoun": "yo",
+                "form": "hubiera"
+              },
+              {
+                "pronoun": "tú",
+                "form": "hubieras"
+              },
+              {
+                "pronoun": "él/ella/Ud.",
+                "form": "hubiera"
+              },
+              {
+                "pronoun": "nosotros",
+                "form": "hubiéramos"
+              },
+              {
+                "pronoun": "ellos/Uds.",
+                "form": "hubieran"
+              }
+            ]
+          }
+        ],
+        "key_phrases": [
+          {
+            "es": "No obstante, conviene reflexionar.",
+            "en": "Nevertheless, it is worth reflecting.",
+            "note": "Formal \"however\""
+          },
+          {
+            "es": "Siempre y cuando cumplas tu palabra.",
+            "en": "Provided that you keep your word.",
+            "note": "Always + subjunctive"
+          },
+          {
+            "es": "A pesar de los obstáculos...",
+            "en": "In spite of the obstacles...",
+            "note": "Noun follows \"a pesar de\""
+          },
+          {
+            "es": "Si lo hubiera sabido antes...",
+            "en": "If I had known it earlier...",
+            "note": "3rd conditional"
+          }
+        ],
+        "tips": [
+          "Use \"a pesar de\" + noun/infinitive (\"a pesar de la lluvia\"), and \"a pesar de que\" + conjugated verb (\"a pesar de que llovió\").",
+          "Third conditional (past regrets): \"Si hubiera + participle, habría + participle\"."
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "c1_u3_v1",
+          "es": "no obstante",
+          "en": "nevertheless / nonetheless",
+          "pos": "conjunction",
+          "phonetic": "noh ohbs-TAHN-teh",
+          "example_es": "El plan es audaz; no obstante, viable.",
+          "example_en": "The plan is bold; nevertheless, viable."
+        },
+        {
+          "id": "c1_u3_v2",
+          "es": "siempre y cuando",
+          "en": "provided that / as long as",
+          "pos": "conjunction",
+          "phonetic": "SYEHM-preh ee KWAHN-doh",
+          "example_es": "Iré siempre y cuando me avises.",
+          "example_en": "I will go provided that you let me know."
+        },
+        {
+          "id": "c1_u3_v3",
+          "es": "a pesar de que",
+          "en": "despite the fact that",
+          "pos": "conjunction",
+          "phonetic": "ah peh-SAHR deh keh",
+          "example_es": "Siguió adelante a pesar de que dudaban.",
+          "example_en": "She pressed on despite them doubting."
+        },
+        {
+          "id": "c1_u3_v4",
+          "es": "por consiguiente",
+          "en": "consequently / therefore",
+          "pos": "conjunction",
+          "phonetic": "pohr kohn-see-GYEHN-teh",
+          "example_es": "Faltan datos; por consiguiente, esperaremos.",
+          "example_en": "Data is missing; consequently, we will wait."
+        },
+        {
+          "id": "c1_u3_v5",
+          "es": "con tal de que",
+          "en": "as long as",
+          "pos": "conjunction",
+          "phonetic": "kohn tahl deh keh",
+          "example_es": "Cedo con tal de que haya paz.",
+          "example_en": "I yield as long as there is peace."
+        },
+        {
+          "id": "c1_u3_v6",
+          "es": "en cuanto",
+          "en": "as soon as",
+          "pos": "conjunction",
+          "phonetic": "ehn KWAHN-toh",
+          "example_es": "Avísame en cuanto llegues.",
+          "example_en": "Let me know as soon as you arrive."
+        },
+        {
+          "id": "c1_u3_v7",
+          "es": "dado que",
+          "en": "given that / since",
+          "pos": "conjunction",
+          "phonetic": "DAH-doh keh",
+          "example_es": "Dado que es tarde, concluyamos.",
+          "example_en": "Given that it is late, let us wrap up."
+        },
+        {
+          "id": "c1_u3_v8",
+          "es": "mientras tanto",
+          "en": "meanwhile",
+          "pos": "adverb",
+          "phonetic": "MYEHN-trahs TAHN-toh",
+          "example_es": "Mientras tanto, revisaremos las cifras.",
+          "example_en": "Meanwhile, we will review the figures."
+        },
+        {
+          "id": "c1_u3_v9",
+          "es": "puesto que",
+          "en": "since / inasmuch as",
+          "pos": "conjunction",
+          "phonetic": "PWEHS-toh keh",
+          "example_es": "Puesto que aceptaste, empecemos.",
+          "example_en": "Since you accepted, let us begin."
+        },
+        {
+          "id": "c1_u3_v10",
+          "es": "a fin de que",
+          "en": "in order that",
+          "pos": "conjunction",
+          "phonetic": "ah feen deh keh",
+          "example_es": "Lo detallé a fin de que quede claro.",
+          "example_en": "I detailed it so that it remains clear."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "c1_u3_l1",
+          "order": 1,
+          "title": "Aunque: Fact vs. Hypothetical",
+          "subtitle": "7 interactive exercises • C1",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "c1_u3_l1_e1",
+              "type": "multiple_choice",
+              "prompt": "Te ayudaré siempre y cuando seas totalmente sincero.",
+              "prompt_lang": "es",
+              "audio_text": "Te ayudaré siempre y cuando seas totalmente sincero.",
+              "emoji": "🔗",
+              "options": [
+                "Had I known, I would have stayed.",
+                "Meanwhile, they finished the draft.",
+                "I will help you provided that you are completely honest.",
+                "Although it rained, we went out."
+              ],
+              "correct_index": 2,
+              "explanation": "\"Siempre y cuando\" always triggers the subjunctive -> \"seas\" (from ser).",
+              "vocab_id": "c1_u3_v1"
+            },
+            {
+              "id": "c1_u3_l1_e2",
+              "type": "word_bank",
+              "prompt": "Si hubiera sabido la verdad, habría actuado distinto.",
+              "prompt_lang": "es",
+              "audio_text": "Si hubiera sabido la verdad, habría actuado distinto.",
+              "answer": "If I had known the truth, I would have acted differently.",
+              "accepted": [
+                "Had I known the truth I would have acted differently"
+              ],
+              "word_bank": [
+                "had",
+                "would",
+                "differently",
+                "the",
+                "meanwhile",
+                "I",
+                "have",
+                "truth",
+                "in",
+                "I",
+                "If",
+                "inasmuch",
+                "acted",
+                "known"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "Past contrary-to-fact \"si\" clause requires pluperfect subjunctive \"hubiera + participle\".",
+              "vocab_id": "c1_u3_v2"
+            },
+            {
+              "id": "c1_u3_l1_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Llámame en cuanto aterrice tu avión.",
+              "answer": "Llámame en cuanto aterrice tu avión.",
+              "accepted": [
+                "Llamame en cuanto aterrice tu avion"
+              ],
+              "word_bank": [
+                "tu",
+                "avión",
+                "Llámame",
+                "mientras",
+                "tanto",
+                "aterrice",
+                "cuanto",
+                "en",
+                "dado"
+              ],
+              "translation": "Call me as soon as your plane lands.",
+              "explanation": "Llámame en cuanto aterrice tu avión. = \"Call me as soon as your plane lands.\". \"En cuanto\" referring to a future event takes present subjunctive (\"aterrizar\" -> \"aterrice\").",
+              "vocab_id": "c1_u3_v1"
+            },
+            {
+              "id": "c1_u3_l1_e4",
+              "type": "fill_blank",
+              "before": "Te ayudaré siempre y cuando ",
+              "after": " totalmente sincero.",
+              "translation": "I will help you provided that you are completely honest.",
+              "audio_text": "Te ayudaré siempre y cuando seas totalmente sincero.",
+              "options": [
+                "eres",
+                "serás",
+                "fuiste",
+                "seas"
+              ],
+              "answer": "seas",
+              "explanation": "\"Siempre y cuando\" always triggers the subjunctive -> \"seas\" (from ser).",
+              "vocab_id": "c1_u3_v2"
+            },
+            {
+              "id": "c1_u3_l1_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "no obstante",
+                  "en": "nevertheless / nonetheless"
+                },
+                {
+                  "es": "siempre y cuando",
+                  "en": "provided that / as long as"
+                },
+                {
+                  "es": "a pesar de que",
+                  "en": "despite the fact that"
+                },
+                {
+                  "es": "por consiguiente",
+                  "en": "consequently / therefore"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "c1_u3_v1"
+            },
+            {
+              "id": "c1_u3_l1_e6",
+              "type": "conjugation",
+              "verb": "haber (subj.)",
+              "verb_meaning": "had (pluperfect subjunctive)",
+              "tense": "Pluperfect Subjunctive",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "hubiera"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "hubieras"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "hubiera"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "hubiéramos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "hubieran"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                4
+              ],
+              "choices": [
+                "hubiéramos",
+                "hubieras",
+                "hubiera",
+                "hubiera",
+                "hubieran"
+              ],
+              "explanation": "haber (subj.) (had (pluperfect subjunctive)) in Pluperfect Subjunctive: yo hubiera, tú hubieras, él/ella/Ud. hubiera, nosotros hubiéramos, ellos/Uds. hubieran."
+            },
+            {
+              "id": "c1_u3_l1_e7",
+              "type": "free_text",
+              "prompt": "If I had known the truth, I would have acted differently.",
+              "prompt_lang": "en",
+              "audio_text": "Si hubiera sabido la verdad, habría actuado distinto.",
+              "answer": "Si hubiera sabido la verdad, habría actuado distinto.",
+              "accepted": [
+                "Si hubiera sabido la verdad habria actuado distinto"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "Past contrary-to-fact \"si\" clause requires pluperfect subjunctive \"hubiera + participle\".",
+              "vocab_id": "c1_u3_v2"
+            }
+          ]
+        },
+        {
+          "id": "c1_u3_l2",
+          "order": 2,
+          "title": "Pluperfect Subjunctive",
+          "subtitle": "7 interactive exercises • C1",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "c1_u3_l2_e1",
+              "type": "multiple_choice",
+              "prompt": "Llámame en cuanto aterrice tu avión.",
+              "prompt_lang": "es",
+              "audio_text": "Llámame en cuanto aterrice tu avión.",
+              "emoji": "🛬",
+              "options": [
+                "As soon as it landed, I called you.",
+                "Despite the fog, the plane took off.",
+                "Consequently, we booked another flight.",
+                "Call me as soon as your plane lands."
+              ],
+              "correct_index": 3,
+              "explanation": "\"En cuanto\" referring to a future event takes present subjunctive (\"aterrizar\" -> \"aterrice\").",
+              "vocab_id": "c1_u3_v3"
+            },
+            {
+              "id": "c1_u3_l2_e2",
+              "type": "word_bank",
+              "prompt": "Even if it rains tomorrow, we will hold the ceremony outdoors.",
+              "prompt_lang": "en",
+              "audio_text": "Aunque llueva mañana, celebraremos la ceremonia al aire libre.",
+              "answer": "Aunque llueva mañana, celebraremos la ceremonia al aire libre.",
+              "accepted": [
+                "Aunque llueva manana celebraremos la ceremonia al aire libre"
+              ],
+              "word_bank": [
+                "llueva",
+                "celebraremos",
+                "ceremonia",
+                "la",
+                "consiguiente",
+                "aire",
+                "Aunque",
+                "libre",
+                "con",
+                "mañana",
+                "por",
+                "al"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "Hypothetical \"even if\" uses \"aunque\" + subjunctive (\"llueva\").",
+              "vocab_id": "c1_u3_v4"
+            },
+            {
+              "id": "c1_u3_l2_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "El presupuesto es limitado; no obstante, mantendremos la calidad.",
+              "answer": "El presupuesto es limitado; no obstante, mantendremos la calidad.",
+              "accepted": [
+                "El presupuesto es limitado no obstante mantendremos la calidad"
+              ],
+              "word_bank": [
+                "presupuesto",
+                "pesar",
+                "no",
+                "a",
+                "limitado;",
+                "de",
+                "El",
+                "mantendremos",
+                "obstante",
+                "calidad",
+                "la",
+                "es"
+              ],
+              "translation": "The budget is limited; nevertheless, we will maintain quality.",
+              "explanation": "El presupuesto es limitado; no obstante, mantendremos la calidad. = \"The budget is limited; nevertheless, we will maintain quality.\". \"No obstante\" expresses formal contrast (\"nevertheless / however\").",
+              "vocab_id": "c1_u3_v3"
+            },
+            {
+              "id": "c1_u3_l2_e4",
+              "type": "fill_blank",
+              "before": "Llámame en cuanto ",
+              "after": " tu avión.",
+              "translation": "Call me as soon as your plane lands.",
+              "audio_text": "Llámame en cuanto aterrice tu avión.",
+              "options": [
+                "aterrice",
+                "aterriza",
+                "aterrizó",
+                "aterrizaba"
+              ],
+              "answer": "aterrice",
+              "explanation": "\"En cuanto\" referring to a future event takes present subjunctive (\"aterrizar\" -> \"aterrice\").",
+              "vocab_id": "c1_u3_v4"
+            },
+            {
+              "id": "c1_u3_l2_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "a pesar de que",
+                  "en": "despite the fact that"
+                },
+                {
+                  "es": "por consiguiente",
+                  "en": "consequently / therefore"
+                },
+                {
+                  "es": "con tal de que",
+                  "en": "as long as"
+                },
+                {
+                  "es": "en cuanto",
+                  "en": "as soon as"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "c1_u3_v3"
+            },
+            {
+              "id": "c1_u3_l2_e6",
+              "type": "conjugation",
+              "verb": "haber (subj.)",
+              "verb_meaning": "had (pluperfect subjunctive)",
+              "tense": "Pluperfect Subjunctive",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "hubiera"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "hubieras"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "hubiera"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "hubiéramos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "hubieran"
+                }
+              ],
+              "blanks": [
+                0,
+                1,
+                3
+              ],
+              "choices": [
+                "hubiera",
+                "hubieran",
+                "hubieras",
+                "hubiéramos",
+                "hubiera"
+              ],
+              "explanation": "haber (subj.) (had (pluperfect subjunctive)) in Pluperfect Subjunctive: yo hubiera, tú hubieras, él/ella/Ud. hubiera, nosotros hubiéramos, ellos/Uds. hubieran."
+            },
+            {
+              "id": "c1_u3_l2_e7",
+              "type": "free_text",
+              "prompt": "Even if it rains tomorrow, we will hold the ceremony outdoors.",
+              "prompt_lang": "en",
+              "audio_text": "Aunque llueva mañana, celebraremos la ceremonia al aire libre.",
+              "answer": "Aunque llueva mañana, celebraremos la ceremonia al aire libre.",
+              "accepted": [
+                "Aunque llueva manana celebraremos la ceremonia al aire libre"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "Hypothetical \"even if\" uses \"aunque\" + subjunctive (\"llueva\").",
+              "vocab_id": "c1_u3_v4"
+            }
+          ]
+        },
+        {
+          "id": "c1_u3_l3",
+          "order": 3,
+          "title": "Cause & Consequence",
+          "subtitle": "7 interactive exercises • C1",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "c1_u3_l3_e1",
+              "type": "multiple_choice",
+              "prompt": "El presupuesto es limitado; no obstante, mantendremos la calidad.",
+              "prompt_lang": "es",
+              "audio_text": "El presupuesto es limitado; no obstante, mantendremos la calidad.",
+              "emoji": "📐",
+              "options": [
+                "The budget is limited; nevertheless, we will maintain quality.",
+                "Since funds grew, we hired more.",
+                "As long as quality stays high, we win.",
+                "If we had saved more, we would expand."
+              ],
+              "correct_index": 0,
+              "explanation": "\"No obstante\" expresses formal contrast (\"nevertheless / however\").",
+              "vocab_id": "c1_u3_v5"
+            },
+            {
+              "id": "c1_u3_l3_e2",
+              "type": "word_bank",
+              "prompt": "Dado que todos han votado, podemos anunciar el resultado.",
+              "prompt_lang": "es",
+              "audio_text": "Dado que todos han votado, podemos anunciar el resultado.",
+              "answer": "Given that everyone has voted, we can announce the result.",
+              "accepted": [
+                "Since everyone has voted we can announce the outcome"
+              ],
+              "word_bank": [
+                "Given",
+                "long",
+                "voted",
+                "the",
+                "can",
+                "result",
+                "we",
+                "has",
+                "despite",
+                "that",
+                "everyone",
+                "fact",
+                "announce"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"Dado que\" introduces an established cause/fact (\"given that\") + indicative.",
+              "vocab_id": "c1_u3_v6"
+            },
+            {
+              "id": "c1_u3_l3_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Te ayudaré siempre y cuando seas totalmente sincero.",
+              "answer": "Te ayudaré siempre y cuando seas totalmente sincero.",
+              "accepted": [
+                "Te ayudare siempre y cuando seas totalmente sincero"
+              ],
+              "word_bank": [
+                "Te",
+                "siempre",
+                "totalmente",
+                "puesto",
+                "mientras",
+                "ayudaré",
+                "seas",
+                "y",
+                "cuando",
+                "tanto",
+                "sincero"
+              ],
+              "translation": "I will help you provided that you are completely honest.",
+              "explanation": "Te ayudaré siempre y cuando seas totalmente sincero. = \"I will help you provided that you are completely honest.\". \"Siempre y cuando\" always triggers the subjunctive -> \"seas\" (from ser).",
+              "vocab_id": "c1_u3_v5"
+            },
+            {
+              "id": "c1_u3_l3_e4",
+              "type": "fill_blank",
+              "before": "El presupuesto es limitado; ",
+              "after": ", mantendremos la calidad.",
+              "translation": "The budget is limited; nevertheless, we will maintain quality.",
+              "audio_text": "El presupuesto es limitado; no obstante, mantendremos la calidad.",
+              "options": [
+                "en cuanto",
+                "no obstante",
+                "por consiguiente",
+                "dado que"
+              ],
+              "answer": "no obstante",
+              "explanation": "\"No obstante\" expresses formal contrast (\"nevertheless / however\").",
+              "vocab_id": "c1_u3_v6"
+            },
+            {
+              "id": "c1_u3_l3_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "con tal de que",
+                  "en": "as long as"
+                },
+                {
+                  "es": "en cuanto",
+                  "en": "as soon as"
+                },
+                {
+                  "es": "dado que",
+                  "en": "given that / since"
+                },
+                {
+                  "es": "mientras tanto",
+                  "en": "meanwhile"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "c1_u3_v5"
+            },
+            {
+              "id": "c1_u3_l3_e6",
+              "type": "conjugation",
+              "verb": "haber (subj.)",
+              "verb_meaning": "had (pluperfect subjunctive)",
+              "tense": "Pluperfect Subjunctive",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "hubiera"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "hubieras"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "hubiera"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "hubiéramos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "hubieran"
+                }
+              ],
+              "blanks": [
+                1,
+                2,
+                4
+              ],
+              "choices": [
+                "hubieras",
+                "hubiera",
+                "hubieran",
+                "hubiéramos",
+                "hubiera"
+              ],
+              "explanation": "haber (subj.) (had (pluperfect subjunctive)) in Pluperfect Subjunctive: yo hubiera, tú hubieras, él/ella/Ud. hubiera, nosotros hubiéramos, ellos/Uds. hubieran."
+            },
+            {
+              "id": "c1_u3_l3_e7",
+              "type": "free_text",
+              "prompt": "Given that everyone has voted, we can announce the result.",
+              "prompt_lang": "en",
+              "audio_text": "Dado que todos han votado, podemos anunciar el resultado.",
+              "answer": "Dado que todos han votado, podemos anunciar el resultado.",
+              "accepted": [
+                "Dado que todos han votado podemos anunciar el resultado"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Dado que\" introduces an established cause/fact (\"given that\") + indicative.",
+              "vocab_id": "c1_u3_v6"
+            }
+          ]
+        },
+        {
+          "id": "c1_u3_l4",
+          "order": 4,
+          "title": "Connector Mastery",
+          "subtitle": "7 interactive exercises • C1",
+          "xp": 30,
+          "exercises": [
+            {
+              "id": "c1_u3_l4_e1",
+              "type": "multiple_choice",
+              "prompt": "Te ayudaré siempre y cuando seas totalmente sincero.",
+              "prompt_lang": "es",
+              "audio_text": "Te ayudaré siempre y cuando seas totalmente sincero.",
+              "emoji": "🔗",
+              "options": [
+                "Meanwhile, they finished the draft.",
+                "I will help you provided that you are completely honest.",
+                "Although it rained, we went out.",
+                "Had I known, I would have stayed."
+              ],
+              "correct_index": 1,
+              "explanation": "\"Siempre y cuando\" always triggers the subjunctive -> \"seas\" (from ser).",
+              "vocab_id": "c1_u3_v7"
+            },
+            {
+              "id": "c1_u3_l4_e2",
+              "type": "word_bank",
+              "prompt": "If I had known the truth, I would have acted differently.",
+              "prompt_lang": "en",
+              "audio_text": "Si hubiera sabido la verdad, habría actuado distinto.",
+              "answer": "Si hubiera sabido la verdad, habría actuado distinto.",
+              "accepted": [
+                "Si hubiera sabido la verdad habria actuado distinto"
+              ],
+              "word_bank": [
+                "verdad",
+                "a",
+                "habría",
+                "cuando",
+                "hubiera",
+                "sabido",
+                "distinto",
+                "Si",
+                "y",
+                "actuado",
+                "la"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "Past contrary-to-fact \"si\" clause requires pluperfect subjunctive \"hubiera + participle\".",
+              "vocab_id": "c1_u3_v8"
+            },
+            {
+              "id": "c1_u3_l4_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Llámame en cuanto aterrice tu avión.",
+              "answer": "Llámame en cuanto aterrice tu avión.",
+              "accepted": [
+                "Llamame en cuanto aterrice tu avion"
+              ],
+              "word_bank": [
+                "en",
+                "cuanto",
+                "de",
+                "tu",
+                "avión",
+                "que",
+                "por",
+                "Llámame",
+                "aterrice"
+              ],
+              "translation": "Call me as soon as your plane lands.",
+              "explanation": "Llámame en cuanto aterrice tu avión. = \"Call me as soon as your plane lands.\". \"En cuanto\" referring to a future event takes present subjunctive (\"aterrizar\" -> \"aterrice\").",
+              "vocab_id": "c1_u3_v7"
+            },
+            {
+              "id": "c1_u3_l4_e4",
+              "type": "fill_blank",
+              "before": "Te ayudaré siempre y cuando ",
+              "after": " totalmente sincero.",
+              "translation": "I will help you provided that you are completely honest.",
+              "audio_text": "Te ayudaré siempre y cuando seas totalmente sincero.",
+              "options": [
+                "serás",
+                "fuiste",
+                "seas",
+                "eres"
+              ],
+              "answer": "seas",
+              "explanation": "\"Siempre y cuando\" always triggers the subjunctive -> \"seas\" (from ser).",
+              "vocab_id": "c1_u3_v8"
+            },
+            {
+              "id": "c1_u3_l4_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "dado que",
+                  "en": "given that / since"
+                },
+                {
+                  "es": "mientras tanto",
+                  "en": "meanwhile"
+                },
+                {
+                  "es": "puesto que",
+                  "en": "since / inasmuch as"
+                },
+                {
+                  "es": "a fin de que",
+                  "en": "in order that"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "c1_u3_v7"
+            },
+            {
+              "id": "c1_u3_l4_e6",
+              "type": "conjugation",
+              "verb": "haber (subj.)",
+              "verb_meaning": "had (pluperfect subjunctive)",
+              "tense": "Pluperfect Subjunctive",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "hubiera"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "hubieras"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "hubiera"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "hubiéramos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "hubieran"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                3
+              ],
+              "choices": [
+                "hubieran",
+                "hubiéramos",
+                "hubieras",
+                "hubiera",
+                "hubiera"
+              ],
+              "explanation": "haber (subj.) (had (pluperfect subjunctive)) in Pluperfect Subjunctive: yo hubiera, tú hubieras, él/ella/Ud. hubiera, nosotros hubiéramos, ellos/Uds. hubieran."
+            },
+            {
+              "id": "c1_u3_l4_e7",
+              "type": "free_text",
+              "prompt": "If I had known the truth, I would have acted differently.",
+              "prompt_lang": "en",
+              "audio_text": "Si hubiera sabido la verdad, habría actuado distinto.",
+              "answer": "Si hubiera sabido la verdad, habría actuado distinto.",
+              "accepted": [
+                "Si hubiera sabido la verdad habria actuado distinto"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "Past contrary-to-fact \"si\" clause requires pluperfect subjunctive \"hubiera + participle\".",
+              "vocab_id": "c1_u3_v8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c1_u4",
+      "order": 27,
+      "title": "Fast Colloquial Dialogue",
+      "description": "Catch conversational fillers, quick interjections, and natural rapid-fire Spanish.",
+      "icon": "record_voice_over",
+      "color": "#00CD9C",
+      "guidebook": {
+        "overview": "Real native conversations flow with discourse markers (\"pues\", \"o sea\", \"bueno\", \"fíjate\", \"a ver\"), rhetorical reactions (\"¡No me digas!\", \"¡Qué va!\"), and clipped spoken cadence. Master these to follow fast everyday banter effortlessly.",
+        "grammar_rules": [
+          {
+            "title": "Essential Conversational Fillers (Muletillas)",
+            "explanation": "\"O sea\" (I mean / in other words), \"pues\" (well / so), \"a ver\" (let's see), \"fíjate\" (just imagine / look), and \"en fin\" (anyway).",
+            "example_es": "O sea, ¿me estás diciendo que ya terminaron?",
+            "example_en": "I mean, are you telling me they already finished?"
+          },
+          {
+            "title": "Quick Native Reactions",
+            "explanation": "\"¡Qué va!\" (No way!), \"¡No me digas!\" (You don't say!), \"¡Faltaría más!\" (Of course / My pleasure!), \"¡Menos mal!\" (Thank goodness!).",
+            "example_es": "¡Menos mal que trajiste el paraguas!",
+            "example_en": "Thank goodness you brought the umbrella!"
+          }
+        ],
+        "conjugation_tables": [
+          {
+            "verb": "fijarse",
+            "meaning": "to notice / pay attention",
+            "tense": "Present",
+            "rows": [
+              {
+                "pronoun": "yo",
+                "form": "me fijo"
+              },
+              {
+                "pronoun": "tú",
+                "form": "te fijas"
+              },
+              {
+                "pronoun": "él/ella/Ud.",
+                "form": "se fija"
+              },
+              {
+                "pronoun": "nosotros",
+                "form": "nos fijamos"
+              },
+              {
+                "pronoun": "ellos/Uds.",
+                "form": "se fijan"
+              }
+            ]
+          }
+        ],
+        "key_phrases": [
+          {
+            "es": "¡Menos mal que avisaste!",
+            "en": "Thank goodness you let us know!",
+            "note": "Huge relief expression"
+          },
+          {
+            "es": "O sea, no es tan complicado.",
+            "en": "I mean, it is not that complicated.",
+            "note": "Clarifying thought"
+          },
+          {
+            "es": "¡Qué va, ni hablar!",
+            "en": "No way, out of the question!",
+            "note": "Emphatic refusal/disbelief"
+          },
+          {
+            "es": "A ver, cuéntamelo todo.",
+            "en": "Let's see, tell me everything.",
+            "note": "Engaged listening"
+          }
+        ],
+        "tips": [
+          "Watch out for spelling: \"a ver\" (let's see, two words) vs. \"haber\" (auxiliary verb)—they sound identical!",
+          "Practice listening at normal 1.0x speed first, then replay with the 0.65x turtle button to catch connected syllables."
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "c1_u4_v1",
+          "es": "o sea",
+          "en": "I mean / that is",
+          "pos": "discourse",
+          "phonetic": "oh SEH-ah",
+          "example_es": "O sea, nos vemos a las ocho, ¿no?",
+          "example_en": "I mean, we are meeting at eight, right?"
+        },
+        {
+          "id": "c1_u4_v2",
+          "es": "a ver",
+          "en": "let's see",
+          "pos": "discourse",
+          "phonetic": "ah behr",
+          "example_es": "A ver qué opinan los demás.",
+          "example_en": "Let's see what the others think."
+        },
+        {
+          "id": "c1_u4_v3",
+          "es": "menos mal",
+          "en": "thank goodness",
+          "pos": "interjection",
+          "phonetic": "MEH-nohs mahl",
+          "example_es": "¡Menos mal que alcanzamos el tren!",
+          "example_en": "Thank goodness we caught the train!"
+        },
+        {
+          "id": "c1_u4_v4",
+          "es": "qué va",
+          "en": "no way / not at all",
+          "pos": "interjection",
+          "phonetic": "keh bah",
+          "example_es": "¿Cansado? ¡Qué va, estoy listo!",
+          "example_en": "Tired? No way, I am ready!"
+        },
+        {
+          "id": "c1_u4_v5",
+          "es": "faltaría más",
+          "en": "of course / my pleasure",
+          "pos": "interjection",
+          "phonetic": "fahl-tah-REE-ah mahs",
+          "example_es": "¿Me ayudas? ¡Faltaría más!",
+          "example_en": "Will you help me? Of course!"
+        },
+        {
+          "id": "c1_u4_v6",
+          "es": "fíjate",
+          "en": "just imagine / look",
+          "pos": "discourse",
+          "phonetic": "FEE-hah-teh",
+          "example_es": "Fíjate qué coincidencia tan rara.",
+          "example_en": "Just imagine what a strange coincidence."
+        },
+        {
+          "id": "c1_u4_v7",
+          "es": "en fin",
+          "en": "anyway / well then",
+          "pos": "discourse",
+          "phonetic": "ehn feen",
+          "example_es": "En fin, ya lo resolveremos mañana.",
+          "example_en": "Anyway, we will figure it out tomorrow."
+        },
+        {
+          "id": "c1_u4_v8",
+          "es": "ni hablar",
+          "en": "no way / forget it",
+          "pos": "interjection",
+          "phonetic": "nee ah-BLAHR",
+          "example_es": "¿Pagar tanto por eso? ¡Ni hablar!",
+          "example_en": "Pay that much for that? No way!"
+        },
+        {
+          "id": "c1_u4_v9",
+          "es": "vaya",
+          "en": "wow / oh dear",
+          "pos": "interjection",
+          "phonetic": "BAH-yah",
+          "example_es": "¡Vaya sorpresa nos diste!",
+          "example_en": "What a surprise you gave us!"
+        },
+        {
+          "id": "c1_u4_v10",
+          "es": "qué barbaridad",
+          "en": "unbelievable / how crazy",
+          "pos": "interjection",
+          "phonetic": "keh bahr-bah-ree-DAHD",
+          "example_es": "¡Qué barbaridad cuánto ha llovido!",
+          "example_en": "Unbelievable how much it has rained!"
+        }
+      ],
+      "lessons": [
+        {
+          "id": "c1_u4_l1",
+          "order": 1,
+          "title": "Discourse Fillers",
+          "subtitle": "7 interactive exercises • C1",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "c1_u4_l1_e1",
+              "type": "multiple_choice",
+              "prompt": "¡Menos mal que reservamos la mesa con tiempo!",
+              "prompt_lang": "es",
+              "audio_text": "¡Menos mal que reservamos la mesa con tiempo!",
+              "emoji": "😮‍💨",
+              "options": [
+                "No way we are eating here!",
+                "I mean, the food is spicy.",
+                "Anyway, let us pay the bill.",
+                "Thank goodness we reserved the table ahead of time!"
+              ],
+              "correct_index": 3,
+              "explanation": "\"¡Menos mal que...!\" expresses immediate relief (\"thank goodness\").",
+              "vocab_id": "c1_u4_v1"
+            },
+            {
+              "id": "c1_u4_l1_e2",
+              "type": "word_bank",
+              "prompt": "A ver, o sea que te mudas a Barcelona el mes próximo.",
+              "prompt_lang": "es",
+              "audio_text": "A ver, o sea que te mudas a Barcelona el mes próximo.",
+              "answer": "Let's see, so you mean you are moving to Barcelona next month.",
+              "accepted": [
+                "Let us see so you are moving to Barcelona next month"
+              ],
+              "word_bank": [
+                "so",
+                "you",
+                "to",
+                "are",
+                "you",
+                "crazy",
+                "next",
+                "I",
+                "see",
+                "month",
+                "moving",
+                "/",
+                "Barcelona",
+                "Let's",
+                "mean"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"A ver\" (from \"ir a ver\") means \"let's see\" and is always two words.",
+              "vocab_id": "c1_u4_v2"
+            },
+            {
+              "id": "c1_u4_l1_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "¿Molestarme? ¡Qué va, faltaría más!",
+              "answer": "¿Molestarme? ¡Qué va, faltaría más!",
+              "accepted": [
+                "Molestarme Que va faltaria mas"
+              ],
+              "word_bank": [
+                "mal",
+                "Molestarme",
+                "ver",
+                "va",
+                "Qué",
+                "más",
+                "faltaría",
+                "menos"
+              ],
+              "translation": "Bother me? Not at all, my pleasure!",
+              "explanation": "¿Molestarme? ¡Qué va, faltaría más! = \"Bother me? Not at all, my pleasure!\". \"¡Faltaría más!\" is a warm, polite way to say \"Of course / Don't even mention it!\".",
+              "vocab_id": "c1_u4_v1"
+            },
+            {
+              "id": "c1_u4_l1_e4",
+              "type": "fill_blank",
+              "before": "¡",
+              "after": " que reservamos la mesa con tiempo!",
+              "translation": "Thank goodness we reserved the table ahead of time!",
+              "audio_text": "¡Menos mal que reservamos la mesa con tiempo!",
+              "options": [
+                "Qué va",
+                "O sea",
+                "Menos mal",
+                "Ni hablar"
+              ],
+              "answer": "Menos mal",
+              "explanation": "\"¡Menos mal que...!\" expresses immediate relief (\"thank goodness\").",
+              "vocab_id": "c1_u4_v2"
+            },
+            {
+              "id": "c1_u4_l1_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "o sea",
+                  "en": "I mean / that is"
+                },
+                {
+                  "es": "a ver",
+                  "en": "let's see"
+                },
+                {
+                  "es": "menos mal",
+                  "en": "thank goodness"
+                },
+                {
+                  "es": "qué va",
+                  "en": "no way / not at all"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "c1_u4_v1"
+            },
+            {
+              "id": "c1_u4_l1_e6",
+              "type": "conjugation",
+              "verb": "fijarse",
+              "verb_meaning": "to notice / pay attention",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "me fijo"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "te fijas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "se fija"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "nos fijamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "se fijan"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                4
+              ],
+              "choices": [
+                "se fijan",
+                "te fijas",
+                "se fija",
+                "me fijo",
+                "nos fijamos"
+              ],
+              "explanation": "fijarse (to notice / pay attention) in Present: yo me fijo, tú te fijas, él/ella/Ud. se fija, nosotros nos fijamos, ellos/Uds. se fijan."
+            },
+            {
+              "id": "c1_u4_l1_e7",
+              "type": "free_text",
+              "prompt": "Let's see, so you mean you are moving to Barcelona next month.",
+              "prompt_lang": "en",
+              "audio_text": "A ver, o sea que te mudas a Barcelona el mes próximo.",
+              "answer": "A ver, o sea que te mudas a Barcelona el mes próximo.",
+              "accepted": [
+                "A ver o sea que te mudas a Barcelona el mes proximo"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"A ver\" (from \"ir a ver\") means \"let's see\" and is always two words.",
+              "vocab_id": "c1_u4_v2"
+            }
+          ]
+        },
+        {
+          "id": "c1_u4_l2",
+          "order": 2,
+          "title": "Native Interjections",
+          "subtitle": "7 interactive exercises • C1",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "c1_u4_l2_e1",
+              "type": "multiple_choice",
+              "prompt": "¿Molestarme? ¡Qué va, faltaría más!",
+              "prompt_lang": "es",
+              "audio_text": "¿Molestarme? ¡Qué va, faltaría más!",
+              "emoji": "😄",
+              "options": [
+                "Bother me? Not at all, my pleasure!",
+                "Out of the question, forget it!",
+                "Just imagine what happened next.",
+                "Anyway, I have to leave now."
+              ],
+              "correct_index": 0,
+              "explanation": "\"¡Faltaría más!\" is a warm, polite way to say \"Of course / Don't even mention it!\".",
+              "vocab_id": "c1_u4_v3"
+            },
+            {
+              "id": "c1_u4_l2_e2",
+              "type": "word_bank",
+              "prompt": "Just imagine, I had never noticed that detail.",
+              "prompt_lang": "en",
+              "audio_text": "Fíjate que nunca me había dado cuenta de ese detalle.",
+              "answer": "Fíjate que nunca me había dado cuenta de ese detalle.",
+              "accepted": [
+                "Fijate que nunca me habia dado cuenta de ese detalle"
+              ],
+              "word_bank": [
+                "Fíjate",
+                "me",
+                "cuenta",
+                "que",
+                "había",
+                "de",
+                "va",
+                "faltaría",
+                "nunca",
+                "detalle",
+                "ese",
+                "dado",
+                "más"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "\"Fíjate\" (imperative of fijarse) draws the listener in: \"just look / imagine\".",
+              "vocab_id": "c1_u4_v4"
+            },
+            {
+              "id": "c1_u4_l2_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "¡Vaya lío se armó en el tráfico, pero en fin, ya llegamos!",
+              "answer": "¡Vaya lío se armó en el tráfico, pero en fin, ya llegamos!",
+              "accepted": [
+                "Vaya lio se armo en el trafico pero en fin ya llegamos"
+              ],
+              "word_bank": [
+                "en",
+                "tráfico",
+                "en",
+                "el",
+                "ya",
+                "fin",
+                "barbaridad",
+                "llegamos",
+                "Vaya",
+                "pero",
+                "se",
+                "o",
+                "armó",
+                "lío",
+                "hablar"
+              ],
+              "translation": "What a mess happened in traffic, but anyway, we are here now!",
+              "explanation": "¡Vaya lío se armó en el tráfico, pero en fin, ya llegamos! = \"What a mess happened in traffic, but anyway, we are here now!\". \"¡Vaya + noun!\" exclaims \"What a...!\" in vivid colloquial Spanish.",
+              "vocab_id": "c1_u4_v3"
+            },
+            {
+              "id": "c1_u4_l2_e4",
+              "type": "fill_blank",
+              "before": "¿Molestarme? ¡Qué va, ",
+              "after": "!",
+              "translation": "Bother me? Not at all, my pleasure!",
+              "audio_text": "¿Molestarme? ¡Qué va, faltaría más!",
+              "options": [
+                "menos mal",
+                "en fin",
+                "a ver",
+                "faltaría más"
+              ],
+              "answer": "faltaría más",
+              "explanation": "\"¡Faltaría más!\" is a warm, polite way to say \"Of course / Don't even mention it!\".",
+              "vocab_id": "c1_u4_v4"
+            },
+            {
+              "id": "c1_u4_l2_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "menos mal",
+                  "en": "thank goodness"
+                },
+                {
+                  "es": "qué va",
+                  "en": "no way / not at all"
+                },
+                {
+                  "es": "faltaría más",
+                  "en": "of course / my pleasure"
+                },
+                {
+                  "es": "fíjate",
+                  "en": "just imagine / look"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "c1_u4_v3"
+            },
+            {
+              "id": "c1_u4_l2_e6",
+              "type": "conjugation",
+              "verb": "fijarse",
+              "verb_meaning": "to notice / pay attention",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "me fijo"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "te fijas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "se fija"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "nos fijamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "se fijan"
+                }
+              ],
+              "blanks": [
+                0,
+                1,
+                3
+              ],
+              "choices": [
+                "me fijo",
+                "se fija",
+                "se fijan",
+                "te fijas",
+                "nos fijamos"
+              ],
+              "explanation": "fijarse (to notice / pay attention) in Present: yo me fijo, tú te fijas, él/ella/Ud. se fija, nosotros nos fijamos, ellos/Uds. se fijan."
+            },
+            {
+              "id": "c1_u4_l2_e7",
+              "type": "free_text",
+              "prompt": "Just imagine, I had never noticed that detail.",
+              "prompt_lang": "en",
+              "audio_text": "Fíjate que nunca me había dado cuenta de ese detalle.",
+              "answer": "Fíjate que nunca me había dado cuenta de ese detalle.",
+              "accepted": [
+                "Fijate que nunca me habia dado cuenta de ese detalle"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Fíjate\" (imperative of fijarse) draws the listener in: \"just look / imagine\".",
+              "vocab_id": "c1_u4_v4"
+            }
+          ]
+        },
+        {
+          "id": "c1_u4_l3",
+          "order": 3,
+          "title": "Rapid Comprehension",
+          "subtitle": "7 interactive exercises • C1",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "c1_u4_l3_e1",
+              "type": "multiple_choice",
+              "prompt": "¡Vaya lío se armó en el tráfico, pero en fin, ya llegamos!",
+              "prompt_lang": "es",
+              "audio_text": "¡Vaya lío se armó en el tráfico, pero en fin, ya llegamos!",
+              "emoji": "🚗",
+              "options": [
+                "I mean, we should take the subway.",
+                "What a mess happened in traffic, but anyway, we are here now!",
+                "The highway was completely empty.",
+                "Of course I will drive you home."
+              ],
+              "correct_index": 1,
+              "explanation": "\"¡Vaya + noun!\" exclaims \"What a...!\" in vivid colloquial Spanish.",
+              "vocab_id": "c1_u4_v5"
+            },
+            {
+              "id": "c1_u4_l3_e2",
+              "type": "word_bank",
+              "prompt": "¿Renunciar justo ahora? ¡Ni hablar, hemos llegado demasiado lejos!",
+              "prompt_lang": "es",
+              "audio_text": "¿Renunciar justo ahora? ¡Ni hablar, hemos llegado demasiado lejos!",
+              "answer": "Quit right now? No way, we have come too far!",
+              "accepted": [
+                "Give up right now Forget it we have come too far"
+              ],
+              "word_bank": [
+                "right",
+                "Quit",
+                "No",
+                "too",
+                "not",
+                "all",
+                "at",
+                "have",
+                "we",
+                "way",
+                "far",
+                "now",
+                "come"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"¡Ni hablar!\" is an emphatic \"No way / Out of the question!\".",
+              "vocab_id": "c1_u4_v6"
+            },
+            {
+              "id": "c1_u4_l3_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "¡Menos mal que reservamos la mesa con tiempo!",
+              "answer": "¡Menos mal que reservamos la mesa con tiempo!",
+              "accepted": [
+                "Menos mal que reservamos la mesa con tiempo"
+              ],
+              "word_bank": [
+                "mal",
+                "la",
+                "mesa",
+                "tiempo",
+                "reservamos",
+                "fíjate",
+                "con",
+                "Menos",
+                "más",
+                "faltaría",
+                "que"
+              ],
+              "translation": "Thank goodness we reserved the table ahead of time!",
+              "explanation": "¡Menos mal que reservamos la mesa con tiempo! = \"Thank goodness we reserved the table ahead of time!\". \"¡Menos mal que...!\" expresses immediate relief (\"thank goodness\").",
+              "vocab_id": "c1_u4_v5"
+            },
+            {
+              "id": "c1_u4_l3_e4",
+              "type": "fill_blank",
+              "before": "¡",
+              "after": " lío se armó en el tráfico, pero en fin, ya llegamos!",
+              "translation": "What a mess happened in traffic, but anyway, we are here now!",
+              "audio_text": "¡Vaya lío se armó en el tráfico, pero en fin, ya llegamos!",
+              "options": [
+                "Vaya",
+                "A ver",
+                "Menos mal",
+                "Faltaría"
+              ],
+              "answer": "Vaya",
+              "explanation": "\"¡Vaya + noun!\" exclaims \"What a...!\" in vivid colloquial Spanish.",
+              "vocab_id": "c1_u4_v6"
+            },
+            {
+              "id": "c1_u4_l3_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "faltaría más",
+                  "en": "of course / my pleasure"
+                },
+                {
+                  "es": "fíjate",
+                  "en": "just imagine / look"
+                },
+                {
+                  "es": "en fin",
+                  "en": "anyway / well then"
+                },
+                {
+                  "es": "ni hablar",
+                  "en": "no way / forget it"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "c1_u4_v5"
+            },
+            {
+              "id": "c1_u4_l3_e6",
+              "type": "conjugation",
+              "verb": "fijarse",
+              "verb_meaning": "to notice / pay attention",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "me fijo"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "te fijas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "se fija"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "nos fijamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "se fijan"
+                }
+              ],
+              "blanks": [
+                1,
+                2,
+                4
+              ],
+              "choices": [
+                "se fija",
+                "me fijo",
+                "nos fijamos",
+                "se fijan",
+                "te fijas"
+              ],
+              "explanation": "fijarse (to notice / pay attention) in Present: yo me fijo, tú te fijas, él/ella/Ud. se fija, nosotros nos fijamos, ellos/Uds. se fijan."
+            },
+            {
+              "id": "c1_u4_l3_e7",
+              "type": "free_text",
+              "prompt": "Quit right now? No way, we have come too far!",
+              "prompt_lang": "en",
+              "audio_text": "¿Renunciar justo ahora? ¡Ni hablar, hemos llegado demasiado lejos!",
+              "answer": "¿Renunciar justo ahora? ¡Ni hablar, hemos llegado demasiado lejos!",
+              "accepted": [
+                "Renunciar justo ahora Ni hablar hemos llegado demasiado lejos"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"¡Ni hablar!\" is an emphatic \"No way / Out of the question!\".",
+              "vocab_id": "c1_u4_v6"
+            }
+          ]
+        },
+        {
+          "id": "c1_u4_l4",
+          "order": 4,
+          "title": "C1 Mastery Finale",
+          "subtitle": "7 interactive exercises • C1",
+          "xp": 30,
+          "exercises": [
+            {
+              "id": "c1_u4_l4_e1",
+              "type": "multiple_choice",
+              "prompt": "¡Menos mal que reservamos la mesa con tiempo!",
+              "prompt_lang": "es",
+              "audio_text": "¡Menos mal que reservamos la mesa con tiempo!",
+              "emoji": "😮‍💨",
+              "options": [
+                "I mean, the food is spicy.",
+                "Anyway, let us pay the bill.",
+                "Thank goodness we reserved the table ahead of time!",
+                "No way we are eating here!"
+              ],
+              "correct_index": 2,
+              "explanation": "\"¡Menos mal que...!\" expresses immediate relief (\"thank goodness\").",
+              "vocab_id": "c1_u4_v7"
+            },
+            {
+              "id": "c1_u4_l4_e2",
+              "type": "word_bank",
+              "prompt": "Let's see, so you mean you are moving to Barcelona next month.",
+              "prompt_lang": "en",
+              "audio_text": "A ver, o sea que te mudas a Barcelona el mes próximo.",
+              "answer": "A ver, o sea que te mudas a Barcelona el mes próximo.",
+              "accepted": [
+                "A ver o sea que te mudas a Barcelona el mes proximo"
+              ],
+              "word_bank": [
+                "A",
+                "mudas",
+                "te",
+                "Barcelona",
+                "qué",
+                "ver",
+                "mes",
+                "próximo",
+                "menos",
+                "sea",
+                "o",
+                "a",
+                "que",
+                "el",
+                "mal"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "\"A ver\" (from \"ir a ver\") means \"let's see\" and is always two words.",
+              "vocab_id": "c1_u4_v8"
+            },
+            {
+              "id": "c1_u4_l4_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "¿Molestarme? ¡Qué va, faltaría más!",
+              "answer": "¿Molestarme? ¡Qué va, faltaría más!",
+              "accepted": [
+                "Molestarme Que va faltaria mas"
+              ],
+              "word_bank": [
+                "Molestarme",
+                "va",
+                "faltaría",
+                "menos",
+                "ver",
+                "Qué",
+                "más",
+                "a"
+              ],
+              "translation": "Bother me? Not at all, my pleasure!",
+              "explanation": "¿Molestarme? ¡Qué va, faltaría más! = \"Bother me? Not at all, my pleasure!\". \"¡Faltaría más!\" is a warm, polite way to say \"Of course / Don't even mention it!\".",
+              "vocab_id": "c1_u4_v7"
+            },
+            {
+              "id": "c1_u4_l4_e4",
+              "type": "fill_blank",
+              "before": "¡",
+              "after": " que reservamos la mesa con tiempo!",
+              "translation": "Thank goodness we reserved the table ahead of time!",
+              "audio_text": "¡Menos mal que reservamos la mesa con tiempo!",
+              "options": [
+                "O sea",
+                "Menos mal",
+                "Ni hablar",
+                "Qué va"
+              ],
+              "answer": "Menos mal",
+              "explanation": "\"¡Menos mal que...!\" expresses immediate relief (\"thank goodness\").",
+              "vocab_id": "c1_u4_v8"
+            },
+            {
+              "id": "c1_u4_l4_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "en fin",
+                  "en": "anyway / well then"
+                },
+                {
+                  "es": "ni hablar",
+                  "en": "no way / forget it"
+                },
+                {
+                  "es": "vaya",
+                  "en": "wow / oh dear"
+                },
+                {
+                  "es": "qué barbaridad",
+                  "en": "unbelievable / how crazy"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "c1_u4_v7"
+            },
+            {
+              "id": "c1_u4_l4_e6",
+              "type": "conjugation",
+              "verb": "fijarse",
+              "verb_meaning": "to notice / pay attention",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "me fijo"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "te fijas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "se fija"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "nos fijamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "se fijan"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                3
+              ],
+              "choices": [
+                "me fijo",
+                "nos fijamos",
+                "se fija",
+                "se fijan",
+                "te fijas"
+              ],
+              "explanation": "fijarse (to notice / pay attention) in Present: yo me fijo, tú te fijas, él/ella/Ud. se fija, nosotros nos fijamos, ellos/Uds. se fijan."
+            },
+            {
+              "id": "c1_u4_l4_e7",
+              "type": "free_text",
+              "prompt": "Let's see, so you mean you are moving to Barcelona next month.",
+              "prompt_lang": "en",
+              "audio_text": "A ver, o sea que te mudas a Barcelona el mes próximo.",
+              "answer": "A ver, o sea que te mudas a Barcelona el mes próximo.",
+              "accepted": [
+                "A ver o sea que te mudas a Barcelona el mes proximo"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"A ver\" (from \"ir a ver\") means \"let's see\" and is always two words.",
+              "vocab_id": "c1_u4_v8"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

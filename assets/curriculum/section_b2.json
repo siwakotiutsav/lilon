@@ -1,0 +1,4853 @@
+{
+  "id": "sec_b2",
+  "code": "B2",
+  "title": "Section 4: Complex Expression",
+  "subtitle": "Master the subjunctive, por vs. para, regional idioms, formal writing, and debate.",
+  "color": "#FF9600",
+  "units": [
+    {
+      "id": "b2_u1",
+      "order": 19,
+      "title": "Present & Past Subjunctive",
+      "description": "Master wishes, emotions, doubt, and hypothetical \"If I were...\" sentences.",
+      "icon": "psychology",
+      "color": "#FF9600",
+      "guidebook": {
+        "overview": "The subjunctive isn't a tense—it's a MOOD used for wishes, emotions, recommendations, doubt, and hypotheticals (remember WEIRDO: Wishes, Emotions, Impersonal expressions, Recommendations, Doubt, Ojalá).",
+        "grammar_rules": [
+          {
+            "title": "Present Subjunctive Formula (Yo -> Flip Vowel)",
+            "explanation": "Start from present YO (tengo -> teng-), drop -o, and add opposite endings: -AR verbs take -e/-es/-e/-emos/-en; -ER/-IR verbs take -a/-as/-a/-amos/-an.",
+            "example_es": "Espero que tengas un buen viaje.",
+            "example_en": "I hope that you have a good trip."
+          },
+          {
+            "title": "Past (Imperfect) Subjunctive + Conditional (\"If I were...\")",
+            "explanation": "Take the ellos preterite (tuvieron -> tuvier-) and add -a, -as, -a, -amos, -an. Pair \"Si + imperfect subjunctive\" with Conditional!",
+            "example_es": "Si tuviera más tiempo, aprendería italiano.",
+            "example_en": "If I had more time, I would learn Italian."
+          },
+          {
+            "title": "OJALÁ Always Triggers Subjunctive",
+            "explanation": "From Arabic \"inshallah\", \"ojalá\" means \"I hope / if only\" and always takes subjunctive.",
+            "example_es": "¡Ojalá podamos vernos pronto!",
+            "example_en": "Hopefully we can see each other soon!"
+          }
+        ],
+        "conjugation_tables": [
+          {
+            "verb": "tener",
+            "meaning": "to have (subjunctive)",
+            "tense": "Present Subjunctive",
+            "rows": [
+              {
+                "pronoun": "yo",
+                "form": "tenga"
+              },
+              {
+                "pronoun": "tú",
+                "form": "tengas"
+              },
+              {
+                "pronoun": "él/ella/Ud.",
+                "form": "tenga"
+              },
+              {
+                "pronoun": "nosotros",
+                "form": "tengamos"
+              },
+              {
+                "pronoun": "ellos/Uds.",
+                "form": "tengan"
+              }
+            ]
+          },
+          {
+            "verb": "ser / ir",
+            "meaning": "were / went (hypothetical)",
+            "tense": "Imperfect Subjunctive",
+            "rows": [
+              {
+                "pronoun": "yo",
+                "form": "fuera"
+              },
+              {
+                "pronoun": "tú",
+                "form": "fueras"
+              },
+              {
+                "pronoun": "él/ella/Ud.",
+                "form": "fuera"
+              },
+              {
+                "pronoun": "nosotros",
+                "form": "fuéramos"
+              },
+              {
+                "pronoun": "ellos/Uds.",
+                "form": "fueran"
+              }
+            ]
+          }
+        ],
+        "key_phrases": [
+          {
+            "es": "Espero que todo salga bien.",
+            "en": "I hope everything turns out well.",
+            "note": "Salir -> salga"
+          },
+          {
+            "es": "Es imprescindible que llegues a tiempo.",
+            "en": "It is essential that you arrive on time.",
+            "note": "Impersonal trigger"
+          },
+          {
+            "es": "Si yo fuera tú, aceptaría.",
+            "en": "If I were you, I would accept.",
+            "note": "Classic si-clause"
+          },
+          {
+            "es": "Me alegra que hayas venido.",
+            "en": "I am glad that you came.",
+            "note": "Emotion trigger"
+          }
+        ],
+        "tips": [
+          "NEVER put the conditional directly after \"si\"! Say \"Si pudiera, iría\" (never \"Si podría\").",
+          "Subjunctive only appears when there is a CHANGE of subject (\"Quiero que tú vengas\"); same subject uses infinitive (\"Quiero venir\")."
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "b2_u1_v1",
+          "es": "ojalá",
+          "en": "hopefully / I wish",
+          "pos": "interjection",
+          "phonetic": "oh-hah-LAH",
+          "example_es": "Ojalá no llueva en la boda.",
+          "example_en": "Hopefully it won't rain at the wedding."
+        },
+        {
+          "id": "b2_u1_v2",
+          "es": "esperar que",
+          "en": "to hope that",
+          "pos": "verb",
+          "phonetic": "ehs-peh-RAHR keh",
+          "example_es": "Espero que disfrutes la cena.",
+          "example_en": "I hope that you enjoy dinner."
+        },
+        {
+          "id": "b2_u1_v3",
+          "es": "alegrarse de que",
+          "en": "to be glad that",
+          "pos": "verb",
+          "phonetic": "ah-leh-GRAHR-seh",
+          "example_es": "Me alegro de que estés aquí.",
+          "example_en": "I am glad that you are here."
+        },
+        {
+          "id": "b2_u1_v4",
+          "es": "recomendar que",
+          "en": "to recommend that",
+          "pos": "verb",
+          "phonetic": "reh-koh-mehn-DAHR",
+          "example_es": "Te recomiendo que leas más.",
+          "example_en": "I recommend that you read more."
+        },
+        {
+          "id": "b2_u1_v5",
+          "es": "imprescindible",
+          "en": "essential / indispensable",
+          "pos": "adjective",
+          "phonetic": "eem-prehs-seen-DEE-bleh",
+          "example_es": "Es imprescindible que practiquemos.",
+          "example_en": "It is essential that we practice."
+        },
+        {
+          "id": "b2_u1_v6",
+          "es": "a menos que",
+          "en": "unless",
+          "pos": "conjunction",
+          "phonetic": "ah MEH-nohs keh",
+          "example_es": "Iremos a menos que llueva.",
+          "example_en": "We will go unless it rains."
+        },
+        {
+          "id": "b2_u1_v7",
+          "es": "antes de que",
+          "en": "before (subjunctive)",
+          "pos": "conjunction",
+          "phonetic": "AHN-tehs deh keh",
+          "example_es": "Llámame antes de que salgas.",
+          "example_en": "Call me before you leave."
+        },
+        {
+          "id": "b2_u1_v8",
+          "es": "para que",
+          "en": "so that / in order that",
+          "pos": "conjunction",
+          "phonetic": "PAH-rah keh",
+          "example_es": "Lo explico para que lo entiendas.",
+          "example_en": "I explain it so that you understand it."
+        },
+        {
+          "id": "b2_u1_v9",
+          "es": "como si",
+          "en": "as if",
+          "pos": "conjunction",
+          "phonetic": "KOH-moh see",
+          "example_es": "Habla como si supiera todo.",
+          "example_en": "He talks as if he knew everything."
+        },
+        {
+          "id": "b2_u1_v10",
+          "es": "dudoso",
+          "en": "doubtful",
+          "pos": "adjective",
+          "phonetic": "doo-DOH-soh",
+          "example_es": "Es dudoso que lleguen hoy.",
+          "example_en": "It is doubtful that they will arrive today."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "b2_u1_l1",
+          "order": 1,
+          "title": "Wishes & Emotions",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "b2_u1_l1_e1",
+              "type": "multiple_choice",
+              "prompt": "Espero que tengas mucho éxito en tu proyecto.",
+              "prompt_lang": "es",
+              "audio_text": "Espero que tengas mucho éxito en tu proyecto.",
+              "emoji": "🌟",
+              "options": [
+                "I know you finished your project.",
+                "If I had time I would help.",
+                "They doubted our proposal.",
+                "I hope that you have great success in your project."
+              ],
+              "correct_index": 3,
+              "explanation": "\"Espero que\" expresses a wish for another subject -> present subjunctive \"tengas\".",
+              "vocab_id": "b2_u1_v1"
+            },
+            {
+              "id": "b2_u1_l1_e2",
+              "type": "word_bank",
+              "prompt": "Si yo fuera tú, aceptaría esa oferta.",
+              "prompt_lang": "es",
+              "audio_text": "Si yo fuera tú, aceptaría esa oferta.",
+              "answer": "If I were you, I would accept that offer.",
+              "accepted": [
+                "If I were you I would take that offer"
+              ],
+              "word_bank": [
+                "I",
+                "order",
+                "would",
+                "I",
+                "that",
+                "were",
+                "you",
+                "in",
+                "as",
+                "If",
+                "accept",
+                "offer"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "Hypothetical \"si\" clauses always take the imperfect subjunctive: \"Si yo fuera tú\".",
+              "vocab_id": "b2_u1_v2"
+            },
+            {
+              "id": "b2_u1_l1_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Es imprescindible que estudiemos antes del examen.",
+              "answer": "Es imprescindible que estudiemos antes del examen.",
+              "accepted": [
+                "Es imprescindible que estudiemos antes del examen"
+              ],
+              "word_bank": [
+                "imprescindible",
+                "Es",
+                "estudiemos",
+                "si",
+                "dudoso",
+                "como",
+                "que",
+                "examen",
+                "del",
+                "antes"
+              ],
+              "translation": "It is essential that we study before the exam.",
+              "explanation": "Es imprescindible que estudiemos antes del examen. = \"It is essential that we study before the exam.\". -AR verb \"estudiar\" flips to -emos in present subjunctive: \"estudiemos\".",
+              "vocab_id": "b2_u1_v1"
+            },
+            {
+              "id": "b2_u1_l1_e4",
+              "type": "fill_blank",
+              "before": "Espero que ",
+              "after": " mucho éxito en tu proyecto.",
+              "translation": "I hope that you have great success in your project.",
+              "audio_text": "Espero que tengas mucho éxito en tu proyecto.",
+              "options": [
+                "tendrás",
+                "tuviste",
+                "tengas",
+                "tienes"
+              ],
+              "answer": "tengas",
+              "explanation": "\"Espero que\" expresses a wish for another subject -> present subjunctive \"tengas\".",
+              "vocab_id": "b2_u1_v2"
+            },
+            {
+              "id": "b2_u1_l1_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "ojalá",
+                  "en": "hopefully / I wish"
+                },
+                {
+                  "es": "esperar que",
+                  "en": "to hope that"
+                },
+                {
+                  "es": "alegrarse de que",
+                  "en": "to be glad that"
+                },
+                {
+                  "es": "recomendar que",
+                  "en": "to recommend that"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u1_v1"
+            },
+            {
+              "id": "b2_u1_l1_e6",
+              "type": "conjugation",
+              "verb": "tener",
+              "verb_meaning": "to have (subjunctive)",
+              "tense": "Present Subjunctive",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "tenga"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "tengas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "tenga"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "tengamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "tengan"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                4
+              ],
+              "choices": [
+                "tenga",
+                "tengamos",
+                "tengan",
+                "tenga",
+                "tengas"
+              ],
+              "explanation": "tener (to have (subjunctive)) in Present Subjunctive: yo tenga, tú tengas, él/ella/Ud. tenga, nosotros tengamos, ellos/Uds. tengan."
+            },
+            {
+              "id": "b2_u1_l1_e7",
+              "type": "free_text",
+              "prompt": "If I were you, I would accept that offer.",
+              "prompt_lang": "en",
+              "audio_text": "Si yo fuera tú, aceptaría esa oferta.",
+              "answer": "Si yo fuera tú, aceptaría esa oferta.",
+              "accepted": [
+                "Si yo fuera tu aceptaria esa oferta"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "Hypothetical \"si\" clauses always take the imperfect subjunctive: \"Si yo fuera tú\".",
+              "vocab_id": "b2_u1_v2"
+            }
+          ]
+        },
+        {
+          "id": "b2_u1_l2",
+          "order": 2,
+          "title": "Subjunctive Triggers",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "b2_u1_l2_e1",
+              "type": "multiple_choice",
+              "prompt": "Es imprescindible que estudiemos antes del examen.",
+              "prompt_lang": "es",
+              "audio_text": "Es imprescindible que estudiemos antes del examen.",
+              "emoji": "📝",
+              "options": [
+                "It is essential that we study before the exam.",
+                "We already passed the exam.",
+                "It is obvious that they studied.",
+                "I wish the exam were shorter."
+              ],
+              "correct_index": 0,
+              "explanation": "-AR verb \"estudiar\" flips to -emos in present subjunctive: \"estudiemos\".",
+              "vocab_id": "b2_u1_v3"
+            },
+            {
+              "id": "b2_u1_l2_e2",
+              "type": "word_bank",
+              "prompt": "Hopefully we can travel together next summer!",
+              "prompt_lang": "en",
+              "audio_text": "¡Ojalá podamos viajar juntos el próximo verano!",
+              "answer": "¡Ojalá podamos viajar juntos el próximo verano!",
+              "accepted": [
+                "Ojala podamos viajar juntos el proximo verano"
+              ],
+              "word_bank": [
+                "verano",
+                "viajar",
+                "el",
+                "antes",
+                "para",
+                "podamos",
+                "Ojalá",
+                "próximo",
+                "menos",
+                "juntos"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "\"Ojalá\" always requires subjunctive -> \"podamos\" (from poder).",
+              "vocab_id": "b2_u1_v4"
+            },
+            {
+              "id": "b2_u1_l2_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Te lo digo para que sepas toda la verdad.",
+              "answer": "Te lo digo para que sepas toda la verdad.",
+              "accepted": [
+                "Te lo digo para que sepas toda la verdad"
+              ],
+              "word_bank": [
+                "verdad",
+                "digo",
+                "antes",
+                "como",
+                "toda",
+                "lo",
+                "Te",
+                "para",
+                "que",
+                "sepas",
+                "menos",
+                "la"
+              ],
+              "translation": "I am telling it to you so that you know the whole truth.",
+              "explanation": "Te lo digo para que sepas toda la verdad. = \"I am telling it to you so that you know the whole truth.\". \"Para que\" (so that) always triggers subjunctive; \"saber\" -> \"sepas\".",
+              "vocab_id": "b2_u1_v3"
+            },
+            {
+              "id": "b2_u1_l2_e4",
+              "type": "fill_blank",
+              "before": "Es imprescindible que ",
+              "after": " antes del examen.",
+              "translation": "It is essential that we study before the exam.",
+              "audio_text": "Es imprescindible que estudiemos antes del examen.",
+              "options": [
+                "estudiamos",
+                "estudiaremos",
+                "estudiábamos",
+                "estudiemos"
+              ],
+              "answer": "estudiemos",
+              "explanation": "-AR verb \"estudiar\" flips to -emos in present subjunctive: \"estudiemos\".",
+              "vocab_id": "b2_u1_v4"
+            },
+            {
+              "id": "b2_u1_l2_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "alegrarse de que",
+                  "en": "to be glad that"
+                },
+                {
+                  "es": "recomendar que",
+                  "en": "to recommend that"
+                },
+                {
+                  "es": "imprescindible",
+                  "en": "essential / indispensable"
+                },
+                {
+                  "es": "a menos que",
+                  "en": "unless"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u1_v3"
+            },
+            {
+              "id": "b2_u1_l2_e6",
+              "type": "conjugation",
+              "verb": "ser / ir",
+              "verb_meaning": "were / went (hypothetical)",
+              "tense": "Imperfect Subjunctive",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "fuera"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "fueras"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "fuera"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "fuéramos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "fueran"
+                }
+              ],
+              "blanks": [
+                0,
+                1,
+                3
+              ],
+              "choices": [
+                "fuéramos",
+                "fuera",
+                "fuera",
+                "fueran",
+                "fueras"
+              ],
+              "explanation": "ser / ir (were / went (hypothetical)) in Imperfect Subjunctive: yo fuera, tú fueras, él/ella/Ud. fuera, nosotros fuéramos, ellos/Uds. fueran."
+            },
+            {
+              "id": "b2_u1_l2_e7",
+              "type": "free_text",
+              "prompt": "Hopefully we can travel together next summer!",
+              "prompt_lang": "en",
+              "audio_text": "¡Ojalá podamos viajar juntos el próximo verano!",
+              "answer": "¡Ojalá podamos viajar juntos el próximo verano!",
+              "accepted": [
+                "Ojala podamos viajar juntos el proximo verano"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Ojalá\" always requires subjunctive -> \"podamos\" (from poder).",
+              "vocab_id": "b2_u1_v4"
+            }
+          ]
+        },
+        {
+          "id": "b2_u1_l3",
+          "order": 3,
+          "title": "Past Subjunctive (Si)",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "b2_u1_l3_e1",
+              "type": "multiple_choice",
+              "prompt": "Te lo digo para que sepas toda la verdad.",
+              "prompt_lang": "es",
+              "audio_text": "Te lo digo para que sepas toda la verdad.",
+              "emoji": "💬",
+              "options": [
+                "I doubt that he knows it.",
+                "I am telling it to you so that you know the whole truth.",
+                "You already know the entire story.",
+                "Call me before you leave home."
+              ],
+              "correct_index": 1,
+              "explanation": "\"Para que\" (so that) always triggers subjunctive; \"saber\" -> \"sepas\".",
+              "vocab_id": "b2_u1_v5"
+            },
+            {
+              "id": "b2_u1_l3_e2",
+              "type": "word_bank",
+              "prompt": "Si tuviéramos tiempo, visitaríamos las ruinas.",
+              "prompt_lang": "es",
+              "audio_text": "Si tuviéramos tiempo, visitaríamos las ruinas.",
+              "answer": "If we had time, we would visit the ruins.",
+              "accepted": [
+                "If we had time we would visit the ruins"
+              ],
+              "word_bank": [
+                "we",
+                "that",
+                "we",
+                "had",
+                "the",
+                "hope",
+                "would",
+                "be",
+                "time",
+                "If",
+                "ruins",
+                "visit"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "Imperfect subjunctive nosotros carries an accent before -ramos: \"tuviéramos\".",
+              "vocab_id": "b2_u1_v6"
+            },
+            {
+              "id": "b2_u1_l3_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Espero que tengas mucho éxito en tu proyecto.",
+              "answer": "Espero que tengas mucho éxito en tu proyecto.",
+              "accepted": [
+                "Espero que tengas mucho exito en tu proyecto"
+              ],
+              "word_bank": [
+                "éxito",
+                "tengas",
+                "recomendar",
+                "a",
+                "que",
+                "proyecto",
+                "en",
+                "Espero",
+                "mucho",
+                "tu",
+                "imprescindible"
+              ],
+              "translation": "I hope that you have great success in your project.",
+              "explanation": "Espero que tengas mucho éxito en tu proyecto. = \"I hope that you have great success in your project.\". \"Espero que\" expresses a wish for another subject -> present subjunctive \"tengas\".",
+              "vocab_id": "b2_u1_v5"
+            },
+            {
+              "id": "b2_u1_l3_e4",
+              "type": "fill_blank",
+              "before": "Te lo digo para que ",
+              "after": " toda la verdad.",
+              "translation": "I am telling it to you so that you know the whole truth.",
+              "audio_text": "Te lo digo para que sepas toda la verdad.",
+              "options": [
+                "sepas",
+                "sabes",
+                "sabrás",
+                "supiste"
+              ],
+              "answer": "sepas",
+              "explanation": "\"Para que\" (so that) always triggers subjunctive; \"saber\" -> \"sepas\".",
+              "vocab_id": "b2_u1_v6"
+            },
+            {
+              "id": "b2_u1_l3_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "imprescindible",
+                  "en": "essential / indispensable"
+                },
+                {
+                  "es": "a menos que",
+                  "en": "unless"
+                },
+                {
+                  "es": "antes de que",
+                  "en": "before (subjunctive)"
+                },
+                {
+                  "es": "para que",
+                  "en": "so that / in order that"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u1_v5"
+            },
+            {
+              "id": "b2_u1_l3_e6",
+              "type": "conjugation",
+              "verb": "tener",
+              "verb_meaning": "to have (subjunctive)",
+              "tense": "Present Subjunctive",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "tenga"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "tengas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "tenga"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "tengamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "tengan"
+                }
+              ],
+              "blanks": [
+                1,
+                2,
+                4
+              ],
+              "choices": [
+                "tenga",
+                "tengas",
+                "tenga",
+                "tengan",
+                "tengamos"
+              ],
+              "explanation": "tener (to have (subjunctive)) in Present Subjunctive: yo tenga, tú tengas, él/ella/Ud. tenga, nosotros tengamos, ellos/Uds. tengan."
+            },
+            {
+              "id": "b2_u1_l3_e7",
+              "type": "free_text",
+              "prompt": "If we had time, we would visit the ruins.",
+              "prompt_lang": "en",
+              "audio_text": "Si tuviéramos tiempo, visitaríamos las ruinas.",
+              "answer": "Si tuviéramos tiempo, visitaríamos las ruinas.",
+              "accepted": [
+                "Si tuvieramos tiempo visitariamos las ruinas"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "Imperfect subjunctive nosotros carries an accent before -ramos: \"tuviéramos\".",
+              "vocab_id": "b2_u1_v6"
+            }
+          ]
+        },
+        {
+          "id": "b2_u1_l4",
+          "order": 4,
+          "title": "Advanced Clauses",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "b2_u1_l4_e1",
+              "type": "multiple_choice",
+              "prompt": "Espero que tengas mucho éxito en tu proyecto.",
+              "prompt_lang": "es",
+              "audio_text": "Espero que tengas mucho éxito en tu proyecto.",
+              "emoji": "🌟",
+              "options": [
+                "If I had time I would help.",
+                "They doubted our proposal.",
+                "I hope that you have great success in your project.",
+                "I know you finished your project."
+              ],
+              "correct_index": 2,
+              "explanation": "\"Espero que\" expresses a wish for another subject -> present subjunctive \"tengas\".",
+              "vocab_id": "b2_u1_v7"
+            },
+            {
+              "id": "b2_u1_l4_e2",
+              "type": "word_bank",
+              "prompt": "If I were you, I would accept that offer.",
+              "prompt_lang": "en",
+              "audio_text": "Si yo fuera tú, aceptaría esa oferta.",
+              "answer": "Si yo fuera tú, aceptaría esa oferta.",
+              "accepted": [
+                "Si yo fuera tu aceptaria esa oferta"
+              ],
+              "word_bank": [
+                "aceptaría",
+                "yo",
+                "oferta",
+                "esa",
+                "fuera",
+                "tú",
+                "antes",
+                "para",
+                "Si",
+                "menos"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "Hypothetical \"si\" clauses always take the imperfect subjunctive: \"Si yo fuera tú\".",
+              "vocab_id": "b2_u1_v8"
+            },
+            {
+              "id": "b2_u1_l4_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Es imprescindible que estudiemos antes del examen.",
+              "answer": "Es imprescindible que estudiemos antes del examen.",
+              "accepted": [
+                "Es imprescindible que estudiemos antes del examen"
+              ],
+              "word_bank": [
+                "Es",
+                "examen",
+                "antes",
+                "imprescindible",
+                "de",
+                "recomendar",
+                "estudiemos",
+                "del",
+                "que",
+                "alegrarse"
+              ],
+              "translation": "It is essential that we study before the exam.",
+              "explanation": "Es imprescindible que estudiemos antes del examen. = \"It is essential that we study before the exam.\". -AR verb \"estudiar\" flips to -emos in present subjunctive: \"estudiemos\".",
+              "vocab_id": "b2_u1_v7"
+            },
+            {
+              "id": "b2_u1_l4_e4",
+              "type": "fill_blank",
+              "before": "Espero que ",
+              "after": " mucho éxito en tu proyecto.",
+              "translation": "I hope that you have great success in your project.",
+              "audio_text": "Espero que tengas mucho éxito en tu proyecto.",
+              "options": [
+                "tuviste",
+                "tengas",
+                "tienes",
+                "tendrás"
+              ],
+              "answer": "tengas",
+              "explanation": "\"Espero que\" expresses a wish for another subject -> present subjunctive \"tengas\".",
+              "vocab_id": "b2_u1_v8"
+            },
+            {
+              "id": "b2_u1_l4_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "antes de que",
+                  "en": "before (subjunctive)"
+                },
+                {
+                  "es": "para que",
+                  "en": "so that / in order that"
+                },
+                {
+                  "es": "como si",
+                  "en": "as if"
+                },
+                {
+                  "es": "dudoso",
+                  "en": "doubtful"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u1_v7"
+            },
+            {
+              "id": "b2_u1_l4_e6",
+              "type": "conjugation",
+              "verb": "ser / ir",
+              "verb_meaning": "were / went (hypothetical)",
+              "tense": "Imperfect Subjunctive",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "fuera"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "fueras"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "fuera"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "fuéramos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "fueran"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                3
+              ],
+              "choices": [
+                "fuera",
+                "fuera",
+                "fueran",
+                "fueras",
+                "fuéramos"
+              ],
+              "explanation": "ser / ir (were / went (hypothetical)) in Imperfect Subjunctive: yo fuera, tú fueras, él/ella/Ud. fuera, nosotros fuéramos, ellos/Uds. fueran."
+            },
+            {
+              "id": "b2_u1_l4_e7",
+              "type": "free_text",
+              "prompt": "If I were you, I would accept that offer.",
+              "prompt_lang": "en",
+              "audio_text": "Si yo fuera tú, aceptaría esa oferta.",
+              "answer": "Si yo fuera tú, aceptaría esa oferta.",
+              "accepted": [
+                "Si yo fuera tu aceptaria esa oferta"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "Hypothetical \"si\" clauses always take the imperfect subjunctive: \"Si yo fuera tú\".",
+              "vocab_id": "b2_u1_v8"
+            }
+          ]
+        },
+        {
+          "id": "b2_u1_l5",
+          "order": 5,
+          "title": "Subjunctive Mastery",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 30,
+          "exercises": [
+            {
+              "id": "b2_u1_l5_e1",
+              "type": "multiple_choice",
+              "prompt": "Es imprescindible que estudiemos antes del examen.",
+              "prompt_lang": "es",
+              "audio_text": "Es imprescindible que estudiemos antes del examen.",
+              "emoji": "📝",
+              "options": [
+                "We already passed the exam.",
+                "It is obvious that they studied.",
+                "I wish the exam were shorter.",
+                "It is essential that we study before the exam."
+              ],
+              "correct_index": 3,
+              "explanation": "-AR verb \"estudiar\" flips to -emos in present subjunctive: \"estudiemos\".",
+              "vocab_id": "b2_u1_v9"
+            },
+            {
+              "id": "b2_u1_l5_e2",
+              "type": "word_bank",
+              "prompt": "¡Ojalá podamos viajar juntos el próximo verano!",
+              "prompt_lang": "es",
+              "audio_text": "¡Ojalá podamos viajar juntos el próximo verano!",
+              "answer": "Hopefully we can travel together next summer!",
+              "accepted": [
+                "I hope we can travel together next summer"
+              ],
+              "word_bank": [
+                "can",
+                "travel",
+                "we",
+                "next",
+                "summer",
+                "in",
+                "order",
+                "together",
+                "so",
+                "Hopefully"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"Ojalá\" always requires subjunctive -> \"podamos\" (from poder).",
+              "vocab_id": "b2_u1_v10"
+            },
+            {
+              "id": "b2_u1_l5_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Te lo digo para que sepas toda la verdad.",
+              "answer": "Te lo digo para que sepas toda la verdad.",
+              "accepted": [
+                "Te lo digo para que sepas toda la verdad"
+              ],
+              "word_bank": [
+                "sepas",
+                "Te",
+                "toda",
+                "la",
+                "para",
+                "que",
+                "esperar",
+                "digo",
+                "lo",
+                "verdad",
+                "dudoso",
+                "ojalá"
+              ],
+              "translation": "I am telling it to you so that you know the whole truth.",
+              "explanation": "Te lo digo para que sepas toda la verdad. = \"I am telling it to you so that you know the whole truth.\". \"Para que\" (so that) always triggers subjunctive; \"saber\" -> \"sepas\".",
+              "vocab_id": "b2_u1_v9"
+            },
+            {
+              "id": "b2_u1_l5_e4",
+              "type": "fill_blank",
+              "before": "Es imprescindible que ",
+              "after": " antes del examen.",
+              "translation": "It is essential that we study before the exam.",
+              "audio_text": "Es imprescindible que estudiemos antes del examen.",
+              "options": [
+                "estudiaremos",
+                "estudiábamos",
+                "estudiemos",
+                "estudiamos"
+              ],
+              "answer": "estudiemos",
+              "explanation": "-AR verb \"estudiar\" flips to -emos in present subjunctive: \"estudiemos\".",
+              "vocab_id": "b2_u1_v10"
+            },
+            {
+              "id": "b2_u1_l5_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "como si",
+                  "en": "as if"
+                },
+                {
+                  "es": "dudoso",
+                  "en": "doubtful"
+                },
+                {
+                  "es": "ojalá",
+                  "en": "hopefully / I wish"
+                },
+                {
+                  "es": "esperar que",
+                  "en": "to hope that"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u1_v9"
+            },
+            {
+              "id": "b2_u1_l5_e6",
+              "type": "conjugation",
+              "verb": "tener",
+              "verb_meaning": "to have (subjunctive)",
+              "tense": "Present Subjunctive",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "tenga"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "tengas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "tenga"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "tengamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "tengan"
+                }
+              ],
+              "blanks": [
+                1,
+                3,
+                4
+              ],
+              "choices": [
+                "tengamos",
+                "tengan",
+                "tenga",
+                "tenga",
+                "tengas"
+              ],
+              "explanation": "tener (to have (subjunctive)) in Present Subjunctive: yo tenga, tú tengas, él/ella/Ud. tenga, nosotros tengamos, ellos/Uds. tengan."
+            },
+            {
+              "id": "b2_u1_l5_e7",
+              "type": "free_text",
+              "prompt": "Hopefully we can travel together next summer!",
+              "prompt_lang": "en",
+              "audio_text": "¡Ojalá podamos viajar juntos el próximo verano!",
+              "answer": "¡Ojalá podamos viajar juntos el próximo verano!",
+              "accepted": [
+                "Ojala podamos viajar juntos el proximo verano"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Ojalá\" always requires subjunctive -> \"podamos\" (from poder).",
+              "vocab_id": "b2_u1_v10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2_u2",
+      "order": 20,
+      "title": "Por vs. Para",
+      "description": "Eliminate confusion between Spanish's two most versatile prepositions.",
+      "icon": "alt_route",
+      "color": "#FF9600",
+      "guidebook": {
+        "overview": "Both POR and PARA often translate to \"for\", but they point in opposite directions! Think of PARA as an arrow pointing forward to a goal, recipient, or deadline, and POR as the cause, path, duration, or exchange behind an action.",
+        "grammar_rules": [
+          {
+            "title": "PARA = Destination, Goal, Recipient, Deadline",
+            "explanation": "Use PARA for \"in order to\" (+ infinitive), recipients (\"para ti\"), deadlines (\"para el lunes\"), and destinations (\"salgo para Lima\").",
+            "example_es": "Este informe es para el jefe y es para mañana.",
+            "example_en": "This report is for the boss and is due tomorrow."
+          },
+          {
+            "title": "POR = Cause, Duration, Movement Through, Exchange",
+            "explanation": "Use POR for reasons (\"gracias por...\"), durations (\"por dos horas\"), prices (\"por diez euros\"), means (\"por teléfono\"), and passing through places.",
+            "example_es": "Caminamos por el parque por una hora.",
+            "example_en": "We walked through the park for an hour."
+          }
+        ],
+        "conjugation_tables": [
+          {
+            "verb": "cambiar",
+            "meaning": "to exchange / change",
+            "tense": "Preterite",
+            "rows": [
+              {
+                "pronoun": "yo",
+                "form": "cambié"
+              },
+              {
+                "pronoun": "tú",
+                "form": "cambiaste"
+              },
+              {
+                "pronoun": "él/ella/Ud.",
+                "form": "cambió"
+              },
+              {
+                "pronoun": "nosotros",
+                "form": "cambiamos"
+              },
+              {
+                "pronoun": "ellos/Uds.",
+                "form": "cambiaron"
+              }
+            ]
+          }
+        ],
+        "key_phrases": [
+          {
+            "es": "Por fin llegamos.",
+            "en": "At last / finally we arrived.",
+            "note": "Fixed POR expression"
+          },
+          {
+            "es": "Por supuesto que sí.",
+            "en": "Of course yes.",
+            "note": "Fixed POR expression"
+          },
+          {
+            "es": "Para mí, es la mejor solución.",
+            "en": "In my view, it is the best solution.",
+            "note": "Opinion uses PARA"
+          },
+          {
+            "es": "Estudio para mejorar cada día.",
+            "en": "I study in order to improve every day.",
+            "note": "Purpose uses PARA + infinitive"
+          }
+        ],
+        "tips": [
+          "Compare: \"Trabajo PARA Google\" (my employer) vs. \"Trabajo POR mi compañero\" (covering his shift / on his behalf)!",
+          "High-frequency POR idioms: por ejemplo, por supuesto, por fin, por lo menos, por si acaso."
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "b2_u2_v1",
+          "es": "por supuesto",
+          "en": "of course",
+          "pos": "phrase",
+          "phonetic": "pohr soo-PWEHS-toh",
+          "example_es": "Por supuesto, cuenta conmigo.",
+          "example_en": "Of course, count on me."
+        },
+        {
+          "id": "b2_u2_v2",
+          "es": "por fin",
+          "en": "finally / at last",
+          "pos": "phrase",
+          "phonetic": "pohr feen",
+          "example_es": "Por fin terminó el invierno.",
+          "example_en": "At last winter ended."
+        },
+        {
+          "id": "b2_u2_v3",
+          "es": "por lo menos",
+          "en": "at least",
+          "pos": "phrase",
+          "phonetic": "pohr loh MEH-nohs",
+          "example_es": "Practica por lo menos quince minutos.",
+          "example_en": "Practice at least fifteen minutes."
+        },
+        {
+          "id": "b2_u2_v4",
+          "es": "por ejemplo",
+          "en": "for example",
+          "pos": "phrase",
+          "phonetic": "pohr eh-HEHM-ploh",
+          "example_es": "Me gustan las frutas, por ejemplo el mango.",
+          "example_en": "I like fruits, for example mango."
+        },
+        {
+          "id": "b2_u2_v5",
+          "es": "para siempre",
+          "en": "forever",
+          "pos": "phrase",
+          "phonetic": "PAH-rah SYEHM-preh",
+          "example_es": "Recordaré este día para siempre.",
+          "example_en": "I will remember this day forever."
+        },
+        {
+          "id": "b2_u2_v6",
+          "es": "a cambio de",
+          "en": "in exchange for",
+          "pos": "phrase",
+          "phonetic": "ah KAHM-byoh deh",
+          "example_es": "Le ayudé a cambio de nada.",
+          "example_en": "I helped him in exchange for nothing."
+        },
+        {
+          "id": "b2_u2_v7",
+          "es": "el motivo",
+          "en": "the reason / motive",
+          "pos": "noun",
+          "phonetic": "ehl moh-TEE-boh",
+          "example_es": "Lo hice por un buen motivo.",
+          "example_en": "I did it for a good reason."
+        },
+        {
+          "id": "b2_u2_v8",
+          "es": "el propósito",
+          "en": "the purpose",
+          "pos": "noun",
+          "phonetic": "ehl proh-POH-see-toh",
+          "example_es": "Trabajo con un propósito claro.",
+          "example_en": "I work with a clear purpose."
+        },
+        {
+          "id": "b2_u2_v9",
+          "es": "a través de",
+          "en": "through / across",
+          "pos": "preposition",
+          "phonetic": "ah trah-BEHS deh",
+          "example_es": "Nos comunicamos por mensaje.",
+          "example_en": "We communicate via message."
+        },
+        {
+          "id": "b2_u2_v10",
+          "es": "sin duda",
+          "en": "without a doubt",
+          "pos": "phrase",
+          "phonetic": "seen DOO-dah",
+          "example_es": "Sin duda, es una gran oportunidad.",
+          "example_en": "Without a doubt, it is a great opportunity."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "b2_u2_l1",
+          "order": 1,
+          "title": "Para: Goals & Deadlines",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "b2_u2_l1_e1",
+              "type": "multiple_choice",
+              "prompt": "Estudio español todos los días para hablar con fluidez.",
+              "prompt_lang": "es",
+              "audio_text": "Estudio español todos los días para hablar con fluidez.",
+              "emoji": "🎯",
+              "options": [
+                "I study Spanish every day in order to speak fluently.",
+                "I thank you for your help.",
+                "We walked through the old town.",
+                "He paid twenty dollars for it."
+              ],
+              "correct_index": 0,
+              "explanation": "Goal or purpose before an infinitive (\"in order to\") always takes \"para\".",
+              "vocab_id": "b2_u2_v1"
+            },
+            {
+              "id": "b2_u2_l1_e2",
+              "type": "word_bank",
+              "prompt": "Muchas gracias por tu paciencia y apoyo.",
+              "prompt_lang": "es",
+              "audio_text": "Muchas gracias por tu paciencia y apoyo.",
+              "answer": "Thank you very much for your patience and support.",
+              "accepted": [
+                "Thanks a lot for your patience and support"
+              ],
+              "word_bank": [
+                "forever",
+                "you",
+                "support",
+                "for",
+                "your",
+                "and",
+                "Thank",
+                "example",
+                "patience",
+                "in",
+                "very",
+                "much"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "Gratitude and causes (\"because of / for\") always use \"por\".",
+              "vocab_id": "b2_u2_v2"
+            },
+            {
+              "id": "b2_u2_l1_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "El proyecto debe estar listo para el viernes.",
+              "answer": "El proyecto debe estar listo para el viernes.",
+              "accepted": [
+                "El proyecto debe estar listo para el viernes"
+              ],
+              "word_bank": [
+                "debe",
+                "proyecto",
+                "siempre",
+                "cambio",
+                "para",
+                "el",
+                "viernes",
+                "a",
+                "El",
+                "estar",
+                "listo"
+              ],
+              "translation": "The project must be ready by Friday.",
+              "explanation": "El proyecto debe estar listo para el viernes. = \"The project must be ready by Friday.\". Deadlines (\"by/for [date]\") always take \"para\".",
+              "vocab_id": "b2_u2_v1"
+            },
+            {
+              "id": "b2_u2_l1_e4",
+              "type": "fill_blank",
+              "before": "Estudio español todos los días ",
+              "after": " hablar con fluidez.",
+              "translation": "I study Spanish every day in order to speak fluently.",
+              "audio_text": "Estudio español todos los días para hablar con fluidez.",
+              "options": [
+                "a",
+                "para",
+                "por",
+                "de"
+              ],
+              "answer": "para",
+              "explanation": "Goal or purpose before an infinitive (\"in order to\") always takes \"para\".",
+              "vocab_id": "b2_u2_v2"
+            },
+            {
+              "id": "b2_u2_l1_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "por supuesto",
+                  "en": "of course"
+                },
+                {
+                  "es": "por fin",
+                  "en": "finally / at last"
+                },
+                {
+                  "es": "por lo menos",
+                  "en": "at least"
+                },
+                {
+                  "es": "por ejemplo",
+                  "en": "for example"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u2_v1"
+            },
+            {
+              "id": "b2_u2_l1_e6",
+              "type": "conjugation",
+              "verb": "cambiar",
+              "verb_meaning": "to exchange / change",
+              "tense": "Preterite",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "cambié"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "cambiaste"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "cambió"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "cambiamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "cambiaron"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                4
+              ],
+              "choices": [
+                "cambiaron",
+                "cambió",
+                "cambiamos",
+                "cambiaste",
+                "cambié"
+              ],
+              "explanation": "cambiar (to exchange / change) in Preterite: yo cambié, tú cambiaste, él/ella/Ud. cambió, nosotros cambiamos, ellos/Uds. cambiaron."
+            },
+            {
+              "id": "b2_u2_l1_e7",
+              "type": "free_text",
+              "prompt": "Thank you very much for your patience and support.",
+              "prompt_lang": "en",
+              "audio_text": "Muchas gracias por tu paciencia y apoyo.",
+              "answer": "Muchas gracias por tu paciencia y apoyo.",
+              "accepted": [
+                "Muchas gracias por tu paciencia y apoyo"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "Gratitude and causes (\"because of / for\") always use \"por\".",
+              "vocab_id": "b2_u2_v2"
+            }
+          ]
+        },
+        {
+          "id": "b2_u2_l2",
+          "order": 2,
+          "title": "Por: Cause & Duration",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "b2_u2_l2_e1",
+              "type": "multiple_choice",
+              "prompt": "El proyecto debe estar listo para el viernes.",
+              "prompt_lang": "es",
+              "audio_text": "El proyecto debe estar listo para el viernes.",
+              "emoji": "⏰",
+              "options": [
+                "At last the weekend arrived.",
+                "The project must be ready by Friday.",
+                "We worked for five hours straight.",
+                "He traveled by train across Spain."
+              ],
+              "correct_index": 1,
+              "explanation": "Deadlines (\"by/for [date]\") always take \"para\".",
+              "vocab_id": "b2_u2_v3"
+            },
+            {
+              "id": "b2_u2_l2_e2",
+              "type": "word_bank",
+              "prompt": "We walked through the historic center for two hours.",
+              "prompt_lang": "en",
+              "audio_text": "Caminamos por el centro histórico por dos horas.",
+              "answer": "Caminamos por el centro histórico por dos horas.",
+              "accepted": [
+                "Caminamos por el centro historico por dos horas"
+              ],
+              "word_bank": [
+                "por",
+                "dos",
+                "siempre",
+                "horas",
+                "por",
+                "a",
+                "el",
+                "cambio",
+                "centro",
+                "Caminamos",
+                "histórico"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "Movement through an area AND duration of time both use \"por\".",
+              "vocab_id": "b2_u2_v4"
+            },
+            {
+              "id": "b2_u2_l2_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Cambié mi bicicleta vieja por una guitarra nueva.",
+              "answer": "Cambié mi bicicleta vieja por una guitarra nueva.",
+              "accepted": [
+                "Cambie mi bicicleta vieja por una guitarra nueva"
+              ],
+              "word_bank": [
+                "guitarra",
+                "vieja",
+                "una",
+                "nueva",
+                "fin",
+                "bicicleta",
+                "mi",
+                "Cambié",
+                "supuesto",
+                "lo",
+                "por"
+              ],
+              "translation": "I traded my old bicycle for a new guitar.",
+              "explanation": "Cambié mi bicicleta vieja por una guitarra nueva. = \"I traded my old bicycle for a new guitar.\". Exchanges, trades, and prices always use \"por\".",
+              "vocab_id": "b2_u2_v3"
+            },
+            {
+              "id": "b2_u2_l2_e4",
+              "type": "fill_blank",
+              "before": "El proyecto debe estar listo ",
+              "after": " el viernes.",
+              "translation": "The project must be ready by Friday.",
+              "audio_text": "El proyecto debe estar listo para el viernes.",
+              "options": [
+                "en",
+                "desde",
+                "para",
+                "por"
+              ],
+              "answer": "para",
+              "explanation": "Deadlines (\"by/for [date]\") always take \"para\".",
+              "vocab_id": "b2_u2_v4"
+            },
+            {
+              "id": "b2_u2_l2_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "por lo menos",
+                  "en": "at least"
+                },
+                {
+                  "es": "por ejemplo",
+                  "en": "for example"
+                },
+                {
+                  "es": "para siempre",
+                  "en": "forever"
+                },
+                {
+                  "es": "a cambio de",
+                  "en": "in exchange for"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u2_v3"
+            },
+            {
+              "id": "b2_u2_l2_e6",
+              "type": "conjugation",
+              "verb": "cambiar",
+              "verb_meaning": "to exchange / change",
+              "tense": "Preterite",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "cambié"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "cambiaste"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "cambió"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "cambiamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "cambiaron"
+                }
+              ],
+              "blanks": [
+                0,
+                1,
+                3
+              ],
+              "choices": [
+                "cambiamos",
+                "cambiaron",
+                "cambiaste",
+                "cambié",
+                "cambió"
+              ],
+              "explanation": "cambiar (to exchange / change) in Preterite: yo cambié, tú cambiaste, él/ella/Ud. cambió, nosotros cambiamos, ellos/Uds. cambiaron."
+            },
+            {
+              "id": "b2_u2_l2_e7",
+              "type": "free_text",
+              "prompt": "We walked through the historic center for two hours.",
+              "prompt_lang": "en",
+              "audio_text": "Caminamos por el centro histórico por dos horas.",
+              "answer": "Caminamos por el centro histórico por dos horas.",
+              "accepted": [
+                "Caminamos por el centro historico por dos horas"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "Movement through an area AND duration of time both use \"por\".",
+              "vocab_id": "b2_u2_v4"
+            }
+          ]
+        },
+        {
+          "id": "b2_u2_l3",
+          "order": 3,
+          "title": "Por Idioms",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "b2_u2_l3_e1",
+              "type": "multiple_choice",
+              "prompt": "Cambié mi bicicleta vieja por una guitarra nueva.",
+              "prompt_lang": "es",
+              "audio_text": "Cambié mi bicicleta vieja por una guitarra nueva.",
+              "emoji": "🔄",
+              "options": [
+                "She plays music forever.",
+                "They left for Mexico City.",
+                "I traded my old bicycle for a new guitar.",
+                "I bought a guitar for my brother."
+              ],
+              "correct_index": 2,
+              "explanation": "Exchanges, trades, and prices always use \"por\".",
+              "vocab_id": "b2_u2_v5"
+            },
+            {
+              "id": "b2_u2_l3_e2",
+              "type": "word_bank",
+              "prompt": "Para mí, este restaurante es el mejor del barrio.",
+              "prompt_lang": "es",
+              "audio_text": "Para mí, este restaurante es el mejor del barrio.",
+              "answer": "For me, this restaurant is the best in the neighborhood.",
+              "accepted": [
+                "In my opinion this restaurant is the best in the neighborhood"
+              ],
+              "word_bank": [
+                "For",
+                "best",
+                "without",
+                "the",
+                "neighborhood",
+                "doubt",
+                "this",
+                "the",
+                "a",
+                "restaurant",
+                "is",
+                "me",
+                "in"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "Personal opinion (\"in my view / for me\") uses \"Para mí\".",
+              "vocab_id": "b2_u2_v6"
+            },
+            {
+              "id": "b2_u2_l3_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Estudio español todos los días para hablar con fluidez.",
+              "answer": "Estudio español todos los días para hablar con fluidez.",
+              "accepted": [
+                "Estudio espanol todos los dias para hablar con fluidez"
+              ],
+              "word_bank": [
+                "motivo",
+                "todos",
+                "los",
+                "fluidez",
+                "Estudio",
+                "propósito",
+                "hablar",
+                "el",
+                "con",
+                "para",
+                "días",
+                "español"
+              ],
+              "translation": "I study Spanish every day in order to speak fluently.",
+              "explanation": "Estudio español todos los días para hablar con fluidez. = \"I study Spanish every day in order to speak fluently.\". Goal or purpose before an infinitive (\"in order to\") always takes \"para\".",
+              "vocab_id": "b2_u2_v5"
+            },
+            {
+              "id": "b2_u2_l3_e4",
+              "type": "fill_blank",
+              "before": "Cambié mi bicicleta vieja ",
+              "after": " una guitarra nueva.",
+              "translation": "I traded my old bicycle for a new guitar.",
+              "audio_text": "Cambié mi bicicleta vieja por una guitarra nueva.",
+              "options": [
+                "para",
+                "hacia",
+                "sin",
+                "por"
+              ],
+              "answer": "por",
+              "explanation": "Exchanges, trades, and prices always use \"por\".",
+              "vocab_id": "b2_u2_v6"
+            },
+            {
+              "id": "b2_u2_l3_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "para siempre",
+                  "en": "forever"
+                },
+                {
+                  "es": "a cambio de",
+                  "en": "in exchange for"
+                },
+                {
+                  "es": "el motivo",
+                  "en": "the reason / motive"
+                },
+                {
+                  "es": "el propósito",
+                  "en": "the purpose"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u2_v5"
+            },
+            {
+              "id": "b2_u2_l3_e6",
+              "type": "conjugation",
+              "verb": "cambiar",
+              "verb_meaning": "to exchange / change",
+              "tense": "Preterite",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "cambié"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "cambiaste"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "cambió"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "cambiamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "cambiaron"
+                }
+              ],
+              "blanks": [
+                1,
+                2,
+                4
+              ],
+              "choices": [
+                "cambiaste",
+                "cambié",
+                "cambiaron",
+                "cambiamos",
+                "cambió"
+              ],
+              "explanation": "cambiar (to exchange / change) in Preterite: yo cambié, tú cambiaste, él/ella/Ud. cambió, nosotros cambiamos, ellos/Uds. cambiaron."
+            },
+            {
+              "id": "b2_u2_l3_e7",
+              "type": "free_text",
+              "prompt": "For me, this restaurant is the best in the neighborhood.",
+              "prompt_lang": "en",
+              "audio_text": "Para mí, este restaurante es el mejor del barrio.",
+              "answer": "Para mí, este restaurante es el mejor del barrio.",
+              "accepted": [
+                "Para mi este restaurante es el mejor del barrio"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "Personal opinion (\"in my view / for me\") uses \"Para mí\".",
+              "vocab_id": "b2_u2_v6"
+            }
+          ]
+        },
+        {
+          "id": "b2_u2_l4",
+          "order": 4,
+          "title": "Por vs. Para Duel",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 30,
+          "exercises": [
+            {
+              "id": "b2_u2_l4_e1",
+              "type": "multiple_choice",
+              "prompt": "Estudio español todos los días para hablar con fluidez.",
+              "prompt_lang": "es",
+              "audio_text": "Estudio español todos los días para hablar con fluidez.",
+              "emoji": "🎯",
+              "options": [
+                "I thank you for your help.",
+                "We walked through the old town.",
+                "He paid twenty dollars for it.",
+                "I study Spanish every day in order to speak fluently."
+              ],
+              "correct_index": 3,
+              "explanation": "Goal or purpose before an infinitive (\"in order to\") always takes \"para\".",
+              "vocab_id": "b2_u2_v7"
+            },
+            {
+              "id": "b2_u2_l4_e2",
+              "type": "word_bank",
+              "prompt": "Thank you very much for your patience and support.",
+              "prompt_lang": "en",
+              "audio_text": "Muchas gracias por tu paciencia y apoyo.",
+              "answer": "Muchas gracias por tu paciencia y apoyo.",
+              "accepted": [
+                "Muchas gracias por tu paciencia y apoyo"
+              ],
+              "word_bank": [
+                "gracias",
+                "Muchas",
+                "tu",
+                "ejemplo",
+                "para",
+                "menos",
+                "por",
+                "apoyo",
+                "y",
+                "paciencia"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "Gratitude and causes (\"because of / for\") always use \"por\".",
+              "vocab_id": "b2_u2_v8"
+            },
+            {
+              "id": "b2_u2_l4_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "El proyecto debe estar listo para el viernes.",
+              "answer": "El proyecto debe estar listo para el viernes.",
+              "accepted": [
+                "El proyecto debe estar listo para el viernes"
+              ],
+              "word_bank": [
+                "ejemplo",
+                "estar",
+                "para",
+                "viernes",
+                "proyecto",
+                "El",
+                "a",
+                "debe",
+                "siempre",
+                "el",
+                "listo"
+              ],
+              "translation": "The project must be ready by Friday.",
+              "explanation": "El proyecto debe estar listo para el viernes. = \"The project must be ready by Friday.\". Deadlines (\"by/for [date]\") always take \"para\".",
+              "vocab_id": "b2_u2_v7"
+            },
+            {
+              "id": "b2_u2_l4_e4",
+              "type": "fill_blank",
+              "before": "Estudio español todos los días ",
+              "after": " hablar con fluidez.",
+              "translation": "I study Spanish every day in order to speak fluently.",
+              "audio_text": "Estudio español todos los días para hablar con fluidez.",
+              "options": [
+                "para",
+                "por",
+                "de",
+                "a"
+              ],
+              "answer": "para",
+              "explanation": "Goal or purpose before an infinitive (\"in order to\") always takes \"para\".",
+              "vocab_id": "b2_u2_v8"
+            },
+            {
+              "id": "b2_u2_l4_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "el motivo",
+                  "en": "the reason / motive"
+                },
+                {
+                  "es": "el propósito",
+                  "en": "the purpose"
+                },
+                {
+                  "es": "a través de",
+                  "en": "through / across"
+                },
+                {
+                  "es": "sin duda",
+                  "en": "without a doubt"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u2_v7"
+            },
+            {
+              "id": "b2_u2_l4_e6",
+              "type": "conjugation",
+              "verb": "cambiar",
+              "verb_meaning": "to exchange / change",
+              "tense": "Preterite",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "cambié"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "cambiaste"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "cambió"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "cambiamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "cambiaron"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                3
+              ],
+              "choices": [
+                "cambió",
+                "cambiaste",
+                "cambié",
+                "cambiamos",
+                "cambiaron"
+              ],
+              "explanation": "cambiar (to exchange / change) in Preterite: yo cambié, tú cambiaste, él/ella/Ud. cambió, nosotros cambiamos, ellos/Uds. cambiaron."
+            },
+            {
+              "id": "b2_u2_l4_e7",
+              "type": "free_text",
+              "prompt": "Thank you very much for your patience and support.",
+              "prompt_lang": "en",
+              "audio_text": "Muchas gracias por tu paciencia y apoyo.",
+              "answer": "Muchas gracias por tu paciencia y apoyo.",
+              "accepted": [
+                "Muchas gracias por tu paciencia y apoyo"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "Gratitude and causes (\"because of / for\") always use \"por\".",
+              "vocab_id": "b2_u2_v8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2_u3",
+      "order": 21,
+      "title": "Idioms & Slang (LatAm & Spain)",
+      "description": "Decode colorful everyday idioms and regional expressions from Mexico to Madrid.",
+      "icon": "celebration",
+      "color": "#FF9600",
+      "guidebook": {
+        "overview": "Real spoken Spanish is packed with vivid idioms and regional flavor! Learn universal expressions (\"estar en las nubes\") alongside friendly regional words from Mexico (\"¡Qué padre!\"), Colombia (\"¡Qué chévere!\"), Argentina (\"¡Qué copado!\"), and Spain (\"¡Qué guay!\").",
+        "grammar_rules": [
+          {
+            "title": "Universal Spanish Idioms",
+            "explanation": "Idioms rarely translate word-for-word: \"tomar el pelo\" (pull someone's leg), \"no tener pelos en la lengua\" (speak bluntly), \"costar un ojo de la cara\" (cost an arm and a leg).",
+            "example_es": "¿Me estás tomando el pelo?",
+            "example_en": "Are you pulling my leg?"
+          },
+          {
+            "title": "Regional Variants for Everyday Words",
+            "explanation": "Car: carro (LatAm) / coche (Spain) / auto (South Cone). Cool: padre/chido (Mexico), chévere (Colombia/Venezuela), guay (Spain).",
+            "example_es": "¡Qué chévere tu nueva mochila!",
+            "example_en": "How cool is your new backpack!"
+          }
+        ],
+        "conjugation_tables": [
+          {
+            "verb": "echar",
+            "meaning": "to throw / pour / miss (idioms)",
+            "tense": "Present",
+            "rows": [
+              {
+                "pronoun": "yo",
+                "form": "echo"
+              },
+              {
+                "pronoun": "tú",
+                "form": "echas"
+              },
+              {
+                "pronoun": "él/ella/Ud.",
+                "form": "echa"
+              },
+              {
+                "pronoun": "nosotros",
+                "form": "echamos"
+              },
+              {
+                "pronoun": "ellos/Uds.",
+                "form": "echan"
+              }
+            ]
+          }
+        ],
+        "key_phrases": [
+          {
+            "es": "¡No pasa nada!",
+            "en": "No problem / It's totally fine!",
+            "note": "Heard everywhere"
+          },
+          {
+            "es": "Echar una mano.",
+            "en": "To lend a hand.",
+            "note": "Universal idiom"
+          },
+          {
+            "es": "¡Qué padre! / ¡Qué guay!",
+            "en": "How cool!",
+            "note": "Mexico / Spain"
+          },
+          {
+            "es": "Estar sin blanca / andar pato.",
+            "en": "To be broke.",
+            "note": "Spain / Chile"
+          }
+        ],
+        "tips": [
+          "\"Echar de menos\" (Spain) and \"extrañar\" (Latin America) both mean \"to miss someone/something\".",
+          "Context and tone matter with slang—start by recognizing regional slang and using friendly universal idioms everywhere!"
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "b2_u3_v1",
+          "es": "tomar el pelo",
+          "en": "to pull someone's leg",
+          "pos": "idiom",
+          "phonetic": "toh-MAHR ehl PEH-loh",
+          "example_es": "¡No me tomes el pelo!",
+          "example_en": "Don't pull my leg!"
+        },
+        {
+          "id": "b2_u3_v2",
+          "es": "echar una mano",
+          "en": "to lend a hand",
+          "pos": "idiom",
+          "phonetic": "eh-CHAHR OO-nah MAH-noh",
+          "example_es": "¿Me echas una mano con estas cajas?",
+          "example_en": "Can you lend me a hand with these boxes?"
+        },
+        {
+          "id": "b2_u3_v3",
+          "es": "estar en las nubes",
+          "en": "to daydream / head in the clouds",
+          "pos": "idiom",
+          "phonetic": "ehs-TAHR ehn lahs NOO-behs",
+          "example_es": "Hoy estás en las nubes.",
+          "example_en": "Today your head is in the clouds."
+        },
+        {
+          "id": "b2_u3_v4",
+          "es": "pan comido",
+          "en": "a piece of cake (easy)",
+          "pos": "idiom",
+          "phonetic": "pahn koh-MEE-doh",
+          "example_es": "Ese ejercicio fue pan comido.",
+          "example_en": "That exercise was a piece of cake."
+        },
+        {
+          "id": "b2_u3_v5",
+          "es": "qué chévere",
+          "en": "how cool (LatAm)",
+          "pos": "slang",
+          "phonetic": "keh CHEH-beh-reh",
+          "example_es": "¡Qué chévere verte de nuevo!",
+          "example_en": "How awesome to see you again!"
+        },
+        {
+          "id": "b2_u3_v6",
+          "es": "qué padre",
+          "en": "how cool (Mexico)",
+          "pos": "slang",
+          "phonetic": "keh PAH-dreh",
+          "example_es": "¡Qué padre quedó tu dibujo!",
+          "example_en": "How cool your drawing turned out!"
+        },
+        {
+          "id": "b2_u3_v7",
+          "es": "qué guay",
+          "en": "how cool (Spain)",
+          "pos": "slang",
+          "phonetic": "keh gwahy",
+          "example_es": "¡Qué guay es este concierto!",
+          "example_en": "How cool this concert is!"
+        },
+        {
+          "id": "b2_u3_v8",
+          "es": "madrugar",
+          "en": "to wake up very early",
+          "pos": "verb",
+          "phonetic": "mah-droo-GAHR",
+          "example_es": "Al que madruga, Dios le ayuda.",
+          "example_en": "The early bird catches the worm."
+        },
+        {
+          "id": "b2_u3_v9",
+          "es": "importar un pepino",
+          "en": "to not care at all",
+          "pos": "idiom",
+          "phonetic": "eem-pohr-TAHR oon peh-PEE-noh",
+          "example_es": "Me importa un pepino la fama.",
+          "example_en": "I couldn't care less about fame."
+        },
+        {
+          "id": "b2_u3_v10",
+          "es": "ponerse las pilas",
+          "en": "to get one's act together / focus",
+          "pos": "idiom",
+          "phonetic": "poh-NEHR-seh lahs PEE-lahs",
+          "example_es": "Hay que ponerse las pilas hoy.",
+          "example_en": "We need to buckle down today."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "b2_u3_l1",
+          "order": 1,
+          "title": "Everyday Idioms",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "b2_u3_l1_e1",
+              "type": "multiple_choice",
+              "prompt": "¿Me puedes echar una mano con la mudanza?",
+              "prompt_lang": "es",
+              "audio_text": "¿Me puedes echar una mano con la mudanza?",
+              "emoji": "🤲",
+              "options": [
+                "My head is in the clouds today.",
+                "Can you lend me a hand with the move?",
+                "Are you pulling my leg right now?",
+                "That exam was a piece of cake."
+              ],
+              "correct_index": 1,
+              "explanation": "\"Echar una mano\" is the idiomatic way to say \"lend a hand\".",
+              "vocab_id": "b2_u3_v1"
+            },
+            {
+              "id": "b2_u3_l1_e2",
+              "type": "word_bank",
+              "prompt": "Para ella, ese examen de historia fue pan comido.",
+              "prompt_lang": "es",
+              "audio_text": "Para ella, ese examen de historia fue pan comido.",
+              "answer": "For her, that history exam was a piece of cake.",
+              "accepted": [
+                "For her that history test was super easy"
+              ],
+              "word_bank": [
+                "history",
+                "For",
+                "was",
+                "that",
+                "her",
+                "piece",
+                "of",
+                "all",
+                "exam",
+                "a",
+                "get",
+                "at",
+                "cake"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"Ser pan comido\" literally means \"to be eaten bread\" = very easy!",
+              "vocab_id": "b2_u3_v2"
+            },
+            {
+              "id": "b2_u3_l1_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Creo que me estás tomando el pelo.",
+              "answer": "Creo que me estás tomando el pelo.",
+              "accepted": [
+                "Creo que me estas tomando el pelo"
+              ],
+              "word_bank": [
+                "el",
+                "estás",
+                "que",
+                "echar",
+                "mano",
+                "pelo",
+                "una",
+                "Creo",
+                "tomando",
+                "me"
+              ],
+              "translation": "I think you are pulling my leg.",
+              "explanation": "Creo que me estás tomando el pelo. = \"I think you are pulling my leg.\". \"Tomar el pelo\" means to joke with or tease someone.",
+              "vocab_id": "b2_u3_v1"
+            },
+            {
+              "id": "b2_u3_l1_e4",
+              "type": "fill_blank",
+              "before": "¿Me puedes ",
+              "after": " una mano con la mudanza?",
+              "translation": "Can you lend me a hand with the move?",
+              "audio_text": "¿Me puedes echar una mano con la mudanza?",
+              "options": [
+                "echar",
+                "tomar",
+                "poner",
+                "dar"
+              ],
+              "answer": "echar",
+              "explanation": "\"Echar una mano\" is the idiomatic way to say \"lend a hand\".",
+              "vocab_id": "b2_u3_v2"
+            },
+            {
+              "id": "b2_u3_l1_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "tomar el pelo",
+                  "en": "to pull someone's leg"
+                },
+                {
+                  "es": "echar una mano",
+                  "en": "to lend a hand"
+                },
+                {
+                  "es": "estar en las nubes",
+                  "en": "to daydream / head in the clouds"
+                },
+                {
+                  "es": "pan comido",
+                  "en": "a piece of cake (easy)"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u3_v1"
+            },
+            {
+              "id": "b2_u3_l1_e6",
+              "type": "conjugation",
+              "verb": "echar",
+              "verb_meaning": "to throw / pour / miss (idioms)",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "echo"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "echas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "echa"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "echamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "echan"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                4
+              ],
+              "choices": [
+                "echas",
+                "echo",
+                "echa",
+                "echamos",
+                "echan"
+              ],
+              "explanation": "echar (to throw / pour / miss (idioms)) in Present: yo echo, tú echas, él/ella/Ud. echa, nosotros echamos, ellos/Uds. echan."
+            },
+            {
+              "id": "b2_u3_l1_e7",
+              "type": "free_text",
+              "prompt": "For her, that history exam was a piece of cake.",
+              "prompt_lang": "en",
+              "audio_text": "Para ella, ese examen de historia fue pan comido.",
+              "answer": "Para ella, ese examen de historia fue pan comido.",
+              "accepted": [
+                "Para ella ese examen de historia fue pan comido"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Ser pan comido\" literally means \"to be eaten bread\" = very easy!",
+              "vocab_id": "b2_u3_v2"
+            }
+          ]
+        },
+        {
+          "id": "b2_u3_l2",
+          "order": 2,
+          "title": "Mexico & LatAm Slang",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "b2_u3_l2_e1",
+              "type": "multiple_choice",
+              "prompt": "Creo que me estás tomando el pelo.",
+              "prompt_lang": "es",
+              "audio_text": "Creo que me estás tomando el pelo.",
+              "emoji": "😜",
+              "options": [
+                "She misses her family a lot.",
+                "How cool is your new bike!",
+                "I think you are pulling my leg.",
+                "I think you are completely right."
+              ],
+              "correct_index": 2,
+              "explanation": "\"Tomar el pelo\" means to joke with or tease someone.",
+              "vocab_id": "b2_u3_v3"
+            },
+            {
+              "id": "b2_u3_l2_e2",
+              "type": "word_bank",
+              "prompt": "We have to get focused to finish on time.",
+              "prompt_lang": "en",
+              "audio_text": "Tenemos que ponernos las pilas para terminar a tiempo.",
+              "answer": "Tenemos que ponernos las pilas para terminar a tiempo.",
+              "accepted": [
+                "Tenemos que ponernos las pilas para terminar a tiempo"
+              ],
+              "word_bank": [
+                "Tenemos",
+                "que",
+                "terminar",
+                "qué",
+                "ponernos",
+                "para",
+                "pilas",
+                "chévere",
+                "tiempo",
+                "a",
+                "las",
+                "padre"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "\"Ponerse las pilas\" literally means \"put in your batteries\" = energize & focus!",
+              "vocab_id": "b2_u3_v4"
+            },
+            {
+              "id": "b2_u3_l2_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "En México dicen qué padre y en España dicen qué guay.",
+              "answer": "En México dicen qué padre y en España dicen qué guay.",
+              "accepted": [
+                "En Mexico dicen que padre y en Espana dicen que guay"
+              ],
+              "word_bank": [
+                "en",
+                "padre",
+                "En",
+                "México",
+                "España",
+                "dicen",
+                "dicen",
+                "importar",
+                "madrugar",
+                "qué",
+                "guay",
+                "un",
+                "y",
+                "qué"
+              ],
+              "translation": "In Mexico they say \"qué padre\" and in Spain they say \"qué guay\".",
+              "explanation": "En México dicen qué padre y en España dicen qué guay. = \"In Mexico they say \"qué padre\" and in Spain they say \"qué guay\".\". Both \"qué padre\" (Mexico) and \"qué guay\" (Spain) mean \"how cool!\".",
+              "vocab_id": "b2_u3_v3"
+            },
+            {
+              "id": "b2_u3_l2_e4",
+              "type": "fill_blank",
+              "before": "Creo que me estás tomando el ",
+              "after": ".",
+              "translation": "I think you are pulling my leg.",
+              "audio_text": "Creo que me estás tomando el pelo.",
+              "options": [
+                "pepino",
+                "pelo",
+                "pan",
+                "mano"
+              ],
+              "answer": "pelo",
+              "explanation": "\"Tomar el pelo\" means to joke with or tease someone.",
+              "vocab_id": "b2_u3_v4"
+            },
+            {
+              "id": "b2_u3_l2_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "estar en las nubes",
+                  "en": "to daydream / head in the clouds"
+                },
+                {
+                  "es": "pan comido",
+                  "en": "a piece of cake (easy)"
+                },
+                {
+                  "es": "qué chévere",
+                  "en": "how cool (LatAm)"
+                },
+                {
+                  "es": "qué padre",
+                  "en": "how cool (Mexico)"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u3_v3"
+            },
+            {
+              "id": "b2_u3_l2_e6",
+              "type": "conjugation",
+              "verb": "echar",
+              "verb_meaning": "to throw / pour / miss (idioms)",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "echo"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "echas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "echa"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "echamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "echan"
+                }
+              ],
+              "blanks": [
+                0,
+                1,
+                3
+              ],
+              "choices": [
+                "echan",
+                "echas",
+                "echamos",
+                "echa",
+                "echo"
+              ],
+              "explanation": "echar (to throw / pour / miss (idioms)) in Present: yo echo, tú echas, él/ella/Ud. echa, nosotros echamos, ellos/Uds. echan."
+            },
+            {
+              "id": "b2_u3_l2_e7",
+              "type": "free_text",
+              "prompt": "We have to get focused to finish on time.",
+              "prompt_lang": "en",
+              "audio_text": "Tenemos que ponernos las pilas para terminar a tiempo.",
+              "answer": "Tenemos que ponernos las pilas para terminar a tiempo.",
+              "accepted": [
+                "Tenemos que ponernos las pilas para terminar a tiempo"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Ponerse las pilas\" literally means \"put in your batteries\" = energize & focus!",
+              "vocab_id": "b2_u3_v4"
+            }
+          ]
+        },
+        {
+          "id": "b2_u3_l3",
+          "order": 3,
+          "title": "Spain Expressions",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "b2_u3_l3_e1",
+              "type": "multiple_choice",
+              "prompt": "En México dicen qué padre y en España dicen qué guay.",
+              "prompt_lang": "es",
+              "audio_text": "En México dicen qué padre y en España dicen qué guay.",
+              "emoji": "🌎",
+              "options": [
+                "In Colombia everyone speaks slowly.",
+                "I miss Spanish food very much.",
+                "No problem, see you tomorrow!",
+                "In Mexico they say \"qué padre\" and in Spain they say \"qué guay\"."
+              ],
+              "correct_index": 3,
+              "explanation": "Both \"qué padre\" (Mexico) and \"qué guay\" (Spain) mean \"how cool!\".",
+              "vocab_id": "b2_u3_v5"
+            },
+            {
+              "id": "b2_u3_l3_e2",
+              "type": "word_bank",
+              "prompt": "Perdona, hoy estoy un poco en las nubes.",
+              "prompt_lang": "es",
+              "audio_text": "Perdona, hoy estoy un poco en las nubes.",
+              "answer": "Sorry, today my head is a bit in the clouds.",
+              "accepted": [
+                "Excuse me today I am daydreaming a bit"
+              ],
+              "word_bank": [
+                "hand",
+                "head",
+                "a",
+                "leg",
+                "today",
+                "my",
+                "clouds",
+                "is",
+                "lend",
+                "bit",
+                "Sorry",
+                "the",
+                "in"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"Estar en las nubes\" means to be distracted or daydreaming.",
+              "vocab_id": "b2_u3_v6"
+            },
+            {
+              "id": "b2_u3_l3_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "¿Me puedes echar una mano con la mudanza?",
+              "answer": "¿Me puedes echar una mano con la mudanza?",
+              "accepted": [
+                "Me puedes echar una mano con la mudanza"
+              ],
+              "word_bank": [
+                "puedes",
+                "la",
+                "una",
+                "con",
+                "en",
+                "mudanza",
+                "Me",
+                "estar",
+                "echar",
+                "mano",
+                "las"
+              ],
+              "translation": "Can you lend me a hand with the move?",
+              "explanation": "¿Me puedes echar una mano con la mudanza? = \"Can you lend me a hand with the move?\". \"Echar una mano\" is the idiomatic way to say \"lend a hand\".",
+              "vocab_id": "b2_u3_v5"
+            },
+            {
+              "id": "b2_u3_l3_e4",
+              "type": "fill_blank",
+              "before": "En México dicen qué ",
+              "after": " y en España dicen qué guay.",
+              "translation": "In Mexico they say \"qué padre\" and in Spain they say \"qué guay\".",
+              "audio_text": "En México dicen qué padre y en España dicen qué guay.",
+              "options": [
+                "nube",
+                "pan",
+                "padre",
+                "pelo"
+              ],
+              "answer": "padre",
+              "explanation": "Both \"qué padre\" (Mexico) and \"qué guay\" (Spain) mean \"how cool!\".",
+              "vocab_id": "b2_u3_v6"
+            },
+            {
+              "id": "b2_u3_l3_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "qué chévere",
+                  "en": "how cool (LatAm)"
+                },
+                {
+                  "es": "qué padre",
+                  "en": "how cool (Mexico)"
+                },
+                {
+                  "es": "qué guay",
+                  "en": "how cool (Spain)"
+                },
+                {
+                  "es": "madrugar",
+                  "en": "to wake up very early"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u3_v5"
+            },
+            {
+              "id": "b2_u3_l3_e6",
+              "type": "conjugation",
+              "verb": "echar",
+              "verb_meaning": "to throw / pour / miss (idioms)",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "echo"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "echas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "echa"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "echamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "echan"
+                }
+              ],
+              "blanks": [
+                1,
+                2,
+                4
+              ],
+              "choices": [
+                "echa",
+                "echan",
+                "echamos",
+                "echas",
+                "echo"
+              ],
+              "explanation": "echar (to throw / pour / miss (idioms)) in Present: yo echo, tú echas, él/ella/Ud. echa, nosotros echamos, ellos/Uds. echan."
+            },
+            {
+              "id": "b2_u3_l3_e7",
+              "type": "free_text",
+              "prompt": "Sorry, today my head is a bit in the clouds.",
+              "prompt_lang": "en",
+              "audio_text": "Perdona, hoy estoy un poco en las nubes.",
+              "answer": "Perdona, hoy estoy un poco en las nubes.",
+              "accepted": [
+                "Perdona hoy estoy un poco en las nubes"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Estar en las nubes\" means to be distracted or daydreaming.",
+              "vocab_id": "b2_u3_v6"
+            }
+          ]
+        },
+        {
+          "id": "b2_u3_l4",
+          "order": 4,
+          "title": "Sound Like a Native",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 30,
+          "exercises": [
+            {
+              "id": "b2_u3_l4_e1",
+              "type": "multiple_choice",
+              "prompt": "¿Me puedes echar una mano con la mudanza?",
+              "prompt_lang": "es",
+              "audio_text": "¿Me puedes echar una mano con la mudanza?",
+              "emoji": "🤲",
+              "options": [
+                "Can you lend me a hand with the move?",
+                "Are you pulling my leg right now?",
+                "That exam was a piece of cake.",
+                "My head is in the clouds today."
+              ],
+              "correct_index": 0,
+              "explanation": "\"Echar una mano\" is the idiomatic way to say \"lend a hand\".",
+              "vocab_id": "b2_u3_v7"
+            },
+            {
+              "id": "b2_u3_l4_e2",
+              "type": "word_bank",
+              "prompt": "For her, that history exam was a piece of cake.",
+              "prompt_lang": "en",
+              "audio_text": "Para ella, ese examen de historia fue pan comido.",
+              "answer": "Para ella, ese examen de historia fue pan comido.",
+              "accepted": [
+                "Para ella ese examen de historia fue pan comido"
+              ],
+              "word_bank": [
+                "Para",
+                "ese",
+                "examen",
+                "fue",
+                "pan",
+                "mano",
+                "de",
+                "historia",
+                "una",
+                "estar",
+                "comido",
+                "ella"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "\"Ser pan comido\" literally means \"to be eaten bread\" = very easy!",
+              "vocab_id": "b2_u3_v8"
+            },
+            {
+              "id": "b2_u3_l4_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Creo que me estás tomando el pelo.",
+              "answer": "Creo que me estás tomando el pelo.",
+              "accepted": [
+                "Creo que me estas tomando el pelo"
+              ],
+              "word_bank": [
+                "tomando",
+                "me",
+                "pelo",
+                "estás",
+                "Creo",
+                "guay",
+                "madrugar",
+                "padre",
+                "que",
+                "el"
+              ],
+              "translation": "I think you are pulling my leg.",
+              "explanation": "Creo que me estás tomando el pelo. = \"I think you are pulling my leg.\". \"Tomar el pelo\" means to joke with or tease someone.",
+              "vocab_id": "b2_u3_v7"
+            },
+            {
+              "id": "b2_u3_l4_e4",
+              "type": "fill_blank",
+              "before": "¿Me puedes ",
+              "after": " una mano con la mudanza?",
+              "translation": "Can you lend me a hand with the move?",
+              "audio_text": "¿Me puedes echar una mano con la mudanza?",
+              "options": [
+                "tomar",
+                "poner",
+                "dar",
+                "echar"
+              ],
+              "answer": "echar",
+              "explanation": "\"Echar una mano\" is the idiomatic way to say \"lend a hand\".",
+              "vocab_id": "b2_u3_v8"
+            },
+            {
+              "id": "b2_u3_l4_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "qué guay",
+                  "en": "how cool (Spain)"
+                },
+                {
+                  "es": "madrugar",
+                  "en": "to wake up very early"
+                },
+                {
+                  "es": "importar un pepino",
+                  "en": "to not care at all"
+                },
+                {
+                  "es": "ponerse las pilas",
+                  "en": "to get one's act together / focus"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u3_v7"
+            },
+            {
+              "id": "b2_u3_l4_e6",
+              "type": "conjugation",
+              "verb": "echar",
+              "verb_meaning": "to throw / pour / miss (idioms)",
+              "tense": "Present",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "echo"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "echas"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "echa"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "echamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "echan"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                3
+              ],
+              "choices": [
+                "echo",
+                "echamos",
+                "echas",
+                "echan",
+                "echa"
+              ],
+              "explanation": "echar (to throw / pour / miss (idioms)) in Present: yo echo, tú echas, él/ella/Ud. echa, nosotros echamos, ellos/Uds. echan."
+            },
+            {
+              "id": "b2_u3_l4_e7",
+              "type": "free_text",
+              "prompt": "For her, that history exam was a piece of cake.",
+              "prompt_lang": "en",
+              "audio_text": "Para ella, ese examen de historia fue pan comido.",
+              "answer": "Para ella, ese examen de historia fue pan comido.",
+              "accepted": [
+                "Para ella ese examen de historia fue pan comido"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Ser pan comido\" literally means \"to be eaten bread\" = very easy!",
+              "vocab_id": "b2_u3_v8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2_u4",
+      "order": 22,
+      "title": "News, Culture & Debate",
+      "description": "Read headlines, discuss global events, arts, and defend nuanced positions.",
+      "icon": "newspaper",
+      "color": "#FF9600",
+      "guidebook": {
+        "overview": "Discuss news, sustainability, cinema, and current affairs using the passive voice (\"Fue inaugurado por...\") and impersonal \"Se\" (\"Se dice que...\", \"Se inauguró el festival\").",
+        "grammar_rules": [
+          {
+            "title": "Impersonal & Passive SE in News",
+            "explanation": "Headlines prefer \"Se + verb\" over the English passive: \"Se firmó el acuerdo\" (The agreement was signed).",
+            "example_es": "Se anunciaron nuevas medidas ambientales.",
+            "example_en": "New environmental measures were announced."
+          },
+          {
+            "title": "Reported Speech (Dijo que...)",
+            "explanation": "When reporting what someone said in the past, present shifts to imperfect (\"Estoy listo\" -> \"Dijo que estaba listo\").",
+            "example_es": "La periodista afirmó que el dato era exacto.",
+            "example_en": "The journalist stated that the figure was accurate."
+          }
+        ],
+        "conjugation_tables": [
+          {
+            "verb": "afirmar",
+            "meaning": "to state / affirm",
+            "tense": "Preterite",
+            "rows": [
+              {
+                "pronoun": "yo",
+                "form": "afirmé"
+              },
+              {
+                "pronoun": "tú",
+                "form": "afirmaste"
+              },
+              {
+                "pronoun": "él/ella/Ud.",
+                "form": "afirmó"
+              },
+              {
+                "pronoun": "nosotros",
+                "form": "afirmamos"
+              },
+              {
+                "pronoun": "ellos/Uds.",
+                "form": "afirmaron"
+              }
+            ]
+          }
+        ],
+        "key_phrases": [
+          {
+            "es": "Según las últimas noticias...",
+            "en": "According to the latest news...",
+            "note": "Great discussion opener"
+          },
+          {
+            "es": "Se debate mucho sobre este tema.",
+            "en": "There is much debate about this topic.",
+            "note": "Impersonal se"
+          },
+          {
+            "es": "Cabe destacar que...",
+            "en": "It is worth highlighting that...",
+            "note": "Eloquent B2 transition"
+          },
+          {
+            "es": "Por un lado... por otro lado...",
+            "en": "On one hand... on the other hand...",
+            "note": "Balanced debate"
+          }
+        ],
+        "tips": [
+          "Notice \"noticia\" is countable in Spanish! One news item = \"una noticia\", news in general = \"las noticias\".",
+          "Use \"por un lado / por otro lado\" to structure balanced arguments clearly."
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "b2_u4_v1",
+          "es": "el titular",
+          "en": "the headline",
+          "pos": "noun",
+          "phonetic": "ehl tee-too-LAHR",
+          "example_es": "El titular llamó mi atención.",
+          "example_en": "The headline caught my attention."
+        },
+        {
+          "id": "b2_u4_v2",
+          "es": "el medio ambiente",
+          "en": "the environment",
+          "pos": "noun",
+          "phonetic": "ehl MEH-dyoh ahm-BYEHN-teh",
+          "example_es": "Debemos proteger el medio ambiente.",
+          "example_en": "We must protect the environment."
+        },
+        {
+          "id": "b2_u4_v3",
+          "es": "el acuerdo",
+          "en": "the agreement",
+          "pos": "noun",
+          "phonetic": "ehl ah-KWEHR-doh",
+          "example_es": "Se firmó un acuerdo histórico.",
+          "example_en": "A historic agreement was signed."
+        },
+        {
+          "id": "b2_u4_v4",
+          "es": "el periodista",
+          "en": "the journalist",
+          "pos": "noun",
+          "phonetic": "ehl peh-ryoh-DEES-tah",
+          "example_es": "La periodista entrevistó al director.",
+          "example_en": "The journalist interviewed the director."
+        },
+        {
+          "id": "b2_u4_v5",
+          "es": "la exposición",
+          "en": "the exhibition",
+          "pos": "noun",
+          "phonetic": "lah ehks-poh-see-SYOHN",
+          "example_es": "Inauguraron una exposición de arte.",
+          "example_en": "They opened an art exhibition."
+        },
+        {
+          "id": "b2_u4_v6",
+          "es": "destacar",
+          "en": "to highlight / stand out",
+          "pos": "verb",
+          "phonetic": "dehs-tah-KAHR",
+          "example_es": "Cabe destacar su creatividad.",
+          "example_en": "Their creativity is worth highlighting."
+        },
+        {
+          "id": "b2_u4_v7",
+          "es": "la fuente",
+          "en": "the source / fountain",
+          "pos": "noun",
+          "phonetic": "lah FWEHN-teh",
+          "example_es": "Siempre verifica tus fuentes.",
+          "example_en": "Always verify your sources."
+        },
+        {
+          "id": "b2_u4_v8",
+          "es": "sostenible",
+          "en": "sustainable",
+          "pos": "adjective",
+          "phonetic": "sohs-teh-NEE-bleh",
+          "example_es": "Buscamos soluciones sostenibles.",
+          "example_en": "We are looking for sustainable solutions."
+        },
+        {
+          "id": "b2_u4_v9",
+          "es": "la ciudadanía",
+          "en": "the citizenry / public",
+          "pos": "noun",
+          "phonetic": "lah syoo-dah-dah-NEE-ah",
+          "example_es": "La ciudadanía pidió más transparencia.",
+          "example_en": "The public asked for more transparency."
+        },
+        {
+          "id": "b2_u4_v10",
+          "es": "el argumento",
+          "en": "the argument / plot",
+          "pos": "noun",
+          "phonetic": "ehl ahr-goo-MEHN-toh",
+          "example_es": "Presentaste un argumento sólido.",
+          "example_en": "You presented a solid argument."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "b2_u4_l1",
+          "order": 1,
+          "title": "Headlines & Passive Se",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "b2_u4_l1_e1",
+              "type": "multiple_choice",
+              "prompt": "Ayer se firmó un acuerdo sobre energía sostenible.",
+              "prompt_lang": "es",
+              "audio_text": "Ayer se firmó un acuerdo sobre energía sostenible.",
+              "emoji": "📰",
+              "options": [
+                "Journalists questioned the headline.",
+                "We debated the movie plot.",
+                "Yesterday an agreement on sustainable energy was signed.",
+                "The exhibition closes next Sunday."
+              ],
+              "correct_index": 2,
+              "explanation": "Passive SE agrees with singular \"un acuerdo\" -> \"se firmó\".",
+              "vocab_id": "b2_u4_v1"
+            },
+            {
+              "id": "b2_u4_l1_e2",
+              "type": "word_bank",
+              "prompt": "Según la periodista, la fuente es completamente fiable.",
+              "prompt_lang": "es",
+              "audio_text": "Según la periodista, la fuente es completamente fiable.",
+              "answer": "According to the journalist, the source is completely reliable.",
+              "accepted": [
+                "According to the journalist the source is totally reliable"
+              ],
+              "word_bank": [
+                "According",
+                "journalist",
+                "reliable",
+                "is",
+                "the",
+                "plot",
+                "completely",
+                "to",
+                "the",
+                "argument",
+                "headline",
+                "source"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"La fuente\" means both \"source (of news)\" and \"fountain\".",
+              "vocab_id": "b2_u4_v2"
+            },
+            {
+              "id": "b2_u4_l1_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Por un lado apoya el cambio; por otro lado, teme el costo.",
+              "answer": "Por un lado apoya el cambio; por otro lado, teme el costo.",
+              "accepted": [
+                "Por un lado apoya el cambio por otro lado teme el costo"
+              ],
+              "word_bank": [
+                "Por",
+                "apoya",
+                "lado",
+                "el",
+                "teme",
+                "medio",
+                "otro",
+                "el",
+                "lado",
+                "un",
+                "acuerdo",
+                "ambiente",
+                "por",
+                "cambio;",
+                "costo"
+              ],
+              "translation": "On one hand she supports the change; on the other hand, she fears the cost.",
+              "explanation": "Por un lado apoya el cambio; por otro lado, teme el costo. = \"On one hand she supports the change; on the other hand, she fears the cost.\". \"Por un lado... por otro lado\" frames balanced pros and cons.",
+              "vocab_id": "b2_u4_v1"
+            },
+            {
+              "id": "b2_u4_l1_e4",
+              "type": "fill_blank",
+              "before": "Ayer ",
+              "after": " un acuerdo sobre energía sostenible.",
+              "translation": "Yesterday an agreement on sustainable energy was signed.",
+              "audio_text": "Ayer se firmó un acuerdo sobre energía sostenible.",
+              "options": [
+                "se firmaron",
+                "firmamos",
+                "firmó",
+                "se firmó"
+              ],
+              "answer": "se firmó",
+              "explanation": "Passive SE agrees with singular \"un acuerdo\" -> \"se firmó\".",
+              "vocab_id": "b2_u4_v2"
+            },
+            {
+              "id": "b2_u4_l1_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "el titular",
+                  "en": "the headline"
+                },
+                {
+                  "es": "el medio ambiente",
+                  "en": "the environment"
+                },
+                {
+                  "es": "el acuerdo",
+                  "en": "the agreement"
+                },
+                {
+                  "es": "el periodista",
+                  "en": "the journalist"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u4_v1"
+            },
+            {
+              "id": "b2_u4_l1_e6",
+              "type": "conjugation",
+              "verb": "afirmar",
+              "verb_meaning": "to state / affirm",
+              "tense": "Preterite",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "afirmé"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "afirmaste"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "afirmó"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "afirmamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "afirmaron"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                4
+              ],
+              "choices": [
+                "afirmé",
+                "afirmaste",
+                "afirmaron",
+                "afirmó",
+                "afirmamos"
+              ],
+              "explanation": "afirmar (to state / affirm) in Preterite: yo afirmé, tú afirmaste, él/ella/Ud. afirmó, nosotros afirmamos, ellos/Uds. afirmaron."
+            },
+            {
+              "id": "b2_u4_l1_e7",
+              "type": "free_text",
+              "prompt": "According to the journalist, the source is completely reliable.",
+              "prompt_lang": "en",
+              "audio_text": "Según la periodista, la fuente es completamente fiable.",
+              "answer": "Según la periodista, la fuente es completamente fiable.",
+              "accepted": [
+                "Segun la periodista la fuente es completamente fiable"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"La fuente\" means both \"source (of news)\" and \"fountain\".",
+              "vocab_id": "b2_u4_v2"
+            }
+          ]
+        },
+        {
+          "id": "b2_u4_l2",
+          "order": 2,
+          "title": "Environment & Society",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "b2_u4_l2_e1",
+              "type": "multiple_choice",
+              "prompt": "Por un lado apoya el cambio; por otro lado, teme el costo.",
+              "prompt_lang": "es",
+              "audio_text": "Por un lado apoya el cambio; por otro lado, teme el costo.",
+              "emoji": "⚖️",
+              "options": [
+                "Everyone agreed without debate.",
+                "The festival attracted thousands.",
+                "We must protect the rivers.",
+                "On one hand she supports the change; on the other hand, she fears the cost."
+              ],
+              "correct_index": 3,
+              "explanation": "\"Por un lado... por otro lado\" frames balanced pros and cons.",
+              "vocab_id": "b2_u4_v3"
+            },
+            {
+              "id": "b2_u4_l2_e2",
+              "type": "word_bank",
+              "prompt": "It is worth highlighting that the exhibition was a complete success.",
+              "prompt_lang": "en",
+              "audio_text": "Cabe destacar que la exposición fue todo un éxito.",
+              "answer": "Cabe destacar que la exposición fue todo un éxito.",
+              "accepted": [
+                "Cabe destacar que la exposicion fue todo un exito"
+              ],
+              "word_bank": [
+                "la",
+                "Cabe",
+                "destacar",
+                "un",
+                "fue",
+                "éxito",
+                "todo",
+                "fuente",
+                "acuerdo",
+                "exposición",
+                "que",
+                "periodista"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "\"Cabe destacar que...\" is an articulate B2 phrase meaning \"it is worth noting that...\".",
+              "vocab_id": "b2_u4_v4"
+            },
+            {
+              "id": "b2_u4_l2_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Los expertos afirmaron que el reciclaje reduce residuos.",
+              "answer": "Los expertos afirmaron que el reciclaje reduce residuos.",
+              "accepted": [
+                "Los expertos afirmaron que el reciclaje reduce residuos"
+              ],
+              "word_bank": [
+                "reduce",
+                "Los",
+                "expertos",
+                "ambiente",
+                "titular",
+                "el",
+                "que",
+                "medio",
+                "residuos",
+                "afirmaron",
+                "reciclaje"
+              ],
+              "translation": "The experts stated that recycling reduces waste.",
+              "explanation": "Los expertos afirmaron que el reciclaje reduce residuos. = \"The experts stated that recycling reduces waste.\". \"Afirmaron\" is the ellos preterite of \"afirmar\".",
+              "vocab_id": "b2_u4_v3"
+            },
+            {
+              "id": "b2_u4_l2_e4",
+              "type": "fill_blank",
+              "before": "Por un lado apoya el cambio; por otro ",
+              "after": ", teme el costo.",
+              "translation": "On one hand she supports the change; on the other hand, she fears the cost.",
+              "audio_text": "Por un lado apoya el cambio; por otro lado, teme el costo.",
+              "options": [
+                "lado",
+                "parte",
+                "modo",
+                "punto"
+              ],
+              "answer": "lado",
+              "explanation": "\"Por un lado... por otro lado\" frames balanced pros and cons.",
+              "vocab_id": "b2_u4_v4"
+            },
+            {
+              "id": "b2_u4_l2_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "el acuerdo",
+                  "en": "the agreement"
+                },
+                {
+                  "es": "el periodista",
+                  "en": "the journalist"
+                },
+                {
+                  "es": "la exposición",
+                  "en": "the exhibition"
+                },
+                {
+                  "es": "destacar",
+                  "en": "to highlight / stand out"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u4_v3"
+            },
+            {
+              "id": "b2_u4_l2_e6",
+              "type": "conjugation",
+              "verb": "afirmar",
+              "verb_meaning": "to state / affirm",
+              "tense": "Preterite",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "afirmé"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "afirmaste"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "afirmó"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "afirmamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "afirmaron"
+                }
+              ],
+              "blanks": [
+                0,
+                1,
+                3
+              ],
+              "choices": [
+                "afirmaste",
+                "afirmó",
+                "afirmé",
+                "afirmaron",
+                "afirmamos"
+              ],
+              "explanation": "afirmar (to state / affirm) in Preterite: yo afirmé, tú afirmaste, él/ella/Ud. afirmó, nosotros afirmamos, ellos/Uds. afirmaron."
+            },
+            {
+              "id": "b2_u4_l2_e7",
+              "type": "free_text",
+              "prompt": "It is worth highlighting that the exhibition was a complete success.",
+              "prompt_lang": "en",
+              "audio_text": "Cabe destacar que la exposición fue todo un éxito.",
+              "answer": "Cabe destacar que la exposición fue todo un éxito.",
+              "accepted": [
+                "Cabe destacar que la exposicion fue todo un exito"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Cabe destacar que...\" is an articulate B2 phrase meaning \"it is worth noting that...\".",
+              "vocab_id": "b2_u4_v4"
+            }
+          ]
+        },
+        {
+          "id": "b2_u4_l3",
+          "order": 3,
+          "title": "Culture & Arts",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "b2_u4_l3_e1",
+              "type": "multiple_choice",
+              "prompt": "Los expertos afirmaron que el reciclaje reduce residuos.",
+              "prompt_lang": "es",
+              "audio_text": "Los expertos afirmaron que el reciclaje reduce residuos.",
+              "emoji": "♻️",
+              "options": [
+                "The experts stated that recycling reduces waste.",
+                "The citizens asked for cleaner parks.",
+                "She wrote an opinion column.",
+                "That argument convinced the audience."
+              ],
+              "correct_index": 0,
+              "explanation": "\"Afirmaron\" is the ellos preterite of \"afirmar\".",
+              "vocab_id": "b2_u4_v5"
+            },
+            {
+              "id": "b2_u4_l3_e2",
+              "type": "word_bank",
+              "prompt": "Debemos verificar cada titular antes de compartirlo.",
+              "prompt_lang": "es",
+              "audio_text": "Debemos verificar cada titular antes de compartirlo.",
+              "answer": "We must verify every headline before sharing it.",
+              "accepted": [
+                "We should verify each headline before sharing it"
+              ],
+              "word_bank": [
+                "verify",
+                "must",
+                "We",
+                "before",
+                "headline",
+                "/",
+                "every",
+                "out",
+                "sharing",
+                "stand",
+                "it"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"El titular\" means a news headline; \"-lo\" attaches to infinitive \"compartir\".",
+              "vocab_id": "b2_u4_v6"
+            },
+            {
+              "id": "b2_u4_l3_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Ayer se firmó un acuerdo sobre energía sostenible.",
+              "answer": "Ayer se firmó un acuerdo sobre energía sostenible.",
+              "accepted": [
+                "Ayer se firmo un acuerdo sobre energia sostenible"
+              ],
+              "word_bank": [
+                "firmó",
+                "ciudadanía",
+                "Ayer",
+                "acuerdo",
+                "el",
+                "argumento",
+                "se",
+                "sostenible",
+                "energía",
+                "un",
+                "sobre"
+              ],
+              "translation": "Yesterday an agreement on sustainable energy was signed.",
+              "explanation": "Ayer se firmó un acuerdo sobre energía sostenible. = \"Yesterday an agreement on sustainable energy was signed.\". Passive SE agrees with singular \"un acuerdo\" -> \"se firmó\".",
+              "vocab_id": "b2_u4_v5"
+            },
+            {
+              "id": "b2_u4_l3_e4",
+              "type": "fill_blank",
+              "before": "Los expertos ",
+              "after": " que el reciclaje reduce residuos.",
+              "translation": "The experts stated that recycling reduces waste.",
+              "audio_text": "Los expertos afirmaron que el reciclaje reduce residuos.",
+              "options": [
+                "afirmamos",
+                "afirmaron",
+                "afirmó",
+                "afirmé"
+              ],
+              "answer": "afirmaron",
+              "explanation": "\"Afirmaron\" is the ellos preterite of \"afirmar\".",
+              "vocab_id": "b2_u4_v6"
+            },
+            {
+              "id": "b2_u4_l3_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "la exposición",
+                  "en": "the exhibition"
+                },
+                {
+                  "es": "destacar",
+                  "en": "to highlight / stand out"
+                },
+                {
+                  "es": "la fuente",
+                  "en": "the source / fountain"
+                },
+                {
+                  "es": "sostenible",
+                  "en": "sustainable"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u4_v5"
+            },
+            {
+              "id": "b2_u4_l3_e6",
+              "type": "conjugation",
+              "verb": "afirmar",
+              "verb_meaning": "to state / affirm",
+              "tense": "Preterite",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "afirmé"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "afirmaste"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "afirmó"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "afirmamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "afirmaron"
+                }
+              ],
+              "blanks": [
+                1,
+                2,
+                4
+              ],
+              "choices": [
+                "afirmamos",
+                "afirmaron",
+                "afirmó",
+                "afirmé",
+                "afirmaste"
+              ],
+              "explanation": "afirmar (to state / affirm) in Preterite: yo afirmé, tú afirmaste, él/ella/Ud. afirmó, nosotros afirmamos, ellos/Uds. afirmaron."
+            },
+            {
+              "id": "b2_u4_l3_e7",
+              "type": "free_text",
+              "prompt": "We must verify every headline before sharing it.",
+              "prompt_lang": "en",
+              "audio_text": "Debemos verificar cada titular antes de compartirlo.",
+              "answer": "Debemos verificar cada titular antes de compartirlo.",
+              "accepted": [
+                "Debemos verificar cada titular antes de compartirlo"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"El titular\" means a news headline; \"-lo\" attaches to infinitive \"compartir\".",
+              "vocab_id": "b2_u4_v6"
+            }
+          ]
+        },
+        {
+          "id": "b2_u4_l4",
+          "order": 4,
+          "title": "Structured Debate",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 30,
+          "exercises": [
+            {
+              "id": "b2_u4_l4_e1",
+              "type": "multiple_choice",
+              "prompt": "Ayer se firmó un acuerdo sobre energía sostenible.",
+              "prompt_lang": "es",
+              "audio_text": "Ayer se firmó un acuerdo sobre energía sostenible.",
+              "emoji": "📰",
+              "options": [
+                "We debated the movie plot.",
+                "Yesterday an agreement on sustainable energy was signed.",
+                "The exhibition closes next Sunday.",
+                "Journalists questioned the headline."
+              ],
+              "correct_index": 1,
+              "explanation": "Passive SE agrees with singular \"un acuerdo\" -> \"se firmó\".",
+              "vocab_id": "b2_u4_v7"
+            },
+            {
+              "id": "b2_u4_l4_e2",
+              "type": "word_bank",
+              "prompt": "According to the journalist, the source is completely reliable.",
+              "prompt_lang": "en",
+              "audio_text": "Según la periodista, la fuente es completamente fiable.",
+              "answer": "Según la periodista, la fuente es completamente fiable.",
+              "accepted": [
+                "Segun la periodista la fuente es completamente fiable"
+              ],
+              "word_bank": [
+                "la",
+                "periodista",
+                "sostenible",
+                "es",
+                "la",
+                "Según",
+                "destacar",
+                "fuente",
+                "completamente",
+                "exposición",
+                "fiable"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "\"La fuente\" means both \"source (of news)\" and \"fountain\".",
+              "vocab_id": "b2_u4_v8"
+            },
+            {
+              "id": "b2_u4_l4_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Por un lado apoya el cambio; por otro lado, teme el costo.",
+              "answer": "Por un lado apoya el cambio; por otro lado, teme el costo.",
+              "accepted": [
+                "Por un lado apoya el cambio por otro lado teme el costo"
+              ],
+              "word_bank": [
+                "un",
+                "apoya",
+                "costo",
+                "Por",
+                "otro",
+                "fuente",
+                "sostenible",
+                "teme",
+                "el",
+                "el",
+                "cambio;",
+                "lado",
+                "lado",
+                "por",
+                "ciudadanía"
+              ],
+              "translation": "On one hand she supports the change; on the other hand, she fears the cost.",
+              "explanation": "Por un lado apoya el cambio; por otro lado, teme el costo. = \"On one hand she supports the change; on the other hand, she fears the cost.\". \"Por un lado... por otro lado\" frames balanced pros and cons.",
+              "vocab_id": "b2_u4_v7"
+            },
+            {
+              "id": "b2_u4_l4_e4",
+              "type": "fill_blank",
+              "before": "Ayer ",
+              "after": " un acuerdo sobre energía sostenible.",
+              "translation": "Yesterday an agreement on sustainable energy was signed.",
+              "audio_text": "Ayer se firmó un acuerdo sobre energía sostenible.",
+              "options": [
+                "firmamos",
+                "firmó",
+                "se firmó",
+                "se firmaron"
+              ],
+              "answer": "se firmó",
+              "explanation": "Passive SE agrees with singular \"un acuerdo\" -> \"se firmó\".",
+              "vocab_id": "b2_u4_v8"
+            },
+            {
+              "id": "b2_u4_l4_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "la fuente",
+                  "en": "the source / fountain"
+                },
+                {
+                  "es": "sostenible",
+                  "en": "sustainable"
+                },
+                {
+                  "es": "la ciudadanía",
+                  "en": "the citizenry / public"
+                },
+                {
+                  "es": "el argumento",
+                  "en": "the argument / plot"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u4_v7"
+            },
+            {
+              "id": "b2_u4_l4_e6",
+              "type": "conjugation",
+              "verb": "afirmar",
+              "verb_meaning": "to state / affirm",
+              "tense": "Preterite",
+              "rows": [
+                {
+                  "pronoun": "yo",
+                  "form": "afirmé"
+                },
+                {
+                  "pronoun": "tú",
+                  "form": "afirmaste"
+                },
+                {
+                  "pronoun": "él/ella/Ud.",
+                  "form": "afirmó"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "afirmamos"
+                },
+                {
+                  "pronoun": "ellos/Uds.",
+                  "form": "afirmaron"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                3
+              ],
+              "choices": [
+                "afirmó",
+                "afirmaron",
+                "afirmamos",
+                "afirmé",
+                "afirmaste"
+              ],
+              "explanation": "afirmar (to state / affirm) in Preterite: yo afirmé, tú afirmaste, él/ella/Ud. afirmó, nosotros afirmamos, ellos/Uds. afirmaron."
+            },
+            {
+              "id": "b2_u4_l4_e7",
+              "type": "free_text",
+              "prompt": "According to the journalist, the source is completely reliable.",
+              "prompt_lang": "en",
+              "audio_text": "Según la periodista, la fuente es completamente fiable.",
+              "answer": "Según la periodista, la fuente es completamente fiable.",
+              "accepted": [
+                "Segun la periodista la fuente es completamente fiable"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"La fuente\" means both \"source (of news)\" and \"fountain\".",
+              "vocab_id": "b2_u4_v8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2_u5",
+      "order": 23,
+      "title": "Formal Writing & Commands",
+      "description": "Write polished business emails and issue accurate formal and informal commands.",
+      "icon": "edit_note",
+      "color": "#FF9600",
+      "guidebook": {
+        "overview": "Spanish commands (imperative mood) depend on who you address (tú vs. usted vs. ustedes) and whether the command is affirmative or negative. All negative commands and ALL formal commands (usted/ustedes) use subjunctive forms!",
+        "grammar_rules": [
+          {
+            "title": "Affirmative vs. Negative Tú Commands",
+            "explanation": "Affirmative tú usually matches él/ella present (\"Habla\", \"Come\"), with 8 short irregulars (ven, di, sal, haz, ten, ve, pon, sé). Negative tú ALWAYS uses present subjunctive (\"No hables\", \"No comas\").",
+            "example_es": "Haz el informe, pero no olvides revisarlo.",
+            "example_en": "Do the report, but do not forget to review it."
+          },
+          {
+            "title": "Formal Commands (Usted / Ustedes)",
+            "explanation": "Both affirmative and negative formal commands use the present subjunctive! Attach pronouns to affirmative commands (\"Dígame\"), place them before negative ones (\"No me diga\").",
+            "example_es": "Firme aquí y envíenos el documento.",
+            "example_en": "Sign here and send us the document."
+          }
+        ],
+        "conjugation_tables": [
+          {
+            "verb": "escribir",
+            "meaning": "to write (commands)",
+            "tense": "Imperative",
+            "rows": [
+              {
+                "pronoun": "tú (aff.)",
+                "form": "escribe"
+              },
+              {
+                "pronoun": "tú (neg.)",
+                "form": "no escribas"
+              },
+              {
+                "pronoun": "usted",
+                "form": "escriba"
+              },
+              {
+                "pronoun": "nosotros",
+                "form": "escribamos"
+              },
+              {
+                "pronoun": "ustedes",
+                "form": "escriban"
+              }
+            ]
+          }
+        ],
+        "key_phrases": [
+          {
+            "es": "Estimada Sra. Morales:",
+            "en": "Dear Ms. Morales:",
+            "note": "Formal letters use a colon (:), not a comma!"
+          },
+          {
+            "es": "Quedo a su disposición.",
+            "en": "I remain at your disposal.",
+            "note": "Polite closing line"
+          },
+          {
+            "es": "Atentamente,",
+            "en": "Sincerely,",
+            "note": "Standard formal sign-off"
+          },
+          {
+            "es": "No dude en contactarnos.",
+            "en": "Do not hesitate to contact us.",
+            "note": "Formal negative command"
+          }
+        ],
+        "tips": [
+          "In Spanish letters and emails, use a COLON after the greeting (\"Estimado Sr. Gómez:\") rather than an English comma!",
+          "Memorize the 8 irregular affirmative tú commands with the phrase \"Vin Diesel has ten weapons\": ven, di, sal, haz, ten, ve, pon, sé."
+        ]
+      },
+      "vocabulary": [
+        {
+          "id": "b2_u5_v1",
+          "es": "estimado / estimada",
+          "en": "dear / esteemed (formal)",
+          "pos": "adjective",
+          "phonetic": "ehs-tee-MAH-doh",
+          "example_es": "Estimado director: le escribo hoy...",
+          "example_en": "Dear Director: I am writing to you today..."
+        },
+        {
+          "id": "b2_u5_v2",
+          "es": "atentamente",
+          "en": "sincerely",
+          "pos": "adverb",
+          "phonetic": "ah-tehn-tah-MEHN-teh",
+          "example_es": "Atentamente, Lucía Vargas.",
+          "example_en": "Sincerely, Lucía Vargas."
+        },
+        {
+          "id": "b2_u5_v3",
+          "es": "adjuntar",
+          "en": "to attach",
+          "pos": "verb",
+          "phonetic": "ahd-hoon-TAHR",
+          "example_es": "Adjunte una copia de su identificación.",
+          "example_en": "Please attach a copy of your ID."
+        },
+        {
+          "id": "b2_u5_v4",
+          "es": "solicitar",
+          "en": "to request / apply for",
+          "pos": "verb",
+          "phonetic": "soh-lee-see-TAHR",
+          "example_es": "Escribo para solicitar información.",
+          "example_en": "I am writing to request information."
+        },
+        {
+          "id": "b2_u5_v5",
+          "es": "agradecer",
+          "en": "to thank / appreciate",
+          "pos": "verb",
+          "phonetic": "ah-grah-deh-SEHR",
+          "example_es": "Le agradezco de antemano su tiempo.",
+          "example_en": "I thank you in advance for your time."
+        },
+        {
+          "id": "b2_u5_v6",
+          "es": "de antemano",
+          "en": "in advance / beforehand",
+          "pos": "phrase",
+          "phonetic": "deh ahn-teh-MAH-noh",
+          "example_es": "Gracias de antemano por responder.",
+          "example_en": "Thanks in advance for replying."
+        },
+        {
+          "id": "b2_u5_v7",
+          "es": "firmar",
+          "en": "to sign",
+          "pos": "verb",
+          "phonetic": "feer-MAHR",
+          "example_es": "Por favor, firme al final de la página.",
+          "example_en": "Please sign at the bottom of the page."
+        },
+        {
+          "id": "b2_u5_v8",
+          "es": "el asunto",
+          "en": "the subject / matter",
+          "pos": "noun",
+          "phonetic": "ehl ah-SOON-toh",
+          "example_es": "Indique el asunto en el correo.",
+          "example_en": "Indicate the subject in the email."
+        },
+        {
+          "id": "b2_u5_v9",
+          "es": "a su disposición",
+          "en": "at your disposal",
+          "pos": "phrase",
+          "phonetic": "ah soo dees-poh-see-SYOHN",
+          "example_es": "Quedo a su entera disposición.",
+          "example_en": "I remain entirely at your disposal."
+        },
+        {
+          "id": "b2_u5_v10",
+          "es": "dudar",
+          "en": "to hesitate / doubt",
+          "pos": "verb",
+          "phonetic": "doo-DAHR",
+          "example_es": "No dude en llamarnos.",
+          "example_en": "Do not hesitate to call us."
+        }
+      ],
+      "lessons": [
+        {
+          "id": "b2_u5_l1",
+          "order": 1,
+          "title": "Tú Commands",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "b2_u5_l1_e1",
+              "type": "multiple_choice",
+              "prompt": "Por favor, firme el contrato y envíelo hoy.",
+              "prompt_lang": "es",
+              "audio_text": "Por favor, firme el contrato y envíelo hoy.",
+              "emoji": "✍️",
+              "options": [
+                "I signed the contract yesterday.",
+                "Do not forget to call your friend.",
+                "Sincerely, thank you for your help.",
+                "Please sign the contract and send it today."
+              ],
+              "correct_index": 3,
+              "explanation": "Formal usted command of -ar verb \"firmar\" is \"firme\".",
+              "vocab_id": "b2_u5_v1"
+            },
+            {
+              "id": "b2_u5_l1_e2",
+              "type": "word_bank",
+              "prompt": "Le agradezco de antemano su pronta respuesta.",
+              "prompt_lang": "es",
+              "audio_text": "Le agradezco de antemano su pronta respuesta.",
+              "answer": "I thank you in advance for your prompt reply.",
+              "accepted": [
+                "Thank you in advance for your quick response"
+              ],
+              "word_bank": [
+                "beforehand",
+                "prompt",
+                "in",
+                "your",
+                "appreciate",
+                "reply",
+                "for",
+                "advance",
+                "sign",
+                "you",
+                "thank",
+                "I"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"Agradecer\" has a -zco yo form: \"Le agradezco\".",
+              "vocab_id": "b2_u5_v2"
+            },
+            {
+              "id": "b2_u5_l1_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Haz una copia ahora, pero no borres el original.",
+              "answer": "Haz una copia ahora, pero no borres el original.",
+              "accepted": [
+                "Haz una copia ahora pero no borres el original"
+              ],
+              "word_bank": [
+                "una",
+                "original",
+                "pero",
+                "el",
+                "no",
+                "solicitar",
+                "de",
+                "copia",
+                "ahora",
+                "agradecer",
+                "Haz",
+                "borres"
+              ],
+              "translation": "Make a copy now, but do not delete the original.",
+              "explanation": "Haz una copia ahora, pero no borres el original. = \"Make a copy now, but do not delete the original.\". \"Haz\" is the irregular affirmative tú command of \"hacer\".",
+              "vocab_id": "b2_u5_v1"
+            },
+            {
+              "id": "b2_u5_l1_e4",
+              "type": "fill_blank",
+              "before": "Por favor, ",
+              "after": " el contrato y envíelo hoy.",
+              "translation": "Please sign the contract and send it today.",
+              "audio_text": "Por favor, firme el contrato y envíelo hoy.",
+              "options": [
+                "firmas",
+                "firmaste",
+                "firme",
+                "firma"
+              ],
+              "answer": "firme",
+              "explanation": "Formal usted command of -ar verb \"firmar\" is \"firme\".",
+              "vocab_id": "b2_u5_v2"
+            },
+            {
+              "id": "b2_u5_l1_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "estimado / estimada",
+                  "en": "dear / esteemed (formal)"
+                },
+                {
+                  "es": "atentamente",
+                  "en": "sincerely"
+                },
+                {
+                  "es": "adjuntar",
+                  "en": "to attach"
+                },
+                {
+                  "es": "solicitar",
+                  "en": "to request / apply for"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u5_v1"
+            },
+            {
+              "id": "b2_u5_l1_e6",
+              "type": "conjugation",
+              "verb": "escribir",
+              "verb_meaning": "to write (commands)",
+              "tense": "Imperative",
+              "rows": [
+                {
+                  "pronoun": "tú (aff.)",
+                  "form": "escribe"
+                },
+                {
+                  "pronoun": "tú (neg.)",
+                  "form": "no escribas"
+                },
+                {
+                  "pronoun": "usted",
+                  "form": "escriba"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "escribamos"
+                },
+                {
+                  "pronoun": "ustedes",
+                  "form": "escriban"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                4
+              ],
+              "choices": [
+                "escribamos",
+                "escriban",
+                "no escribas",
+                "escribe",
+                "escriba"
+              ],
+              "explanation": "escribir (to write (commands)) in Imperative: tú (aff.) escribe, tú (neg.) no escribas, usted escriba, nosotros escribamos, ustedes escriban."
+            },
+            {
+              "id": "b2_u5_l1_e7",
+              "type": "free_text",
+              "prompt": "I thank you in advance for your prompt reply.",
+              "prompt_lang": "en",
+              "audio_text": "Le agradezco de antemano su pronta respuesta.",
+              "answer": "Le agradezco de antemano su pronta respuesta.",
+              "accepted": [
+                "Le agradezco de antemano su pronta respuesta"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Agradecer\" has a -zco yo form: \"Le agradezco\".",
+              "vocab_id": "b2_u5_v2"
+            }
+          ]
+        },
+        {
+          "id": "b2_u5_l2",
+          "order": 2,
+          "title": "Formal Commands (Ud.)",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "b2_u5_l2_e1",
+              "type": "multiple_choice",
+              "prompt": "Haz una copia ahora, pero no borres el original.",
+              "prompt_lang": "es",
+              "audio_text": "Haz una copia ahora, pero no borres el original.",
+              "emoji": "📋",
+              "options": [
+                "Make a copy now, but do not delete the original.",
+                "Please write your full name.",
+                "We requested more information.",
+                "He signed the formal letter."
+              ],
+              "correct_index": 0,
+              "explanation": "\"Haz\" is the irregular affirmative tú command of \"hacer\".",
+              "vocab_id": "b2_u5_v3"
+            },
+            {
+              "id": "b2_u5_l2_e2",
+              "type": "word_bank",
+              "prompt": "Do not hesitate to get in touch with us.",
+              "prompt_lang": "en",
+              "audio_text": "No dude en ponerse en contacto con nosotros.",
+              "answer": "No dude en ponerse en contacto con nosotros.",
+              "accepted": [
+                "No dude en ponerse en contacto con nosotros"
+              ],
+              "word_bank": [
+                "en",
+                "contacto",
+                "disposición",
+                "en",
+                "con",
+                "ponerse",
+                "nosotros",
+                "dudar",
+                "No",
+                "estimado",
+                "dude"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "Formal negative command uses subjunctive: \"No dude\".",
+              "vocab_id": "b2_u5_v4"
+            },
+            {
+              "id": "b2_u5_l2_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Escriba su nombre completo y adjunte el documento.",
+              "answer": "Escriba su nombre completo y adjunte el documento.",
+              "accepted": [
+                "Escriba su nombre completo y adjunte el documento"
+              ],
+              "word_bank": [
+                "estimada",
+                "el",
+                "estimado",
+                "completo",
+                "/",
+                "adjunte",
+                "y",
+                "documento",
+                "nombre",
+                "su",
+                "Escriba"
+              ],
+              "translation": "Write your full name and attach the document.",
+              "explanation": "Escriba su nombre completo y adjunte el documento. = \"Write your full name and attach the document.\". Formal usted command of -ir verb \"escribir\" is \"escriba\".",
+              "vocab_id": "b2_u5_v3"
+            },
+            {
+              "id": "b2_u5_l2_e4",
+              "type": "fill_blank",
+              "before": "",
+              "after": " una copia ahora, pero no borres el original.",
+              "translation": "Make a copy now, but do not delete the original.",
+              "audio_text": "Haz una copia ahora, pero no borres el original.",
+              "options": [
+                "Hace",
+                "Haga",
+                "Haces",
+                "Haz"
+              ],
+              "answer": "Haz",
+              "explanation": "\"Haz\" is the irregular affirmative tú command of \"hacer\".",
+              "vocab_id": "b2_u5_v4"
+            },
+            {
+              "id": "b2_u5_l2_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "adjuntar",
+                  "en": "to attach"
+                },
+                {
+                  "es": "solicitar",
+                  "en": "to request / apply for"
+                },
+                {
+                  "es": "agradecer",
+                  "en": "to thank / appreciate"
+                },
+                {
+                  "es": "de antemano",
+                  "en": "in advance / beforehand"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u5_v3"
+            },
+            {
+              "id": "b2_u5_l2_e6",
+              "type": "conjugation",
+              "verb": "escribir",
+              "verb_meaning": "to write (commands)",
+              "tense": "Imperative",
+              "rows": [
+                {
+                  "pronoun": "tú (aff.)",
+                  "form": "escribe"
+                },
+                {
+                  "pronoun": "tú (neg.)",
+                  "form": "no escribas"
+                },
+                {
+                  "pronoun": "usted",
+                  "form": "escriba"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "escribamos"
+                },
+                {
+                  "pronoun": "ustedes",
+                  "form": "escriban"
+                }
+              ],
+              "blanks": [
+                0,
+                1,
+                3
+              ],
+              "choices": [
+                "escribe",
+                "escribamos",
+                "escriba",
+                "no escribas",
+                "escriban"
+              ],
+              "explanation": "escribir (to write (commands)) in Imperative: tú (aff.) escribe, tú (neg.) no escribas, usted escriba, nosotros escribamos, ustedes escriban."
+            },
+            {
+              "id": "b2_u5_l2_e7",
+              "type": "free_text",
+              "prompt": "Do not hesitate to get in touch with us.",
+              "prompt_lang": "en",
+              "audio_text": "No dude en ponerse en contacto con nosotros.",
+              "answer": "No dude en ponerse en contacto con nosotros.",
+              "accepted": [
+                "No dude en ponerse en contacto con nosotros"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "Formal negative command uses subjunctive: \"No dude\".",
+              "vocab_id": "b2_u5_v4"
+            }
+          ]
+        },
+        {
+          "id": "b2_u5_l3",
+          "order": 3,
+          "title": "Business Emails",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "b2_u5_l3_e1",
+              "type": "multiple_choice",
+              "prompt": "Escriba su nombre completo y adjunte el documento.",
+              "prompt_lang": "es",
+              "audio_text": "Escriba su nombre completo y adjunte el documento.",
+              "emoji": "📎",
+              "options": [
+                "I am writing regarding the subject.",
+                "Write your full name and attach the document.",
+                "Send me a quick text tonight.",
+                "We have received your application."
+              ],
+              "correct_index": 1,
+              "explanation": "Formal usted command of -ir verb \"escribir\" is \"escriba\".",
+              "vocab_id": "b2_u5_v5"
+            },
+            {
+              "id": "b2_u5_l3_e2",
+              "type": "word_bank",
+              "prompt": "Estimada señora: le escribo para solicitar una cita.",
+              "prompt_lang": "es",
+              "audio_text": "Estimada señora: le escribo para solicitar una cita.",
+              "answer": "Dear Madam: I am writing to you to request an appointment.",
+              "accepted": [
+                "Dear Ma'am I am writing to request an appointment"
+              ],
+              "word_bank": [
+                "disposal",
+                "you",
+                "Madam:",
+                "to",
+                "hesitate",
+                "request",
+                "doubt",
+                "an",
+                "writing",
+                "I",
+                "am",
+                "appointment",
+                "to",
+                "Dear"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "\"Solicitar\" is the formal verb for \"to request / apply for\".",
+              "vocab_id": "b2_u5_v6"
+            },
+            {
+              "id": "b2_u5_l3_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Por favor, firme el contrato y envíelo hoy.",
+              "answer": "Por favor, firme el contrato y envíelo hoy.",
+              "accepted": [
+                "Por favor firme el contrato y envielo hoy"
+              ],
+              "word_bank": [
+                "y",
+                "el",
+                "asunto",
+                "su",
+                "envíelo",
+                "hoy",
+                "a",
+                "contrato",
+                "favor",
+                "firme",
+                "Por"
+              ],
+              "translation": "Please sign the contract and send it today.",
+              "explanation": "Por favor, firme el contrato y envíelo hoy. = \"Please sign the contract and send it today.\". Formal usted command of -ar verb \"firmar\" is \"firme\".",
+              "vocab_id": "b2_u5_v5"
+            },
+            {
+              "id": "b2_u5_l3_e4",
+              "type": "fill_blank",
+              "before": "",
+              "after": " su nombre completo y adjunte el documento.",
+              "translation": "Write your full name and attach the document.",
+              "audio_text": "Escriba su nombre completo y adjunte el documento.",
+              "options": [
+                "Escriba",
+                "Escribe",
+                "Escribes",
+                "Escribió"
+              ],
+              "answer": "Escriba",
+              "explanation": "Formal usted command of -ir verb \"escribir\" is \"escriba\".",
+              "vocab_id": "b2_u5_v6"
+            },
+            {
+              "id": "b2_u5_l3_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "agradecer",
+                  "en": "to thank / appreciate"
+                },
+                {
+                  "es": "de antemano",
+                  "en": "in advance / beforehand"
+                },
+                {
+                  "es": "firmar",
+                  "en": "to sign"
+                },
+                {
+                  "es": "el asunto",
+                  "en": "the subject / matter"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u5_v5"
+            },
+            {
+              "id": "b2_u5_l3_e6",
+              "type": "conjugation",
+              "verb": "escribir",
+              "verb_meaning": "to write (commands)",
+              "tense": "Imperative",
+              "rows": [
+                {
+                  "pronoun": "tú (aff.)",
+                  "form": "escribe"
+                },
+                {
+                  "pronoun": "tú (neg.)",
+                  "form": "no escribas"
+                },
+                {
+                  "pronoun": "usted",
+                  "form": "escriba"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "escribamos"
+                },
+                {
+                  "pronoun": "ustedes",
+                  "form": "escriban"
+                }
+              ],
+              "blanks": [
+                1,
+                2,
+                4
+              ],
+              "choices": [
+                "escriba",
+                "no escribas",
+                "escribe",
+                "escribamos",
+                "escriban"
+              ],
+              "explanation": "escribir (to write (commands)) in Imperative: tú (aff.) escribe, tú (neg.) no escribas, usted escriba, nosotros escribamos, ustedes escriban."
+            },
+            {
+              "id": "b2_u5_l3_e7",
+              "type": "free_text",
+              "prompt": "Dear Madam: I am writing to you to request an appointment.",
+              "prompt_lang": "en",
+              "audio_text": "Estimada señora: le escribo para solicitar una cita.",
+              "answer": "Estimada señora: le escribo para solicitar una cita.",
+              "accepted": [
+                "Estimada senora le escribo para solicitar una cita"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Solicitar\" is the formal verb for \"to request / apply for\".",
+              "vocab_id": "b2_u5_v6"
+            }
+          ]
+        },
+        {
+          "id": "b2_u5_l4",
+          "order": 4,
+          "title": "Polite Requests",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 20,
+          "exercises": [
+            {
+              "id": "b2_u5_l4_e1",
+              "type": "multiple_choice",
+              "prompt": "Por favor, firme el contrato y envíelo hoy.",
+              "prompt_lang": "es",
+              "audio_text": "Por favor, firme el contrato y envíelo hoy.",
+              "emoji": "✍️",
+              "options": [
+                "Do not forget to call your friend.",
+                "Sincerely, thank you for your help.",
+                "Please sign the contract and send it today.",
+                "I signed the contract yesterday."
+              ],
+              "correct_index": 2,
+              "explanation": "Formal usted command of -ar verb \"firmar\" is \"firme\".",
+              "vocab_id": "b2_u5_v7"
+            },
+            {
+              "id": "b2_u5_l4_e2",
+              "type": "word_bank",
+              "prompt": "I thank you in advance for your prompt reply.",
+              "prompt_lang": "en",
+              "audio_text": "Le agradezco de antemano su pronta respuesta.",
+              "answer": "Le agradezco de antemano su pronta respuesta.",
+              "accepted": [
+                "Le agradezco de antemano su pronta respuesta"
+              ],
+              "word_bank": [
+                "su",
+                "respuesta",
+                "disposición",
+                "a",
+                "Le",
+                "dudar",
+                "agradezco",
+                "antemano",
+                "de",
+                "pronta"
+              ],
+              "hint": "Build the Spanish sentence using the word tiles.",
+              "explanation": "\"Agradecer\" has a -zco yo form: \"Le agradezco\".",
+              "vocab_id": "b2_u5_v8"
+            },
+            {
+              "id": "b2_u5_l4_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Haz una copia ahora, pero no borres el original.",
+              "answer": "Haz una copia ahora, pero no borres el original.",
+              "accepted": [
+                "Haz una copia ahora pero no borres el original"
+              ],
+              "word_bank": [
+                "copia",
+                "pero",
+                "borres",
+                "el",
+                "no",
+                "antemano",
+                "original",
+                "una",
+                "de",
+                "ahora",
+                "Haz",
+                "agradecer"
+              ],
+              "translation": "Make a copy now, but do not delete the original.",
+              "explanation": "Haz una copia ahora, pero no borres el original. = \"Make a copy now, but do not delete the original.\". \"Haz\" is the irregular affirmative tú command of \"hacer\".",
+              "vocab_id": "b2_u5_v7"
+            },
+            {
+              "id": "b2_u5_l4_e4",
+              "type": "fill_blank",
+              "before": "Por favor, ",
+              "after": " el contrato y envíelo hoy.",
+              "translation": "Please sign the contract and send it today.",
+              "audio_text": "Por favor, firme el contrato y envíelo hoy.",
+              "options": [
+                "firmaste",
+                "firme",
+                "firma",
+                "firmas"
+              ],
+              "answer": "firme",
+              "explanation": "Formal usted command of -ar verb \"firmar\" is \"firme\".",
+              "vocab_id": "b2_u5_v8"
+            },
+            {
+              "id": "b2_u5_l4_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "firmar",
+                  "en": "to sign"
+                },
+                {
+                  "es": "el asunto",
+                  "en": "the subject / matter"
+                },
+                {
+                  "es": "a su disposición",
+                  "en": "at your disposal"
+                },
+                {
+                  "es": "dudar",
+                  "en": "to hesitate / doubt"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u5_v7"
+            },
+            {
+              "id": "b2_u5_l4_e6",
+              "type": "conjugation",
+              "verb": "escribir",
+              "verb_meaning": "to write (commands)",
+              "tense": "Imperative",
+              "rows": [
+                {
+                  "pronoun": "tú (aff.)",
+                  "form": "escribe"
+                },
+                {
+                  "pronoun": "tú (neg.)",
+                  "form": "no escribas"
+                },
+                {
+                  "pronoun": "usted",
+                  "form": "escriba"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "escribamos"
+                },
+                {
+                  "pronoun": "ustedes",
+                  "form": "escriban"
+                }
+              ],
+              "blanks": [
+                0,
+                2,
+                3
+              ],
+              "choices": [
+                "escribamos",
+                "escriba",
+                "escriban",
+                "no escribas",
+                "escribe"
+              ],
+              "explanation": "escribir (to write (commands)) in Imperative: tú (aff.) escribe, tú (neg.) no escribas, usted escriba, nosotros escribamos, ustedes escriban."
+            },
+            {
+              "id": "b2_u5_l4_e7",
+              "type": "free_text",
+              "prompt": "I thank you in advance for your prompt reply.",
+              "prompt_lang": "en",
+              "audio_text": "Le agradezco de antemano su pronta respuesta.",
+              "answer": "Le agradezco de antemano su pronta respuesta.",
+              "accepted": [
+                "Le agradezco de antemano su pronta respuesta"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "\"Agradecer\" has a -zco yo form: \"Le agradezco\".",
+              "vocab_id": "b2_u5_v8"
+            }
+          ]
+        },
+        {
+          "id": "b2_u5_l5",
+          "order": 5,
+          "title": "B2 Section Finale",
+          "subtitle": "7 interactive exercises • B2",
+          "xp": 30,
+          "exercises": [
+            {
+              "id": "b2_u5_l5_e1",
+              "type": "multiple_choice",
+              "prompt": "Haz una copia ahora, pero no borres el original.",
+              "prompt_lang": "es",
+              "audio_text": "Haz una copia ahora, pero no borres el original.",
+              "emoji": "📋",
+              "options": [
+                "Please write your full name.",
+                "We requested more information.",
+                "He signed the formal letter.",
+                "Make a copy now, but do not delete the original."
+              ],
+              "correct_index": 3,
+              "explanation": "\"Haz\" is the irregular affirmative tú command of \"hacer\".",
+              "vocab_id": "b2_u5_v9"
+            },
+            {
+              "id": "b2_u5_l5_e2",
+              "type": "word_bank",
+              "prompt": "No dude en ponerse en contacto con nosotros.",
+              "prompt_lang": "es",
+              "audio_text": "No dude en ponerse en contacto con nosotros.",
+              "answer": "Do not hesitate to get in touch with us.",
+              "accepted": [
+                "Do not hesitate to contact us"
+              ],
+              "word_bank": [
+                "not",
+                "to",
+                "get",
+                "with",
+                "apply",
+                "touch",
+                "request",
+                "Do",
+                "for",
+                "hesitate",
+                "in",
+                "us"
+              ],
+              "hint": "Listen carefully and tap the English words in order.",
+              "explanation": "Formal negative command uses subjunctive: \"No dude\".",
+              "vocab_id": "b2_u5_v10"
+            },
+            {
+              "id": "b2_u5_l5_e3",
+              "type": "listening",
+              "prompt": "Tap to listen and build what you hear",
+              "prompt_lang": "es",
+              "audio_text": "Escriba su nombre completo y adjunte el documento.",
+              "answer": "Escriba su nombre completo y adjunte el documento.",
+              "accepted": [
+                "Escriba su nombre completo y adjunte el documento"
+              ],
+              "word_bank": [
+                "su",
+                "atentamente",
+                "completo",
+                "documento",
+                "estimada",
+                "nombre",
+                "adjunte",
+                "el",
+                "/",
+                "y",
+                "Escriba"
+              ],
+              "translation": "Write your full name and attach the document.",
+              "explanation": "Escriba su nombre completo y adjunte el documento. = \"Write your full name and attach the document.\". Formal usted command of -ir verb \"escribir\" is \"escriba\".",
+              "vocab_id": "b2_u5_v9"
+            },
+            {
+              "id": "b2_u5_l5_e4",
+              "type": "fill_blank",
+              "before": "",
+              "after": " una copia ahora, pero no borres el original.",
+              "translation": "Make a copy now, but do not delete the original.",
+              "audio_text": "Haz una copia ahora, pero no borres el original.",
+              "options": [
+                "Haga",
+                "Haces",
+                "Haz",
+                "Hace"
+              ],
+              "answer": "Haz",
+              "explanation": "\"Haz\" is the irregular affirmative tú command of \"hacer\".",
+              "vocab_id": "b2_u5_v10"
+            },
+            {
+              "id": "b2_u5_l5_e5",
+              "type": "match_pairs",
+              "prompt": "Match the Spanish and English pairs",
+              "pairs": [
+                {
+                  "es": "a su disposición",
+                  "en": "at your disposal"
+                },
+                {
+                  "es": "dudar",
+                  "en": "to hesitate / doubt"
+                },
+                {
+                  "es": "estimado / estimada",
+                  "en": "dear / esteemed (formal)"
+                },
+                {
+                  "es": "atentamente",
+                  "en": "sincerely"
+                }
+              ],
+              "explanation": "Great vocabulary recall! Tapping Spanish tiles also plays pronunciation.",
+              "vocab_id": "b2_u5_v9"
+            },
+            {
+              "id": "b2_u5_l5_e6",
+              "type": "conjugation",
+              "verb": "escribir",
+              "verb_meaning": "to write (commands)",
+              "tense": "Imperative",
+              "rows": [
+                {
+                  "pronoun": "tú (aff.)",
+                  "form": "escribe"
+                },
+                {
+                  "pronoun": "tú (neg.)",
+                  "form": "no escribas"
+                },
+                {
+                  "pronoun": "usted",
+                  "form": "escriba"
+                },
+                {
+                  "pronoun": "nosotros",
+                  "form": "escribamos"
+                },
+                {
+                  "pronoun": "ustedes",
+                  "form": "escriban"
+                }
+              ],
+              "blanks": [
+                1,
+                3,
+                4
+              ],
+              "choices": [
+                "escriban",
+                "escriba",
+                "escribamos",
+                "no escribas",
+                "escribe"
+              ],
+              "explanation": "escribir (to write (commands)) in Imperative: tú (aff.) escribe, tú (neg.) no escribas, usted escriba, nosotros escribamos, ustedes escriban."
+            },
+            {
+              "id": "b2_u5_l5_e7",
+              "type": "free_text",
+              "prompt": "Do not hesitate to get in touch with us.",
+              "prompt_lang": "en",
+              "audio_text": "No dude en ponerse en contacto con nosotros.",
+              "answer": "No dude en ponerse en contacto con nosotros.",
+              "accepted": [
+                "No dude en ponerse en contacto con nosotros"
+              ],
+              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
+              "explanation": "Formal negative command uses subjunctive: \"No dude\".",
+              "vocab_id": "b2_u5_v10"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
