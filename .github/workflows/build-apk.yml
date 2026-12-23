@@ -75,8 +75,20 @@ jobs:
               --notes "100% offline-first Spanish learning Android app (A1–C1 curriculum, mid-lesson checkpointing, Learn-Words-First flow, SM-2 SRS, offline TTS). Built from commit \`${{ github.sha }}\`."
           fi
 
+      - name: Check if RELEASE_REPO_TOKEN secret is configured
+        id: check_release_token
+        env:
+          RELEASE_TOKEN: ${{ secrets.RELEASE_REPO_TOKEN }}
+        run: |
+          if [ -n "$RELEASE_TOKEN" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Set repository secret RELEASE_REPO_TOKEN (a fine-grained PAT with Contents: Read & Write on siwakotiutsav/spanish-lingo-releases) to enable automatic publishing to the public releases repo."
+          fi
+
       - name: Publish binary-only APK to public spanish-lingo-releases repo
-        if: ${{ secrets.RELEASE_REPO_TOKEN != '' }}
+        if: steps.check_release_token.outputs.configured == 'true'
         uses: softprops/action-gh-release@v2
         with:
           repository: siwakotiutsav/spanish-lingo-releases
@@ -91,8 +103,3 @@ jobs:
             - Built from private commit `${{ github.sha }}` (binary APK only — no source code)
           files: build/app/outputs/flutter-apk/app-release.apk
           make_latest: true
-
-      - name: Remind if RELEASE_REPO_TOKEN secret is not configured
-        if: ${{ secrets.RELEASE_REPO_TOKEN == '' }}
-        run: |
-          echo "::notice::Set repository secret RELEASE_REPO_TOKEN (a fine-grained PAT with Contents: Read & Write on siwakotiutsav/spanish-lingo-releases) to enable automatic publishing to the public releases repo."
