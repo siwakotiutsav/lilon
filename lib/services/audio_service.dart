@@ -1,18 +1,33 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
-import 'package:speech_to_text/speech_to_text.dart';
 
+import 'whisper_isolate_engine.dart';
+import 'whisper_model_manager.dart';
+
+/// Unified offline audio coordinator:
+/// - Android offline Text-to-Speech (`flutter_tts`) in `es-MX` / `es-ES`
+///   at normal (`1.0x`) and slow turtle (`0.65x`) speeds.
+/// - On-demand multilingual Whisper (`sherpa_onnx`, quantized int8, locked to
+///   `language: 'es'`) running in a persistent background isolate.
 class AudioService {
   final FlutterTts _tts = FlutterTts();
-  final SpeechToText _stt = SpeechToText();
+  final WhisperModelManager whisperModels;
+  final WhisperTranscriber whisperEngine;
+
+  final ValueNotifier<bool> whisperInstalledNotifier = ValueNotifier<bool>(false);
 
   String _locale = 'es-MX';
   bool _ttsInitialized = false;
-  bool _sttInitialized = false;
-  bool _sttAvailable = false;
+
+  AudioService({
+    WhisperModelManager? whisperModels,
+    WhisperTranscriber? whisperEngine,
+  })  : whisperModels = whisperModels ?? WhisperModelManager(),
+        whisperEngine = whisperEngine ?? WhisperIsolateEngine();
 
   String get locale => _locale;
-  bool get isSttAvailable => _sttAvailable;
+  bool get isWhisperInstalled => whisperInstalledNotifier.value;
 
   Future<void> init({String locale = 'es-MX'}) async {
     _locale = locale;
@@ -25,6 +40,32 @@ class AudioService {
     } catch (e) {
       debugPrint('TTS init notice: $e');
     }
+    await refreshWhisperStatus();
+  }
+
+  Future<bool> refreshWhisperStatus() async {
+    final installed = await whisperModels.isModelInstalled();
+    whisperInstalledNotifier.value = installed;
+    return installed;
+  }
+
+  Future<void> downloadWhisperModel({
+    void Function(WhisperDownloadProgress progress)? onProgress,
+  }) async {
+    final paths = await whisperModels.downloadModel(onProgress: onProgress);
+    whisperInstalledNotifier.value = true;
+    // Warm up the background isolate asynchronously after download finishes
+    try {
+      await whisperEngine.ensureInitialized(paths);
+    } catch (e) {
+      debugPrint('Whisper warm-up notice: $e');
+    }
+  }
+
+  Future<void> deleteWhisperModel() async {
+    await whisperEngine.dispose();
+    await whisperModels.deleteModel();
+    whisperInstalledNotifier.value = false;
   }
 
   Future<void> setLocale(String locale) async {
@@ -72,64 +113,16 @@ class AudioService {
     } catch (_) {}
   }
 
-  /// Lazily initializes on-device speech recognition.
-  /// Gracefully returns false if microphone permission is denied or offline
-  /// Spanish speech recognition data is unavailable on the device.
-  Future<bool> ensureSpeechReady() async {
-    if (_sttInitialized) return _sttAvailable;
+  /// Plays a crisp tactile feedback sound on correct speaking auto-advance.
+  Future<void> playCorrectChime() async {
     try {
-      _sttAvailable = await _stt.initialize(
-        onError: (err) => debugPrint('STT error: ${err.errorMsg}'),
-      );
-      _sttInitialized = true;
-    } catch (e) {
-      debugPrint('STT unavailable: $e');
-      _sttAvailable = false;
-      _sttInitialized = true;
-    }
-    return _sttAvailable;
-  }
-
-  Future<bool> startListening({
-    required void Function(String recognizedWords, bool isFinal) onResult,
-    VoidCallback? onUnavailable,
-  }) async {
-    final ready = await ensureSpeechReady();
-    if (!ready) {
-      onUnavailable?.call();
-      return false;
-    }
-    try {
-      await stopSpeaking();
-      final localeId = _locale.replaceAll('-', '_');
-      await _stt.listen(
-        listenOptions: SpeechListenOptions(
-          localeId: localeId,
-          listenFor: const Duration(seconds: 8),
-          pauseFor: const Duration(seconds: 3),
-          onDevice: true,
-          partialResults: true,
-          cancelOnError: true,
-        ),
-        onResult: (result) {
-          onResult(result.recognizedWords, result.finalResult);
-        },
-      );
-      return true;
-    } catch (e) {
-      debugPrint('STT listen failed: $e');
-      onUnavailable?.call();
-      return false;
-    }
-  }
-
-  Future<void> stopListening() async {
-    try {
-      if (_stt.isListening) {
-        await _stt.stop();
-      }
+      await SystemSound.play(SystemSoundType.click);
     } catch (_) {}
   }
 
-  bool get isListening => _stt.isListening;
+  Future<void> dispose() async {
+    await stopSpeaking();
+    await whisperEngine.dispose();
+    whisperInstalledNotifier.dispose();
+  }
 }

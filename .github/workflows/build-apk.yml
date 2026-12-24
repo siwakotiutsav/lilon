@@ -97,9 +97,9 @@ jobs:
           name: "SpanishLingo Offline ${{ steps.version.outputs.tag }}"
           body: |
             ## SpanishLingo Offline ${{ steps.version.outputs.tag }}
-            - Zero-typing, speaking-first lessons with Word Bank tiles, optional on-device speaking drills, and prominent 1.0x / 0.65x TTS
-            - Duolingo-style `NEW WORD` highlights (`seen_words` SQLite tracking) & zero-penalty tap-to-reveal meaning/phonetic/TTS tooltips
-            - 5-character expressive vector cast (Tuki, Sol, Lucho, Zorro, Luna) + persistent Profile Avatar Picker
+            - On-demand offline multilingual Whisper (`sherpa_onnx` int8, strictly Spanish-locked `es`) running on a persistent background Isolate with SHA-256 integrity check
+            - Hands-free Auto-VAD silence detection (~1.2s auto-stop, zero manual Stop button) with live green word-by-word highlighting & fuzzy ~80% auto-advance
+            - Zero-typing Word Bank lessons, `NEW WORD` tap-to-reveal hints (`seen_words`), 5-character expressive vector cast (Tuki, Sol, Lucho, Zorro, Luna), and persistent Profile Avatar Picker
             - Floating Continue CTA, mid-lesson checkpoint auto-resume, mistake review loop, Daily Streak Freeze, and zero-token public updater
             - Built from private commit `${{ github.sha }}` (binary APK only — no source code)
           files: build/app/outputs/flutter-apk/app-release.apk

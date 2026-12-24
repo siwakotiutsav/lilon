@@ -8,6 +8,7 @@ import '../theme/app_theme.dart';
 import '../utils/answer_checker.dart';
 import '../widgets/mascot_avatar.dart';
 import '../widgets/spanish_accent_bar.dart';
+import '../widgets/speaking_exercise_panel.dart';
 import '../widgets/tactile_button.dart';
 
 class PracticeScreen extends StatelessWidget {
@@ -461,7 +462,7 @@ class _SrsQuizScreenState extends State<SrsQuizScreen> {
 }
 
 // ============================================================================
-// 2. LISTENING & SPEAKING DRILLS SCREEN (TTS + OPTIONAL ON-DEVICE STT)
+// 2. LISTENING & SPEAKING DRILLS SCREEN (OFFLINE WHISPER + AUTO-VAD + TTS)
 // ============================================================================
 class _ListeningSpeakingScreen extends StatefulWidget {
   final AppState appState;
@@ -476,13 +477,8 @@ class _ListeningSpeakingScreen extends StatefulWidget {
 class _ListeningSpeakingScreenState extends State<_ListeningSpeakingScreen> {
   late List<VocabItem> _items;
   int _index = 0;
-  bool _isListeningMic = false;
-  String _recognizedText = '';
-  String? _micFallbackNotice;
-  bool _revealed = false;
-  double? _speechScore;
-  final TextEditingController _dictationController = TextEditingController();
-  bool? _dictationResult;
+  bool _passedCurrent = false;
+  int _lastScorePercent = 0;
 
   @override
   void initState() {
@@ -491,18 +487,11 @@ class _ListeningSpeakingScreenState extends State<_ListeningSpeakingScreen> {
         .getPracticeVocabPool(count: 15)
         .where((v) => v.exampleEs.isNotEmpty)
         .toList();
-    if (_items.isNotEmpty) {
-      Future.delayed(const Duration(milliseconds: 250), () {
-        if (mounted) widget.appState.audio.speak(_currentPhrase);
-      });
-    }
   }
 
   @override
   void dispose() {
-    widget.appState.audio.stopListening();
     widget.appState.audio.stopSpeaking();
-    _dictationController.dispose();
     super.dispose();
   }
 
@@ -510,77 +499,14 @@ class _ListeningSpeakingScreenState extends State<_ListeningSpeakingScreen> {
   String get _currentPhrase =>
       _item.exampleEs.isNotEmpty ? _item.exampleEs : _item.spanish;
 
-  Future<void> _toggleMic() async {
-    if (_isListeningMic) {
-      await widget.appState.audio.stopListening();
-      setState(() => _isListeningMic = false);
-      return;
-    }
-
-    setState(() {
-      _micFallbackNotice = null;
-      _recognizedText = '';
-      _speechScore = null;
-    });
-
-    final started = await widget.appState.audio.startListening(
-      onResult: (words, isFinal) {
-        if (!mounted) return;
-        final score = AnswerChecker.speechSimilarity(words, _currentPhrase);
-        setState(() {
-          _recognizedText = words;
-          _speechScore = score;
-          if (isFinal) _isListeningMic = false;
-        });
-        if (isFinal && score >= 0.65) {
-          widget.appState.awardPracticeXp(5);
-        }
-      },
-      onUnavailable: () {
-        if (!mounted) return;
-        setState(() {
-          _isListeningMic = false;
-          _micFallbackNotice =
-              'Offline Spanish speech recognition is not installed or mic permission was declined. '
-              'No problem — use the Dictation box or Shadow-Speak & Reveal below!';
-        });
-      },
-    );
-
-    if (mounted) {
-      setState(() => _isListeningMic = started);
-    }
-  }
-
-  void _checkDictation() {
-    final res = AnswerChecker.check(
-      userAnswer: _dictationController.text,
-      correctAnswer: _currentPhrase,
-    );
-    if (res.isCorrect) {
-      widget.appState.awardPracticeXp(5);
-      widget.appState.hapticMedium();
-    } else {
-      widget.appState.hapticHeavy();
-    }
-    setState(() {
-      _dictationResult = res.isCorrect;
-      _revealed = true;
-    });
-  }
-
   void _nextPhrase() {
-    widget.appState.audio.stopListening();
+    widget.appState.hapticLight();
+    widget.appState.audio.stopSpeaking();
     setState(() {
       _index = (_index + 1) % _items.length;
-      _isListeningMic = false;
-      _recognizedText = '';
-      _speechScore = null;
-      _revealed = false;
-      _dictationResult = null;
-      _dictationController.clear();
+      _passedCurrent = false;
+      _lastScorePercent = 0;
     });
-    widget.appState.audio.speak(_currentPhrase);
   }
 
   @override
@@ -594,246 +520,70 @@ class _ListeningSpeakingScreenState extends State<_ListeningSpeakingScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Listening & Speaking (${_index + 1}/${_items.length})'),
+        title: Text('Speaking Practice (${_index + 1}/${_items.length})'),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(18),
         child: Column(
           children: [
-            // Listen Controls
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(18),
-                child: Column(
-                  children: [
-                    Text(
-                      '1. Listen carefully (${widget.appState.profile.ttsLocale})',
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 16,
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        TactileButton(
-                          expand: false,
-                          color: AppColors.sky,
-                          onPressed: () =>
-                              widget.appState.audio.speak(_currentPhrase),
-                          child: const Row(
-                            children: [
-                              Icon(Icons.volume_up_rounded,
-                                  color: Colors.white),
-                              SizedBox(width: 6),
-                              Text('Normal 1.0x'),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        TactileButton(
-                          expand: false,
-                          color: AppColors.teal,
-                          onPressed: () => widget.appState.audio
-                              .speak(_currentPhrase, slow: true),
-                          child: const Row(
-                            children: [
-                              Text('🐢', style: TextStyle(fontSize: 18)),
-                              SizedBox(width: 6),
-                              Text('Slow 0.65x'),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 14),
-                    TextButton.icon(
-                      onPressed: () => setState(() => _revealed = !_revealed),
-                      icon: Icon(
-                        _revealed
-                            ? Icons.visibility_off_rounded
-                            : Icons.visibility_rounded,
-                      ),
-                      label: Text(
-                        _revealed ? 'Hide Transcript' : 'Show Transcript',
-                      ),
-                    ),
-                    if (_revealed) ...[
-                      const Divider(),
-                      Text(
-                        _currentPhrase,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w900,
-                          fontSize: 19,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        _item.exampleEn,
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                    ],
-                  ],
-                ),
-              ),
+            SpeakingExercisePanel(
+              key: ValueKey('practice_speaking_$_index'),
+              appState: widget.appState,
+              targetSentence: _currentPhrase,
+              translation: _item.exampleEn,
+              locked: _passedCurrent,
+              onPassed: (result, _) {
+                if (_passedCurrent) return;
+                widget.appState.awardPracticeXp(5);
+                setState(() {
+                  _passedCurrent = true;
+                  _lastScorePercent = result.percentScore;
+                });
+              },
+              onSelfCheckPassed: () {
+                if (_passedCurrent) return;
+                widget.appState.awardPracticeXp(5);
+                setState(() {
+                  _passedCurrent = true;
+                  _lastScorePercent = 100;
+                });
+              },
+              onSkip: _nextPhrase,
             ),
-            const SizedBox(height: 14),
-
-            // Speaking Drill (Optional on-device mic with graceful fallback)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(18),
-                child: Column(
-                  children: [
-                    const Text(
-                      '2. Repeat Aloud (Optional On-Device Mic)',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 16,
+            if (_passedCurrent) ...[
+              const SizedBox(height: 12),
+              Card(
+                color: AppColors.emerald.withValues(alpha: 0.14),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.check_circle_rounded,
+                        color: AppColors.emerald,
+                        size: 28,
                       ),
-                    ),
-                    const SizedBox(height: 12),
-                    TactileButton(
-                      color:
-                          _isListeningMic ? AppColors.coral : AppColors.purple,
-                      onPressed: _toggleMic,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            _isListeningMic
-                                ? Icons.stop_rounded
-                                : Icons.mic_rounded,
-                            color: Colors.white,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            _isListeningMic
-                                ? 'LISTENING... TAP TO STOP'
-                                : 'TAP TO SPEAK SPANISH',
-                          ),
-                        ],
-                      ),
-                    ),
-                    if (_recognizedText.isNotEmpty) ...[
-                      const SizedBox(height: 12),
-                      Text(
-                        'Heard: "$_recognizedText"',
-                        style: const TextStyle(fontWeight: FontWeight.w700),
-                      ),
-                      if (_speechScore != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 6),
-                          child: Text(
-                            _speechScore! >= 0.65
-                                ? 'Great pronunciation! (${(_speechScore! * 100).round()}% match • +5 XP)'
-                                : 'Keep practicing! (${(_speechScore! * 100).round()}% match)',
-                            style: TextStyle(
-                              fontWeight: FontWeight.w800,
-                              color: _speechScore! >= 0.65
-                                  ? AppColors.emerald
-                                  : AppColors.streakOrange,
-                            ),
-                          ),
-                        ),
-                    ],
-                    if (_micFallbackNotice != null) ...[
-                      const SizedBox(height: 12),
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: AppColors.gold.withValues(alpha: 0.18),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
+                      const SizedBox(width: 10),
+                      Expanded(
                         child: Text(
-                          _micFallbackNotice!,
-                          style: const TextStyle(fontSize: 13),
+                          '¡Excelente! $_lastScorePercent% matched • +5 XP earned!',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w900,
+                            color: AppColors.emeraldDark,
+                          ),
                         ),
                       ),
                     ],
-                    const SizedBox(height: 6),
-                    TextButton.icon(
-                      onPressed: _nextPhrase,
-                      icon: const Icon(Icons.mic_off_rounded, size: 18),
-                      label: const Text("Can't speak now — skip phrase"),
-                    ),
-                  ],
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 14),
-
-            // Dictation Check
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      '3. Or Type What You Heard',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 16,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    TextField(
-                      controller: _dictationController,
-                      onChanged: (_) => setState(() {}),
-                      decoration: const InputDecoration(
-                        hintText: 'Type the Spanish sentence...',
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    SpanishAccentBar(
-                      controller: _dictationController,
-                      onChanged: () => setState(() {}),
-                    ),
-                    const SizedBox(height: 12),
-                    if (_dictationResult != null)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 10),
-                        child: Text(
-                          _dictationResult!
-                              ? '¡Perfecto! Exact listening match (+5 XP).'
-                              : 'Compare with the transcript above and try the next one!',
-                          style: TextStyle(
-                            fontWeight: FontWeight.w800,
-                            color: _dictationResult!
-                                ? AppColors.emerald
-                                : AppColors.coral,
-                          ),
-                        ),
-                      ),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: TactileButton(
-                            color: AppColors.emerald,
-                            onPressed: _dictationController.text.trim().isEmpty
-                                ? null
-                                : _checkDictation,
-                            child: const Text('CHECK'),
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: TactileButton(
-                            color: AppColors.sky,
-                            onPressed: _nextPhrase,
-                            child: const Text('NEXT PHRASE'),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+              const SizedBox(height: 12),
+              TactileButton(
+                color: AppColors.emerald,
+                onPressed: _nextPhrase,
+                child: const Text('NEXT PHRASE'),
               ),
-            ),
+            ],
           ],
         ),
       ),

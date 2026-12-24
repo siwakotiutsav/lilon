@@ -24,7 +24,7 @@ android {
 
     defaultConfig {
         applicationId = "com.spanishlingo.spanish_lingo_offline"
-        minSdk = maxOf(flutter.minSdkVersion, 21)
+        minSdk = maxOf(flutter.minSdkVersion, 23)
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName

@@ -2,7 +2,7 @@ name: spanish_lingo_offline
 description: "100% offline-first Spanish language learning Android app with Duolingo-style UI, SRS, TTS, and full A1-C1 curriculum."
 publish_to: 'none'
 
-version: 2.0.0+4
+version: 2.1.0+5
 
 environment:
   sdk: '>=3.5.0 <4.0.0'
@@ -17,7 +17,9 @@ dependencies:
   path_provider: ^2.1.5
   shared_preferences: ^2.3.3
   flutter_tts: ^4.2.2
-  speech_to_text: ^7.0.0
+  sherpa_onnx: ^2.0.4
+  record: ^7.2.0
+  crypto: ^3.0.8
   http: ^1.2.2
   package_info_plus: ^8.1.2
   open_filex: ^4.6.0

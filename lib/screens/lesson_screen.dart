@@ -14,6 +14,7 @@ import '../widgets/confetti_overlay.dart';
 import '../widgets/hintable_spanish_text.dart';
 import '../widgets/mascot_avatar.dart';
 import '../widgets/pulsing_audio_button.dart';
+import '../widgets/speaking_exercise_panel.dart';
 import '../widgets/tactile_button.dart';
 
 enum _LessonPhase {
@@ -78,11 +79,8 @@ class _LessonScreenState extends State<LessonScreen>
   int? _selectedOptionIndex;
   String? _selectedBlankOption;
 
-  // Speaking drill state (on-device speech_to_text with graceful fallback)
-  bool _isMicListening = false;
-  String _spokenTranscript = '';
+  // Speaking drill state (offline Spanish Whisper + Auto-VAD)
   double? _speechScore;
-  String? _micFallbackNotice;
   bool _speakingConfirmed = false;
 
   // Match Pairs state
@@ -202,7 +200,6 @@ class _LessonScreenState extends State<LessonScreen>
     _teachPulseTimer?.cancel();
     _wrongMatchTimer?.cancel();
     _teachPageController.dispose();
-    widget.appState.audio.stopListening();
     widget.appState.audio.stopSpeaking();
     super.dispose();
   }
@@ -283,7 +280,6 @@ class _LessonScreenState extends State<LessonScreen>
 
   Future<void> _restartLesson() async {
     widget.appState.hapticLight();
-    widget.appState.audio.stopListening();
     widget.appState.audio.stopSpeaking();
     await widget.appState.clearActiveSession();
 
@@ -553,7 +549,6 @@ class _LessonScreenState extends State<LessonScreen>
     _autoSpeakTimer?.cancel();
     _hintThinkingTimer?.cancel();
     _wrongMatchTimer?.cancel();
-    widget.appState.audio.stopListening();
     _checked = false;
     _lastCorrect = false;
     _feedbackHeading = '';
@@ -567,10 +562,7 @@ class _LessonScreenState extends State<LessonScreen>
     _selectedOptionIndex = null;
     _selectedBlankOption = null;
 
-    _isMicListening = false;
-    _spokenTranscript = '';
     _speechScore = null;
-    _micFallbackNotice = null;
     _speakingConfirmed = false;
 
     _selectedSpanish = null;
@@ -594,7 +586,8 @@ class _LessonScreenState extends State<LessonScreen>
         _activeConjugationBlank = ex.blankIndices.first;
       }
     } else if ((ex.type == ExerciseType.listening ||
-            ex.type == ExerciseType.speaking ||
+            (ex.type == ExerciseType.speaking &&
+                !widget.appState.audio.isWhisperInstalled) ||
             (ex.type == ExerciseType.wordBank && ex.promptLang == 'es')) &&
         ex.audioText.isNotEmpty) {
       _autoSpeakTimer?.cancel();
@@ -636,57 +629,12 @@ class _LessonScreenState extends State<LessonScreen>
         return _exercise.blankIndices
             .every((idx) => _filledConjugations.containsKey(idx));
       case ExerciseType.speaking:
-        return _speakingConfirmed || (_speechScore != null && _speechScore! >= 0.5);
-    }
-  }
-
-  Future<void> _toggleSpeakingMic() async {
-    if (_isMicListening) {
-      await widget.appState.audio.stopListening();
-      setState(() => _isMicListening = false);
-      return;
-    }
-
-    setState(() {
-      _micFallbackNotice = null;
-      _spokenTranscript = '';
-      _speechScore = null;
-    });
-
-    final target = _spanishPhraseFor(_exercise);
-    final started = await widget.appState.audio.startListening(
-      onResult: (words, isFinal) {
-        if (!mounted) return;
-        final score = AnswerChecker.speechSimilarity(words, target);
-        setState(() {
-          _spokenTranscript = words;
-          _speechScore = score;
-          if (isFinal) _isMicListening = false;
-        });
-        if (isFinal && score >= 0.55 && !_checked) {
-          _speakingConfirmed = true;
-          _checkAnswer();
-        }
-      },
-      onUnavailable: () {
-        if (!mounted) return;
-        setState(() {
-          _isMicListening = false;
-          _micFallbackNotice =
-              'Offline Spanish speech recognition isn\'t available on this device right now. '
-              'Shadow the phrase aloud and tap "I said it aloud", or tap "Can\'t speak now" to skip.';
-        });
-      },
-    );
-
-    if (mounted) {
-      setState(() => _isMicListening = started);
+        return _speakingConfirmed || (_speechScore != null && _speechScore! >= 0.8);
     }
   }
 
   void _skipAudioExercise() {
     widget.appState.hapticLight();
-    widget.appState.audio.stopListening();
     widget.appState.audio.stopSpeaking();
     _continueNext();
   }
@@ -823,7 +771,7 @@ class _LessonScreenState extends State<LessonScreen>
 
       case ExerciseType.speaking:
         isCorrect =
-            _speakingConfirmed || (_speechScore != null && _speechScore! >= 0.5);
+            _speakingConfirmed || (_speechScore != null && _speechScore! >= 0.8);
         break;
 
       case ExerciseType.matchPairs:
@@ -2113,141 +2061,28 @@ class _LessonScreenState extends State<LessonScreen>
     final ex = _exercise;
     final targetPhrase = _spanishPhraseFor(ex);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                HintableSpanishText(
-                  text: targetPhrase,
-                  appState: widget.appState,
-                  lessonVocabKeys: _lessonVocabKeys,
-                  onHintOpened: _triggerHintThinking,
-                ),
-                if (ex.translation.isNotEmpty) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    ex.translation,
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodyMedium
-                        ?.copyWith(fontSize: 14.5),
-                  ),
-                ],
-                const SizedBox(height: 14),
-                _buildAudioPromptRow(
-                  targetPhrase,
-                  caption: 'Listen first, then speak:',
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 20),
-
-        // On-Device Microphone Button
-        TactileButton(
-          color: _isMicListening ? AppColors.coral : AppColors.sky,
-          onPressed: _checked ? null : _toggleSpeakingMic,
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                _isMicListening ? Icons.stop_rounded : Icons.mic_rounded,
-                color: Colors.white,
-                size: 26,
-              ),
-              const SizedBox(width: 10),
-              Text(
-                _isMicListening
-                    ? 'LISTENING... TAP TO STOP'
-                    : 'TAP TO SPEAK SPANISH',
-              ),
-            ],
-          ),
-        ),
-
-        if (_spokenTranscript.isNotEmpty) ...[
-          const SizedBox(height: 14),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                children: [
-                  Text(
-                    'Heard: "$_spokenTranscript"',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 15,
-                    ),
-                  ),
-                  if (_speechScore != null) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      _speechScore! >= 0.5
-                          ? 'Great pronunciation! (${(_speechScore! * 100).round()}% match)'
-                          : 'Close! (${(_speechScore! * 100).round()}% match) — try again or shadow aloud.',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        color: _speechScore! >= 0.5
-                            ? AppColors.emerald
-                            : AppColors.streakOrange,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ),
-        ],
-
-        if (_micFallbackNotice != null) ...[
-          const SizedBox(height: 14),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: AppColors.gold.withValues(alpha: 0.16),
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: AppColors.goldDark.withValues(alpha: 0.35),
-              ),
-            ),
-            child: Column(
-              children: [
-                Text(
-                  _micFallbackNotice!,
-                  style: const TextStyle(fontSize: 13, height: 1.35),
-                ),
-                const SizedBox(height: 10),
-                TactileButton(
-                  color: AppColors.emerald,
-                  onPressed: _checked
-                      ? null
-                      : () {
-                          setState(() => _speakingConfirmed = true);
-                          _checkAnswer();
-                        },
-                  child: const Text('I SAID IT ALOUD'),
-                ),
-              ],
-            ),
-          ),
-        ],
-
-        const SizedBox(height: 12),
-        TextButton.icon(
-          onPressed: _checked ? null : _skipAudioExercise,
-          icon: const Icon(Icons.mic_off_rounded, size: 18),
-          label: const Text("Can't speak now"),
-        ),
-      ],
+    return SpeakingExercisePanel(
+      key: ValueKey('speaking_panel_${ex.id}_$_currentIndex'),
+      appState: widget.appState,
+      targetSentence: targetPhrase,
+      translation: ex.translation,
+      lessonVocabKeys: _lessonVocabKeys,
+      locked: _checked,
+      onHintOpened: _triggerHintThinking,
+      onPassed: (result, transcript) {
+        if (_checked) return;
+        setState(() {
+          _speechScore = result.matchRatio;
+          _speakingConfirmed = true;
+        });
+        _checkAnswer();
+      },
+      onSelfCheckPassed: () {
+        if (_checked) return;
+        setState(() => _speakingConfirmed = true);
+        _checkAnswer();
+      },
+      onSkip: _skipAudioExercise,
     );
   }
 
@@ -2642,6 +2477,9 @@ class _LessonScreenState extends State<LessonScreen>
   }
 
   Widget _buildCheckBar(BuildContext context) {
+    if (_exercise.type == ExerciseType.speaking) {
+      return const SizedBox.shrink(key: ValueKey('check_bar_speaking_hidden'));
+    }
     return Container(
       key: const ValueKey('check_bar'),
       padding: const EdgeInsets.fromLTRB(18, 10, 18, 16),
