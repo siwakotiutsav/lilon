@@ -214,7 +214,7 @@
           "id": "b2_u1_l1",
           "order": 1,
           "title": "Wishes & Emotions",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 20,
           "exercises": [
             {
@@ -398,6 +398,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Ojalá\" always requires subjunctive -> \"podamos\" (from poder).",
               "vocab_id": "b2_u1_v2"
+            },
+            {
+              "id": "b2_u1_l1_e8",
+              "type": "speaking",
+              "prompt": "Espero que tengas mucho éxito en tu proyecto.",
+              "prompt_lang": "es",
+              "audio_text": "Espero que tengas mucho éxito en tu proyecto.",
+              "answer": "Espero que tengas mucho éxito en tu proyecto.",
+              "translation": "I hope that you have great success in your project.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Espero que tengas mucho éxito en tu proyecto. = \"I hope that you have great success in your project.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u1_v1"
             }
           ]
         },
@@ -405,7 +417,7 @@
           "id": "b2_u1_l2",
           "order": 2,
           "title": "Subjunctive Triggers",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 20,
           "exercises": [
             {
@@ -588,6 +600,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Imperfect subjunctive nosotros carries an accent before -ramos: \"tuviéramos\".",
               "vocab_id": "b2_u1_v4"
+            },
+            {
+              "id": "b2_u1_l2_e8",
+              "type": "speaking",
+              "prompt": "Es imprescindible que estudiemos antes del examen.",
+              "prompt_lang": "es",
+              "audio_text": "Es imprescindible que estudiemos antes del examen.",
+              "answer": "Es imprescindible que estudiemos antes del examen.",
+              "translation": "It is essential that we study before the exam.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Es imprescindible que estudiemos antes del examen. = \"It is essential that we study before the exam.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u1_v3"
             }
           ]
         },
@@ -595,7 +619,7 @@
           "id": "b2_u1_l3",
           "order": 3,
           "title": "Past Subjunctive (Si)",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 20,
           "exercises": [
             {
@@ -780,6 +804,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Hypothetical \"si\" clauses always take the imperfect subjunctive: \"Si yo fuera tú\".",
               "vocab_id": "b2_u1_v6"
+            },
+            {
+              "id": "b2_u1_l3_e8",
+              "type": "speaking",
+              "prompt": "Te lo digo para que sepas toda la verdad.",
+              "prompt_lang": "es",
+              "audio_text": "Te lo digo para que sepas toda la verdad.",
+              "answer": "Te lo digo para que sepas toda la verdad.",
+              "translation": "I am telling it to you so that you know the whole truth.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Te lo digo para que sepas toda la verdad. = \"I am telling it to you so that you know the whole truth.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u1_v5"
             }
           ]
         },
@@ -787,7 +823,7 @@
           "id": "b2_u1_l4",
           "order": 4,
           "title": "Advanced Clauses",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 20,
           "exercises": [
             {
@@ -969,6 +1005,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Ojalá\" always requires subjunctive -> \"podamos\" (from poder).",
               "vocab_id": "b2_u1_v8"
+            },
+            {
+              "id": "b2_u1_l4_e8",
+              "type": "speaking",
+              "prompt": "Espero que tengas mucho éxito en tu proyecto.",
+              "prompt_lang": "es",
+              "audio_text": "Espero que tengas mucho éxito en tu proyecto.",
+              "answer": "Espero que tengas mucho éxito en tu proyecto.",
+              "translation": "I hope that you have great success in your project.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Espero que tengas mucho éxito en tu proyecto. = \"I hope that you have great success in your project.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u1_v7"
             }
           ]
         },
@@ -976,7 +1024,7 @@
           "id": "b2_u1_l5",
           "order": 5,
           "title": "Subjunctive Mastery",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 30,
           "exercises": [
             {
@@ -1159,6 +1207,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Imperfect subjunctive nosotros carries an accent before -ramos: \"tuviéramos\".",
               "vocab_id": "b2_u1_v10"
+            },
+            {
+              "id": "b2_u1_l5_e8",
+              "type": "speaking",
+              "prompt": "Es imprescindible que estudiemos antes del examen.",
+              "prompt_lang": "es",
+              "audio_text": "Es imprescindible que estudiemos antes del examen.",
+              "answer": "Es imprescindible que estudiemos antes del examen.",
+              "translation": "It is essential that we study before the exam.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Es imprescindible que estudiemos antes del examen. = \"It is essential that we study before the exam.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u1_v9"
             }
           ]
         }
@@ -1340,7 +1400,7 @@
           "id": "b2_u2_l1",
           "order": 1,
           "title": "Para: Goals & Deadlines",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 20,
           "exercises": [
             {
@@ -1526,6 +1586,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Movement through an area AND duration of time both use \"por\".",
               "vocab_id": "b2_u2_v2"
+            },
+            {
+              "id": "b2_u2_l1_e8",
+              "type": "speaking",
+              "prompt": "Estudio español todos los días para hablar con fluidez.",
+              "prompt_lang": "es",
+              "audio_text": "Estudio español todos los días para hablar con fluidez.",
+              "answer": "Estudio español todos los días para hablar con fluidez.",
+              "translation": "I study Spanish every day in order to speak fluently.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Estudio español todos los días para hablar con fluidez. = \"I study Spanish every day in order to speak fluently.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u2_v1"
             }
           ]
         },
@@ -1533,7 +1605,7 @@
           "id": "b2_u2_l2",
           "order": 2,
           "title": "Por: Cause & Duration",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 20,
           "exercises": [
             {
@@ -1719,6 +1791,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Personal opinion (\"in my view / for me\") uses \"Para mí\".",
               "vocab_id": "b2_u2_v4"
+            },
+            {
+              "id": "b2_u2_l2_e8",
+              "type": "speaking",
+              "prompt": "El proyecto debe estar listo para el viernes.",
+              "prompt_lang": "es",
+              "audio_text": "El proyecto debe estar listo para el viernes.",
+              "answer": "El proyecto debe estar listo para el viernes.",
+              "translation": "The project must be ready by Friday.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "El proyecto debe estar listo para el viernes. = \"The project must be ready by Friday.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u2_v3"
             }
           ]
         },
@@ -1726,7 +1810,7 @@
           "id": "b2_u2_l3",
           "order": 3,
           "title": "Por Idioms",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 20,
           "exercises": [
             {
@@ -1913,6 +1997,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Gratitude and causes (\"because of / for\") always use \"por\".",
               "vocab_id": "b2_u2_v6"
+            },
+            {
+              "id": "b2_u2_l3_e8",
+              "type": "speaking",
+              "prompt": "Cambié mi bicicleta vieja por una guitarra nueva.",
+              "prompt_lang": "es",
+              "audio_text": "Cambié mi bicicleta vieja por una guitarra nueva.",
+              "answer": "Cambié mi bicicleta vieja por una guitarra nueva.",
+              "translation": "I traded my old bicycle for a new guitar.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Cambié mi bicicleta vieja por una guitarra nueva. = \"I traded my old bicycle for a new guitar.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u2_v5"
             }
           ]
         },
@@ -1920,7 +2016,7 @@
           "id": "b2_u2_l4",
           "order": 4,
           "title": "Por vs. Para Duel",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 30,
           "exercises": [
             {
@@ -2104,6 +2200,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Movement through an area AND duration of time both use \"por\".",
               "vocab_id": "b2_u2_v8"
+            },
+            {
+              "id": "b2_u2_l4_e8",
+              "type": "speaking",
+              "prompt": "Estudio español todos los días para hablar con fluidez.",
+              "prompt_lang": "es",
+              "audio_text": "Estudio español todos los días para hablar con fluidez.",
+              "answer": "Estudio español todos los días para hablar con fluidez.",
+              "translation": "I study Spanish every day in order to speak fluently.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Estudio español todos los días para hablar con fluidez. = \"I study Spanish every day in order to speak fluently.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u2_v7"
             }
           ]
         }
@@ -2285,7 +2393,7 @@
           "id": "b2_u3_l1",
           "order": 1,
           "title": "Everyday Idioms",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 20,
           "exercises": [
             {
@@ -2472,6 +2580,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Ponerse las pilas\" literally means \"put in your batteries\" = energize & focus!",
               "vocab_id": "b2_u3_v2"
+            },
+            {
+              "id": "b2_u3_l1_e8",
+              "type": "speaking",
+              "prompt": "¿Me puedes echar una mano con la mudanza?",
+              "prompt_lang": "es",
+              "audio_text": "¿Me puedes echar una mano con la mudanza?",
+              "answer": "¿Me puedes echar una mano con la mudanza?",
+              "translation": "Can you lend me a hand with the move?",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "¿Me puedes echar una mano con la mudanza? = \"Can you lend me a hand with the move?\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u3_v1"
             }
           ]
         },
@@ -2479,7 +2599,7 @@
           "id": "b2_u3_l2",
           "order": 2,
           "title": "Mexico & LatAm Slang",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 20,
           "exercises": [
             {
@@ -2668,6 +2788,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Estar en las nubes\" means to be distracted or daydreaming.",
               "vocab_id": "b2_u3_v4"
+            },
+            {
+              "id": "b2_u3_l2_e8",
+              "type": "speaking",
+              "prompt": "Creo que me estás tomando el pelo.",
+              "prompt_lang": "es",
+              "audio_text": "Creo que me estás tomando el pelo.",
+              "answer": "Creo que me estás tomando el pelo.",
+              "translation": "I think you are pulling my leg.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Creo que me estás tomando el pelo. = \"I think you are pulling my leg.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u3_v3"
             }
           ]
         },
@@ -2675,7 +2807,7 @@
           "id": "b2_u3_l3",
           "order": 3,
           "title": "Spain Expressions",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 20,
           "exercises": [
             {
@@ -2863,6 +2995,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Ser pan comido\" literally means \"to be eaten bread\" = very easy!",
               "vocab_id": "b2_u3_v6"
+            },
+            {
+              "id": "b2_u3_l3_e8",
+              "type": "speaking",
+              "prompt": "En México dicen qué padre y en España dicen qué guay.",
+              "prompt_lang": "es",
+              "audio_text": "En México dicen qué padre y en España dicen qué guay.",
+              "answer": "En México dicen qué padre y en España dicen qué guay.",
+              "translation": "In Mexico they say \"qué padre\" and in Spain they say \"qué guay\".",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "En México dicen qué padre y en España dicen qué guay. = \"In Mexico they say \"qué padre\" and in Spain they say \"qué guay\".\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u3_v5"
             }
           ]
         },
@@ -2870,7 +3014,7 @@
           "id": "b2_u3_l4",
           "order": 4,
           "title": "Sound Like a Native",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 30,
           "exercises": [
             {
@@ -3056,6 +3200,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Ponerse las pilas\" literally means \"put in your batteries\" = energize & focus!",
               "vocab_id": "b2_u3_v8"
+            },
+            {
+              "id": "b2_u3_l4_e8",
+              "type": "speaking",
+              "prompt": "¿Me puedes echar una mano con la mudanza?",
+              "prompt_lang": "es",
+              "audio_text": "¿Me puedes echar una mano con la mudanza?",
+              "answer": "¿Me puedes echar una mano con la mudanza?",
+              "translation": "Can you lend me a hand with the move?",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "¿Me puedes echar una mano con la mudanza? = \"Can you lend me a hand with the move?\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u3_v7"
             }
           ]
         }
@@ -3237,7 +3393,7 @@
           "id": "b2_u4_l1",
           "order": 1,
           "title": "Headlines & Passive Se",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 20,
           "exercises": [
             {
@@ -3428,6 +3584,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Cabe destacar que...\" is an articulate B2 phrase meaning \"it is worth noting that...\".",
               "vocab_id": "b2_u4_v2"
+            },
+            {
+              "id": "b2_u4_l1_e8",
+              "type": "speaking",
+              "prompt": "Ayer se firmó un acuerdo sobre energía sostenible.",
+              "prompt_lang": "es",
+              "audio_text": "Ayer se firmó un acuerdo sobre energía sostenible.",
+              "answer": "Ayer se firmó un acuerdo sobre energía sostenible.",
+              "translation": "Yesterday an agreement on sustainable energy was signed.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Ayer se firmó un acuerdo sobre energía sostenible. = \"Yesterday an agreement on sustainable energy was signed.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u4_v1"
             }
           ]
         },
@@ -3435,7 +3603,7 @@
           "id": "b2_u4_l2",
           "order": 2,
           "title": "Environment & Society",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 20,
           "exercises": [
             {
@@ -3620,6 +3788,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"El titular\" means a news headline; \"-lo\" attaches to infinitive \"compartir\".",
               "vocab_id": "b2_u4_v4"
+            },
+            {
+              "id": "b2_u4_l2_e8",
+              "type": "speaking",
+              "prompt": "Por un lado apoya el cambio; por otro lado, teme el costo.",
+              "prompt_lang": "es",
+              "audio_text": "Por un lado apoya el cambio; por otro lado, teme el costo.",
+              "answer": "Por un lado apoya el cambio; por otro lado, teme el costo.",
+              "translation": "On one hand she supports the change; on the other hand, she fears the cost.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Por un lado apoya el cambio; por otro lado, teme el costo. = \"On one hand she supports the change; on the other hand, she fears the cost.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u4_v3"
             }
           ]
         },
@@ -3627,7 +3807,7 @@
           "id": "b2_u4_l3",
           "order": 3,
           "title": "Culture & Arts",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 20,
           "exercises": [
             {
@@ -3812,6 +3992,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"La fuente\" means both \"source (of news)\" and \"fountain\".",
               "vocab_id": "b2_u4_v6"
+            },
+            {
+              "id": "b2_u4_l3_e8",
+              "type": "speaking",
+              "prompt": "Los expertos afirmaron que el reciclaje reduce residuos.",
+              "prompt_lang": "es",
+              "audio_text": "Los expertos afirmaron que el reciclaje reduce residuos.",
+              "answer": "Los expertos afirmaron que el reciclaje reduce residuos.",
+              "translation": "The experts stated that recycling reduces waste.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Los expertos afirmaron que el reciclaje reduce residuos. = \"The experts stated that recycling reduces waste.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u4_v5"
             }
           ]
         },
@@ -3819,7 +4011,7 @@
           "id": "b2_u4_l4",
           "order": 4,
           "title": "Structured Debate",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 30,
           "exercises": [
             {
@@ -4009,6 +4201,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Cabe destacar que...\" is an articulate B2 phrase meaning \"it is worth noting that...\".",
               "vocab_id": "b2_u4_v8"
+            },
+            {
+              "id": "b2_u4_l4_e8",
+              "type": "speaking",
+              "prompt": "Ayer se firmó un acuerdo sobre energía sostenible.",
+              "prompt_lang": "es",
+              "audio_text": "Ayer se firmó un acuerdo sobre energía sostenible.",
+              "answer": "Ayer se firmó un acuerdo sobre energía sostenible.",
+              "translation": "Yesterday an agreement on sustainable energy was signed.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Ayer se firmó un acuerdo sobre energía sostenible. = \"Yesterday an agreement on sustainable energy was signed.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u4_v7"
             }
           ]
         }
@@ -4190,7 +4394,7 @@
           "id": "b2_u5_l1",
           "order": 1,
           "title": "Tú Commands",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 20,
           "exercises": [
             {
@@ -4377,6 +4581,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Formal negative command uses subjunctive: \"No dude\".",
               "vocab_id": "b2_u5_v2"
+            },
+            {
+              "id": "b2_u5_l1_e8",
+              "type": "speaking",
+              "prompt": "Por favor, firme el contrato y envíelo hoy.",
+              "prompt_lang": "es",
+              "audio_text": "Por favor, firme el contrato y envíelo hoy.",
+              "answer": "Por favor, firme el contrato y envíelo hoy.",
+              "translation": "Please sign the contract and send it today.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Por favor, firme el contrato y envíelo hoy. = \"Please sign the contract and send it today.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u5_v1"
             }
           ]
         },
@@ -4384,7 +4600,7 @@
           "id": "b2_u5_l2",
           "order": 2,
           "title": "Formal Commands (Ud.)",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 20,
           "exercises": [
             {
@@ -4569,6 +4785,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Solicitar\" is the formal verb for \"to request / apply for\".",
               "vocab_id": "b2_u5_v4"
+            },
+            {
+              "id": "b2_u5_l2_e8",
+              "type": "speaking",
+              "prompt": "Haz una copia ahora, pero no borres el original.",
+              "prompt_lang": "es",
+              "audio_text": "Haz una copia ahora, pero no borres el original.",
+              "answer": "Haz una copia ahora, pero no borres el original.",
+              "translation": "Make a copy now, but do not delete the original.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Haz una copia ahora, pero no borres el original. = \"Make a copy now, but do not delete the original.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u5_v3"
             }
           ]
         },
@@ -4576,7 +4804,7 @@
           "id": "b2_u5_l3",
           "order": 3,
           "title": "Business Emails",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 20,
           "exercises": [
             {
@@ -4763,6 +4991,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Agradecer\" has a -zco yo form: \"Le agradezco\".",
               "vocab_id": "b2_u5_v6"
+            },
+            {
+              "id": "b2_u5_l3_e8",
+              "type": "speaking",
+              "prompt": "Escriba su nombre completo y adjunte el documento.",
+              "prompt_lang": "es",
+              "audio_text": "Escriba su nombre completo y adjunte el documento.",
+              "answer": "Escriba su nombre completo y adjunte el documento.",
+              "translation": "Write your full name and attach the document.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Escriba su nombre completo y adjunte el documento. = \"Write your full name and attach the document.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u5_v5"
             }
           ]
         },
@@ -4770,7 +5010,7 @@
           "id": "b2_u5_l4",
           "order": 4,
           "title": "Polite Requests",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 20,
           "exercises": [
             {
@@ -4955,6 +5195,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Formal negative command uses subjunctive: \"No dude\".",
               "vocab_id": "b2_u5_v8"
+            },
+            {
+              "id": "b2_u5_l4_e8",
+              "type": "speaking",
+              "prompt": "Por favor, firme el contrato y envíelo hoy.",
+              "prompt_lang": "es",
+              "audio_text": "Por favor, firme el contrato y envíelo hoy.",
+              "answer": "Por favor, firme el contrato y envíelo hoy.",
+              "translation": "Please sign the contract and send it today.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Por favor, firme el contrato y envíelo hoy. = \"Please sign the contract and send it today.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u5_v7"
             }
           ]
         },
@@ -4962,7 +5214,7 @@
           "id": "b2_u5_l5",
           "order": 5,
           "title": "B2 Section Finale",
-          "subtitle": "7 interactive exercises • B2",
+          "subtitle": "8 interactive exercises • B2",
           "xp": 30,
           "exercises": [
             {
@@ -5148,6 +5400,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Solicitar\" is the formal verb for \"to request / apply for\".",
               "vocab_id": "b2_u5_v10"
+            },
+            {
+              "id": "b2_u5_l5_e8",
+              "type": "speaking",
+              "prompt": "Haz una copia ahora, pero no borres el original.",
+              "prompt_lang": "es",
+              "audio_text": "Haz una copia ahora, pero no borres el original.",
+              "answer": "Haz una copia ahora, pero no borres el original.",
+              "translation": "Make a copy now, but do not delete the original.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Haz una copia ahora, pero no borres el original. = \"Make a copy now, but do not delete the original.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b2_u5_v9"
             }
           ]
         }

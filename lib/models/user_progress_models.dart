@@ -15,6 +15,8 @@ class UserProfile {
   final String? lastUnitId;
   final int streakFreezes;
   final String? lastFreezeUsedDate; // YYYY-MM-DD
+  final String avatarId; // 'toucan', 'owl', 'llama', 'fox', 'cat'
+  final bool hintNudgeDismissed;
 
   const UserProfile({
     this.totalXp = 0,
@@ -31,6 +33,8 @@ class UserProfile {
     this.lastUnitId,
     this.streakFreezes = 2,
     this.lastFreezeUsedDate,
+    this.avatarId = 'toucan',
+    this.hintNudgeDismissed = false,
   });
 
   double get accuracyPercent {
@@ -53,6 +57,8 @@ class UserProfile {
     String? lastUnitId,
     int? streakFreezes,
     String? lastFreezeUsedDate,
+    String? avatarId,
+    bool? hintNudgeDismissed,
   }) {
     return UserProfile(
       totalXp: totalXp ?? this.totalXp,
@@ -69,6 +75,8 @@ class UserProfile {
       lastUnitId: lastUnitId ?? this.lastUnitId,
       streakFreezes: streakFreezes ?? this.streakFreezes,
       lastFreezeUsedDate: lastFreezeUsedDate ?? this.lastFreezeUsedDate,
+      avatarId: avatarId ?? this.avatarId,
+      hintNudgeDismissed: hintNudgeDismissed ?? this.hintNudgeDismissed,
     );
   }
 
@@ -89,6 +97,8 @@ class UserProfile {
       'last_unit_id': lastUnitId,
       'streak_freezes': streakFreezes,
       'last_freeze_used_date': lastFreezeUsedDate,
+      'avatar_id': avatarId,
+      'hint_nudge_dismissed': hintNudgeDismissed ? 1 : 0,
     };
   }
 
@@ -108,6 +118,36 @@ class UserProfile {
       lastUnitId: map['last_unit_id'] as String?,
       streakFreezes: (map['streak_freezes'] as int?) ?? 2,
       lastFreezeUsedDate: map['last_freeze_used_date'] as String?,
+      avatarId: (map['avatar_id'] as String?) ?? 'toucan',
+      hintNudgeDismissed: ((map['hint_nudge_dismissed'] as int?) ?? 0) == 1,
+    );
+  }
+}
+
+/// Tracks every Spanish vocabulary word the learner has completed so unseen
+/// words automatically display the Duolingo-style "NEW WORD" hint highlight.
+class SeenWord {
+  final String wordKey; // normalized lowercase Spanish token/phrase
+  final String vocabId;
+  final int seenAt; // epoch ms
+
+  const SeenWord({
+    required this.wordKey,
+    this.vocabId = '',
+    required this.seenAt,
+  });
+
+  Map<String, dynamic> toMap() => {
+        'word_key': wordKey,
+        'vocab_id': vocabId,
+        'seen_at': seenAt,
+      };
+
+  factory SeenWord.fromMap(Map<String, dynamic> map) {
+    return SeenWord(
+      wordKey: (map['word_key'] as String?) ?? '',
+      vocabId: (map['vocab_id'] as String?) ?? '',
+      seenAt: (map['seen_at'] as int?) ?? 0,
     );
   }
 }
@@ -296,7 +336,7 @@ class SrsRecord {
     int newInterval;
     if (clampedQ < 3) {
       newReps = 0;
-      newInterval = 0; // Review again soon
+      newInterval = 0;
     } else {
       newReps = repetitions + 1;
       if (newReps == 1) {

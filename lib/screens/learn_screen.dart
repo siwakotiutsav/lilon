@@ -663,12 +663,14 @@ class _LearnScreenState extends State<LearnScreen> {
           ),
         ),
 
-        // Vertical Winding Skill-Tree Path with Continue + Weak Words shortcuts
+        // Vertical Winding Skill-Tree Path with Floating "Continue" CTA
         Expanded(
-          child: ListView(
-            controller: _scrollController,
-            padding: const EdgeInsets.fromLTRB(14, 6, 14, 32),
+          child: Stack(
             children: [
+              ListView(
+                controller: _scrollController,
+                padding: const EdgeInsets.fromLTRB(14, 6, 14, 96),
+                children: [
               if (appState.streakFreezeNotice != null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
@@ -849,10 +851,12 @@ class _LearnScreenState extends State<LearnScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             if (lIdx == 1 && uIdx % 2 == 0)
-                              const Padding(
-                                padding: EdgeInsets.only(right: 12),
+                              Padding(
+                                padding: const EdgeInsets.only(right: 12),
                                 child: MascotAvatar(
-                                  mood: MascotMood.idle,
+                                  character: CharacterType
+                                      .values[uIdx % CharacterType.values.length],
+                                  mood: MascotMood.neutral,
                                   size: 68,
                                 ),
                               ),
@@ -923,9 +927,11 @@ class _LearnScreenState extends State<LearnScreen> {
                               ),
                             ),
                             if (lIdx == 2 && uIdx % 2 == 1)
-                              const Padding(
-                                padding: EdgeInsets.only(left: 12),
+                              Padding(
+                                padding: const EdgeInsets.only(left: 12),
                                 child: MascotAvatar(
+                                  character: CharacterType.values[
+                                      (uIdx + 2) % CharacterType.values.length],
                                   mood: MascotMood.happy,
                                   size: 68,
                                 ),
@@ -937,6 +943,49 @@ class _LearnScreenState extends State<LearnScreen> {
                   ],
                 );
               }),
+            ],
+          ),
+              // Floating "Continue" CTA jumping straight into checkpoint or next lesson
+              Builder(
+                builder: (ctx) {
+                  final rec = appState.nextRecommendedLesson();
+                  if (rec == null) return const SizedBox.shrink();
+                  final (recUnit, recLesson, isResume) = rec;
+                  return Positioned(
+                    right: 16,
+                    bottom: 16,
+                    child: TactileButton(
+                      expand: false,
+                      color: isResume ? AppColors.sky : AppColors.emerald,
+                      borderRadius: 24,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 18,
+                        vertical: 12,
+                      ),
+                      onPressed: () => _openLesson(ctx, recUnit, recLesson),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            isResume
+                                ? Icons.history_rounded
+                                : Icons.play_arrow_rounded,
+                            color: Colors.white,
+                            size: 22,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            isResume
+                                ? 'CONTINUE • U${recUnit.order} L${recLesson.order}'
+                                : 'CONTINUE',
+                            style: const TextStyle(fontSize: 13.5),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
             ],
           ),
         ),

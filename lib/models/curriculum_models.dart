@@ -2,6 +2,7 @@ enum ExerciseType {
   wordBank,
   multipleChoice,
   listening,
+  speaking,
   matchPairs,
   fillBlank,
   conjugation;
@@ -16,6 +17,8 @@ enum ExerciseType {
         return ExerciseType.multipleChoice;
       case 'listening':
         return ExerciseType.listening;
+      case 'speaking':
+        return ExerciseType.speaking;
       case 'match_pairs':
         return ExerciseType.matchPairs;
       case 'fill_blank':

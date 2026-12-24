@@ -36,7 +36,11 @@ class PracticeScreen extends StatelessWidget {
           ),
           child: Row(
             children: [
-              const MascotAvatar(mood: MascotMood.happy, size: 78),
+              MascotAvatar.fromId(
+                avatarId: appState.profile.avatarId,
+                mood: MascotMood.happy,
+                size: 78,
+              ),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -750,6 +754,12 @@ class _ListeningSpeakingScreenState extends State<_ListeningSpeakingScreen> {
                         ),
                       ),
                     ],
+                    const SizedBox(height: 6),
+                    TextButton.icon(
+                      onPressed: _nextPhrase,
+                      icon: const Icon(Icons.mic_off_rounded, size: 18),
+                      label: const Text("Can't speak now — skip phrase"),
+                    ),
                   ],
                 ),
               ),

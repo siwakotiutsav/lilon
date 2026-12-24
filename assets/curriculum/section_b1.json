@@ -214,7 +214,7 @@
           "id": "b1_u1_l1",
           "order": 1,
           "title": "Childhood Memories",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 20,
           "exercises": [
             {
@@ -393,6 +393,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"De repente\" (suddenly) signals a completed preterite event: \"ocurrió\".",
               "vocab_id": "b1_u1_v2"
+            },
+            {
+              "id": "b1_u1_l1_e8",
+              "type": "speaking",
+              "prompt": "Cuando era niño, iba a la playa cada verano.",
+              "prompt_lang": "es",
+              "audio_text": "Cuando era niño, iba a la playa cada verano.",
+              "answer": "Cuando era niño, iba a la playa cada verano.",
+              "translation": "When I was a child, I used to go to the beach every summer.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Cuando era niño, iba a la playa cada verano. = \"When I was a child, I used to go to the beach every summer.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u1_v1"
             }
           ]
         },
@@ -400,7 +412,7 @@
           "id": "b1_u1_l2",
           "order": 2,
           "title": "Imperfect Forms",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 20,
           "exercises": [
             {
@@ -582,6 +594,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Ongoing past state uses imperfect (\"vivían\"), while the single move uses preterite (\"se mudaron\").",
               "vocab_id": "b1_u1_v4"
+            },
+            {
+              "id": "b1_u1_l2_e8",
+              "type": "speaking",
+              "prompt": "Hacía sol cuando salimos de casa.",
+              "prompt_lang": "es",
+              "audio_text": "Hacía sol cuando salimos de casa.",
+              "answer": "Hacía sol cuando salimos de casa.",
+              "translation": "It was sunny when we left home.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Hacía sol cuando salimos de casa. = \"It was sunny when we left home.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u1_v3"
             }
           ]
         },
@@ -589,7 +613,7 @@
           "id": "b1_u1_l3",
           "order": 3,
           "title": "Interrupted Actions",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 20,
           "exercises": [
             {
@@ -776,6 +800,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "The sudden interrupting action (\"rang\") takes the preterite (\"sonó\").",
               "vocab_id": "b1_u1_v6"
+            },
+            {
+              "id": "b1_u1_l3_e8",
+              "type": "speaking",
+              "prompt": "Nosotros hablábamos español con nuestros abuelos.",
+              "prompt_lang": "es",
+              "audio_text": "Nosotros hablábamos español con nuestros abuelos.",
+              "answer": "Nosotros hablábamos español con nuestros abuelos.",
+              "translation": "We used to speak Spanish with our grandparents.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Nosotros hablábamos español con nuestros abuelos. = \"We used to speak Spanish with our grandparents.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u1_v5"
             }
           ]
         },
@@ -783,7 +819,7 @@
           "id": "b1_u1_l4",
           "order": 4,
           "title": "Storytelling Mastery",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 30,
           "exercises": [
             {
@@ -960,6 +996,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"De repente\" (suddenly) signals a completed preterite event: \"ocurrió\".",
               "vocab_id": "b1_u1_v8"
+            },
+            {
+              "id": "b1_u1_l4_e8",
+              "type": "speaking",
+              "prompt": "Cuando era niño, iba a la playa cada verano.",
+              "prompt_lang": "es",
+              "audio_text": "Cuando era niño, iba a la playa cada verano.",
+              "answer": "Cuando era niño, iba a la playa cada verano.",
+              "translation": "When I was a child, I used to go to the beach every summer.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Cuando era niño, iba a la playa cada verano. = \"When I was a child, I used to go to the beach every summer.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u1_v7"
             }
           ]
         }
@@ -1174,7 +1222,7 @@
           "id": "b1_u2_l1",
           "order": 1,
           "title": "Future Predictions",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 20,
           "exercises": [
             {
@@ -1359,6 +1407,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Conditional \"me encantaría\" expresses a hypothetical wish (\"would love\").",
               "vocab_id": "b1_u2_v2"
+            },
+            {
+              "id": "b1_u2_l1_e8",
+              "type": "speaking",
+              "prompt": "El año que viene viajaré por toda Sudamérica.",
+              "prompt_lang": "es",
+              "audio_text": "El año que viene viajaré por toda Sudamérica.",
+              "answer": "El año que viene viajaré por toda Sudamérica.",
+              "translation": "Next year I will travel all across South America.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "El año que viene viajaré por toda Sudamérica. = \"Next year I will travel all across South America.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u2_v1"
             }
           ]
         },
@@ -1366,7 +1426,7 @@
           "id": "b1_u2_l2",
           "order": 2,
           "title": "Irregular Future Stems",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 20,
           "exercises": [
             {
@@ -1546,6 +1606,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Hacer\" uses the irregular stem \"har-\" in both future and conditional: harías.",
               "vocab_id": "b1_u2_v4"
+            },
+            {
+              "id": "b1_u2_l2_e8",
+              "type": "speaking",
+              "prompt": "Si practicas a diario, tendrás mucho éxito.",
+              "prompt_lang": "es",
+              "audio_text": "Si practicas a diario, tendrás mucho éxito.",
+              "answer": "Si practicas a diario, tendrás mucho éxito.",
+              "translation": "If you practice daily, you will have great success.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Si practicas a diario, tendrás mucho éxito. = \"If you practice daily, you will have great success.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u2_v3"
             }
           ]
         },
@@ -1553,7 +1625,7 @@
           "id": "b1_u2_l3",
           "order": 3,
           "title": "Polite Conditional",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 20,
           "exercises": [
             {
@@ -1736,6 +1808,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Conditional \"podrías\" softens requests into a polite \"could you\".",
               "vocab_id": "b1_u2_v6"
+            },
+            {
+              "id": "b1_u2_l3_e8",
+              "type": "speaking",
+              "prompt": "Nosotros ahorraremos para alcanzar nuestra meta.",
+              "prompt_lang": "es",
+              "audio_text": "Nosotros ahorraremos para alcanzar nuestra meta.",
+              "answer": "Nosotros ahorraremos para alcanzar nuestra meta.",
+              "translation": "We will save to reach our goal.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Nosotros ahorraremos para alcanzar nuestra meta. = \"We will save to reach our goal.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u2_v5"
             }
           ]
         },
@@ -1743,7 +1827,7 @@
           "id": "b1_u2_l4",
           "order": 4,
           "title": "Dreams & Advice",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 30,
           "exercises": [
             {
@@ -1925,6 +2009,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Conditional \"me encantaría\" expresses a hypothetical wish (\"would love\").",
               "vocab_id": "b1_u2_v8"
+            },
+            {
+              "id": "b1_u2_l4_e8",
+              "type": "speaking",
+              "prompt": "El año que viene viajaré por toda Sudamérica.",
+              "prompt_lang": "es",
+              "audio_text": "El año que viene viajaré por toda Sudamérica.",
+              "answer": "El año que viene viajaré por toda Sudamérica.",
+              "translation": "Next year I will travel all across South America.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "El año que viene viajaré por toda Sudamérica. = \"Next year I will travel all across South America.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u2_v7"
             }
           ]
         }
@@ -2112,7 +2208,7 @@
           "id": "b1_u3_l1",
           "order": 1,
           "title": "Direct Pronouns (Lo/La)",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 20,
           "exercises": [
             {
@@ -2299,6 +2395,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Me\" is the indirect object pronoun meaning \"to me\".",
               "vocab_id": "b1_u3_v2"
+            },
+            {
+              "id": "b1_u3_l1_e8",
+              "type": "speaking",
+              "prompt": "¿Dónde está el libro? Lo dejé en tu mesa.",
+              "prompt_lang": "es",
+              "audio_text": "¿Dónde está el libro? Lo dejé en tu mesa.",
+              "answer": "¿Dónde está el libro? Lo dejé en tu mesa.",
+              "translation": "Where is the book? I left it on your table.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "¿Dónde está el libro? Lo dejé en tu mesa. = \"Where is the book? I left it on your table.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u3_v1"
             }
           ]
         },
@@ -2306,7 +2414,7 @@
           "id": "b1_u3_l2",
           "order": 2,
           "title": "Indirect Pronouns (Me/Le)",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 20,
           "exercises": [
             {
@@ -2490,6 +2598,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Dio\" is the él/ella preterite of \"dar\" (no accent mark).",
               "vocab_id": "b1_u3_v4"
+            },
+            {
+              "id": "b1_u3_l2_e8",
+              "type": "speaking",
+              "prompt": "Compré flores para Ana y se las di hoy.",
+              "prompt_lang": "es",
+              "audio_text": "Compré flores para Ana y se las di hoy.",
+              "answer": "Compré flores para Ana y se las di hoy.",
+              "translation": "I bought flowers for Ana and gave them to her today.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Compré flores para Ana y se las di hoy. = \"I bought flowers for Ana and gave them to her today.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u3_v3"
             }
           ]
         },
@@ -2497,7 +2617,7 @@
           "id": "b1_u3_l3",
           "order": 3,
           "title": "Double Pronouns (Se Lo)",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 20,
           "exercises": [
             {
@@ -2681,6 +2801,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Indirect pronoun (te) always precedes direct pronoun (lo).",
               "vocab_id": "b1_u3_v6"
+            },
+            {
+              "id": "b1_u3_l3_e8",
+              "type": "speaking",
+              "prompt": "Les explicamos el plan y lo entendieron bien.",
+              "prompt_lang": "es",
+              "audio_text": "Les explicamos el plan y lo entendieron bien.",
+              "answer": "Les explicamos el plan y lo entendieron bien.",
+              "translation": "We explained the plan to them and they understood it well.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Les explicamos el plan y lo entendieron bien. = \"We explained the plan to them and they understood it well.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u3_v5"
             }
           ]
         },
@@ -2688,7 +2820,7 @@
           "id": "b1_u3_l4",
           "order": 4,
           "title": "Pronoun Placement Mastery",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 30,
           "exercises": [
             {
@@ -2871,6 +3003,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Me\" is the indirect object pronoun meaning \"to me\".",
               "vocab_id": "b1_u3_v8"
+            },
+            {
+              "id": "b1_u3_l4_e8",
+              "type": "speaking",
+              "prompt": "¿Dónde está el libro? Lo dejé en tu mesa.",
+              "prompt_lang": "es",
+              "audio_text": "¿Dónde está el libro? Lo dejé en tu mesa.",
+              "answer": "¿Dónde está el libro? Lo dejé en tu mesa.",
+              "translation": "Where is the book? I left it on your table.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "¿Dónde está el libro? Lo dejé en tu mesa. = \"Where is the book? I left it on your table.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u3_v7"
             }
           ]
         }
@@ -3052,7 +3196,7 @@
           "id": "b1_u4_l1",
           "order": 1,
           "title": "Office & Interviews",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 20,
           "exercises": [
             {
@@ -3234,6 +3378,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"La contraseña\" means password (literally \"counter-sign\").",
               "vocab_id": "b1_u4_v2"
+            },
+            {
+              "id": "b1_u4_l1_e8",
+              "type": "speaking",
+              "prompt": "Ya he enviado el archivo por correo electrónico.",
+              "prompt_lang": "es",
+              "audio_text": "Ya he enviado el archivo por correo electrónico.",
+              "answer": "Ya he enviado el archivo por correo electrónico.",
+              "translation": "I have already sent the file by email.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Ya he enviado el archivo por correo electrónico. = \"I have already sent the file by email.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u4_v1"
             }
           ]
         },
@@ -3241,7 +3397,7 @@
           "id": "b1_u4_l2",
           "order": 2,
           "title": "Present Perfect",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 20,
           "exercises": [
             {
@@ -3424,6 +3580,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Hacer\" has an irregular past participle: \"hecho\".",
               "vocab_id": "b1_u4_v4"
+            },
+            {
+              "id": "b1_u4_l2_e8",
+              "type": "speaking",
+              "prompt": "¿Has escrito tu currículum en español?",
+              "prompt_lang": "es",
+              "audio_text": "¿Has escrito tu currículum en español?",
+              "answer": "¿Has escrito tu currículum en español?",
+              "translation": "Have you written your resume in Spanish?",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "¿Has escrito tu currículum en español? = \"Have you written your resume in Spanish?\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u4_v3"
             }
           ]
         },
@@ -3431,7 +3599,7 @@
           "id": "b1_u4_l3",
           "order": 3,
           "title": "Digital & Tech Talk",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 20,
           "exercises": [
             {
@@ -3614,6 +3782,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Resolver\" has an irregular past participle: \"resuelto\".",
               "vocab_id": "b1_u4_v6"
+            },
+            {
+              "id": "b1_u4_l3_e8",
+              "type": "speaking",
+              "prompt": "Voy a compartir mi pantalla durante la reunión.",
+              "prompt_lang": "es",
+              "audio_text": "Voy a compartir mi pantalla durante la reunión.",
+              "answer": "Voy a compartir mi pantalla durante la reunión.",
+              "translation": "I am going to share my screen during the meeting.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Voy a compartir mi pantalla durante la reunión. = \"I am going to share my screen during the meeting.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u4_v5"
             }
           ]
         },
@@ -3621,7 +3801,7 @@
           "id": "b1_u4_l4",
           "order": 4,
           "title": "Remote Teamwork",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 30,
           "exercises": [
             {
@@ -3802,6 +3982,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"La contraseña\" means password (literally \"counter-sign\").",
               "vocab_id": "b1_u4_v8"
+            },
+            {
+              "id": "b1_u4_l4_e8",
+              "type": "speaking",
+              "prompt": "Ya he enviado el archivo por correo electrónico.",
+              "prompt_lang": "es",
+              "audio_text": "Ya he enviado el archivo por correo electrónico.",
+              "answer": "Ya he enviado el archivo por correo electrónico.",
+              "translation": "I have already sent the file by email.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Ya he enviado el archivo por correo electrónico. = \"I have already sent the file by email.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u4_v7"
             }
           ]
         }
@@ -3983,7 +4175,7 @@
           "id": "b1_u5_l1",
           "order": 1,
           "title": "Flight Delays",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 20,
           "exercises": [
             {
@@ -4170,6 +4362,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Un reembolso\" means a financial refund.",
               "vocab_id": "b1_u5_v2"
+            },
+            {
+              "id": "b1_u5_l1_e8",
+              "type": "speaking",
+              "prompt": "Se me perdió el equipaje en el aeropuerto.",
+              "prompt_lang": "es",
+              "audio_text": "Se me perdió el equipaje en el aeropuerto.",
+              "answer": "Se me perdió el equipaje en el aeropuerto.",
+              "translation": "My luggage got lost at the airport.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Se me perdió el equipaje en el aeropuerto. = \"My luggage got lost at the airport.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u5_v1"
             }
           ]
         },
@@ -4177,7 +4381,7 @@
           "id": "b1_u5_l2",
           "order": 2,
           "title": "Accidental Se",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 20,
           "exercises": [
             {
@@ -4361,6 +4565,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Confirmada\" agrees with feminine \"la reserva\".",
               "vocab_id": "b1_u5_v4"
+            },
+            {
+              "id": "b1_u5_l2_e8",
+              "type": "speaking",
+              "prompt": "La calefacción no funciona y la ventana está rota.",
+              "prompt_lang": "es",
+              "audio_text": "La calefacción no funciona y la ventana está rota.",
+              "answer": "La calefacción no funciona y la ventana está rota.",
+              "translation": "The heating does not work and the window is broken.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "La calefacción no funciona y la ventana está rota. = \"The heating does not work and the window is broken.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u5_v3"
             }
           ]
         },
@@ -4368,7 +4584,7 @@
           "id": "b1_u5_l3",
           "order": 3,
           "title": "Hotel Issues",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 20,
           "exercises": [
             {
@@ -4554,6 +4770,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Perdimos\" is the nosotros preterite of \"perder\" (to miss/lose).",
               "vocab_id": "b1_u5_v6"
+            },
+            {
+              "id": "b1_u5_l3_e8",
+              "type": "speaking",
+              "prompt": "Se nos olvidaron los boletos en el taxi.",
+              "prompt_lang": "es",
+              "audio_text": "Se nos olvidaron los boletos en el taxi.",
+              "answer": "Se nos olvidaron los boletos en el taxi.",
+              "translation": "We accidentally forgot the tickets in the taxi.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Se nos olvidaron los boletos en el taxi. = \"We accidentally forgot the tickets in the taxi.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u5_v5"
             }
           ]
         },
@@ -4561,7 +4789,7 @@
           "id": "b1_u5_l4",
           "order": 4,
           "title": "Refunds & Emergencies",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 30,
           "exercises": [
             {
@@ -4747,6 +4975,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Un reembolso\" means a financial refund.",
               "vocab_id": "b1_u5_v8"
+            },
+            {
+              "id": "b1_u5_l4_e8",
+              "type": "speaking",
+              "prompt": "Se me perdió el equipaje en el aeropuerto.",
+              "prompt_lang": "es",
+              "audio_text": "Se me perdió el equipaje en el aeropuerto.",
+              "answer": "Se me perdió el equipaje en el aeropuerto.",
+              "translation": "My luggage got lost at the airport.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Se me perdió el equipaje en el aeropuerto. = \"My luggage got lost at the airport.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u5_v7"
             }
           ]
         }
@@ -4955,7 +5195,7 @@
           "id": "b1_u6_l1",
           "order": 1,
           "title": "Sharing Your View",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 20,
           "exercises": [
             {
@@ -5138,6 +5378,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Negative \"No creo que\" expresses doubt and triggers subjunctive \"sea\" (from ser).",
               "vocab_id": "b1_u6_v2"
+            },
+            {
+              "id": "b1_u6_l1_e8",
+              "type": "speaking",
+              "prompt": "Estoy completamente de acuerdo contigo.",
+              "prompt_lang": "es",
+              "audio_text": "Estoy completamente de acuerdo contigo.",
+              "answer": "Estoy completamente de acuerdo contigo.",
+              "translation": "I completely agree with you.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Estoy completamente de acuerdo contigo. = \"I completely agree with you.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u6_v1"
             }
           ]
         },
@@ -5145,7 +5397,7 @@
           "id": "b1_u6_l2",
           "order": 2,
           "title": "Agreeing & Disagreeing",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 20,
           "exercises": [
             {
@@ -5329,6 +5581,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Sin embargo\" introduces a contrast (\"however / nevertheless\").",
               "vocab_id": "b1_u6_v4"
+            },
+            {
+              "id": "b1_u6_l2_e8",
+              "type": "speaking",
+              "prompt": "Creo que tienes razón, pero falta tiempo.",
+              "prompt_lang": "es",
+              "audio_text": "Creo que tienes razón, pero falta tiempo.",
+              "answer": "Creo que tienes razón, pero falta tiempo.",
+              "translation": "I think you are right, but time is lacking.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Creo que tienes razón, pero falta tiempo. = \"I think you are right, but time is lacking.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u6_v3"
             }
           ]
         },
@@ -5336,7 +5600,7 @@
           "id": "b1_u6_l3",
           "order": 3,
           "title": "Weighing Pros & Cons",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 20,
           "exercises": [
             {
@@ -5521,6 +5785,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Valer la pena\" literally means \"to be worth the trouble\".",
               "vocab_id": "b1_u6_v6"
+            },
+            {
+              "id": "b1_u6_l3_e8",
+              "type": "speaking",
+              "prompt": "Me parece que esta opción tiene más ventajas.",
+              "prompt_lang": "es",
+              "audio_text": "Me parece que esta opción tiene más ventajas.",
+              "answer": "Me parece que esta opción tiene más ventajas.",
+              "translation": "It seems to me that this option has more advantages.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Me parece que esta opción tiene más ventajas. = \"It seems to me that this option has more advantages.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u6_v5"
             }
           ]
         },
@@ -5528,7 +5804,7 @@
           "id": "b1_u6_l4",
           "order": 4,
           "title": "Connectors & Doubt",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 20,
           "exercises": [
             {
@@ -5711,6 +5987,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Negative \"No creo que\" expresses doubt and triggers subjunctive \"sea\" (from ser).",
               "vocab_id": "b1_u6_v8"
+            },
+            {
+              "id": "b1_u6_l4_e8",
+              "type": "speaking",
+              "prompt": "Estoy completamente de acuerdo contigo.",
+              "prompt_lang": "es",
+              "audio_text": "Estoy completamente de acuerdo contigo.",
+              "answer": "Estoy completamente de acuerdo contigo.",
+              "translation": "I completely agree with you.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Estoy completamente de acuerdo contigo. = \"I completely agree with you.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u6_v7"
             }
           ]
         },
@@ -5718,7 +6006,7 @@
           "id": "b1_u6_l5",
           "order": 5,
           "title": "B1 Section Finale",
-          "subtitle": "7 interactive exercises • B1",
+          "subtitle": "8 interactive exercises • B1",
           "xp": 30,
           "exercises": [
             {
@@ -5905,6 +6193,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Sin embargo\" introduces a contrast (\"however / nevertheless\").",
               "vocab_id": "b1_u6_v10"
+            },
+            {
+              "id": "b1_u6_l5_e8",
+              "type": "speaking",
+              "prompt": "Creo que tienes razón, pero falta tiempo.",
+              "prompt_lang": "es",
+              "audio_text": "Creo que tienes razón, pero falta tiempo.",
+              "answer": "Creo que tienes razón, pero falta tiempo.",
+              "translation": "I think you are right, but time is lacking.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Creo que tienes razón, pero falta tiempo. = \"I think you are right, but time is lacking.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "b1_u6_v9"
             }
           ]
         }

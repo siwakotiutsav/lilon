@@ -9,7 +9,7 @@ import '../models/user_progress_models.dart';
 
 class DatabaseService {
   static const _dbName = 'spanish_lingo_offline.db';
-  static const _dbVersion = 2;
+  static const int schemaVersion = 3;
 
   Database? _db;
 
@@ -19,88 +19,113 @@ class DatabaseService {
     final fullPath = p.join(dbPath, _dbName);
     _db = await openDatabase(
       fullPath,
-      version: _dbVersion,
-      onCreate: (db, version) async {
-        await db.execute('''
-          CREATE TABLE user_profile (
-            id INTEGER PRIMARY KEY,
-            total_xp INTEGER NOT NULL DEFAULT 0,
-            current_streak INTEGER NOT NULL DEFAULT 0,
-            longest_streak INTEGER NOT NULL DEFAULT 0,
-            last_active_date TEXT,
-            daily_goal_xp INTEGER NOT NULL DEFAULT 50,
-            total_answered INTEGER NOT NULL DEFAULT 0,
-            total_correct INTEGER NOT NULL DEFAULT 0,
-            dark_mode INTEGER NOT NULL DEFAULT 0,
-            tts_locale TEXT NOT NULL DEFAULT 'es-MX',
-            haptics_enabled INTEGER NOT NULL DEFAULT 1,
-            last_section_index INTEGER NOT NULL DEFAULT 0,
-            last_unit_id TEXT,
-            streak_freezes INTEGER NOT NULL DEFAULT 2,
-            last_freeze_used_date TEXT
-          )
-        ''');
-
-        await db.execute('''
-          CREATE TABLE daily_activity (
-            date TEXT PRIMARY KEY,
-            xp INTEGER NOT NULL DEFAULT 0,
-            lessons_completed INTEGER NOT NULL DEFAULT 0
-          )
-        ''');
-
-        await db.execute('''
-          CREATE TABLE lesson_progress (
-            lesson_id TEXT PRIMARY KEY,
-            completed_count INTEGER NOT NULL DEFAULT 0,
-            best_accuracy REAL NOT NULL DEFAULT 0,
-            last_completed_at INTEGER NOT NULL DEFAULT 0
-          )
-        ''');
-
-        await db.execute('''
-          CREATE TABLE srs_vocab (
-            vocab_id TEXT PRIMARY KEY,
-            unit_id TEXT NOT NULL DEFAULT '',
-            ease_factor REAL NOT NULL DEFAULT 2.5,
-            interval_days INTEGER NOT NULL DEFAULT 0,
-            repetitions INTEGER NOT NULL DEFAULT 0,
-            next_review_at INTEGER NOT NULL DEFAULT 0,
-            correct_count INTEGER NOT NULL DEFAULT 0,
-            wrong_count INTEGER NOT NULL DEFAULT 0
-          )
-        ''');
-
-        await _createActiveSessionTable(db);
-
-        await db.insert('user_profile', const UserProfile().toMap());
-      },
-      onUpgrade: (db, oldVersion, newVersion) async {
-        if (oldVersion < 2) {
-          await _safeAddColumn(
-            db,
-            'user_profile',
-            'last_section_index INTEGER NOT NULL DEFAULT 0',
-          );
-          await _safeAddColumn(db, 'user_profile', 'last_unit_id TEXT');
-          await _safeAddColumn(
-            db,
-            'user_profile',
-            'streak_freezes INTEGER NOT NULL DEFAULT 2',
-          );
-          await _safeAddColumn(
-            db,
-            'user_profile',
-            'last_freeze_used_date TEXT',
-          );
-          await _createActiveSessionTable(db);
-        }
-      },
+      version: schemaVersion,
+      onCreate: onCreateSchema,
+      onUpgrade: onUpgradeSchema,
     );
     return _db!;
   }
 
-  Future<void> _createActiveSessionTable(Database db) async {
+  /// Exposed cleanly so migration tests can validate v1/v2 -> v3 upgrades directly.
+  static Future<void> onCreateSchema(Database db, int version) async {
+    await db.execute('''
+      CREATE TABLE user_profile (
+        id INTEGER PRIMARY KEY,
+        total_xp INTEGER NOT NULL DEFAULT 0,
+        current_streak INTEGER NOT NULL DEFAULT 0,
+        longest_streak INTEGER NOT NULL DEFAULT 0,
+        last_active_date TEXT,
+        daily_goal_xp INTEGER NOT NULL DEFAULT 50,
+        total_answered INTEGER NOT NULL DEFAULT 0,
+        total_correct INTEGER NOT NULL DEFAULT 0,
+        dark_mode INTEGER NOT NULL DEFAULT 0,
+        tts_locale TEXT NOT NULL DEFAULT 'es-MX',
+        haptics_enabled INTEGER NOT NULL DEFAULT 1,
+        last_section_index INTEGER NOT NULL DEFAULT 0,
+        last_unit_id TEXT,
+        streak_freezes INTEGER NOT NULL DEFAULT 2,
+        last_freeze_used_date TEXT,
+        avatar_id TEXT NOT NULL DEFAULT 'toucan',
+        hint_nudge_dismissed INTEGER NOT NULL DEFAULT 0
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE daily_activity (
+        date TEXT PRIMARY KEY,
+        xp INTEGER NOT NULL DEFAULT 0,
+        lessons_completed INTEGER NOT NULL DEFAULT 0
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE lesson_progress (
+        lesson_id TEXT PRIMARY KEY,
+        completed_count INTEGER NOT NULL DEFAULT 0,
+        best_accuracy REAL NOT NULL DEFAULT 0,
+        last_completed_at INTEGER NOT NULL DEFAULT 0
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE srs_vocab (
+        vocab_id TEXT PRIMARY KEY,
+        unit_id TEXT NOT NULL DEFAULT '',
+        ease_factor REAL NOT NULL DEFAULT 2.5,
+        interval_days INTEGER NOT NULL DEFAULT 0,
+        repetitions INTEGER NOT NULL DEFAULT 0,
+        next_review_at INTEGER NOT NULL DEFAULT 0,
+        correct_count INTEGER NOT NULL DEFAULT 0,
+        wrong_count INTEGER NOT NULL DEFAULT 0
+      )
+    ''');
+
+    await _createActiveSessionTable(db);
+    await _createSeenWordsTable(db);
+
+    await db.insert('user_profile', const UserProfile().toMap());
+  }
+
+  static Future<void> onUpgradeSchema(
+    Database db,
+    int oldVersion,
+    int newVersion,
+  ) async {
+    if (oldVersion < 2) {
+      await _safeAddColumn(
+        db,
+        'user_profile',
+        'last_section_index INTEGER NOT NULL DEFAULT 0',
+      );
+      await _safeAddColumn(db, 'user_profile', 'last_unit_id TEXT');
+      await _safeAddColumn(
+        db,
+        'user_profile',
+        'streak_freezes INTEGER NOT NULL DEFAULT 2',
+      );
+      await _safeAddColumn(
+        db,
+        'user_profile',
+        'last_freeze_used_date TEXT',
+      );
+      await _createActiveSessionTable(db);
+    }
+    if (oldVersion < 3) {
+      await _safeAddColumn(
+        db,
+        'user_profile',
+        "avatar_id TEXT NOT NULL DEFAULT 'toucan'",
+      );
+      await _safeAddColumn(
+        db,
+        'user_profile',
+        'hint_nudge_dismissed INTEGER NOT NULL DEFAULT 0',
+      );
+      await _createSeenWordsTable(db);
+    }
+  }
+
+  static Future<void> _createActiveSessionTable(Database db) async {
     await db.execute('''
       CREATE TABLE IF NOT EXISTS active_lesson_session (
         id INTEGER PRIMARY KEY,
@@ -117,7 +142,17 @@ class DatabaseService {
     ''');
   }
 
-  Future<void> _safeAddColumn(
+  static Future<void> _createSeenWordsTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS seen_words (
+        word_key TEXT PRIMARY KEY,
+        vocab_id TEXT NOT NULL DEFAULT '',
+        seen_at INTEGER NOT NULL DEFAULT 0
+      )
+    ''');
+  }
+
+  static Future<void> _safeAddColumn(
     Database db,
     String table,
     String columnDef,
@@ -174,6 +209,34 @@ class DatabaseService {
   Future<void> clearActiveLessonSession() async {
     final db = await database;
     await db.delete('active_lesson_session');
+  }
+
+  Future<Map<String, SeenWord>> loadSeenWords() async {
+    final db = await database;
+    final rows = await db.query('seen_words');
+    final map = <String, SeenWord>{};
+    for (final row in rows) {
+      final item = SeenWord.fromMap(row);
+      if (item.wordKey.isNotEmpty) {
+        map[item.wordKey] = item;
+      }
+    }
+    return map;
+  }
+
+  Future<void> saveSeenWordsBatch(List<SeenWord> words) async {
+    if (words.isEmpty) return;
+    final db = await database;
+    final batch = db.batch();
+    for (final w in words) {
+      if (w.wordKey.isEmpty) continue;
+      batch.insert(
+        'seen_words',
+        w.toMap(),
+        conflictAlgorithm: ConflictAlgorithm.ignore,
+      );
+    }
+    await batch.commit(noResult: true);
   }
 
   Future<Map<String, DailyActivity>> loadDailyActivities() async {
@@ -257,16 +320,18 @@ class DatabaseService {
     final activities = await db.query('daily_activity');
     final lessons = await db.query('lesson_progress');
     final srs = await db.query('srs_vocab');
+    final seenWords = await db.query('seen_words');
 
     final payload = {
       'app': 'spanish_lingo_offline',
-      'schema_version': _dbVersion,
+      'schema_version': schemaVersion,
       'exported_at': DateTime.now().toIso8601String(),
       'user_profile': profile.toMap(),
       'active_lesson_session': activeSession?.toMap(),
       'daily_activity': activities,
       'lesson_progress': lessons,
       'srs_vocab': srs,
+      'seen_words': seenWords,
     };
     return const JsonEncoder.withIndent('  ').convert(payload);
   }
@@ -298,6 +363,7 @@ class DatabaseService {
     return files;
   }
 
+  /// Backward-compatible JSON restore: handles v1.x, v2, and v3 backup files.
   Future<void> importBackupJson(String jsonString) async {
     final decoded = jsonDecode(jsonString);
     if (decoded is! Map<String, dynamic>) {
@@ -314,6 +380,7 @@ class DatabaseService {
       await txn.delete('lesson_progress');
       await txn.delete('srs_vocab');
       await txn.delete('active_lesson_session');
+      await txn.delete('seen_words');
 
       final profileMap = decoded['user_profile'] as Map<String, dynamic>?;
       if (profileMap != null) {
@@ -346,6 +413,17 @@ class DatabaseService {
         final item = SrsRecord.fromMap(row as Map<String, dynamic>);
         await txn.insert('srs_vocab', item.toMap());
       }
+
+      for (final row in (decoded['seen_words'] as List<dynamic>? ?? [])) {
+        final item = SeenWord.fromMap(row as Map<String, dynamic>);
+        if (item.wordKey.isNotEmpty) {
+          await txn.insert(
+            'seen_words',
+            item.toMap(),
+            conflictAlgorithm: ConflictAlgorithm.ignore,
+          );
+        }
+      }
     });
   }
 
@@ -356,6 +434,7 @@ class DatabaseService {
       await txn.delete('lesson_progress');
       await txn.delete('srs_vocab');
       await txn.delete('active_lesson_session');
+      await txn.delete('seen_words');
       await txn.insert(
         'user_profile',
         const UserProfile().toMap(),

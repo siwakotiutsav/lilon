@@ -24,7 +24,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   late final UpdateService _updateService;
 
-  String _installedVersion = '1.2.0';
+  String _installedVersion = '2.0.0';
   bool _checkingUpdates = false;
   UpdateCheckResult? _updateResult;
   bool _downloadingApk = false;
@@ -371,13 +371,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
       children: [
-        // Hero Profile Header
+        // Hero Profile Header with chosen Avatar
         Card(
           child: Padding(
             padding: const EdgeInsets.all(18),
             child: Row(
               children: [
-                const MascotAvatar(mood: MascotMood.idle, size: 82),
+                MascotAvatar.fromId(
+                  avatarId: profile.avatarId,
+                  mood: MascotMood.neutral,
+                  size: 84,
+                ),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
@@ -387,7 +391,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         'Spanish Learner',
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 2),
+                      Text(
+                        'Companion: ${CharacterType.fromId(profile.avatarId).name} (${CharacterType.fromId(profile.avatarId).tagline})',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 12.5,
+                          color: CharacterType.fromId(profile.avatarId)
+                              .accentColor,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
                       Text(
                         'Level $level • 100% Offline • Unlimited Practice',
                         style: Theme.of(context).textTheme.bodyMedium,
@@ -609,6 +623,112 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         const SizedBox(height: 18),
 
+        // Profile Avatar Picker
+        const Text(
+          'PROFILE AVATAR',
+          style: TextStyle(
+            fontWeight: FontWeight.w900,
+            fontSize: 12,
+            letterSpacing: 0.8,
+            color: AppColors.emerald,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Choose Your Learning Companion',
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Shown on your profile and lesson celebrations.',
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyMedium
+                      ?.copyWith(fontSize: 12),
+                ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  height: 112,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: CharacterType.values.length,
+                    separatorBuilder: (_, __) => const SizedBox(width: 10),
+                    itemBuilder: (ctx, idx) {
+                      final c = CharacterType.values[idx];
+                      final selected = profile.avatarId == c.id;
+                      return GestureDetector(
+                        key: ValueKey('avatar_pick_${c.id}'),
+                        onTap: () => appState.setProfileAvatar(c.id),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          width: 84,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 8,
+                          ),
+                          decoration: BoxDecoration(
+                            color: selected
+                                ? c.accentColor.withValues(alpha: 0.16)
+                                : Theme.of(ctx)
+                                    .colorScheme
+                                    .surfaceContainerHighest,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(
+                              color: selected
+                                  ? c.accentColor
+                                  : Theme.of(ctx).colorScheme.outline,
+                              width: selected ? 2.5 : 1.5,
+                            ),
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              MascotAvatar(
+                                character: c,
+                                mood: selected
+                                    ? MascotMood.happy
+                                    : MascotMood.neutral,
+                                size: 54,
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                c.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 12,
+                                  color: selected ? c.accentColor : null,
+                                ),
+                              ),
+                              Text(
+                                c.tagline.split(' ').last,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: Theme.of(ctx)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.copyWith(fontSize: 10),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 18),
+
         // Settings Card
         const Text(
           'SETTINGS & AUDIO',
@@ -708,11 +828,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             ),
                           ),
                           Text(
-                            'Manual check only • Zero tokens • Public releases channel',
+                            'Manual check • Zero tokens • Public ${UpdateService.publicReleasesRepo}',
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium
-                                ?.copyWith(fontSize: 12),
+                                ?.copyWith(fontSize: 11.5),
                           ),
                         ],
                       ),

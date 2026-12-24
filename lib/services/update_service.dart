@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -11,6 +12,7 @@ enum UpdateCheckStatus {
   upToDate,
   updateAvailable,
   noReleaseYet,
+  rateLimited,
   offlineOrError,
 }
 
@@ -48,12 +50,14 @@ class UpdateCheckResult {
   });
 }
 
-/// Strictly manual, zero-token updater targeting the public releases-only repo:
+/// Strictly manual, zero-token updater targeting the PUBLIC releases-only repo:
 /// https://api.github.com/repos/siwakotiutsav/spanish-lingo-releases/releases/latest
-/// Never makes background requests or stores any GitHub token/PAT.
+/// Never points to the private source repo, never makes background requests,
+/// and never stores any GitHub token/PAT.
 class UpdateService {
+  static const String publicReleasesRepo = 'siwakotiutsav/spanish-lingo-releases';
   static const String latestReleaseEndpoint =
-      'https://api.github.com/repos/siwakotiutsav/spanish-lingo-releases/releases/latest';
+      'https://api.github.com/repos/$publicReleasesRepo/releases/latest';
 
   final http.Client? _injectedClient;
   final Future<String> Function()? _versionProvider;
@@ -72,7 +76,7 @@ class UpdateService {
       final info = await PackageInfo.fromPlatform();
       return info.version;
     } catch (_) {
-      return '1.2.0';
+      return '2.0.0';
     }
   }
 
@@ -87,7 +91,7 @@ class UpdateService {
             Uri.parse(latestReleaseEndpoint),
             headers: const {
               'Accept': 'application/vnd.github+json',
-              'User-Agent': 'SpanishLingoOffline-Android',
+              'User-Agent': 'SpanishLingoOffline-Android/2.0.0',
             },
           )
           .timeout(const Duration(seconds: 12));
@@ -101,12 +105,27 @@ class UpdateService {
         );
       }
 
+      if (response.statusCode == 403 || response.statusCode == 429) {
+        final remaining = response.headers['x-ratelimit-remaining'];
+        final isRateLimit = response.statusCode == 429 ||
+            remaining == '0' ||
+            response.body.toLowerCase().contains('rate limit');
+        if (isRateLimit) {
+          return UpdateCheckResult(
+            status: UpdateCheckStatus.rateLimited,
+            currentVersion: currentVersion,
+            message:
+                'GitHub public API rate limit reached for your network. Please wait a bit and try again.',
+          );
+        }
+      }
+
       if (response.statusCode != 200) {
         return UpdateCheckResult(
           status: UpdateCheckStatus.offlineOrError,
           currentVersion: currentVersion,
           message:
-              'Could not reach GitHub Releases (HTTP ${response.statusCode}). Try again later.',
+              'Could not reach public GitHub Releases (HTTP ${response.statusCode}). Try again later.',
         );
       }
 
@@ -167,12 +186,26 @@ class UpdateService {
         message: 'New version $tagName is available!',
         release: release,
       );
+    } on TimeoutException {
+      return UpdateCheckResult(
+        status: UpdateCheckStatus.offlineOrError,
+        currentVersion: currentVersion,
+        message:
+            'Update check timed out. Check your internet connection and try again.',
+      );
     } on SocketException {
       return UpdateCheckResult(
         status: UpdateCheckStatus.offlineOrError,
         currentVersion: currentVersion,
         message:
             'You appear to be offline. Connect to the internet to manually check for updates.',
+      );
+    } on http.ClientException {
+      return UpdateCheckResult(
+        status: UpdateCheckStatus.offlineOrError,
+        currentVersion: currentVersion,
+        message:
+            'Network unavailable. Connect to the internet to check for updates.',
       );
     } catch (e) {
       return UpdateCheckResult(
@@ -197,8 +230,10 @@ class UpdateService {
     final client = _injectedClient ?? http.Client();
     try {
       final request = http.Request('GET', Uri.parse(release.apkDownloadUrl));
-      request.headers['User-Agent'] = 'SpanishLingoOffline-Android';
-      final response = await client.send(request);
+      request.headers['User-Agent'] = 'SpanishLingoOffline-Android/2.0.0';
+      final response = await client.send(request).timeout(
+            const Duration(seconds: 30),
+          );
 
       if (response.statusCode != 200) {
         throw HttpException(
@@ -242,7 +277,7 @@ class UpdateService {
     return trimmed.split('+').first.split('-').first;
   }
 
-  /// Compares semantic versions like 1.2.0 > 1.1.0.
+  /// Compares semantic versions like 2.0.0 > 1.2.0.
   static bool isVersionNewer({
     required String remoteVersion,
     required String localVersion,

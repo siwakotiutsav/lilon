@@ -208,7 +208,7 @@
           "id": "a2_u1_l1",
           "order": 1,
           "title": "Prices & Numbers",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 20,
           "exercises": [
             {
@@ -389,6 +389,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Comparisons use \"más + adjective + que\". \"Barato\" agrees with masculine \"reloj\".",
               "vocab_id": "a2_u1_v2"
+            },
+            {
+              "id": "a2_u1_l1_e8",
+              "type": "speaking",
+              "prompt": "¿Cuánto cuesta esta chaqueta verde?",
+              "prompt_lang": "es",
+              "audio_text": "¿Cuánto cuesta esta chaqueta verde?",
+              "answer": "¿Cuánto cuesta esta chaqueta verde?",
+              "translation": "How much does this green jacket cost?",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "¿Cuánto cuesta esta chaqueta verde? = \"How much does this green jacket cost?\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u1_v1"
             }
           ]
         },
@@ -396,7 +408,7 @@
           "id": "a2_u1_l2",
           "order": 2,
           "title": "At the Market",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 20,
           "exercises": [
             {
@@ -577,6 +589,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Por si acaso\" is a handy idiom meaning \"just in case\".",
               "vocab_id": "a2_u1_v4"
+            },
+            {
+              "id": "a2_u1_l2_e8",
+              "type": "speaking",
+              "prompt": "Compramos fruta fresca en el mercado.",
+              "prompt_lang": "es",
+              "audio_text": "Compramos fruta fresca en el mercado.",
+              "answer": "Compramos fruta fresca en el mercado.",
+              "translation": "We buy fresh fruit at the market.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Compramos fruta fresca en el mercado. = \"We buy fresh fruit at the market.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u1_v3"
             }
           ]
         },
@@ -584,7 +608,7 @@
           "id": "a2_u1_l3",
           "order": 3,
           "title": "Sizes & Comparisons",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 20,
           "exercises": [
             {
@@ -763,6 +787,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"En efectivo\" is the standard phrase for paying in cash.",
               "vocab_id": "a2_u1_v6"
+            },
+            {
+              "id": "a2_u1_l3_e8",
+              "type": "speaking",
+              "prompt": "¿Tiene esta camisa en talla mediana?",
+              "prompt_lang": "es",
+              "audio_text": "¿Tiene esta camisa en talla mediana?",
+              "answer": "¿Tiene esta camisa en talla mediana?",
+              "translation": "Do you have this shirt in a medium size?",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "¿Tiene esta camisa en talla mediana? = \"Do you have this shirt in a medium size?\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u1_v5"
             }
           ]
         },
@@ -770,7 +806,7 @@
           "id": "a2_u1_l4",
           "order": 4,
           "title": "Paying & Receipts",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 30,
           "exercises": [
             {
@@ -949,6 +985,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Comparisons use \"más + adjective + que\". \"Barato\" agrees with masculine \"reloj\".",
               "vocab_id": "a2_u1_v8"
+            },
+            {
+              "id": "a2_u1_l4_e8",
+              "type": "speaking",
+              "prompt": "¿Cuánto cuesta esta chaqueta verde?",
+              "prompt_lang": "es",
+              "audio_text": "¿Cuánto cuesta esta chaqueta verde?",
+              "answer": "¿Cuánto cuesta esta chaqueta verde?",
+              "translation": "How much does this green jacket cost?",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "¿Cuánto cuesta esta chaqueta verde? = \"How much does this green jacket cost?\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u1_v7"
             }
           ]
         }
@@ -1130,7 +1178,7 @@
           "id": "a2_u2_l1",
           "order": 1,
           "title": "Around the City",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 20,
           "exercises": [
             {
@@ -1309,6 +1357,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"El pasaporte\" is masculine, and \"mi\" works for both genders.",
               "vocab_id": "a2_u2_v2"
+            },
+            {
+              "id": "a2_u2_l1_e8",
+              "type": "speaking",
+              "prompt": "La estación está cerca del hotel.",
+              "prompt_lang": "es",
+              "audio_text": "La estación está cerca del hotel.",
+              "answer": "La estación está cerca del hotel.",
+              "translation": "The station is near the hotel.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "La estación está cerca del hotel. = \"The station is near the hotel.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u2_v1"
             }
           ]
         },
@@ -1316,7 +1376,7 @@
           "id": "a2_u2_l2",
           "order": 2,
           "title": "Giving Directions",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 20,
           "exercises": [
             {
@@ -1499,6 +1559,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Sale\" is the third-person singular of \"salir\" (to leave/depart).",
               "vocab_id": "a2_u2_v4"
+            },
+            {
+              "id": "a2_u2_l2_e8",
+              "type": "speaking",
+              "prompt": "Tomo el metro para ir al centro.",
+              "prompt_lang": "es",
+              "audio_text": "Tomo el metro para ir al centro.",
+              "answer": "Tomo el metro para ir al centro.",
+              "translation": "I take the subway to go downtown.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Tomo el metro para ir al centro. = \"I take the subway to go downtown.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u2_v3"
             }
           ]
         },
@@ -1506,7 +1578,7 @@
           "id": "a2_u2_l3",
           "order": 3,
           "title": "Public Transit",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 20,
           "exercises": [
             {
@@ -1687,6 +1759,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"A la izquierda\" means \"to the left\".",
               "vocab_id": "a2_u2_v6"
+            },
+            {
+              "id": "a2_u2_l3_e8",
+              "type": "speaking",
+              "prompt": "La farmacia está en la esquina a la derecha.",
+              "prompt_lang": "es",
+              "audio_text": "La farmacia está en la esquina a la derecha.",
+              "answer": "La farmacia está en la esquina a la derecha.",
+              "translation": "The pharmacy is on the corner on the right.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "La farmacia está en la esquina a la derecha. = \"The pharmacy is on the corner on the right.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u2_v5"
             }
           ]
         },
@@ -1694,7 +1778,7 @@
           "id": "a2_u2_l4",
           "order": 4,
           "title": "At the Airport",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 30,
           "exercises": [
             {
@@ -1875,6 +1959,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"El pasaporte\" is masculine, and \"mi\" works for both genders.",
               "vocab_id": "a2_u2_v8"
+            },
+            {
+              "id": "a2_u2_l4_e8",
+              "type": "speaking",
+              "prompt": "La estación está cerca del hotel.",
+              "prompt_lang": "es",
+              "audio_text": "La estación está cerca del hotel.",
+              "answer": "La estación está cerca del hotel.",
+              "translation": "The station is near the hotel.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "La estación está cerca del hotel. = \"The station is near the hotel.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u2_v7"
             }
           ]
         }
@@ -2056,7 +2152,7 @@
           "id": "a2_u3_l1",
           "order": 1,
           "title": "Forecast & Seasons",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 20,
           "exercises": [
             {
@@ -2236,6 +2332,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "People \"have\" cold/heat in Spanish: \"Tengo frío\".",
               "vocab_id": "a2_u3_v2"
+            },
+            {
+              "id": "a2_u3_l1_e8",
+              "type": "speaking",
+              "prompt": "Hoy hace mucho frío y viento.",
+              "prompt_lang": "es",
+              "audio_text": "Hoy hace mucho frío y viento.",
+              "answer": "Hoy hace mucho frío y viento.",
+              "translation": "Today it is very cold and windy.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Hoy hace mucho frío y viento. = \"Today it is very cold and windy.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u3_v1"
             }
           ]
         },
@@ -2243,7 +2351,7 @@
           "id": "a2_u3_l2",
           "order": 2,
           "title": "Dressing for Weather",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 20,
           "exercises": [
             {
@@ -2423,6 +2531,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Lleva\" is the él/ella form of \"llevar\".",
               "vocab_id": "a2_u3_v4"
+            },
+            {
+              "id": "a2_u3_l2_e8",
+              "type": "speaking",
+              "prompt": "En verano llevamos camisetas ligeras.",
+              "prompt_lang": "es",
+              "audio_text": "En verano llevamos camisetas ligeras.",
+              "answer": "En verano llevamos camisetas ligeras.",
+              "translation": "In summer we wear light T-shirts.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "En verano llevamos camisetas ligeras. = \"In summer we wear light T-shirts.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u3_v3"
             }
           ]
         },
@@ -2430,7 +2550,7 @@
           "id": "a2_u3_l3",
           "order": 3,
           "title": "Hacer vs. Tener",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 20,
           "exercises": [
             {
@@ -2610,6 +2730,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"El paraguas\" is singular even though it ends in -s (literally \"stops waters\").",
               "vocab_id": "a2_u3_v6"
+            },
+            {
+              "id": "a2_u3_l3_e8",
+              "type": "speaking",
+              "prompt": "En invierno nieva mucho en el norte.",
+              "prompt_lang": "es",
+              "audio_text": "En invierno nieva mucho en el norte.",
+              "answer": "En invierno nieva mucho en el norte.",
+              "translation": "In winter it snows a lot in the north.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "En invierno nieva mucho en el norte. = \"In winter it snows a lot in the north.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u3_v5"
             }
           ]
         },
@@ -2617,7 +2749,7 @@
           "id": "a2_u3_l4",
           "order": 4,
           "title": "Weather & Outfit Review",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 30,
           "exercises": [
             {
@@ -2794,6 +2926,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "People \"have\" cold/heat in Spanish: \"Tengo frío\".",
               "vocab_id": "a2_u3_v8"
+            },
+            {
+              "id": "a2_u3_l4_e8",
+              "type": "speaking",
+              "prompt": "Hoy hace mucho frío y viento.",
+              "prompt_lang": "es",
+              "audio_text": "Hoy hace mucho frío y viento.",
+              "answer": "Hoy hace mucho frío y viento.",
+              "translation": "Today it is very cold and windy.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Hoy hace mucho frío y viento. = \"Today it is very cold and windy.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u3_v7"
             }
           ]
         }
@@ -2975,7 +3119,7 @@
           "id": "a2_u4_l1",
           "order": 1,
           "title": "Body Parts",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 20,
           "exercises": [
             {
@@ -3154,6 +3298,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "After \"debo\" (I must/should), use the infinitive \"descansar\".",
               "vocab_id": "a2_u4_v2"
+            },
+            {
+              "id": "a2_u4_l1_e8",
+              "type": "speaking",
+              "prompt": "Me duele la cabeza desde ayer.",
+              "prompt_lang": "es",
+              "audio_text": "Me duele la cabeza desde ayer.",
+              "answer": "Me duele la cabeza desde ayer.",
+              "translation": "My head has been hurting since yesterday.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Me duele la cabeza desde ayer. = \"My head has been hurting since yesterday.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u4_v1"
             }
           ]
         },
@@ -3161,7 +3317,7 @@
           "id": "a2_u4_l2",
           "order": 2,
           "title": "What Hurts? (Doler)",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 20,
           "exercises": [
             {
@@ -3342,6 +3498,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Te sientes\" is the tú form of \"sentirse\".",
               "vocab_id": "a2_u4_v4"
+            },
+            {
+              "id": "a2_u4_l2_e8",
+              "type": "speaking",
+              "prompt": "Hoy me siento mucho mejor, gracias.",
+              "prompt_lang": "es",
+              "audio_text": "Hoy me siento mucho mejor, gracias.",
+              "answer": "Hoy me siento mucho mejor, gracias.",
+              "translation": "Today I feel much better, thank you.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Hoy me siento mucho mejor, gracias. = \"Today I feel much better, thank you.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u4_v3"
             }
           ]
         },
@@ -3349,7 +3517,7 @@
           "id": "a2_u4_l3",
           "order": 3,
           "title": "At the Doctor",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 20,
           "exercises": [
             {
@@ -3529,6 +3697,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Plural \"las piernas\" requires plural \"duelen\".",
               "vocab_id": "a2_u4_v6"
+            },
+            {
+              "id": "a2_u4_l3_e8",
+              "type": "speaking",
+              "prompt": "El médico recomienda beber agua y dormir bien.",
+              "prompt_lang": "es",
+              "audio_text": "El médico recomienda beber agua y dormir bien.",
+              "answer": "El médico recomienda beber agua y dormir bien.",
+              "translation": "The doctor recommends drinking water and sleeping well.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "El médico recomienda beber agua y dormir bien. = \"The doctor recommends drinking water and sleeping well.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u4_v5"
             }
           ]
         },
@@ -3536,7 +3716,7 @@
           "id": "a2_u4_l4",
           "order": 4,
           "title": "Healthy Habits",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 30,
           "exercises": [
             {
@@ -3717,6 +3897,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "After \"debo\" (I must/should), use the infinitive \"descansar\".",
               "vocab_id": "a2_u4_v8"
+            },
+            {
+              "id": "a2_u4_l4_e8",
+              "type": "speaking",
+              "prompt": "Me duele la cabeza desde ayer.",
+              "prompt_lang": "es",
+              "audio_text": "Me duele la cabeza desde ayer.",
+              "answer": "Me duele la cabeza desde ayer.",
+              "translation": "My head has been hurting since yesterday.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Me duele la cabeza desde ayer. = \"My head has been hurting since yesterday.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u4_v7"
             }
           ]
         }
@@ -3898,7 +4090,7 @@
           "id": "a2_u5_l1",
           "order": 1,
           "title": "Rooms & Furniture",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 20,
           "exercises": [
             {
@@ -4082,6 +4274,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Sacar la basura\" is the standard phrase for taking out the trash.",
               "vocab_id": "a2_u5_v2"
+            },
+            {
+              "id": "a2_u5_l1_e8",
+              "type": "speaking",
+              "prompt": "Hay una mesa grande en la cocina.",
+              "prompt_lang": "es",
+              "audio_text": "Hay una mesa grande en la cocina.",
+              "answer": "Hay una mesa grande en la cocina.",
+              "translation": "There is a big table in the kitchen.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Hay una mesa grande en la cocina. = \"There is a big table in the kitchen.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u5_v1"
             }
           ]
         },
@@ -4089,7 +4293,7 @@
           "id": "a2_u5_l2",
           "order": 2,
           "title": "Using Hay vs. Estar",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 20,
           "exercises": [
             {
@@ -4271,6 +4475,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Specific items (\"las llaves\") use \"están\" for location.",
               "vocab_id": "a2_u5_v4"
+            },
+            {
+              "id": "a2_u5_l2_e8",
+              "type": "speaking",
+              "prompt": "Yo hago la cama y tú lavas los platos.",
+              "prompt_lang": "es",
+              "audio_text": "Yo hago la cama y tú lavas los platos.",
+              "answer": "Yo hago la cama y tú lavas los platos.",
+              "translation": "I make the bed and you wash the dishes.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Yo hago la cama y tú lavas los platos. = \"I make the bed and you wash the dishes.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u5_v3"
             }
           ]
         },
@@ -4278,7 +4494,7 @@
           "id": "a2_u5_l3",
           "order": 3,
           "title": "Chores with Tener Que",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 20,
           "exercises": [
             {
@@ -4460,6 +4676,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Tener que + infinitive\" means \"to have to do something\".",
               "vocab_id": "a2_u5_v6"
+            },
+            {
+              "id": "a2_u5_l3_e8",
+              "type": "speaking",
+              "prompt": "Nosotros hacemos la cena en casa.",
+              "prompt_lang": "es",
+              "audio_text": "Nosotros hacemos la cena en casa.",
+              "answer": "Nosotros hacemos la cena en casa.",
+              "translation": "We make dinner at home.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Nosotros hacemos la cena en casa. = \"We make dinner at home.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u5_v5"
             }
           ]
         },
@@ -4467,7 +4695,7 @@
           "id": "a2_u5_l4",
           "order": 4,
           "title": "Home Life Review",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 30,
           "exercises": [
             {
@@ -4650,6 +4878,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Sacar la basura\" is the standard phrase for taking out the trash.",
               "vocab_id": "a2_u5_v8"
+            },
+            {
+              "id": "a2_u5_l4_e8",
+              "type": "speaking",
+              "prompt": "Hay una mesa grande en la cocina.",
+              "prompt_lang": "es",
+              "audio_text": "Hay una mesa grande en la cocina.",
+              "answer": "Hay una mesa grande en la cocina.",
+              "translation": "There is a big table in the kitchen.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Hay una mesa grande en la cocina. = \"There is a big table in the kitchen.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u5_v7"
             }
           ]
         }
@@ -4864,7 +5104,7 @@
           "id": "a2_u6_l1",
           "order": 1,
           "title": "Hobbies & Sports",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 20,
           "exercises": [
             {
@@ -5048,6 +5288,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Preterite tú ending for -ar verbs is -aste (never add an extra -s!).",
               "vocab_id": "a2_u6_v2"
+            },
+            {
+              "id": "a2_u6_l1_e8",
+              "type": "speaking",
+              "prompt": "Ayer hablé con mis amigos sobre el partido.",
+              "prompt_lang": "es",
+              "audio_text": "Ayer hablé con mis amigos sobre el partido.",
+              "answer": "Ayer hablé con mis amigos sobre el partido.",
+              "translation": "Yesterday I spoke with my friends about the game.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Ayer hablé con mis amigos sobre el partido. = \"Yesterday I spoke with my friends about the game.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u6_v1"
             }
           ]
         },
@@ -5055,7 +5307,7 @@
           "id": "a2_u6_l2",
           "order": 2,
           "title": "Regular Preterite",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 20,
           "exercises": [
             {
@@ -5238,6 +5490,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Preterite nosotros of -er/-ir verbs ends in -imos: comimos.",
               "vocab_id": "a2_u6_v4"
+            },
+            {
+              "id": "a2_u6_l2_e8",
+              "type": "speaking",
+              "prompt": "Anoche ella vio una película muy divertida.",
+              "prompt_lang": "es",
+              "audio_text": "Anoche ella vio una película muy divertida.",
+              "answer": "Anoche ella vio una película muy divertida.",
+              "translation": "Last night she watched a very funny movie.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Anoche ella vio una película muy divertida. = \"Last night she watched a very funny movie.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u6_v3"
             }
           ]
         },
@@ -5245,7 +5509,7 @@
           "id": "a2_u6_l3",
           "order": 3,
           "title": "Ir & Ser in the Past",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 20,
           "exercises": [
             {
@@ -5429,6 +5693,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "\"Fuimos\" is the nosotros preterite form of \"ir\".",
               "vocab_id": "a2_u6_v6"
+            },
+            {
+              "id": "a2_u6_l3_e8",
+              "type": "speaking",
+              "prompt": "La fiesta fue fantástica y bailaron mucho.",
+              "prompt_lang": "es",
+              "audio_text": "La fiesta fue fantástica y bailaron mucho.",
+              "answer": "La fiesta fue fantástica y bailaron mucho.",
+              "translation": "The party was fantastic and they danced a lot.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "La fiesta fue fantástica y bailaron mucho. = \"The party was fantastic and they danced a lot.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u6_v5"
             }
           ]
         },
@@ -5436,7 +5712,7 @@
           "id": "a2_u6_l4",
           "order": 4,
           "title": "Weekend Stories",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 20,
           "exercises": [
             {
@@ -5620,6 +5896,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Preterite tú ending for -ar verbs is -aste (never add an extra -s!).",
               "vocab_id": "a2_u6_v8"
+            },
+            {
+              "id": "a2_u6_l4_e8",
+              "type": "speaking",
+              "prompt": "Ayer hablé con mis amigos sobre el partido.",
+              "prompt_lang": "es",
+              "audio_text": "Ayer hablé con mis amigos sobre el partido.",
+              "answer": "Ayer hablé con mis amigos sobre el partido.",
+              "translation": "Yesterday I spoke with my friends about the game.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Ayer hablé con mis amigos sobre el partido. = \"Yesterday I spoke with my friends about the game.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u6_v7"
             }
           ]
         },
@@ -5627,7 +5915,7 @@
           "id": "a2_u6_l5",
           "order": 5,
           "title": "A2 Section Finale",
-          "subtitle": "7 interactive exercises • A2",
+          "subtitle": "8 interactive exercises • A2",
           "xp": 30,
           "exercises": [
             {
@@ -5811,6 +6099,18 @@
               "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
               "explanation": "Preterite nosotros of -er/-ir verbs ends in -imos: comimos.",
               "vocab_id": "a2_u6_v10"
+            },
+            {
+              "id": "a2_u6_l5_e8",
+              "type": "speaking",
+              "prompt": "Anoche ella vio una película muy divertida.",
+              "prompt_lang": "es",
+              "audio_text": "Anoche ella vio una película muy divertida.",
+              "answer": "Anoche ella vio una película muy divertida.",
+              "translation": "Last night she watched a very funny movie.",
+              "hint": "Listen first, then tap the microphone and say this Spanish phrase aloud!",
+              "explanation": "Anoche ella vio una película muy divertida. = \"Last night she watched a very funny movie.\". Speaking aloud builds real conversational fluency!",
+              "vocab_id": "a2_u6_v9"
             }
           ]
         }

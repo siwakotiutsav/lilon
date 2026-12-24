@@ -8,11 +8,14 @@ import '../models/user_progress_models.dart';
 import '../services/audio_service.dart';
 import '../services/curriculum_repository.dart';
 import '../services/database_service.dart';
+import '../utils/lesson_vocab_helper.dart';
+import '../utils/word_hint_lookup.dart';
 
 class AppState extends ChangeNotifier {
   final DatabaseService db;
   final CurriculumRepository curriculum;
   final AudioService audio;
+  final WordHintLookup wordHints = WordHintLookup();
 
   bool _isLoaded = false;
   String? _loadError;
@@ -22,6 +25,7 @@ class AppState extends ChangeNotifier {
   Map<String, DailyActivity> _dailyActivities = {};
   Map<String, LessonProgress> _lessonProgress = {};
   Map<String, SrsRecord> _srsRecords = {};
+  Map<String, SeenWord> _seenWords = {};
 
   int _selectedSectionIndex = 0;
   String? _streakFreezeNotice;
@@ -39,6 +43,8 @@ class AppState extends ChangeNotifier {
   Map<String, DailyActivity> get dailyActivities => _dailyActivities;
   Map<String, LessonProgress> get lessonProgress => _lessonProgress;
   Map<String, SrsRecord> get srsRecords => _srsRecords;
+  Map<String, SeenWord> get seenWords => _seenWords;
+  Set<String> get seenWordKeys => _seenWords.keys.toSet();
   int get selectedSectionIndex => _selectedSectionIndex;
   String? get streakFreezeNotice => _streakFreezeNotice;
 
@@ -62,12 +68,12 @@ class AppState extends ChangeNotifier {
 
   int get dueSrsCount => getDueSrsVocab().length;
 
-  int get weakVocabCount =>
-      _srsRecords.values.where((r) => r.isWeak).length;
+  int get weakVocabCount => _srsRecords.values.where((r) => r.isWeak).length;
 
   Future<void> init() async {
     try {
       await curriculum.loadAll();
+      wordHints.indexVocabulary(curriculum.allVocab);
       await _reloadFromDb();
       await audio.init(locale: _profile.ttsLocale);
       _isLoaded = true;
@@ -78,14 +84,19 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Allows tests to index loaded vocabulary cleanly without full asset bundle load.
+  void indexVocabForHints(List<VocabItem> vocab) {
+    wordHints.indexVocabulary(vocab);
+  }
+
   Future<void> _reloadFromDb() async {
     _profile = await db.loadProfile();
     _activeSession = await db.loadActiveLessonSession();
     _dailyActivities = await db.loadDailyActivities();
     _lessonProgress = await db.loadLessonProgress();
     _srsRecords = await db.loadSrsRecords();
+    _seenWords = await db.loadSeenWords();
 
-    // Restore last active section (prioritize unfinished lesson's section if present)
     int restoredSection = _profile.lastSectionIndex;
     if (_activeSession != null) {
       final idx = sectionIndexForUnit(_activeSession!.unitId);
@@ -111,6 +122,80 @@ class AppState extends ChangeNotifier {
     return null;
   }
 
+  /// Returns true if this Spanish word/phrase has already been completed in a
+  /// previous lesson (`seen_words` table).
+  bool isWordSeen(String spanishWord) {
+    final key = WordHintLookup.normalizeKey(spanishWord);
+    if (key.isEmpty) return true;
+    return _seenWords.containsKey(key);
+  }
+
+  /// Marks all vocabulary words taught/practiced in a completed lesson as seen
+  /// so their "NEW WORD" highlight clears in future lessons.
+  Future<void> markLessonWordsSeen(CurriculumUnit unit, Lesson lesson) async {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final teachCards = LessonVocabHelper.buildTeachCards(unit, lesson);
+    final toSave = <SeenWord>[];
+
+    void addTokens(String spanish, String vocabId) {
+      final fullKey = WordHintLookup.normalizeKey(spanish);
+      if (fullKey.isNotEmpty && !_seenWords.containsKey(fullKey)) {
+        final sw = SeenWord(wordKey: fullKey, vocabId: vocabId, seenAt: now);
+        _seenWords[fullKey] = sw;
+        toSave.add(sw);
+      }
+      for (final token in WordHintLookup.extractWordKeys(spanish)) {
+        if (token.length >= 3 && !_seenWords.containsKey(token)) {
+          final sw = SeenWord(wordKey: token, vocabId: vocabId, seenAt: now);
+          _seenWords[token] = sw;
+          toSave.add(sw);
+        }
+      }
+    }
+
+    for (final card in teachCards) {
+      addTokens(card.vocab.spanish, card.vocab.id);
+    }
+    for (final ex in lesson.exercises) {
+      if (ex.audioText.isNotEmpty) {
+        addTokens(ex.audioText, ex.vocabId);
+      }
+      for (final pair in ex.pairs) {
+        addTokens(pair.spanish, ex.vocabId);
+      }
+    }
+
+    await db.saveSeenWordsBatch(toSave);
+    notifyListeners();
+  }
+
+  Future<void> markWordKeySeen(String spanish, {String vocabId = ''}) async {
+    final key = WordHintLookup.normalizeKey(spanish);
+    if (key.isEmpty || _seenWords.containsKey(key)) return;
+    final sw = SeenWord(
+      wordKey: key,
+      vocabId: vocabId,
+      seenAt: DateTime.now().millisecondsSinceEpoch,
+    );
+    _seenWords[key] = sw;
+    await db.saveSeenWordsBatch([sw]);
+    notifyListeners();
+  }
+
+  Future<void> dismissHintNudge() async {
+    if (_profile.hintNudgeDismissed) return;
+    _profile = _profile.copyWith(hintNudgeDismissed: true);
+    await db.saveProfile(_profile);
+    notifyListeners();
+  }
+
+  Future<void> setProfileAvatar(String avatarId) async {
+    _profile = _profile.copyWith(avatarId: avatarId);
+    await db.saveProfile(_profile);
+    hapticLight();
+    notifyListeners();
+  }
+
   /// Gentle Streak Freeze protection: if the user missed exactly 1 day and has
   /// a Streak Freeze available, automatically preserve their streak!
   void _reconcileStreakOnLoad({DateTime? nowOverride}) {
@@ -124,11 +209,10 @@ class AppState extends ChangeNotifier {
 
     final dayGap = todayDate.difference(lastDate).inDays;
     if (dayGap <= 1) {
-      return; // Active today or yesterday — streak is safe!
+      return;
     }
 
     if (dayGap == 2 && _profile.streakFreezes > 0) {
-      // Exactly 1 missed day -> apply gentle Streak Freeze automatically!
       final yesterdayKey = _formatDate(
         todayDate.subtract(const Duration(days: 1)),
       );
@@ -143,12 +227,10 @@ class AppState extends ChangeNotifier {
       return;
     }
 
-    // More than 1 missed day (or no freezes remaining) -> reset cleanly
     _profile = _profile.copyWith(currentStreak: 0);
     db.saveProfile(_profile);
   }
 
-  /// Public helper for unit testing streak freeze logic deterministically.
   @visibleForTesting
   void reconcileStreakForTest({
     required UserProfile profile,
@@ -245,7 +327,29 @@ class AppState extends ChangeNotifier {
     return _srsRecords[vocabId]?.masteryLevel ?? 0;
   }
 
-  /// Returns vocabulary due for SRS review, prioritizing recently missed/weak words first.
+  /// Finds either the active mid-lesson checkpoint or the very next unfinished
+  /// lesson in the current section (falling back to the first lesson).
+  (CurriculumUnit, Lesson, bool isResume)? nextRecommendedLesson() {
+    if (_activeSession != null) {
+      final u = curriculum.unitById(_activeSession!.unitId);
+      final l = curriculum.lessonById(_activeSession!.lessonId);
+      if (u != null && l != null) return (u, l, true);
+    }
+
+    final sec = currentSection;
+    if (sec != null) {
+      for (final u in sec.units) {
+        for (final l in u.lessons) {
+          if (!isLessonCompleted(l.id)) return (u, l, false);
+        }
+      }
+      if (sec.units.isNotEmpty && sec.units.first.lessons.isNotEmpty) {
+        return (sec.units.first, sec.units.first.lessons.first, false);
+      }
+    }
+    return null;
+  }
+
   List<VocabItem> getDueSrsVocab({int limit = 20}) {
     final dueRecords =
         _srsRecords.values.where((r) => r.isDue || r.isWeak).toList();
@@ -268,7 +372,6 @@ class AppState extends ChangeNotifier {
     return result;
   }
 
-  /// Returns practice vocabulary: weak/due SRS words first, padded with curriculum words.
   List<VocabItem> getPracticeVocabPool({int count = 12, String? cefrFilter}) {
     final pool = <VocabItem>[];
     final seen = <String>{};
@@ -338,6 +441,7 @@ class AppState extends ChangeNotifier {
     required Lesson lesson,
     required double accuracy,
     required int earnedXp,
+    CurriculumUnit? unitOverride,
   }) async {
     final existing = _lessonProgress[lesson.id];
     final updated = LessonProgress(
@@ -351,8 +455,7 @@ class AppState extends ChangeNotifier {
     _lessonProgress[lesson.id] = updated;
     await db.saveLessonProgress(updated);
 
-    // Seed unit vocabulary into SRS if not yet present
-    final unit = curriculum.unitById(lesson.unitId);
+    final unit = unitOverride ?? curriculum.unitById(lesson.unitId);
     if (unit != null) {
       final now = DateTime.now().millisecondsSinceEpoch;
       final newSeeds = <SrsRecord>[];
@@ -371,11 +474,13 @@ class AppState extends ChangeNotifier {
         }
       }
       await db.saveSrsRecordsBatch(newSeeds);
+
+      // Mark this lesson's new words as seen in SQLite so highlights clear in future lessons!
+      await markLessonWordsSeen(unit, lesson);
     }
 
     await _addXpAndStreak(xp: earnedXp, incrementLessonCount: true);
 
-    // Clear ActiveLessonSession ONLY after XP, streak & mastery are committed!
     if (_activeSession?.lessonId == lesson.id) {
       _activeSession = null;
       await db.clearActiveLessonSession();
@@ -407,7 +512,6 @@ class AppState extends ChangeNotifier {
     final newLongest =
         newStreak > _profile.longestStreak ? newStreak : _profile.longestStreak;
 
-    // Reward consistency: earn +1 Streak Freeze (up to max 2) every 7-day milestone
     int freezes = _profile.streakFreezes;
     if (newStreak > 0 &&
         newStreak % 7 == 0 &&
@@ -436,7 +540,6 @@ class AppState extends ChangeNotifier {
     await db.saveDailyActivity(updatedDay);
   }
 
-  // Settings mutations
   Future<void> toggleDarkMode(bool value) async {
     _profile = _profile.copyWith(darkMode: value);
     await db.saveProfile(_profile);
@@ -462,7 +565,6 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Backup export & import
   Future<String> exportBackupJson() => db.exportBackupJson();
   Future<String> saveBackupFile() => db.saveBackupToFile();
   Future<List<File>> listBackupFiles() => db.listLocalBackupFiles();
