@@ -346,16 +346,26 @@
             },
             {
               "id": "a1_u1_l1_e7",
-              "type": "free_text",
-              "prompt": "Good morning, I am very well.",
+              "type": "word_bank",
+              "prompt": "I am sorry, I do not understand.",
               "prompt_lang": "en",
-              "audio_text": "Buenos días, estoy muy bien.",
-              "answer": "Buenos días, estoy muy bien.",
+              "audio_text": "Lo siento, no entiendo.",
+              "answer": "Lo siento, no entiendo.",
               "accepted": [
-                "Buenos dias estoy muy bien"
+                "Lo siento no entiendo"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Estoy\" means \"I am\" for temporary states like feelings.",
+              "word_bank": [
+                "hola",
+                "no",
+                "días",
+                "buenos",
+                "siento",
+                "buenas",
+                "entiendo",
+                "Lo"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Lo siento\" literally means \"I feel it\" and is the standard way to apologize.",
               "vocab_id": "a1_u1_v2"
             }
           ]
@@ -516,16 +526,27 @@
             },
             {
               "id": "a1_u1_l2_e7",
-              "type": "free_text",
-              "prompt": "I am sorry, I do not understand.",
+              "type": "word_bank",
+              "prompt": "Please, speak more slowly.",
               "prompt_lang": "en",
-              "audio_text": "Lo siento, no entiendo.",
-              "answer": "Lo siento, no entiendo.",
+              "audio_text": "Por favor, habla más despacio.",
+              "answer": "Por favor, habla más despacio.",
               "accepted": [
-                "Lo siento no entiendo"
+                "Por favor habla mas despacio"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Lo siento\" literally means \"I feel it\" and is the standard way to apologize.",
+              "word_bank": [
+                "luego",
+                "habla",
+                "hasta",
+                "mucho",
+                "despacio",
+                "gusto",
+                "Por",
+                "más",
+                "favor"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Por favor\" means \"please\" and \"más despacio\" means \"more slowly\".",
               "vocab_id": "a1_u1_v4"
             }
           ]
@@ -688,16 +709,27 @@
             },
             {
               "id": "a1_u1_l3_e7",
-              "type": "free_text",
-              "prompt": "Please, speak more slowly.",
+              "type": "word_bank",
+              "prompt": "Good morning, I am very well.",
               "prompt_lang": "en",
-              "audio_text": "Por favor, habla más despacio.",
-              "answer": "Por favor, habla más despacio.",
+              "audio_text": "Buenos días, estoy muy bien.",
+              "answer": "Buenos días, estoy muy bien.",
               "accepted": [
-                "Por favor habla mas despacio"
+                "Buenos dias estoy muy bien"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Por favor\" means \"please\" and \"más despacio\" means \"more slowly\".",
+              "word_bank": [
+                "días",
+                "Buenos",
+                "muy",
+                "de",
+                "favor",
+                "estoy",
+                "bien",
+                "gracias",
+                "nada"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Estoy\" means \"I am\" for temporary states like feelings.",
               "vocab_id": "a1_u1_v6"
             }
           ]
@@ -858,16 +890,26 @@
             },
             {
               "id": "a1_u1_l4_e7",
-              "type": "free_text",
-              "prompt": "Good morning, I am very well.",
+              "type": "word_bank",
+              "prompt": "I am sorry, I do not understand.",
               "prompt_lang": "en",
-              "audio_text": "Buenos días, estoy muy bien.",
-              "answer": "Buenos días, estoy muy bien.",
+              "audio_text": "Lo siento, no entiendo.",
+              "answer": "Lo siento, no entiendo.",
               "accepted": [
-                "Buenos dias estoy muy bien"
+                "Lo siento no entiendo"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Estoy\" means \"I am\" for temporary states like feelings.",
+              "word_bank": [
+                "no",
+                "hola",
+                "luego",
+                "buenos",
+                "Lo",
+                "entiendo",
+                "días",
+                "siento"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Lo siento\" literally means \"I feel it\" and is the standard way to apologize.",
               "vocab_id": "a1_u1_v8"
             }
           ]
@@ -1032,16 +1074,27 @@
             },
             {
               "id": "a1_u1_l5_e7",
-              "type": "free_text",
-              "prompt": "I am sorry, I do not understand.",
+              "type": "word_bank",
+              "prompt": "Please, speak more slowly.",
               "prompt_lang": "en",
-              "audio_text": "Lo siento, no entiendo.",
-              "answer": "Lo siento, no entiendo.",
+              "audio_text": "Por favor, habla más despacio.",
+              "answer": "Por favor, habla más despacio.",
               "accepted": [
-                "Lo siento no entiendo"
+                "Por favor habla mas despacio"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Lo siento\" literally means \"I feel it\" and is the standard way to apologize.",
+              "word_bank": [
+                "habla",
+                "hasta",
+                "favor",
+                "Por",
+                "más",
+                "luego",
+                "adiós",
+                "mucho",
+                "despacio"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Por favor\" means \"please\" and \"más despacio\" means \"more slowly\".",
               "vocab_id": "a1_u1_v10"
             }
           ]
@@ -1411,17 +1464,28 @@
             },
             {
               "id": "a1_u2_l1_e7",
-              "type": "free_text",
-              "prompt": "Where are you from?",
+              "type": "word_bank",
+              "prompt": "She is in the office today.",
               "prompt_lang": "en",
-              "audio_text": "¿De dónde eres tú?",
-              "answer": "¿De dónde eres tú?",
+              "audio_text": "Ella está en la oficina hoy.",
+              "answer": "Ella está en la oficina hoy.",
               "accepted": [
-                "De donde eres tu",
-                "¿De dónde eres?"
+                "Ella esta en la oficina hoy"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Eres\" is the tú form of \"ser\" used for origin.",
+              "word_bank": [
+                "Ella",
+                "la",
+                "idioma",
+                "aquí",
+                "oficina",
+                "es",
+                "en",
+                "está",
+                "hoy",
+                "son"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Physical location always requires \"estar\" (ella está).",
               "vocab_id": "a1_u2_v2"
             }
           ]
@@ -1585,16 +1649,27 @@
             },
             {
               "id": "a1_u2_l2_e7",
-              "type": "free_text",
-              "prompt": "She is in the office today.",
+              "type": "word_bank",
+              "prompt": "I am tired but very happy.",
               "prompt_lang": "en",
-              "audio_text": "Ella está en la oficina hoy.",
-              "answer": "Ella está en la oficina hoy.",
+              "audio_text": "Estoy cansado pero muy feliz.",
+              "answer": "Estoy cansado pero muy feliz.",
               "accepted": [
-                "Ella esta en la oficina hoy"
+                "Yo estoy cansado pero muy feliz"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Physical location always requires \"estar\" (ella está).",
+              "word_bank": [
+                "cansado",
+                "aquí",
+                "Soy",
+                "país",
+                "pero",
+                "Estoy",
+                "idioma",
+                "feliz",
+                "muy"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Temporary physical states and emotions use \"estar\".",
               "vocab_id": "a1_u2_v4"
             }
           ]
@@ -1760,16 +1835,27 @@
             },
             {
               "id": "a1_u2_l3_e7",
-              "type": "free_text",
-              "prompt": "I am tired but very happy.",
+              "type": "word_bank",
+              "prompt": "Where are you from?",
               "prompt_lang": "en",
-              "audio_text": "Estoy cansado pero muy feliz.",
-              "answer": "Estoy cansado pero muy feliz.",
+              "audio_text": "¿De dónde eres tú?",
+              "answer": "¿De dónde eres tú?",
               "accepted": [
-                "Yo estoy cansado pero muy feliz"
+                "De donde eres tu",
+                "¿De dónde eres?"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Temporary physical states and emotions use \"estar\".",
+              "word_bank": [
+                "estudiante",
+                "eres",
+                "profesor",
+                "médico",
+                "De",
+                "dónde",
+                "tú",
+                "feliz"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Eres\" is the tú form of \"ser\" used for origin.",
               "vocab_id": "a1_u2_v6"
             }
           ]
@@ -1933,17 +2019,28 @@
             },
             {
               "id": "a1_u2_l4_e7",
-              "type": "free_text",
-              "prompt": "Where are you from?",
+              "type": "word_bank",
+              "prompt": "She is in the office today.",
               "prompt_lang": "en",
-              "audio_text": "¿De dónde eres tú?",
-              "answer": "¿De dónde eres tú?",
+              "audio_text": "Ella está en la oficina hoy.",
+              "answer": "Ella está en la oficina hoy.",
               "accepted": [
-                "De donde eres tu",
-                "¿De dónde eres?"
+                "Ella esta en la oficina hoy"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Eres\" is the tú form of \"ser\" used for origin.",
+              "word_bank": [
+                "está",
+                "soy",
+                "oficina",
+                "hoy",
+                "la",
+                "de",
+                "Ella",
+                "en",
+                "estudiante",
+                "el"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Physical location always requires \"estar\" (ella está).",
               "vocab_id": "a1_u2_v8"
             }
           ]
@@ -2107,16 +2204,27 @@
             },
             {
               "id": "a1_u2_l5_e7",
-              "type": "free_text",
-              "prompt": "She is in the office today.",
+              "type": "word_bank",
+              "prompt": "I am tired but very happy.",
               "prompt_lang": "en",
-              "audio_text": "Ella está en la oficina hoy.",
-              "answer": "Ella está en la oficina hoy.",
+              "audio_text": "Estoy cansado pero muy feliz.",
+              "answer": "Estoy cansado pero muy feliz.",
               "accepted": [
-                "Ella esta en la oficina hoy"
+                "Yo estoy cansado pero muy feliz"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Physical location always requires \"estar\" (ella está).",
+              "word_bank": [
+                "pero",
+                "llamo",
+                "Estoy",
+                "soy",
+                "cansado",
+                "muy",
+                "feliz",
+                "Está",
+                "me"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Temporary physical states and emotions use \"estar\".",
               "vocab_id": "a1_u2_v10"
             }
           ]
@@ -2463,17 +2571,30 @@
             },
             {
               "id": "a1_u3_l1_e7",
-              "type": "free_text",
-              "prompt": "I am twenty years old.",
+              "type": "word_bank",
+              "prompt": "It is one thirty in the afternoon.",
               "prompt_lang": "en",
-              "audio_text": "Tengo veinte años.",
-              "answer": "Tengo veinte años.",
+              "audio_text": "Es la una y media de la tarde.",
+              "answer": "Es la una y media de la tarde.",
               "accepted": [
-                "Yo tengo veinte anos",
-                "Tengo 20 años"
+                "Es la una y media de la tarde"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Age in Spanish uses \"tener\" (yo tengo), never \"ser\".",
+              "word_bank": [
+                "y",
+                "Es",
+                "la",
+                "de",
+                "hoy",
+                "media",
+                "la",
+                "mañana",
+                "tarde",
+                "una",
+                "el",
+                "semana"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "One o'clock is singular, so always say \"Es la una\".",
               "vocab_id": "a1_u3_v2"
             }
           ]
@@ -2641,16 +2762,27 @@
             },
             {
               "id": "a1_u3_l2_e7",
-              "type": "free_text",
-              "prompt": "It is one thirty in the afternoon.",
+              "type": "word_bank",
+              "prompt": "How old is your sister?",
               "prompt_lang": "en",
-              "audio_text": "Es la una y media de la tarde.",
-              "answer": "Es la una y media de la tarde.",
+              "audio_text": "¿Cuántos años tiene tu hermana?",
+              "answer": "¿Cuántos años tiene tu hermana?",
               "accepted": [
-                "Es la una y media de la tarde"
+                "Cuantos anos tiene tu hermana"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "One o'clock is singular, so always say \"Es la una\".",
+              "word_bank": [
+                "hermana",
+                "tu",
+                "tiene",
+                "años",
+                "Cuántos",
+                "la",
+                "hora",
+                "hoy",
+                "tienen"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Tiene\" is the él/ella form of \"tener\".",
               "vocab_id": "a1_u3_v4"
             }
           ]
@@ -2814,16 +2946,26 @@
             },
             {
               "id": "a1_u3_l3_e7",
-              "type": "free_text",
-              "prompt": "How old is your sister?",
+              "type": "word_bank",
+              "prompt": "I am twenty years old.",
               "prompt_lang": "en",
-              "audio_text": "¿Cuántos años tiene tu hermana?",
-              "answer": "¿Cuántos años tiene tu hermana?",
+              "audio_text": "Tengo veinte años.",
+              "answer": "Tengo veinte años.",
               "accepted": [
-                "Cuantos anos tiene tu hermana"
+                "Yo tengo veinte anos",
+                "Tengo 20 años"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Tiene\" is the él/ella form of \"tener\".",
+              "word_bank": [
+                "veinte",
+                "Tienes",
+                "Soy",
+                "Estoy",
+                "mes",
+                "Tengo",
+                "años"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Age in Spanish uses \"tener\" (yo tengo), never \"ser\".",
               "vocab_id": "a1_u3_v6"
             }
           ]
@@ -2988,17 +3130,30 @@
             },
             {
               "id": "a1_u3_l4_e7",
-              "type": "free_text",
-              "prompt": "I am twenty years old.",
+              "type": "word_bank",
+              "prompt": "It is one thirty in the afternoon.",
               "prompt_lang": "en",
-              "audio_text": "Tengo veinte años.",
-              "answer": "Tengo veinte años.",
+              "audio_text": "Es la una y media de la tarde.",
+              "answer": "Es la una y media de la tarde.",
               "accepted": [
-                "Yo tengo veinte anos",
-                "Tengo 20 años"
+                "Es la una y media de la tarde"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Age in Spanish uses \"tener\" (yo tengo), never \"ser\".",
+              "word_bank": [
+                "Es",
+                "una",
+                "media",
+                "Está",
+                "de",
+                "fecha",
+                "la",
+                "y",
+                "Son",
+                "la",
+                "mes",
+                "tarde"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "One o'clock is singular, so always say \"Es la una\".",
               "vocab_id": "a1_u3_v8"
             }
           ]
@@ -3370,16 +3525,27 @@
             },
             {
               "id": "a1_u4_l1_e7",
-              "type": "free_text",
-              "prompt": "I like apples and bread.",
+              "type": "word_bank",
+              "prompt": "We eat rice with chicken.",
               "prompt_lang": "en",
-              "audio_text": "Me gustan las manzanas y el pan.",
-              "answer": "Me gustan las manzanas y el pan.",
+              "audio_text": "Nosotros comemos arroz con pollo.",
+              "answer": "Nosotros comemos arroz con pollo.",
               "accepted": [
-                "Me gustan las manzanas y el pan"
+                "Comemos arroz con pollo"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Because \"las manzanas\" is plural, use \"gustan\".",
+              "word_bank": [
+                "arroz",
+                "comemos",
+                "pollo",
+                "comes",
+                "el",
+                "agua",
+                "café",
+                "con",
+                "Nosotros"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Regular -er verbs end in -emos for nosotros: comer -> comemos.",
               "vocab_id": "a1_u4_v2"
             }
           ]
@@ -3543,16 +3709,29 @@
             },
             {
               "id": "a1_u4_l2_e7",
-              "type": "free_text",
-              "prompt": "We eat rice with chicken.",
+              "type": "word_bank",
+              "prompt": "This sauce is too spicy for me.",
               "prompt_lang": "en",
-              "audio_text": "Nosotros comemos arroz con pollo.",
-              "answer": "Nosotros comemos arroz con pollo.",
+              "audio_text": "Esta salsa es demasiado picante para mí.",
+              "answer": "Esta salsa es demasiado picante para mí.",
               "accepted": [
-                "Comemos arroz con pollo"
+                "Esta salsa es demasiado picante para mi"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Regular -er verbs end in -emos for nosotros: comer -> comemos.",
+              "word_bank": [
+                "para",
+                "Esta",
+                "salsa",
+                "es",
+                "demasiado",
+                "menú",
+                "el",
+                "mí",
+                "cuenta",
+                "desayuno",
+                "picante"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Demasiado\" means \"too / excessively\", and \"picante\" means \"spicy\".",
               "vocab_id": "a1_u4_v4"
             }
           ]
@@ -3719,16 +3898,29 @@
             },
             {
               "id": "a1_u4_l3_e7",
-              "type": "free_text",
-              "prompt": "This sauce is too spicy for me.",
+              "type": "word_bank",
+              "prompt": "I like apples and bread.",
               "prompt_lang": "en",
-              "audio_text": "Esta salsa es demasiado picante para mí.",
-              "answer": "Esta salsa es demasiado picante para mí.",
+              "audio_text": "Me gustan las manzanas y el pan.",
+              "answer": "Me gustan las manzanas y el pan.",
               "accepted": [
-                "Esta salsa es demasiado picante para mi"
+                "Me gustan las manzanas y el pan"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Demasiado\" means \"too / excessively\", and \"picante\" means \"spicy\".",
+              "word_bank": [
+                "gusto",
+                "manzanas",
+                "las",
+                "y",
+                "pan",
+                "picante",
+                "menú",
+                "gusta",
+                "el",
+                "gustan",
+                "Me"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Because \"las manzanas\" is plural, use \"gustan\".",
               "vocab_id": "a1_u4_v6"
             }
           ]
@@ -3895,16 +4087,27 @@
             },
             {
               "id": "a1_u4_l4_e7",
-              "type": "free_text",
-              "prompt": "I like apples and bread.",
+              "type": "word_bank",
+              "prompt": "We eat rice with chicken.",
               "prompt_lang": "en",
-              "audio_text": "Me gustan las manzanas y el pan.",
-              "answer": "Me gustan las manzanas y el pan.",
+              "audio_text": "Nosotros comemos arroz con pollo.",
+              "answer": "Nosotros comemos arroz con pollo.",
               "accepted": [
-                "Me gustan las manzanas y el pan"
+                "Comemos arroz con pollo"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Because \"las manzanas\" is plural, use \"gustan\".",
+              "word_bank": [
+                "comemos",
+                "arroz",
+                "picante",
+                "cena",
+                "menú",
+                "Nosotros",
+                "desayuno",
+                "pollo",
+                "con"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Regular -er verbs end in -emos for nosotros: comer -> comemos.",
               "vocab_id": "a1_u4_v8"
             }
           ]
@@ -4068,16 +4271,29 @@
             },
             {
               "id": "a1_u4_l5_e7",
-              "type": "free_text",
-              "prompt": "We eat rice with chicken.",
+              "type": "word_bank",
+              "prompt": "This sauce is too spicy for me.",
               "prompt_lang": "en",
-              "audio_text": "Nosotros comemos arroz con pollo.",
-              "answer": "Nosotros comemos arroz con pollo.",
+              "audio_text": "Esta salsa es demasiado picante para mí.",
+              "answer": "Esta salsa es demasiado picante para mí.",
               "accepted": [
-                "Comemos arroz con pollo"
+                "Esta salsa es demasiado picante para mi"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Regular -er verbs end in -emos for nosotros: comer -> comemos.",
+              "word_bank": [
+                "Esta",
+                "picante",
+                "para",
+                "cena",
+                "mí",
+                "cuenta",
+                "es",
+                "desayuno",
+                "salsa",
+                "pollo",
+                "demasiado"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Demasiado\" means \"too / excessively\", and \"picante\" means \"spicy\".",
               "vocab_id": "a1_u4_v10"
             }
           ]
@@ -4417,16 +4633,27 @@
             },
             {
               "id": "a1_u5_l1_e7",
-              "type": "free_text",
-              "prompt": "My parents live in a big house.",
+              "type": "word_bank",
+              "prompt": "Our grandparents are very generous.",
               "prompt_lang": "en",
-              "audio_text": "Mis padres viven en una casa grande.",
-              "answer": "Mis padres viven en una casa grande.",
+              "audio_text": "Nuestros abuelos son muy generosos.",
+              "answer": "Nuestros abuelos son muy generosos.",
               "accepted": [
-                "Mis padres viven en una casa grande"
+                "Nuestros abuelos son muy generosos"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Regular -ir verb \"vivir\" takes -en for ellos (mis padres -> viven).",
+              "word_bank": [
+                "abuelos",
+                "los",
+                "hermano",
+                "Nuestros",
+                "muy",
+                "alto",
+                "hermana",
+                "generosos",
+                "son"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Nuestro\" matches masculine plural \"abuelos\" -> \"Nuestros\".",
               "vocab_id": "a1_u5_v2"
             }
           ]
@@ -4589,16 +4816,28 @@
             },
             {
               "id": "a1_u5_l2_e7",
-              "type": "free_text",
-              "prompt": "Our grandparents are very generous.",
+              "type": "word_bank",
+              "prompt": "My younger brother has brown eyes.",
               "prompt_lang": "en",
-              "audio_text": "Nuestros abuelos son muy generosos.",
-              "answer": "Nuestros abuelos son muy generosos.",
+              "audio_text": "Mi hermano menor tiene ojos marrones.",
+              "answer": "Mi hermano menor tiene ojos marrones.",
               "accepted": [
-                "Nuestros abuelos son muy generosos"
+                "Mi hermano menor tiene ojos marrones"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Nuestro\" matches masculine plural \"abuelos\" -> \"Nuestros\".",
+              "word_bank": [
+                "menor",
+                "ojos",
+                "madre",
+                "marrones",
+                "el",
+                "tengo",
+                "tiene",
+                "la",
+                "Mi",
+                "hermano"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Physical features like hair and eyes use \"tener\" (tiene ojos marrones).",
               "vocab_id": "a1_u5_v4"
             }
           ]
@@ -4764,16 +5003,29 @@
             },
             {
               "id": "a1_u5_l3_e7",
-              "type": "free_text",
-              "prompt": "My younger brother has brown eyes.",
+              "type": "word_bank",
+              "prompt": "My parents live in a big house.",
               "prompt_lang": "en",
-              "audio_text": "Mi hermano menor tiene ojos marrones.",
-              "answer": "Mi hermano menor tiene ojos marrones.",
+              "audio_text": "Mis padres viven en una casa grande.",
+              "answer": "Mis padres viven en una casa grande.",
               "accepted": [
-                "Mi hermano menor tiene ojos marrones"
+                "Mis padres viven en una casa grande"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Physical features like hair and eyes use \"tener\" (tiene ojos marrones).",
+              "word_bank": [
+                "en",
+                "grande",
+                "padres",
+                "perro",
+                "casa",
+                "vive",
+                "Mis",
+                "viven",
+                "joven",
+                "una",
+                "vivo"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Regular -ir verb \"vivir\" takes -en for ellos (mis padres -> viven).",
               "vocab_id": "a1_u5_v6"
             }
           ]
@@ -4939,16 +5191,27 @@
             },
             {
               "id": "a1_u5_l4_e7",
-              "type": "free_text",
-              "prompt": "My parents live in a big house.",
+              "type": "word_bank",
+              "prompt": "Our grandparents are very generous.",
               "prompt_lang": "en",
-              "audio_text": "Mis padres viven en una casa grande.",
-              "answer": "Mis padres viven en una casa grande.",
+              "audio_text": "Nuestros abuelos son muy generosos.",
+              "answer": "Nuestros abuelos son muy generosos.",
               "accepted": [
-                "Mis padres viven en una casa grande"
+                "Nuestros abuelos son muy generosos"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Regular -ir verb \"vivir\" takes -en for ellos (mis padres -> viven).",
+              "word_bank": [
+                "Nuestros",
+                "muy",
+                "/",
+                "abuelos",
+                "son",
+                "alta",
+                "generosos",
+                "simpático",
+                "alto"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Nuestro\" matches masculine plural \"abuelos\" -> \"Nuestros\".",
               "vocab_id": "a1_u5_v8"
             }
           ]
@@ -5319,16 +5582,29 @@
             },
             {
               "id": "a1_u6_l1_e7",
-              "type": "free_text",
-              "prompt": "We work in the city.",
+              "type": "word_bank",
+              "prompt": "She always studies Spanish at night.",
               "prompt_lang": "en",
-              "audio_text": "Nosotros trabajamos en la ciudad.",
-              "answer": "Nosotros trabajamos en la ciudad.",
+              "audio_text": "Ella siempre estudia español por la noche.",
+              "answer": "Ella siempre estudia español por la noche.",
               "accepted": [
-                "Trabajamos en la ciudad"
+                "Ella siempre estudia espanol por la noche"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Regular -ar verb \"trabajar\" takes -amos for nosotros.",
+              "word_bank": [
+                "Ella",
+                "estudia",
+                "español",
+                "tarde",
+                "noche",
+                "nunca",
+                "temprano",
+                "la",
+                "después",
+                "siempre",
+                "por"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Estudia\" is the él/ella present-tense form of \"estudiar\".",
               "vocab_id": "a1_u6_v2"
             }
           ]
@@ -5494,16 +5770,28 @@
             },
             {
               "id": "a1_u6_l2_e7",
-              "type": "free_text",
-              "prompt": "She always studies Spanish at night.",
+              "type": "word_bank",
+              "prompt": "After showering, I prepare breakfast.",
               "prompt_lang": "en",
-              "audio_text": "Ella siempre estudia español por la noche.",
-              "answer": "Ella siempre estudia español por la noche.",
+              "audio_text": "Después de ducharme, preparo el desayuno.",
+              "answer": "Después de ducharme, preparo el desayuno.",
               "accepted": [
-                "Ella siempre estudia espanol por la noche"
+                "Despues de ducharme preparo el desayuno"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Estudia\" is the él/ella present-tense form of \"estudiar\".",
+              "word_bank": [
+                "de",
+                "preparo",
+                "desayuno",
+                "tarde",
+                "nunca",
+                "temprano",
+                "siempre",
+                "Después",
+                "ducharme",
+                "el"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "After a preposition (\"de\"), keep the infinitive and attach the reflexive pronoun: \"ducharme\".",
               "vocab_id": "a1_u6_v4"
             }
           ]
@@ -5667,16 +5955,27 @@
             },
             {
               "id": "a1_u6_l3_e7",
-              "type": "free_text",
-              "prompt": "After showering, I prepare breakfast.",
+              "type": "word_bank",
+              "prompt": "We work in the city.",
               "prompt_lang": "en",
-              "audio_text": "Después de ducharme, preparo el desayuno.",
-              "answer": "Después de ducharme, preparo el desayuno.",
+              "audio_text": "Nosotros trabajamos en la ciudad.",
+              "answer": "Nosotros trabajamos en la ciudad.",
               "accepted": [
-                "Despues de ducharme preparo el desayuno"
+                "Trabajamos en la ciudad"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "After a preposition (\"de\"), keep the infinitive and attach the reflexive pronoun: \"ducharme\".",
+              "word_bank": [
+                "ciudad",
+                "trabajamos",
+                "nunca",
+                "temprano",
+                "en",
+                "siempre",
+                "tarde",
+                "la",
+                "Nosotros"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Regular -ar verb \"trabajar\" takes -amos for nosotros.",
               "vocab_id": "a1_u6_v6"
             }
           ]
@@ -5840,16 +6139,29 @@
             },
             {
               "id": "a1_u6_l4_e7",
-              "type": "free_text",
-              "prompt": "We work in the city.",
+              "type": "word_bank",
+              "prompt": "She always studies Spanish at night.",
               "prompt_lang": "en",
-              "audio_text": "Nosotros trabajamos en la ciudad.",
-              "answer": "Nosotros trabajamos en la ciudad.",
+              "audio_text": "Ella siempre estudia español por la noche.",
+              "answer": "Ella siempre estudia español por la noche.",
               "accepted": [
-                "Trabajamos en la ciudad"
+                "Ella siempre estudia espanol por la noche"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Regular -ar verb \"trabajar\" takes -amos for nosotros.",
+              "word_bank": [
+                "tarde",
+                "la",
+                "siempre",
+                "estudia",
+                "nunca",
+                "por",
+                "después",
+                "noche",
+                "temprano",
+                "Ella",
+                "español"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Estudia\" is the él/ella present-tense form of \"estudiar\".",
               "vocab_id": "a1_u6_v8"
             }
           ]
@@ -6014,16 +6326,28 @@
             },
             {
               "id": "a1_u6_l5_e7",
-              "type": "free_text",
-              "prompt": "She always studies Spanish at night.",
+              "type": "word_bank",
+              "prompt": "After showering, I prepare breakfast.",
               "prompt_lang": "en",
-              "audio_text": "Ella siempre estudia español por la noche.",
-              "answer": "Ella siempre estudia español por la noche.",
+              "audio_text": "Después de ducharme, preparo el desayuno.",
+              "answer": "Después de ducharme, preparo el desayuno.",
               "accepted": [
-                "Ella siempre estudia espanol por la noche"
+                "Despues de ducharme preparo el desayuno"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Estudia\" is the él/ella present-tense form of \"estudiar\".",
+              "word_bank": [
+                "temprano",
+                "el",
+                "ducharme",
+                "tarde",
+                "nunca",
+                "siempre",
+                "Después",
+                "de",
+                "desayuno",
+                "preparo"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "After a preposition (\"de\"), keep the infinitive and attach the reflexive pronoun: \"ducharme\".",
               "vocab_id": "a1_u6_v10"
             }
           ]

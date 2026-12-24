@@ -374,16 +374,29 @@
             },
             {
               "id": "b2_u1_l1_e7",
-              "type": "free_text",
-              "prompt": "If I were you, I would accept that offer.",
+              "type": "word_bank",
+              "prompt": "Hopefully we can travel together next summer!",
               "prompt_lang": "en",
-              "audio_text": "Si yo fuera tú, aceptaría esa oferta.",
-              "answer": "Si yo fuera tú, aceptaría esa oferta.",
+              "audio_text": "¡Ojalá podamos viajar juntos el próximo verano!",
+              "answer": "¡Ojalá podamos viajar juntos el próximo verano!",
               "accepted": [
-                "Si yo fuera tu aceptaria esa oferta"
+                "Ojala podamos viajar juntos el proximo verano"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Hypothetical \"si\" clauses always take the imperfect subjunctive: \"Si yo fuera tú\".",
+              "word_bank": [
+                "podamos",
+                "para",
+                "el",
+                "antes",
+                "próximo",
+                "como",
+                "verano",
+                "viajar",
+                "juntos",
+                "si",
+                "Ojalá"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Ojalá\" always requires subjunctive -> \"podamos\" (from poder).",
               "vocab_id": "b2_u1_v2"
             }
           ]
@@ -552,16 +565,28 @@
             },
             {
               "id": "b2_u1_l2_e7",
-              "type": "free_text",
-              "prompt": "Hopefully we can travel together next summer!",
+              "type": "word_bank",
+              "prompt": "If we had time, we would visit the ruins.",
               "prompt_lang": "en",
-              "audio_text": "¡Ojalá podamos viajar juntos el próximo verano!",
-              "answer": "¡Ojalá podamos viajar juntos el próximo verano!",
+              "audio_text": "Si tuviéramos tiempo, visitaríamos las ruinas.",
+              "answer": "Si tuviéramos tiempo, visitaríamos las ruinas.",
               "accepted": [
-                "Ojala podamos viajar juntos el proximo verano"
+                "Si tuvieramos tiempo visitariamos las ruinas"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Ojalá\" always requires subjunctive -> \"podamos\" (from poder).",
+              "word_bank": [
+                "Si",
+                "tiempo",
+                "las",
+                "imprescindible",
+                "recomendar",
+                "a",
+                "menos",
+                "ruinas",
+                "tuviéramos",
+                "visitaríamos"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Imperfect subjunctive nosotros carries an accent before -ramos: \"tuviéramos\".",
               "vocab_id": "b2_u1_v4"
             }
           ]
@@ -731,16 +756,29 @@
             },
             {
               "id": "b2_u1_l3_e7",
-              "type": "free_text",
-              "prompt": "If we had time, we would visit the ruins.",
+              "type": "word_bank",
+              "prompt": "If I were you, I would accept that offer.",
               "prompt_lang": "en",
-              "audio_text": "Si tuviéramos tiempo, visitaríamos las ruinas.",
-              "answer": "Si tuviéramos tiempo, visitaríamos las ruinas.",
+              "audio_text": "Si yo fuera tú, aceptaría esa oferta.",
+              "answer": "Si yo fuera tú, aceptaría esa oferta.",
               "accepted": [
-                "Si tuvieramos tiempo visitariamos las ruinas"
+                "Si yo fuera tu aceptaria esa oferta"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Imperfect subjunctive nosotros carries an accent before -ramos: \"tuviéramos\".",
+              "word_bank": [
+                "aceptaría",
+                "de",
+                "esa",
+                "alegrarse",
+                "yo",
+                "fuera",
+                "esperar",
+                "Si",
+                "que",
+                "oferta",
+                "tú"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Hypothetical \"si\" clauses always take the imperfect subjunctive: \"Si yo fuera tú\".",
               "vocab_id": "b2_u1_v6"
             }
           ]
@@ -907,16 +945,29 @@
             },
             {
               "id": "b2_u1_l4_e7",
-              "type": "free_text",
-              "prompt": "If I were you, I would accept that offer.",
+              "type": "word_bank",
+              "prompt": "Hopefully we can travel together next summer!",
               "prompt_lang": "en",
-              "audio_text": "Si yo fuera tú, aceptaría esa oferta.",
-              "answer": "Si yo fuera tú, aceptaría esa oferta.",
+              "audio_text": "¡Ojalá podamos viajar juntos el próximo verano!",
+              "answer": "¡Ojalá podamos viajar juntos el próximo verano!",
               "accepted": [
-                "Si yo fuera tu aceptaria esa oferta"
+                "Ojala podamos viajar juntos el proximo verano"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Hypothetical \"si\" clauses always take the imperfect subjunctive: \"Si yo fuera tú\".",
+              "word_bank": [
+                "viajar",
+                "podamos",
+                "Ojalá",
+                "próximo",
+                "podremos",
+                "podemos",
+                "el",
+                "juntos",
+                "verano",
+                "pudimos",
+                "esperar"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Ojalá\" always requires subjunctive -> \"podamos\" (from poder).",
               "vocab_id": "b2_u1_v8"
             }
           ]
@@ -1085,16 +1136,28 @@
             },
             {
               "id": "b2_u1_l5_e7",
-              "type": "free_text",
-              "prompt": "Hopefully we can travel together next summer!",
+              "type": "word_bank",
+              "prompt": "If we had time, we would visit the ruins.",
               "prompt_lang": "en",
-              "audio_text": "¡Ojalá podamos viajar juntos el próximo verano!",
-              "answer": "¡Ojalá podamos viajar juntos el próximo verano!",
+              "audio_text": "Si tuviéramos tiempo, visitaríamos las ruinas.",
+              "answer": "Si tuviéramos tiempo, visitaríamos las ruinas.",
               "accepted": [
-                "Ojala podamos viajar juntos el proximo verano"
+                "Si tuvieramos tiempo visitariamos las ruinas"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Ojalá\" always requires subjunctive -> \"podamos\" (from poder).",
+              "word_bank": [
+                "visitaríamos",
+                "Si",
+                "como",
+                "ruinas",
+                "tendríamos",
+                "dudoso",
+                "tuviéramos",
+                "para",
+                "las",
+                "tiempo"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Imperfect subjunctive nosotros carries an accent before -ramos: \"tuviéramos\".",
               "vocab_id": "b2_u1_v10"
             }
           ]
@@ -1438,16 +1501,30 @@
             },
             {
               "id": "b2_u2_l1_e7",
-              "type": "free_text",
-              "prompt": "Thank you very much for your patience and support.",
+              "type": "word_bank",
+              "prompt": "We walked through the historic center for two hours.",
               "prompt_lang": "en",
-              "audio_text": "Muchas gracias por tu paciencia y apoyo.",
-              "answer": "Muchas gracias por tu paciencia y apoyo.",
+              "audio_text": "Caminamos por el centro histórico por dos horas.",
+              "answer": "Caminamos por el centro histórico por dos horas.",
               "accepted": [
-                "Muchas gracias por tu paciencia y apoyo"
+                "Caminamos por el centro historico por dos horas"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Gratitude and causes (\"because of / for\") always use \"por\".",
+              "word_bank": [
+                "Caminamos",
+                "por",
+                "el",
+                "histórico",
+                "horas",
+                "dos",
+                "para",
+                "a",
+                "por",
+                "centro",
+                "hacia",
+                "supuesto"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Movement through an area AND duration of time both use \"por\".",
               "vocab_id": "b2_u2_v2"
             }
           ]
@@ -1616,16 +1693,31 @@
             },
             {
               "id": "b2_u2_l2_e7",
-              "type": "free_text",
-              "prompt": "We walked through the historic center for two hours.",
+              "type": "word_bank",
+              "prompt": "For me, this restaurant is the best in the neighborhood.",
               "prompt_lang": "en",
-              "audio_text": "Caminamos por el centro histórico por dos horas.",
-              "answer": "Caminamos por el centro histórico por dos horas.",
+              "audio_text": "Para mí, este restaurante es el mejor del barrio.",
+              "answer": "Para mí, este restaurante es el mejor del barrio.",
               "accepted": [
-                "Caminamos por el centro historico por dos horas"
+                "Para mi este restaurante es el mejor del barrio"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Movement through an area AND duration of time both use \"por\".",
+              "word_bank": [
+                "es",
+                "través",
+                "motivo",
+                "del",
+                "mí",
+                "Para",
+                "este",
+                "de",
+                "restaurante",
+                "propósito",
+                "el",
+                "mejor",
+                "barrio"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Personal opinion (\"in my view / for me\") uses \"Para mí\".",
               "vocab_id": "b2_u2_v4"
             }
           ]
@@ -1797,16 +1889,29 @@
             },
             {
               "id": "b2_u2_l3_e7",
-              "type": "free_text",
-              "prompt": "For me, this restaurant is the best in the neighborhood.",
+              "type": "word_bank",
+              "prompt": "Thank you very much for your patience and support.",
               "prompt_lang": "en",
-              "audio_text": "Para mí, este restaurante es el mejor del barrio.",
-              "answer": "Para mí, este restaurante es el mejor del barrio.",
+              "audio_text": "Muchas gracias por tu paciencia y apoyo.",
+              "answer": "Muchas gracias por tu paciencia y apoyo.",
               "accepted": [
-                "Para mi este restaurante es el mejor del barrio"
+                "Muchas gracias por tu paciencia y apoyo"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Personal opinion (\"in my view / for me\") uses \"Para mí\".",
+              "word_bank": [
+                "Muchas",
+                "por",
+                "tu",
+                "y",
+                "paciencia",
+                "lo",
+                "apoyo",
+                "menos",
+                "para",
+                "ejemplo",
+                "gracias"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Gratitude and causes (\"because of / for\") always use \"por\".",
               "vocab_id": "b2_u2_v6"
             }
           ]
@@ -1974,16 +2079,30 @@
             },
             {
               "id": "b2_u2_l4_e7",
-              "type": "free_text",
-              "prompt": "Thank you very much for your patience and support.",
+              "type": "word_bank",
+              "prompt": "We walked through the historic center for two hours.",
               "prompt_lang": "en",
-              "audio_text": "Muchas gracias por tu paciencia y apoyo.",
-              "answer": "Muchas gracias por tu paciencia y apoyo.",
+              "audio_text": "Caminamos por el centro histórico por dos horas.",
+              "answer": "Caminamos por el centro histórico por dos horas.",
               "accepted": [
-                "Muchas gracias por tu paciencia y apoyo"
+                "Caminamos por el centro historico por dos horas"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Gratitude and causes (\"because of / for\") always use \"por\".",
+              "word_bank": [
+                "por",
+                "dos",
+                "horas",
+                "Caminamos",
+                "por",
+                "para",
+                "centro",
+                "histórico",
+                "hacia",
+                "el",
+                "a",
+                "duda"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Movement through an area AND duration of time both use \"por\".",
               "vocab_id": "b2_u2_v8"
             }
           ]
@@ -2327,16 +2446,31 @@
             },
             {
               "id": "b2_u3_l1_e7",
-              "type": "free_text",
-              "prompt": "For her, that history exam was a piece of cake.",
+              "type": "word_bank",
+              "prompt": "We have to get focused to finish on time.",
               "prompt_lang": "en",
-              "audio_text": "Para ella, ese examen de historia fue pan comido.",
-              "answer": "Para ella, ese examen de historia fue pan comido.",
+              "audio_text": "Tenemos que ponernos las pilas para terminar a tiempo.",
+              "answer": "Tenemos que ponernos las pilas para terminar a tiempo.",
               "accepted": [
-                "Para ella ese examen de historia fue pan comido"
+                "Tenemos que ponernos las pilas para terminar a tiempo"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Ser pan comido\" literally means \"to be eaten bread\" = very easy!",
+              "word_bank": [
+                "ponernos",
+                "las",
+                "para",
+                "Tenemos",
+                "que",
+                "mano",
+                "tiempo",
+                "en",
+                "estar",
+                "nubes",
+                "a",
+                "pilas",
+                "terminar"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Ponerse las pilas\" literally means \"put in your batteries\" = energize & focus!",
               "vocab_id": "b2_u3_v2"
             }
           ]
@@ -2509,16 +2643,30 @@
             },
             {
               "id": "b2_u3_l2_e7",
-              "type": "free_text",
-              "prompt": "We have to get focused to finish on time.",
+              "type": "word_bank",
+              "prompt": "Sorry, today my head is a bit in the clouds.",
               "prompt_lang": "en",
-              "audio_text": "Tenemos que ponernos las pilas para terminar a tiempo.",
-              "answer": "Tenemos que ponernos las pilas para terminar a tiempo.",
+              "audio_text": "Perdona, hoy estoy un poco en las nubes.",
+              "answer": "Perdona, hoy estoy un poco en las nubes.",
               "accepted": [
-                "Tenemos que ponernos las pilas para terminar a tiempo"
+                "Perdona hoy estoy un poco en las nubes"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Ponerse las pilas\" literally means \"put in your batteries\" = energize & focus!",
+              "word_bank": [
+                "Perdona",
+                "las",
+                "estoy",
+                "pilas",
+                "poco",
+                "pepino",
+                "hoy",
+                "nubes",
+                "en",
+                "ponerse",
+                "un",
+                "manos"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Estar en las nubes\" means to be distracted or daydreaming.",
               "vocab_id": "b2_u3_v4"
             }
           ]
@@ -2689,16 +2837,31 @@
             },
             {
               "id": "b2_u3_l3_e7",
-              "type": "free_text",
-              "prompt": "Sorry, today my head is a bit in the clouds.",
+              "type": "word_bank",
+              "prompt": "For her, that history exam was a piece of cake.",
               "prompt_lang": "en",
-              "audio_text": "Perdona, hoy estoy un poco en las nubes.",
-              "answer": "Perdona, hoy estoy un poco en las nubes.",
+              "audio_text": "Para ella, ese examen de historia fue pan comido.",
+              "answer": "Para ella, ese examen de historia fue pan comido.",
               "accepted": [
-                "Perdona hoy estoy un poco en las nubes"
+                "Para ella ese examen de historia fue pan comido"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Estar en las nubes\" means to be distracted or daydreaming.",
+              "word_bank": [
+                "ella",
+                "comido",
+                "las",
+                "de",
+                "pan",
+                "Para",
+                "historia",
+                "estar",
+                "examen",
+                "ese",
+                "en",
+                "nubes",
+                "fue"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Ser pan comido\" literally means \"to be eaten bread\" = very easy!",
               "vocab_id": "b2_u3_v6"
             }
           ]
@@ -2867,16 +3030,31 @@
             },
             {
               "id": "b2_u3_l4_e7",
-              "type": "free_text",
-              "prompt": "For her, that history exam was a piece of cake.",
+              "type": "word_bank",
+              "prompt": "We have to get focused to finish on time.",
               "prompt_lang": "en",
-              "audio_text": "Para ella, ese examen de historia fue pan comido.",
-              "answer": "Para ella, ese examen de historia fue pan comido.",
+              "audio_text": "Tenemos que ponernos las pilas para terminar a tiempo.",
+              "answer": "Tenemos que ponernos las pilas para terminar a tiempo.",
               "accepted": [
-                "Para ella ese examen de historia fue pan comido"
+                "Tenemos que ponernos las pilas para terminar a tiempo"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Ser pan comido\" literally means \"to be eaten bread\" = very easy!",
+              "word_bank": [
+                "pilas",
+                "ponerse",
+                "las",
+                "a",
+                "Tenemos",
+                "tiempo",
+                "ponernos",
+                "pepino",
+                "nubes",
+                "para",
+                "manos",
+                "que",
+                "terminar"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Ponerse las pilas\" literally means \"put in your batteries\" = energize & focus!",
               "vocab_id": "b2_u3_v8"
             }
           ]
@@ -3224,16 +3402,31 @@
             },
             {
               "id": "b2_u4_l1_e7",
-              "type": "free_text",
-              "prompt": "According to the journalist, the source is completely reliable.",
+              "type": "word_bank",
+              "prompt": "It is worth highlighting that the exhibition was a complete success.",
               "prompt_lang": "en",
-              "audio_text": "Según la periodista, la fuente es completamente fiable.",
-              "answer": "Según la periodista, la fuente es completamente fiable.",
+              "audio_text": "Cabe destacar que la exposición fue todo un éxito.",
+              "answer": "Cabe destacar que la exposición fue todo un éxito.",
               "accepted": [
-                "Segun la periodista la fuente es completamente fiable"
+                "Cabe destacar que la exposicion fue todo un exito"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"La fuente\" means both \"source (of news)\" and \"fountain\".",
+              "word_bank": [
+                "que",
+                "un",
+                "éxito",
+                "destacar",
+                "argumento",
+                "todo",
+                "la",
+                "sostenible",
+                "Cabe",
+                "ciudadanía",
+                "fue",
+                "fuente",
+                "exposición"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Cabe destacar que...\" is an articulate B2 phrase meaning \"it is worth noting that...\".",
               "vocab_id": "b2_u4_v2"
             }
           ]
@@ -3403,16 +3596,29 @@
             },
             {
               "id": "b2_u4_l2_e7",
-              "type": "free_text",
-              "prompt": "It is worth highlighting that the exhibition was a complete success.",
+              "type": "word_bank",
+              "prompt": "We must verify every headline before sharing it.",
               "prompt_lang": "en",
-              "audio_text": "Cabe destacar que la exposición fue todo un éxito.",
-              "answer": "Cabe destacar que la exposición fue todo un éxito.",
+              "audio_text": "Debemos verificar cada titular antes de compartirlo.",
+              "answer": "Debemos verificar cada titular antes de compartirlo.",
               "accepted": [
-                "Cabe destacar que la exposicion fue todo un exito"
+                "Debemos verificar cada titular antes de compartirlo"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Cabe destacar que...\" is an articulate B2 phrase meaning \"it is worth noting that...\".",
+              "word_bank": [
+                "de",
+                "titular",
+                "exposición",
+                "compartirlo",
+                "la",
+                "antes",
+                "periodista",
+                "Debemos",
+                "acuerdo",
+                "cada",
+                "verificar"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"El titular\" means a news headline; \"-lo\" attaches to infinitive \"compartir\".",
               "vocab_id": "b2_u4_v4"
             }
           ]
@@ -3581,16 +3787,30 @@
             },
             {
               "id": "b2_u4_l3_e7",
-              "type": "free_text",
-              "prompt": "We must verify every headline before sharing it.",
+              "type": "word_bank",
+              "prompt": "According to the journalist, the source is completely reliable.",
               "prompt_lang": "en",
-              "audio_text": "Debemos verificar cada titular antes de compartirlo.",
-              "answer": "Debemos verificar cada titular antes de compartirlo.",
+              "audio_text": "Según la periodista, la fuente es completamente fiable.",
+              "answer": "Según la periodista, la fuente es completamente fiable.",
               "accepted": [
-                "Debemos verificar cada titular antes de compartirlo"
+                "Segun la periodista la fuente es completamente fiable"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"El titular\" means a news headline; \"-lo\" attaches to infinitive \"compartir\".",
+              "word_bank": [
+                "completamente",
+                "la",
+                "periodista",
+                "fiable",
+                "Según",
+                "ambiente",
+                "fuente",
+                "la",
+                "medio",
+                "es",
+                "titular",
+                "acuerdo"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"La fuente\" means both \"source (of news)\" and \"fountain\".",
               "vocab_id": "b2_u4_v6"
             }
           ]
@@ -3763,16 +3983,31 @@
             },
             {
               "id": "b2_u4_l4_e7",
-              "type": "free_text",
-              "prompt": "According to the journalist, the source is completely reliable.",
+              "type": "word_bank",
+              "prompt": "It is worth highlighting that the exhibition was a complete success.",
               "prompt_lang": "en",
-              "audio_text": "Según la periodista, la fuente es completamente fiable.",
-              "answer": "Según la periodista, la fuente es completamente fiable.",
+              "audio_text": "Cabe destacar que la exposición fue todo un éxito.",
+              "answer": "Cabe destacar que la exposición fue todo un éxito.",
               "accepted": [
-                "Segun la periodista la fuente es completamente fiable"
+                "Cabe destacar que la exposicion fue todo un exito"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"La fuente\" means both \"source (of news)\" and \"fountain\".",
+              "word_bank": [
+                "un",
+                "dudar",
+                "fue",
+                "que",
+                "firmar",
+                "Cabe",
+                "destacar",
+                "el",
+                "la",
+                "éxito",
+                "titular",
+                "todo",
+                "exposición"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Cabe destacar que...\" is an articulate B2 phrase meaning \"it is worth noting that...\".",
               "vocab_id": "b2_u4_v8"
             }
           ]
@@ -4117,16 +4352,30 @@
             },
             {
               "id": "b2_u5_l1_e7",
-              "type": "free_text",
-              "prompt": "I thank you in advance for your prompt reply.",
+              "type": "word_bank",
+              "prompt": "Do not hesitate to get in touch with us.",
               "prompt_lang": "en",
-              "audio_text": "Le agradezco de antemano su pronta respuesta.",
-              "answer": "Le agradezco de antemano su pronta respuesta.",
+              "audio_text": "No dude en ponerse en contacto con nosotros.",
+              "answer": "No dude en ponerse en contacto con nosotros.",
               "accepted": [
-                "Le agradezco de antemano su pronta respuesta"
+                "No dude en ponerse en contacto con nosotros"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Agradecer\" has a -zco yo form: \"Le agradezco\".",
+              "word_bank": [
+                "dude",
+                "No",
+                "dudar",
+                "en",
+                "contacto",
+                "nosotros",
+                "su",
+                "con",
+                "disposición",
+                "duda",
+                "ponerse",
+                "en"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Formal negative command uses subjunctive: \"No dude\".",
               "vocab_id": "b2_u5_v2"
             }
           ]
@@ -4295,16 +4544,30 @@
             },
             {
               "id": "b2_u5_l2_e7",
-              "type": "free_text",
-              "prompt": "Do not hesitate to get in touch with us.",
+              "type": "word_bank",
+              "prompt": "Dear Madam: I am writing to you to request an appointment.",
               "prompt_lang": "en",
-              "audio_text": "No dude en ponerse en contacto con nosotros.",
-              "answer": "No dude en ponerse en contacto con nosotros.",
+              "audio_text": "Estimada señora: le escribo para solicitar una cita.",
+              "answer": "Estimada señora: le escribo para solicitar una cita.",
               "accepted": [
-                "No dude en ponerse en contacto con nosotros"
+                "Estimada senora le escribo para solicitar una cita"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Formal negative command uses subjunctive: \"No dude\".",
+              "word_bank": [
+                "le",
+                "el",
+                "para",
+                "cita",
+                "de",
+                "escribo",
+                "una",
+                "señora:",
+                "Estimada",
+                "solicitar",
+                "firmar",
+                "antemano"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Solicitar\" is the formal verb for \"to request / apply for\".",
               "vocab_id": "b2_u5_v4"
             }
           ]
@@ -4476,16 +4739,29 @@
             },
             {
               "id": "b2_u5_l3_e7",
-              "type": "free_text",
-              "prompt": "Dear Madam: I am writing to you to request an appointment.",
+              "type": "word_bank",
+              "prompt": "I thank you in advance for your prompt reply.",
               "prompt_lang": "en",
-              "audio_text": "Estimada señora: le escribo para solicitar una cita.",
-              "answer": "Estimada señora: le escribo para solicitar una cita.",
+              "audio_text": "Le agradezco de antemano su pronta respuesta.",
+              "answer": "Le agradezco de antemano su pronta respuesta.",
               "accepted": [
-                "Estimada senora le escribo para solicitar una cita"
+                "Le agradezco de antemano su pronta respuesta"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Solicitar\" is the formal verb for \"to request / apply for\".",
+              "word_bank": [
+                "de",
+                "pronta",
+                "agradezco",
+                "Le",
+                "adjuntar",
+                "atentamente",
+                "antemano",
+                "su",
+                "/",
+                "estimada",
+                "respuesta"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Agradecer\" has a -zco yo form: \"Le agradezco\".",
               "vocab_id": "b2_u5_v6"
             }
           ]
@@ -4654,16 +4930,30 @@
             },
             {
               "id": "b2_u5_l4_e7",
-              "type": "free_text",
-              "prompt": "I thank you in advance for your prompt reply.",
+              "type": "word_bank",
+              "prompt": "Do not hesitate to get in touch with us.",
               "prompt_lang": "en",
-              "audio_text": "Le agradezco de antemano su pronta respuesta.",
-              "answer": "Le agradezco de antemano su pronta respuesta.",
+              "audio_text": "No dude en ponerse en contacto con nosotros.",
+              "answer": "No dude en ponerse en contacto con nosotros.",
               "accepted": [
-                "Le agradezco de antemano su pronta respuesta"
+                "No dude en ponerse en contacto con nosotros"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Agradecer\" has a -zco yo form: \"Le agradezco\".",
+              "word_bank": [
+                "con",
+                "en",
+                "duda",
+                "ponerse",
+                "dudar",
+                "disposición",
+                "No",
+                "nosotros",
+                "contacto",
+                "dude",
+                "en",
+                "dudas"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Formal negative command uses subjunctive: \"No dude\".",
               "vocab_id": "b2_u5_v8"
             }
           ]
@@ -4833,16 +5123,30 @@
             },
             {
               "id": "b2_u5_l5_e7",
-              "type": "free_text",
-              "prompt": "Do not hesitate to get in touch with us.",
+              "type": "word_bank",
+              "prompt": "Dear Madam: I am writing to you to request an appointment.",
               "prompt_lang": "en",
-              "audio_text": "No dude en ponerse en contacto con nosotros.",
-              "answer": "No dude en ponerse en contacto con nosotros.",
+              "audio_text": "Estimada señora: le escribo para solicitar una cita.",
+              "answer": "Estimada señora: le escribo para solicitar una cita.",
               "accepted": [
-                "No dude en ponerse en contacto con nosotros"
+                "Estimada senora le escribo para solicitar una cita"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Formal negative command uses subjunctive: \"No dude\".",
+              "word_bank": [
+                "señora:",
+                "antemano",
+                "solicitar",
+                "cita",
+                "asunto",
+                "Estimada",
+                "el",
+                "le",
+                "escribo",
+                "para",
+                "firmar",
+                "una"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Solicitar\" is the formal verb for \"to request / apply for\".",
               "vocab_id": "b2_u5_v10"
             }
           ]

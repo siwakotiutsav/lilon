@@ -183,35 +183,42 @@ class _TactileTileState extends State<TactileTile> {
             }
           : null,
       onTapCancel: enabled ? () => setState(() => _pressed = false) : null,
-      child: Opacity(
-        opacity: widget.disabled ? 0.38 : 1.0,
-        child: Padding(
-          padding: const EdgeInsets.only(bottom: 3),
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Positioned.fill(
-                top: 3,
-                bottom: -3,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: border,
-                    borderRadius: BorderRadius.circular(widget.borderRadius),
+      child: AnimatedScale(
+        scale: (_pressed && enabled) ? 0.95 : 1.0,
+        duration: const Duration(milliseconds: 110),
+        curve: Curves.easeOutBack,
+        child: AnimatedOpacity(
+          opacity: widget.disabled ? 0.34 : 1.0,
+          duration: const Duration(milliseconds: 160),
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 3),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned.fill(
+                  top: 3,
+                  bottom: -3,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: border,
+                      borderRadius: BorderRadius.circular(widget.borderRadius),
+                    ),
                   ),
                 ),
-              ),
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 65),
-                transform: Matrix4.translationValues(0, offset, 0),
-                padding: widget.padding,
-                decoration: BoxDecoration(
-                  color: bg,
-                  borderRadius: BorderRadius.circular(widget.borderRadius),
-                  border: Border.all(color: border, width: 2),
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 70),
+                  curve: Curves.easeOut,
+                  transform: Matrix4.translationValues(0, offset, 0),
+                  padding: widget.padding,
+                  decoration: BoxDecoration(
+                    color: bg,
+                    borderRadius: BorderRadius.circular(widget.borderRadius),
+                    border: Border.all(color: border, width: 2),
+                  ),
+                  child: widget.child,
                 ),
-                child: widget.child,
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

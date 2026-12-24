@@ -1,6 +1,5 @@
 enum ExerciseType {
   wordBank,
-  freeText,
   multipleChoice,
   listening,
   matchPairs,
@@ -10,9 +9,9 @@ enum ExerciseType {
   static ExerciseType fromString(String value) {
     switch (value) {
       case 'word_bank':
-        return ExerciseType.wordBank;
       case 'free_text':
-        return ExerciseType.freeText;
+        // All free-text translation items route cleanly to tactile Word Bank tiles
+        return ExerciseType.wordBank;
       case 'multiple_choice':
         return ExerciseType.multipleChoice;
       case 'listening':
@@ -386,19 +385,35 @@ class Exercise {
   });
 
   factory Exercise.fromJson(Map<String, dynamic> json) {
+    final type = ExerciseType.fromString(json['type'] as String? ?? '');
+    final answer = json['answer'] as String? ?? '';
+    final promptLang = json['prompt_lang'] as String? ?? 'es';
+    var wordBank = (json['word_bank'] as List<dynamic>? ?? [])
+        .map((e) => e as String)
+        .toList();
+
+    // Safeguard: if a converted free_text item has no word_bank, synthesize one
+    // from the target sentence plus believable distractors.
+    if ((type == ExerciseType.wordBank || type == ExerciseType.listening) &&
+        wordBank.isEmpty &&
+        answer.isNotEmpty) {
+      wordBank = _synthesizeWordBank(
+        answer: answer,
+        isSpanishAnswer: promptLang == 'en' || type == ExerciseType.listening,
+      );
+    }
+
     return Exercise(
       id: json['id'] as String? ?? '',
-      type: ExerciseType.fromString(json['type'] as String? ?? ''),
+      type: type,
       prompt: json['prompt'] as String? ?? '',
-      promptLang: json['prompt_lang'] as String? ?? 'es',
+      promptLang: promptLang,
       audioText: json['audio_text'] as String? ?? '',
-      correctAnswer: json['answer'] as String? ?? '',
+      correctAnswer: answer,
       acceptedAnswers: (json['accepted'] as List<dynamic>? ?? [])
           .map((e) => e as String)
           .toList(),
-      wordBank: (json['word_bank'] as List<dynamic>? ?? [])
-          .map((e) => e as String)
-          .toList(),
+      wordBank: wordBank,
       options: (json['options'] as List<dynamic>? ?? [])
           .map((e) => e as String)
           .toList(),
@@ -426,5 +441,60 @@ class Exercise {
       explanation: json['explanation'] as String? ?? '',
       vocabId: json['vocab_id'] as String? ?? '',
     );
+  }
+
+  static List<String> _synthesizeWordBank({
+    required String answer,
+    required bool isSpanishAnswer,
+  }) {
+    final cleaned = answer
+        .replaceAll(RegExp(r'[¿?¡!.,;:]'), '')
+        .trim();
+    final tokens = cleaned
+        .split(RegExp(r'\s+'))
+        .where((w) => w.isNotEmpty)
+        .toList();
+    final bank = List<String>.from(tokens);
+    final lowerSet = tokens.map((w) => w.toLowerCase()).toSet();
+
+    const esDistractors = [
+      'siempre',
+      'pero',
+      'muy',
+      'también',
+      'porque',
+      'ahora',
+      'mucho',
+      'donde',
+    ];
+    const enDistractors = [
+      'always',
+      'very',
+      'also',
+      'today',
+      'never',
+      'because',
+      'here',
+      'more',
+    ];
+    final pool = isSpanishAnswer ? esDistractors : enDistractors;
+    int added = 0;
+    for (final d in pool) {
+      if (added >= 3) break;
+      if (lowerSet.add(d.toLowerCase())) {
+        bank.add(d);
+        added++;
+      }
+    }
+
+    // Deterministic shuffle based on answer hash
+    final seed = answer.codeUnits.fold<int>(7, (acc, c) => acc * 31 + c);
+    for (int i = bank.length - 1; i > 0; i--) {
+      final j = (seed + i * 17).abs() % (i + 1);
+      final tmp = bank[i];
+      bank[i] = bank[j];
+      bank[j] = tmp;
+    }
+    return bank;
   }
 }

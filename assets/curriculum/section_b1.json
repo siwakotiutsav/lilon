@@ -371,16 +371,27 @@
             },
             {
               "id": "b1_u1_l1_e7",
-              "type": "free_text",
-              "prompt": "While I was studying, my phone rang.",
+              "type": "word_bank",
+              "prompt": "Suddenly, something unexpected happened.",
               "prompt_lang": "en",
-              "audio_text": "Mientras estudiaba, sonó mi teléfono.",
-              "answer": "Mientras estudiaba, sonó mi teléfono.",
+              "audio_text": "De repente, ocurrió algo inesperado.",
+              "answer": "De repente, ocurrió algo inesperado.",
               "accepted": [
-                "Mientras estudiaba sono mi telefono"
+                "De repente ocurrio algo inesperado"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "The sudden interrupting action (\"rang\") takes the preterite (\"sonó\").",
+              "word_bank": [
+                "repente",
+                "cuento",
+                "algo",
+                "menudo",
+                "ocurrió",
+                "sonar",
+                "a",
+                "inesperado",
+                "De"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"De repente\" (suddenly) signals a completed preterite event: \"ocurrió\".",
               "vocab_id": "b1_u1_v2"
             }
           ]
@@ -545,16 +556,31 @@
             },
             {
               "id": "b1_u1_l2_e7",
-              "type": "free_text",
-              "prompt": "Suddenly, something unexpected happened.",
+              "type": "word_bank",
+              "prompt": "Before they used to live in Bogotá, but they moved to Quito.",
               "prompt_lang": "en",
-              "audio_text": "De repente, ocurrió algo inesperado.",
-              "answer": "De repente, ocurrió algo inesperado.",
+              "audio_text": "Antes vivían en Bogotá, pero se mudaron a Quito.",
+              "answer": "Antes vivían en Bogotá, pero se mudaron a Quito.",
               "accepted": [
-                "De repente ocurrio algo inesperado"
+                "Antes vivian en Bogota pero se mudaron a Quito"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"De repente\" (suddenly) signals a completed preterite event: \"ocurrió\".",
+              "word_bank": [
+                "pero",
+                "mudaron",
+                "recuerdo",
+                "Bogotá",
+                "Antes",
+                "vivían",
+                "en",
+                "infancia",
+                "el",
+                "se",
+                "Quito",
+                "a",
+                "la"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Ongoing past state uses imperfect (\"vivían\"), while the single move uses preterite (\"se mudaron\").",
               "vocab_id": "b1_u1_v4"
             }
           ]
@@ -728,16 +754,27 @@
             },
             {
               "id": "b1_u1_l3_e7",
-              "type": "free_text",
-              "prompt": "Before they used to live in Bogotá, but they moved to Quito.",
+              "type": "word_bank",
+              "prompt": "While I was studying, my phone rang.",
               "prompt_lang": "en",
-              "audio_text": "Antes vivían en Bogotá, pero se mudaron a Quito.",
-              "answer": "Antes vivían en Bogotá, pero se mudaron a Quito.",
+              "audio_text": "Mientras estudiaba, sonó mi teléfono.",
+              "answer": "Mientras estudiaba, sonó mi teléfono.",
               "accepted": [
-                "Antes vivian en Bogota pero se mudaron a Quito"
+                "Mientras estudiaba sono mi telefono"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Ongoing past state uses imperfect (\"vivían\"), while the single move uses preterite (\"se mudaron\").",
+              "word_bank": [
+                "estudiaba",
+                "Mientras",
+                "teléfono",
+                "la",
+                "mi",
+                "repente",
+                "de",
+                "sonó",
+                "sonaban"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "The sudden interrupting action (\"rang\") takes the preterite (\"sonó\").",
               "vocab_id": "b1_u1_v6"
             }
           ]
@@ -901,16 +938,27 @@
             },
             {
               "id": "b1_u1_l4_e7",
-              "type": "free_text",
-              "prompt": "While I was studying, my phone rang.",
+              "type": "word_bank",
+              "prompt": "Suddenly, something unexpected happened.",
               "prompt_lang": "en",
-              "audio_text": "Mientras estudiaba, sonó mi teléfono.",
-              "answer": "Mientras estudiaba, sonó mi teléfono.",
+              "audio_text": "De repente, ocurrió algo inesperado.",
+              "answer": "De repente, ocurrió algo inesperado.",
               "accepted": [
-                "Mientras estudiaba sono mi telefono"
+                "De repente ocurrio algo inesperado"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "The sudden interrupting action (\"rang\") takes the preterite (\"sonó\").",
+              "word_bank": [
+                "ocurrió",
+                "ocurría",
+                "De",
+                "inesperado",
+                "repente",
+                "solía",
+                "ocurre",
+                "antes",
+                "algo"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"De repente\" (suddenly) signals a completed preterite event: \"ocurrió\".",
               "vocab_id": "b1_u1_v8"
             }
           ]
@@ -1287,16 +1335,29 @@
             },
             {
               "id": "b1_u2_l1_e7",
-              "type": "free_text",
-              "prompt": "Could you recommend a good book in Spanish to me?",
+              "type": "word_bank",
+              "prompt": "I would love to learn to play the piano.",
               "prompt_lang": "en",
-              "audio_text": "¿Podrías recomendarme un buen libro en español?",
-              "answer": "¿Podrías recomendarme un buen libro en español?",
+              "audio_text": "Me encantaría aprender a tocar el piano.",
+              "answer": "Me encantaría aprender a tocar el piano.",
               "accepted": [
-                "Podrias recomendarme un buen libro en espanol"
+                "Me encantaria aprender a tocar el piano"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Conditional \"podrías\" softens requests into a polite \"could you\".",
+              "word_bank": [
+                "piano",
+                "a",
+                "futuro",
+                "encantaría",
+                "Me",
+                "encantaba",
+                "tocar",
+                "algún",
+                "aprender",
+                "el",
+                "día"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Conditional \"me encantaría\" expresses a hypothetical wish (\"would love\").",
               "vocab_id": "b1_u2_v2"
             }
           ]
@@ -1462,16 +1523,28 @@
             },
             {
               "id": "b1_u2_l2_e7",
-              "type": "free_text",
-              "prompt": "I would love to learn to play the piano.",
+              "type": "word_bank",
+              "prompt": "What would you do in my place?",
               "prompt_lang": "en",
-              "audio_text": "Me encantaría aprender a tocar el piano.",
-              "answer": "Me encantaría aprender a tocar el piano.",
+              "audio_text": "¿Qué harías tú en mi lugar?",
+              "answer": "¿Qué harías tú en mi lugar?",
               "accepted": [
-                "Me encantaria aprender a tocar el piano"
+                "Que harias tu en mi lugar"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Conditional \"me encantaría\" expresses a hypothetical wish (\"would love\").",
+              "word_bank": [
+                "éxito",
+                "tú",
+                "mi",
+                "lugar",
+                "en",
+                "hacerías",
+                "harías",
+                "haces",
+                "Qué",
+                "harás"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Hacer\" uses the irregular stem \"har-\" in both future and conditional: harías.",
               "vocab_id": "b1_u2_v4"
             }
           ]
@@ -1639,16 +1712,29 @@
             },
             {
               "id": "b1_u2_l3_e7",
-              "type": "free_text",
-              "prompt": "What would you do in my place?",
+              "type": "word_bank",
+              "prompt": "Could you recommend a good book in Spanish to me?",
               "prompt_lang": "en",
-              "audio_text": "¿Qué harías tú en mi lugar?",
-              "answer": "¿Qué harías tú en mi lugar?",
+              "audio_text": "¿Podrías recomendarme un buen libro en español?",
+              "answer": "¿Podrías recomendarme un buen libro en español?",
               "accepted": [
-                "Que harias tu en mi lugar"
+                "Podrias recomendarme un buen libro en espanol"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Hacer\" uses the irregular stem \"har-\" in both future and conditional: harías.",
+              "word_bank": [
+                "Podrías",
+                "éxito",
+                "libro",
+                "decidir",
+                "español",
+                "mudarse",
+                "en",
+                "buen",
+                "ahorrar",
+                "recomendarme",
+                "un"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Conditional \"podrías\" softens requests into a polite \"could you\".",
               "vocab_id": "b1_u2_v6"
             }
           ]
@@ -1815,16 +1901,29 @@
             },
             {
               "id": "b1_u2_l4_e7",
-              "type": "free_text",
-              "prompt": "Could you recommend a good book in Spanish to me?",
+              "type": "word_bank",
+              "prompt": "I would love to learn to play the piano.",
               "prompt_lang": "en",
-              "audio_text": "¿Podrías recomendarme un buen libro en español?",
-              "answer": "¿Podrías recomendarme un buen libro en español?",
+              "audio_text": "Me encantaría aprender a tocar el piano.",
+              "answer": "Me encantaría aprender a tocar el piano.",
               "accepted": [
-                "Podrias recomendarme un buen libro en espanol"
+                "Me encantaria aprender a tocar el piano"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Conditional \"podrías\" softens requests into a polite \"could you\".",
+              "word_bank": [
+                "encantaría",
+                "Me",
+                "a",
+                "próximo",
+                "ahorrar",
+                "lograr",
+                "aprender",
+                "piano",
+                "el",
+                "tocar",
+                "consejo"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Conditional \"me encantaría\" expresses a hypothetical wish (\"would love\").",
               "vocab_id": "b1_u2_v8"
             }
           ]
@@ -2176,16 +2275,29 @@
             },
             {
               "id": "b1_u3_l1_e7",
-              "type": "free_text",
-              "prompt": "I promise it to you, I will not arrive late.",
+              "type": "word_bank",
+              "prompt": "Can you lend me your charger for a while?",
               "prompt_lang": "en",
-              "audio_text": "Te lo prometo, no llegaré tarde.",
-              "answer": "Te lo prometo, no llegaré tarde.",
+              "audio_text": "¿Me puedes prestar tu cargador un rato?",
+              "answer": "¿Me puedes prestar tu cargador un rato?",
               "accepted": [
-                "Te lo prometo no llegare tarde"
+                "Me puedes prestar tu cargador un rato"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Indirect pronoun (te) always precedes direct pronoun (lo).",
+              "word_bank": [
+                "un",
+                "Me",
+                "puedes",
+                "prestar",
+                "Lo",
+                "Se",
+                "tu",
+                "rato",
+                "cargador",
+                "enviar",
+                "La"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Me\" is the indirect object pronoun meaning \"to me\".",
               "vocab_id": "b1_u3_v2"
             }
           ]
@@ -2353,16 +2465,30 @@
             },
             {
               "id": "b1_u3_l2_e7",
-              "type": "free_text",
-              "prompt": "Can you lend me your charger for a while?",
+              "type": "word_bank",
+              "prompt": "She gave us the tickets before the concert.",
               "prompt_lang": "en",
-              "audio_text": "¿Me puedes prestar tu cargador un rato?",
-              "answer": "¿Me puedes prestar tu cargador un rato?",
+              "audio_text": "Ella nos dio las entradas antes del concierto.",
+              "answer": "Ella nos dio las entradas antes del concierto.",
               "accepted": [
-                "Me puedes prestar tu cargador un rato"
+                "Ella nos dio las entradas antes del concierto"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Me\" is the indirect object pronoun meaning \"to me\".",
+              "word_bank": [
+                "del",
+                "las",
+                "acordarse",
+                "di",
+                "concierto",
+                "dimos",
+                "Ella",
+                "de",
+                "dio",
+                "nos",
+                "entradas",
+                "antes"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Dio\" is the él/ella preterite of \"dar\" (no accent mark).",
               "vocab_id": "b1_u3_v4"
             }
           ]
@@ -2532,16 +2658,28 @@
             },
             {
               "id": "b1_u3_l3_e7",
-              "type": "free_text",
-              "prompt": "She gave us the tickets before the concert.",
+              "type": "word_bank",
+              "prompt": "I promise it to you, I will not arrive late.",
               "prompt_lang": "en",
-              "audio_text": "Ella nos dio las entradas antes del concierto.",
-              "answer": "Ella nos dio las entradas antes del concierto.",
+              "audio_text": "Te lo prometo, no llegaré tarde.",
+              "answer": "Te lo prometo, no llegaré tarde.",
               "accepted": [
-                "Ella nos dio las entradas antes del concierto"
+                "Te lo prometo no llegare tarde"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Dio\" is the él/ella preterite of \"dar\" (no accent mark).",
+              "word_bank": [
+                "lo",
+                "prometo",
+                "no",
+                "tarde",
+                "recomendar",
+                "acordarse",
+                "mensaje",
+                "de",
+                "Te",
+                "llegaré"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Indirect pronoun (te) always precedes direct pronoun (lo).",
               "vocab_id": "b1_u3_v6"
             }
           ]
@@ -2709,16 +2847,29 @@
             },
             {
               "id": "b1_u3_l4_e7",
-              "type": "free_text",
-              "prompt": "I promise it to you, I will not arrive late.",
+              "type": "word_bank",
+              "prompt": "Can you lend me your charger for a while?",
               "prompt_lang": "en",
-              "audio_text": "Te lo prometo, no llegaré tarde.",
-              "answer": "Te lo prometo, no llegaré tarde.",
+              "audio_text": "¿Me puedes prestar tu cargador un rato?",
+              "answer": "¿Me puedes prestar tu cargador un rato?",
               "accepted": [
-                "Te lo prometo no llegare tarde"
+                "Me puedes prestar tu cargador un rato"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Indirect pronoun (te) always precedes direct pronoun (lo).",
+              "word_bank": [
+                "Me",
+                "cargador",
+                "un",
+                "tu",
+                "prestar",
+                "rato",
+                "puedes",
+                "prometer",
+                "recomendar",
+                "mensaje",
+                "secreto"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Me\" is the indirect object pronoun meaning \"to me\".",
               "vocab_id": "b1_u3_v8"
             }
           ]
@@ -3059,16 +3210,29 @@
             },
             {
               "id": "b1_u4_l1_e7",
-              "type": "free_text",
-              "prompt": "We have solved the bug before the deadline.",
+              "type": "word_bank",
+              "prompt": "I cannot log in because I forgot my password.",
               "prompt_lang": "en",
-              "audio_text": "Hemos resuelto el error antes del plazo.",
-              "answer": "Hemos resuelto el error antes del plazo.",
+              "audio_text": "No puedo entrar porque olvidé mi contraseña.",
+              "answer": "No puedo entrar porque olvidé mi contraseña.",
               "accepted": [
-                "Hemos resuelto el error antes del plazo"
+                "No puedo entrar porque olvide mi contrasena"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Resolver\" has an irregular past participle: \"resuelto\".",
+              "word_bank": [
+                "empresa",
+                "olvidé",
+                "No",
+                "mi",
+                "entrevista",
+                "porque",
+                "entrar",
+                "pantalla",
+                "la",
+                "puedo",
+                "contraseña"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"La contraseña\" means password (literally \"counter-sign\").",
               "vocab_id": "b1_u4_v2"
             }
           ]
@@ -3236,16 +3400,29 @@
             },
             {
               "id": "b1_u4_l2_e7",
-              "type": "free_text",
-              "prompt": "I cannot log in because I forgot my password.",
+              "type": "word_bank",
+              "prompt": "The team has done an excellent job.",
               "prompt_lang": "en",
-              "audio_text": "No puedo entrar porque olvidé mi contraseña.",
-              "answer": "No puedo entrar porque olvidé mi contraseña.",
+              "audio_text": "El equipo ha hecho un trabajo excelente.",
+              "answer": "El equipo ha hecho un trabajo excelente.",
               "accepted": [
-                "No puedo entrar porque olvide mi contrasena"
+                "El equipo ha hecho un trabajo excelente"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"La contraseña\" means password (literally \"counter-sign\").",
+              "word_bank": [
+                "hecho",
+                "El",
+                "equipo",
+                "descargar",
+                "trabajo",
+                "actualizar",
+                "excelente",
+                "hace",
+                "hacido",
+                "un",
+                "ha"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Hacer\" has an irregular past participle: \"hecho\".",
               "vocab_id": "b1_u4_v4"
             }
           ]
@@ -3413,16 +3590,29 @@
             },
             {
               "id": "b1_u4_l3_e7",
-              "type": "free_text",
-              "prompt": "The team has done an excellent job.",
+              "type": "word_bank",
+              "prompt": "We have solved the bug before the deadline.",
               "prompt_lang": "en",
-              "audio_text": "El equipo ha hecho un trabajo excelente.",
-              "answer": "El equipo ha hecho un trabajo excelente.",
+              "audio_text": "Hemos resuelto el error antes del plazo.",
+              "answer": "Hemos resuelto el error antes del plazo.",
               "accepted": [
-                "El equipo ha hecho un trabajo excelente"
+                "Hemos resuelto el error antes del plazo"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Hacer\" has an irregular past participle: \"hecho\".",
+              "word_bank": [
+                "Hemos",
+                "plazo",
+                "antes",
+                "resuelto",
+                "pantalla",
+                "descargar",
+                "error",
+                "del",
+                "el",
+                "contraseña",
+                "equipo"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Resolver\" has an irregular past participle: \"resuelto\".",
               "vocab_id": "b1_u4_v6"
             }
           ]
@@ -3588,16 +3778,29 @@
             },
             {
               "id": "b1_u4_l4_e7",
-              "type": "free_text",
-              "prompt": "We have solved the bug before the deadline.",
+              "type": "word_bank",
+              "prompt": "I cannot log in because I forgot my password.",
               "prompt_lang": "en",
-              "audio_text": "Hemos resuelto el error antes del plazo.",
-              "answer": "Hemos resuelto el error antes del plazo.",
+              "audio_text": "No puedo entrar porque olvidé mi contraseña.",
+              "answer": "No puedo entrar porque olvidé mi contraseña.",
               "accepted": [
-                "Hemos resuelto el error antes del plazo"
+                "No puedo entrar porque olvide mi contrasena"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Resolver\" has an irregular past participle: \"resuelto\".",
+              "word_bank": [
+                "puedo",
+                "entrar",
+                "porque",
+                "olvidé",
+                "pantalla",
+                "contraseña",
+                "correo",
+                "electrónico",
+                "archivo",
+                "No",
+                "mi"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"La contraseña\" means password (literally \"counter-sign\").",
               "vocab_id": "b1_u4_v8"
             }
           ]
@@ -3942,16 +4145,30 @@
             },
             {
               "id": "b1_u5_l1_e7",
-              "type": "free_text",
-              "prompt": "We missed the connection because of the plane delay.",
+              "type": "word_bank",
+              "prompt": "I would like to ask for a refund for the cancelled flight.",
               "prompt_lang": "en",
-              "audio_text": "Perdimos la conexión por el retraso del avión.",
-              "answer": "Perdimos la conexión por el retraso del avión.",
+              "audio_text": "Quisiera pedir un reembolso por el vuelo cancelado.",
+              "answer": "Quisiera pedir un reembolso por el vuelo cancelado.",
               "accepted": [
-                "Perdimos la conexion por el retraso del avion"
+                "Quisiera pedir un reembolso por el vuelo cancelado"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Perdimos\" is the nosotros preterite of \"perder\" (to miss/lose).",
+              "word_bank": [
+                "vuelo",
+                "reembolso",
+                "el",
+                "cancelado",
+                "embajada",
+                "un",
+                "pedir",
+                "Quisiera",
+                "/",
+                "roto",
+                "por",
+                "queja"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Un reembolso\" means a financial refund.",
               "vocab_id": "b1_u5_v2"
             }
           ]
@@ -4120,16 +4337,29 @@
             },
             {
               "id": "b1_u5_l2_e7",
-              "type": "free_text",
-              "prompt": "I would like to ask for a refund for the cancelled flight.",
+              "type": "word_bank",
+              "prompt": "Do you have my reservation confirmed for two nights?",
               "prompt_lang": "en",
-              "audio_text": "Quisiera pedir un reembolso por el vuelo cancelado.",
-              "answer": "Quisiera pedir un reembolso por el vuelo cancelado.",
+              "audio_text": "¿Tiene mi reserva confirmada para dos noches?",
+              "answer": "¿Tiene mi reserva confirmada para dos noches?",
               "accepted": [
-                "Quisiera pedir un reembolso por el vuelo cancelado"
+                "Tiene mi reserva confirmada para dos noches"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Un reembolso\" means a financial refund.",
+              "word_bank": [
+                "para",
+                "mi",
+                "funcionar",
+                "equipaje",
+                "reserva",
+                "la",
+                "dos",
+                "confirmada",
+                "noches",
+                "retraso",
+                "Tiene"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Confirmada\" agrees with feminine \"la reserva\".",
               "vocab_id": "b1_u5_v4"
             }
           ]
@@ -4299,16 +4529,30 @@
             },
             {
               "id": "b1_u5_l3_e7",
-              "type": "free_text",
-              "prompt": "Do you have my reservation confirmed for two nights?",
+              "type": "word_bank",
+              "prompt": "We missed the connection because of the plane delay.",
               "prompt_lang": "en",
-              "audio_text": "¿Tiene mi reserva confirmada para dos noches?",
-              "answer": "¿Tiene mi reserva confirmada para dos noches?",
+              "audio_text": "Perdimos la conexión por el retraso del avión.",
+              "answer": "Perdimos la conexión por el retraso del avión.",
               "accepted": [
-                "Tiene mi reserva confirmada para dos noches"
+                "Perdimos la conexion por el retraso del avion"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Confirmada\" agrees with feminine \"la reserva\".",
+              "word_bank": [
+                "por",
+                "retraso",
+                "la",
+                "Perdieron",
+                "Perdí",
+                "viaje",
+                "conexión",
+                "del",
+                "el",
+                "Perdimos",
+                "avión",
+                "Perdió"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Perdimos\" is the nosotros preterite of \"perder\" (to miss/lose).",
               "vocab_id": "b1_u5_v6"
             }
           ]
@@ -4478,16 +4722,30 @@
             },
             {
               "id": "b1_u5_l4_e7",
-              "type": "free_text",
-              "prompt": "We missed the connection because of the plane delay.",
+              "type": "word_bank",
+              "prompt": "I would like to ask for a refund for the cancelled flight.",
               "prompt_lang": "en",
-              "audio_text": "Perdimos la conexión por el retraso del avión.",
-              "answer": "Perdimos la conexión por el retraso del avión.",
+              "audio_text": "Quisiera pedir un reembolso por el vuelo cancelado.",
+              "answer": "Quisiera pedir un reembolso por el vuelo cancelado.",
               "accepted": [
-                "Perdimos la conexion por el retraso del avion"
+                "Quisiera pedir un reembolso por el vuelo cancelado"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Perdimos\" is the nosotros preterite of \"perder\" (to miss/lose).",
+              "word_bank": [
+                "Quisiera",
+                "por",
+                "embajada",
+                "cancelado",
+                "roto",
+                "rota",
+                "vuelo",
+                "pedir",
+                "un",
+                "/",
+                "reembolso",
+                "el"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Un reembolso\" means a financial refund.",
               "vocab_id": "b1_u5_v8"
             }
           ]
@@ -4856,16 +5114,29 @@
             },
             {
               "id": "b1_u6_l1_e7",
-              "type": "free_text",
-              "prompt": "In my opinion, learning languages is worth it.",
+              "type": "word_bank",
+              "prompt": "I do not think that it is a bad idea.",
               "prompt_lang": "en",
-              "audio_text": "En mi opinión, aprender idiomas vale la pena.",
-              "answer": "En mi opinión, aprender idiomas vale la pena.",
+              "audio_text": "No creo que sea una mala idea.",
+              "answer": "No creo que sea una mala idea.",
               "accepted": [
-                "En mi opinion aprender idiomas vale la pena"
+                "No creo que sea una mala idea"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Valer la pena\" literally means \"to be worth the trouble\".",
+              "word_bank": [
+                "idea",
+                "una",
+                "sea",
+                "mala",
+                "dudar",
+                "pena",
+                "No",
+                "valer",
+                "creo",
+                "desventaja",
+                "que"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Negative \"No creo que\" expresses doubt and triggers subjunctive \"sea\" (from ser).",
               "vocab_id": "b1_u6_v2"
             }
           ]
@@ -5033,16 +5304,30 @@
             },
             {
               "id": "b1_u6_l2_e7",
-              "type": "free_text",
-              "prompt": "I do not think that it is a bad idea.",
+              "type": "word_bank",
+              "prompt": "It is difficult; however, I think that we can achieve it.",
               "prompt_lang": "en",
-              "audio_text": "No creo que sea una mala idea.",
-              "answer": "No creo que sea una mala idea.",
+              "audio_text": "Es difícil; sin embargo, pienso que podemos lograrlo.",
+              "answer": "Es difícil; sin embargo, pienso que podemos lograrlo.",
               "accepted": [
-                "No creo que sea una mala idea"
+                "Es dificil sin embargo pienso que podemos lograrlo"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Negative \"No creo que\" expresses doubt and triggers subjunctive \"sea\" (from ser).",
+              "word_bank": [
+                "difícil;",
+                "embargo",
+                "que",
+                "podemos",
+                "parecer",
+                "sin",
+                "lograrlo",
+                "pienso",
+                "ventaja",
+                "Es",
+                "además",
+                "razón"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Sin embargo\" introduces a contrast (\"however / nevertheless\").",
               "vocab_id": "b1_u6_v4"
             }
           ]
@@ -5211,16 +5496,30 @@
             },
             {
               "id": "b1_u6_l3_e7",
-              "type": "free_text",
-              "prompt": "It is difficult; however, I think that we can achieve it.",
+              "type": "word_bank",
+              "prompt": "In my opinion, learning languages is worth it.",
               "prompt_lang": "en",
-              "audio_text": "Es difícil; sin embargo, pienso que podemos lograrlo.",
-              "answer": "Es difícil; sin embargo, pienso que podemos lograrlo.",
+              "audio_text": "En mi opinión, aprender idiomas vale la pena.",
+              "answer": "En mi opinión, aprender idiomas vale la pena.",
               "accepted": [
-                "Es dificil sin embargo pienso que podemos lograrlo"
+                "En mi opinion aprender idiomas vale la pena"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Sin embargo\" introduces a contrast (\"however / nevertheless\").",
+              "word_bank": [
+                "opinión",
+                "estar",
+                "En",
+                "idiomas",
+                "acuerdo",
+                "de",
+                "mi",
+                "pena",
+                "la",
+                "tener",
+                "vale",
+                "aprender"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Valer la pena\" literally means \"to be worth the trouble\".",
               "vocab_id": "b1_u6_v6"
             }
           ]
@@ -5388,16 +5687,29 @@
             },
             {
               "id": "b1_u6_l4_e7",
-              "type": "free_text",
-              "prompt": "In my opinion, learning languages is worth it.",
+              "type": "word_bank",
+              "prompt": "I do not think that it is a bad idea.",
               "prompt_lang": "en",
-              "audio_text": "En mi opinión, aprender idiomas vale la pena.",
-              "answer": "En mi opinión, aprender idiomas vale la pena.",
+              "audio_text": "No creo que sea una mala idea.",
+              "answer": "No creo que sea una mala idea.",
               "accepted": [
-                "En mi opinion aprender idiomas vale la pena"
+                "No creo que sea una mala idea"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Valer la pena\" literally means \"to be worth the trouble\".",
+              "word_bank": [
+                "sea",
+                "No",
+                "dudar",
+                "valer",
+                "es",
+                "pena",
+                "mala",
+                "que",
+                "una",
+                "idea",
+                "creo"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Negative \"No creo que\" expresses doubt and triggers subjunctive \"sea\" (from ser).",
               "vocab_id": "b1_u6_v8"
             }
           ]
@@ -5568,16 +5880,30 @@
             },
             {
               "id": "b1_u6_l5_e7",
-              "type": "free_text",
-              "prompt": "I do not think that it is a bad idea.",
+              "type": "word_bank",
+              "prompt": "It is difficult; however, I think that we can achieve it.",
               "prompt_lang": "en",
-              "audio_text": "No creo que sea una mala idea.",
-              "answer": "No creo que sea una mala idea.",
+              "audio_text": "Es difícil; sin embargo, pienso que podemos lograrlo.",
+              "answer": "Es difícil; sin embargo, pienso que podemos lograrlo.",
               "accepted": [
-                "No creo que sea una mala idea"
+                "Es dificil sin embargo pienso que podemos lograrlo"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Negative \"No creo que\" expresses doubt and triggers subjunctive \"sea\" (from ser).",
+              "word_bank": [
+                "Es",
+                "embargo",
+                "podemos",
+                "difícil;",
+                "pienso",
+                "lograrlo",
+                "ventaja",
+                "desventaja",
+                "sin",
+                "parecer",
+                "además",
+                "que"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Sin embargo\" introduces a contrast (\"however / nevertheless\").",
               "vocab_id": "b1_u6_v10"
             }
           ]

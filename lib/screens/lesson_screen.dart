@@ -12,7 +12,6 @@ import '../utils/lesson_vocab_helper.dart';
 import '../widgets/confetti_overlay.dart';
 import '../widgets/mascot_avatar.dart';
 import '../widgets/pulsing_audio_button.dart';
-import '../widgets/spanish_accent_bar.dart';
 import '../widgets/tactile_button.dart';
 
 enum _LessonPhase {
@@ -61,15 +60,12 @@ class _LessonScreenState extends State<LessonScreen>
   // Feedback drawer state
   bool _checked = false;
   bool _lastCorrect = false;
-  bool _accentNote = false;
   String _feedbackHeading = '';
   String _feedbackDetail = '';
   String _correctDisplay = '';
 
-  // Word bank / Listening state
+  // Word bank / Listening tile state (zero free-text typing!)
   List<int> _selectedBankIndices = [];
-  bool _listeningKeyboardMode = false;
-  final TextEditingController _textController = TextEditingController();
 
   // Multiple choice & Fill-in-the-blank state
   int? _selectedOptionIndex;
@@ -121,7 +117,6 @@ class _LessonScreenState extends State<LessonScreen>
           }
         });
       }
-      // Persist initial session right away so even immediate exits are tracked
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _saveCheckpoint();
       });
@@ -181,7 +176,6 @@ class _LessonScreenState extends State<LessonScreen>
     WidgetsBinding.instance.removeObserver(this);
     _matchTimer?.cancel();
     _teachPageController.dispose();
-    _textController.dispose();
     widget.appState.audio.stopSpeaking();
     super.dispose();
   }
@@ -189,7 +183,24 @@ class _LessonScreenState extends State<LessonScreen>
   Exercise get _exercise => _queue[_currentIndex];
   bool get _isMistakeReview => _currentIndex >= _firstPassTotal;
 
-  Future<void> _saveCheckpoint({int? overrideIndex, _LessonPhase? overridePhase}) async {
+  String _spanishPhraseFor(Exercise ex) {
+    if (ex.audioText.isNotEmpty) return ex.audioText;
+    if (ex.type == ExerciseType.fillBlank) {
+      return '${ex.sentenceBefore}${ex.correctAnswer}${ex.sentenceAfter}';
+    }
+    if (ex.type == ExerciseType.wordBank && ex.promptLang == 'en') {
+      return ex.correctAnswer;
+    }
+    if (ex.type == ExerciseType.conjugation && ex.conjugationRows.isNotEmpty) {
+      return ex.verb;
+    }
+    return '';
+  }
+
+  Future<void> _saveCheckpoint({
+    int? overrideIndex,
+    _LessonPhase? overridePhase,
+  }) async {
     final phase = overridePhase ?? _phase;
     if (phase == _LessonPhase.completed) return;
 
@@ -282,7 +293,7 @@ class _LessonScreenState extends State<LessonScreen>
   }
 
   /// Opens a quick Vocab Cards reference sheet during the quiz without
-  /// losing the user's current quiz progress or input.
+  /// losing the user's current quiz progress or selections.
   void _showVocabPeekSheet(BuildContext context) {
     widget.appState.hapticLight();
     showModalBottomSheet<void>(
@@ -482,14 +493,11 @@ class _LessonScreenState extends State<LessonScreen>
     _matchTimer?.cancel();
     _checked = false;
     _lastCorrect = false;
-    _accentNote = false;
     _feedbackHeading = '';
     _feedbackDetail = '';
     _correctDisplay = '';
 
     _selectedBankIndices = [];
-    _listeningKeyboardMode = false;
-    _textController.clear();
     _selectedOptionIndex = null;
     _selectedBlankOption = null;
 
@@ -513,8 +521,10 @@ class _LessonScreenState extends State<LessonScreen>
       if (ex.blankIndices.isNotEmpty) {
         _activeConjugationBlank = ex.blankIndices.first;
       }
-    } else if (ex.type == ExerciseType.listening && ex.audioText.isNotEmpty) {
-      Future.delayed(const Duration(milliseconds: 300), () {
+    } else if ((ex.type == ExerciseType.listening ||
+            (ex.type == ExerciseType.wordBank && ex.promptLang == 'es')) &&
+        ex.audioText.isNotEmpty) {
+      Future.delayed(const Duration(milliseconds: 280), () {
         if (mounted && _phase == _LessonPhase.quiz) {
           widget.appState.audio.speak(ex.audioText);
         }
@@ -540,13 +550,8 @@ class _LessonScreenState extends State<LessonScreen>
     if (_checked) return false;
     switch (_exercise.type) {
       case ExerciseType.wordBank:
-        return _selectedBankIndices.isNotEmpty;
-      case ExerciseType.freeText:
-        return _textController.text.trim().isNotEmpty;
       case ExerciseType.listening:
-        return _listeningKeyboardMode
-            ? _textController.text.trim().isNotEmpty
-            : _selectedBankIndices.isNotEmpty;
+        return _selectedBankIndices.isNotEmpty;
       case ExerciseType.multipleChoice:
         return _selectedOptionIndex != null;
       case ExerciseType.fillBlank:
@@ -654,11 +659,11 @@ class _LessonScreenState extends State<LessonScreen>
   void _checkAnswer() {
     final ex = _exercise;
     bool isCorrect = false;
-    bool accentWarn = false;
     String correctText = ex.correctAnswer;
 
     switch (ex.type) {
       case ExerciseType.wordBank:
+      case ExerciseType.listening:
         final built = _selectedBankIndices.map((i) => ex.wordBank[i]).join(' ');
         final res = AnswerChecker.check(
           userAnswer: built,
@@ -666,30 +671,6 @@ class _LessonScreenState extends State<LessonScreen>
           acceptedAnswers: ex.acceptedAnswers,
         );
         isCorrect = res.isCorrect;
-        accentWarn = res.accentWarning;
-        break;
-
-      case ExerciseType.freeText:
-        final res = AnswerChecker.check(
-          userAnswer: _textController.text,
-          correctAnswer: ex.correctAnswer,
-          acceptedAnswers: ex.acceptedAnswers,
-        );
-        isCorrect = res.isCorrect;
-        accentWarn = res.accentWarning;
-        break;
-
-      case ExerciseType.listening:
-        final userInput = _listeningKeyboardMode
-            ? _textController.text
-            : _selectedBankIndices.map((i) => ex.wordBank[i]).join(' ');
-        final res = AnswerChecker.check(
-          userAnswer: userInput,
-          correctAnswer: ex.correctAnswer,
-          acceptedAnswers: ex.acceptedAnswers,
-        );
-        isCorrect = res.isCorrect;
-        accentWarn = res.accentWarning;
         break;
 
       case ExerciseType.multipleChoice:
@@ -722,13 +703,16 @@ class _LessonScreenState extends State<LessonScreen>
         break;
     }
 
+    final phraseToSpeak = _spanishPhraseFor(ex);
+
     if (isCorrect) {
       _answeredCorrectly.add(ex.id);
       _sessionXpEarned += 3;
       widget.appState.hapticMedium();
       SystemSound.play(SystemSoundType.click);
-      if (ex.audioText.isNotEmpty) {
-        widget.appState.audio.speak(ex.audioText);
+      // Automatically speak the Spanish phrase via flutter_tts on correct answers!
+      if (phraseToSpeak.isNotEmpty) {
+        widget.appState.audio.speak(phraseToSpeak);
       }
     } else {
       _answeredIncorrectly.add(ex.id);
@@ -747,16 +731,14 @@ class _LessonScreenState extends State<LessonScreen>
     setState(() {
       _checked = true;
       _lastCorrect = isCorrect;
-      _accentNote = accentWarn;
       _resumeBannerText = null;
       _feedbackHeading = isCorrect
-          ? (accentWarn ? 'Correct! Pay attention to accents' : '¡Excelente!')
+          ? '¡Excelente!'
           : 'Good try — we will review this at the end!';
       _correctDisplay = correctText;
       _feedbackDetail = ex.explanation;
     });
 
-    // Save checkpoint immediately with updated queue/answers
     _saveCheckpoint();
   }
 
@@ -1053,7 +1035,6 @@ class _LessonScreenState extends State<LessonScreen>
                               ),
                             ],
                             const SizedBox(height: 18),
-                            // Pulsing 1.0x and 0.65x TTS Buttons
                             Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -1218,7 +1199,7 @@ class _LessonScreenState extends State<LessonScreen>
   }
 
   // ===========================================================================
-  // PHASE 2: GAMIFIED QUIZ WITH VOCAB PEEK, MISTAKE REVIEW & CHECKPOINTING
+  // PHASE 2: GAMIFIED SPEAKING-FIRST QUIZ (ZERO TYPING!)
   // ===========================================================================
   Widget _buildQuizPhase(BuildContext context) {
     final progress = (_currentIndex + (_checked && _lastCorrect ? 1 : 0)) /
@@ -1250,7 +1231,7 @@ class _LessonScreenState extends State<LessonScreen>
                       borderRadius: BorderRadius.circular(12),
                       child: TweenAnimationBuilder<double>(
                         tween: Tween<double>(begin: 0, end: progress),
-                        duration: const Duration(milliseconds: 320),
+                        duration: const Duration(milliseconds: 340),
                         curve: Curves.easeOutCubic,
                         builder: (context, val, _) {
                           return LinearProgressIndicator(
@@ -1311,72 +1292,91 @@ class _LessonScreenState extends State<LessonScreen>
 
             _buildResumeChip(),
 
-            // Exercise Body
+            // Exercise Body with smooth Duolingo-style slide & fade transition
             Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(18, 4, 18, 18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (_isMistakeReview)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 10),
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 5,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.streakOrange.withValues(alpha: 0.16),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: const Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.replay_rounded,
-                                size: 16,
-                                color: AppColors.streakOrange,
-                              ),
-                              SizedBox(width: 6),
-                              Text(
-                                'MISTAKE REVIEW • LET\'S MASTER THIS ONE!',
-                                style: TextStyle(
-                                  color: AppColors.streakOrangeDark,
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: 11,
-                                  letterSpacing: 0.4,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    Row(
-                      children: [
-                        MascotAvatar(mood: mood, size: 58),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            _exerciseHeader(_exercise.type),
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleLarge
-                                ?.copyWith(fontSize: 19),
-                          ),
-                        ),
-                      ],
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 260),
+                switchInCurve: Curves.easeOutCubic,
+                switchOutCurve: Curves.easeInCubic,
+                transitionBuilder: (child, animation) {
+                  return FadeTransition(
+                    opacity: animation,
+                    child: SlideTransition(
+                      position: Tween<Offset>(
+                        begin: const Offset(0.12, 0),
+                        end: Offset.zero,
+                      ).animate(animation),
+                      child: child,
                     ),
-                    const SizedBox(height: 16),
-                    _buildExerciseContent(context),
-                  ],
+                  );
+                },
+                child: SingleChildScrollView(
+                  key: ValueKey('exercise_${_currentIndex}_${_exercise.id}'),
+                  padding: const EdgeInsets.fromLTRB(18, 6, 18, 22),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (_isMistakeReview)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 5,
+                            ),
+                            decoration: BoxDecoration(
+                              color:
+                                  AppColors.streakOrange.withValues(alpha: 0.16),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: const Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.replay_rounded,
+                                  size: 16,
+                                  color: AppColors.streakOrange,
+                                ),
+                                SizedBox(width: 6),
+                                Text(
+                                  'MISTAKE REVIEW • LET\'S MASTER THIS ONE!',
+                                  style: TextStyle(
+                                    color: AppColors.streakOrangeDark,
+                                    fontWeight: FontWeight.w900,
+                                    fontSize: 11,
+                                    letterSpacing: 0.4,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      Row(
+                        children: [
+                          MascotAvatar(mood: mood, size: 58),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              _exerciseHeader(_exercise.type),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleLarge
+                                  ?.copyWith(fontSize: 19),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 18),
+                      _buildExerciseContent(context),
+                    ],
+                  ),
                 ),
               ),
             ),
 
-            // Bottom Action Bar OR Sliding Green/Red Feedback Drawer
+            // Bottom Action Bar OR Snappy Sliding Green/Red Feedback Drawer
             AnimatedSwitcher(
-              duration: const Duration(milliseconds: 240),
+              duration: const Duration(milliseconds: 220),
               transitionBuilder: (child, anim) {
                 return SlideTransition(
                   position: Tween<Offset>(
@@ -1402,10 +1402,8 @@ class _LessonScreenState extends State<LessonScreen>
     switch (type) {
       case ExerciseType.wordBank:
         return _exercise.promptLang == 'es'
-            ? 'Translate to English'
-            : 'Translate to Spanish';
-      case ExerciseType.freeText:
-        return 'Write this in Spanish';
+            ? 'Listen & translate to English'
+            : 'Build this sentence in Spanish';
       case ExerciseType.multipleChoice:
         return 'Select the correct meaning';
       case ExerciseType.listening:
@@ -1419,19 +1417,48 @@ class _LessonScreenState extends State<LessonScreen>
     }
   }
 
-  Widget _buildAudioPromptRow(String spanishText) {
-    return Row(
+  Widget _buildAudioPromptRow(
+    String spanishText, {
+    String? caption,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        PulsingAudioButton(
-          label: '1.0x',
-          onPressed: () => widget.appState.audio.speak(spanishText),
-        ),
-        const SizedBox(width: 10),
-        PulsingAudioButton(
-          slow: true,
-          label: '0.65x',
-          onPressed: () =>
-              widget.appState.audio.speak(spanishText, slow: true),
+        if (caption != null) ...[
+          Row(
+            children: [
+              const Icon(
+                Icons.record_voice_over_rounded,
+                size: 14,
+                color: AppColors.sky,
+              ),
+              const SizedBox(width: 5),
+              Text(
+                caption,
+                style: const TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.skyDark,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+        ],
+        Row(
+          children: [
+            PulsingAudioButton(
+              label: 'Normal 1.0x',
+              onPressed: () => widget.appState.audio.speak(spanishText),
+            ),
+            const SizedBox(width: 10),
+            PulsingAudioButton(
+              slow: true,
+              label: 'Slow 0.65x',
+              onPressed: () =>
+                  widget.appState.audio.speak(spanishText, slow: true),
+            ),
+          ],
         ),
       ],
     );
@@ -1451,8 +1478,6 @@ class _LessonScreenState extends State<LessonScreen>
         return _buildMatchPairs(context);
       case ExerciseType.conjugation:
         return _buildConjugation(context);
-      case ExerciseType.freeText:
-        return _buildFreeText(context);
     }
   }
 
@@ -1489,21 +1514,24 @@ class _LessonScreenState extends State<LessonScreen>
                   ],
                 ),
                 if (ex.audioText.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  _buildAudioPromptRow(ex.audioText),
+                  const SizedBox(height: 14),
+                  _buildAudioPromptRow(
+                    ex.audioText,
+                    caption: 'Shadow out loud:',
+                  ),
                 ],
               ],
             ),
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 18),
         ...List.generate(ex.options.length, (idx) {
           final selected = _selectedOptionIndex == idx;
           final showCorrect = _checked && idx == ex.correctIndex;
           final showWrong = _checked && selected && idx != ex.correctIndex;
 
           return Padding(
-            padding: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.only(bottom: 11),
             child: SizedBox(
               width: double.infinity,
               child: TactileTile(
@@ -1554,16 +1582,59 @@ class _LessonScreenState extends State<LessonScreen>
     );
   }
 
+  Widget _buildAnimatedTrayTile({
+    required int bankIdx,
+    required String word,
+    required bool speakOnRemove,
+  }) {
+    return TweenAnimationBuilder<double>(
+      key: ValueKey('tray_${_currentIndex}_$bankIdx'),
+      tween: Tween<double>(begin: 0.82, end: 1.0),
+      duration: const Duration(milliseconds: 190),
+      curve: Curves.easeOutBack,
+      builder: (context, scale, child) {
+        return Transform.scale(
+          scale: scale,
+          child: Opacity(
+            opacity: scale.clamp(0.0, 1.0),
+            child: child,
+          ),
+        );
+      },
+      child: TactileTile(
+        selected: true,
+        onTap: _checked
+            ? null
+            : () {
+                if (speakOnRemove) {
+                  widget.appState.audio.speak(word);
+                }
+                setState(() => _selectedBankIndices.remove(bankIdx));
+              },
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        child: Text(
+          word,
+          style: const TextStyle(
+            fontWeight: FontWeight.w800,
+            fontSize: 15.5,
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildWordBank(BuildContext context) {
     final ex = _exercise;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isSpanishTarget = ex.promptLang == 'en';
+    final audioPhrase = _spanishPhraseFor(ex);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Card(
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -1571,67 +1642,69 @@ class _LessonScreenState extends State<LessonScreen>
                   ex.prompt,
                   style: const TextStyle(
                     fontWeight: FontWeight.w800,
-                    fontSize: 19,
+                    fontSize: 20,
+                    height: 1.3,
                   ),
                 ),
-                if (ex.promptLang == 'es' && ex.audioText.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  _buildAudioPromptRow(ex.audioText),
+                if (audioPhrase.isNotEmpty) ...[
+                  const SizedBox(height: 14),
+                  _buildAudioPromptRow(
+                    audioPhrase,
+                    caption: isSpanishTarget
+                        ? 'Listen & shadow Spanish aloud:'
+                        : 'Listen & repeat aloud:',
+                  ),
                 ],
               ],
             ),
           ),
         ),
-        const SizedBox(height: 18),
-        Container(
+        const SizedBox(height: 20),
+
+        // Answer Tray with smooth spring pop-in animation
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
           width: double.infinity,
-          constraints: const BoxConstraints(minHeight: 84),
-          padding: const EdgeInsets.all(12),
+          constraints: const BoxConstraints(minHeight: 92),
+          padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: Theme.of(context).colorScheme.outline,
+              color: _selectedBankIndices.isEmpty
+                  ? Theme.of(context).colorScheme.outline
+                  : AppColors.sky.withValues(alpha: 0.55),
               width: 2,
             ),
           ),
           child: _selectedBankIndices.isEmpty
               ? Center(
                   child: Text(
-                    'Tap words below to build your answer...',
+                    isSpanishTarget
+                        ? 'Tap Spanish tiles below to build the sentence...'
+                        : 'Tap English tiles below to build your answer...',
+                    textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 )
               : Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+                  spacing: 9,
+                  runSpacing: 10,
                   children: _selectedBankIndices.map((bankIdx) {
-                    return TactileTile(
-                      selected: true,
-                      onTap: _checked
-                          ? null
-                          : () => setState(
-                                () => _selectedBankIndices.remove(bankIdx),
-                              ),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 10,
-                      ),
-                      child: Text(
-                        ex.wordBank[bankIdx],
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 15,
-                        ),
-                      ),
+                    return _buildAnimatedTrayTile(
+                      bankIdx: bankIdx,
+                      word: ex.wordBank[bankIdx],
+                      speakOnRemove: false,
                     );
                   }).toList(),
                 ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 22),
+
+        // Tactile Word Bank Pool
         Wrap(
-          spacing: 9,
-          runSpacing: 10,
+          spacing: 10,
+          runSpacing: 12,
           children: List.generate(ex.wordBank.length, (i) {
             final used = _selectedBankIndices.contains(i);
             return TactileTile(
@@ -1639,17 +1712,17 @@ class _LessonScreenState extends State<LessonScreen>
               onTap: (_checked || used)
                   ? null
                   : () {
-                      if (ex.promptLang == 'en') {
+                      if (isSpanishTarget) {
                         widget.appState.audio.speak(ex.wordBank[i]);
                       }
                       setState(() => _selectedBankIndices.add(i));
                     },
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 11),
               child: Text(
                 ex.wordBank[i],
                 style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 15,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 15.5,
                 ),
               ),
             );
@@ -1666,7 +1739,7 @@ class _LessonScreenState extends State<LessonScreen>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        const SizedBox(height: 4),
+        const SizedBox(height: 6),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -1675,7 +1748,7 @@ class _LessonScreenState extends State<LessonScreen>
               label: 'NORMAL 1.0x',
               onPressed: () => widget.appState.audio.speak(ex.audioText),
             ),
-            const SizedBox(width: 14),
+            const SizedBox(width: 16),
             PulsingAudioButton(
               large: true,
               slow: true,
@@ -1685,113 +1758,77 @@ class _LessonScreenState extends State<LessonScreen>
             ),
           ],
         ),
-        const SizedBox(height: 12),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 8,
-          children: [
-            TextButton.icon(
-              onPressed: _checked
-                  ? null
-                  : () => setState(
-                        () => _listeningKeyboardMode = !_listeningKeyboardMode,
-                      ),
-              icon: Icon(
-                _listeningKeyboardMode
-                    ? Icons.grid_view_rounded
-                    : Icons.keyboard_rounded,
-              ),
-              label: Text(
-                _listeningKeyboardMode ? 'Use Word Bank' : 'Use Keyboard',
-              ),
-            ),
-            TextButton.icon(
-              onPressed: _checked ? null : _skipListeningExercise,
-              icon: const Icon(Icons.volume_off_rounded, size: 18),
-              label: const Text("Can't listen now"),
-            ),
-          ],
+        const SizedBox(height: 10),
+        TextButton.icon(
+          onPressed: _checked ? null : _skipListeningExercise,
+          icon: const Icon(Icons.volume_off_rounded, size: 18),
+          label: const Text("Can't listen now"),
         ),
-        const SizedBox(height: 8),
-        if (_listeningKeyboardMode) ...[
-          TextField(
-            controller: _textController,
-            enabled: !_checked,
-            maxLines: 3,
-            onChanged: (_) => setState(() {}),
-            decoration: const InputDecoration(
-              hintText: 'Type the Spanish sentence you heard...',
+        const SizedBox(height: 10),
+
+        // Word Bank Answer Tray (zero typing!)
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          width: double.infinity,
+          constraints: const BoxConstraints(minHeight: 88),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: _selectedBankIndices.isEmpty
+                  ? Theme.of(context).colorScheme.outline
+                  : AppColors.sky.withValues(alpha: 0.55),
+              width: 2,
             ),
           ),
-          const SizedBox(height: 12),
-          SpanishAccentBar(
-            controller: _textController,
-            onChanged: () => setState(() {}),
-          ),
-        ] else ...[
-          Container(
-            width: double.infinity,
-            constraints: const BoxConstraints(minHeight: 80),
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(
-                color: Theme.of(context).colorScheme.outline,
-                width: 2,
-              ),
-            ),
-            child: _selectedBankIndices.isEmpty
-                ? Center(
-                    child: Text(
-                      'Build what you hear...',
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                  )
-                : Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: _selectedBankIndices.map((idx) {
-                      return TactileTile(
-                        selected: true,
-                        onTap: _checked
-                            ? null
-                            : () => setState(
-                                  () => _selectedBankIndices.remove(idx),
-                                ),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 13,
-                          vertical: 9,
-                        ),
-                        child: Text(
-                          ex.wordBank[idx],
-                          style: const TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                      );
-                    }).toList(),
+          child: _selectedBankIndices.isEmpty
+              ? Center(
+                  child: Text(
+                    'Tap the Spanish words you hear & say them aloud...',
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyMedium,
                   ),
-          ),
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 8,
-            runSpacing: 9,
-            children: List.generate(ex.wordBank.length, (i) {
-              final used = _selectedBankIndices.contains(i);
-              return TactileTile(
-                disabled: used,
-                onTap: (_checked || used)
-                    ? null
-                    : () => setState(() => _selectedBankIndices.add(i)),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
-                child: Text(
-                  ex.wordBank[i],
-                  style: const TextStyle(fontWeight: FontWeight.w700),
+                )
+              : Wrap(
+                  spacing: 9,
+                  runSpacing: 10,
+                  children: _selectedBankIndices.map((idx) {
+                    return _buildAnimatedTrayTile(
+                      bankIdx: idx,
+                      word: ex.wordBank[idx],
+                      speakOnRemove: false,
+                    );
+                  }).toList(),
                 ),
-              );
-            }),
-          ),
-        ],
+        ),
+        const SizedBox(height: 20),
+
+        // Tactile Word Bank Tiles
+        Wrap(
+          spacing: 10,
+          runSpacing: 11,
+          children: List.generate(ex.wordBank.length, (i) {
+            final used = _selectedBankIndices.contains(i);
+            return TactileTile(
+              disabled: used,
+              onTap: (_checked || used)
+                  ? null
+                  : () {
+                      widget.appState.audio.speak(ex.wordBank[i]);
+                      setState(() => _selectedBankIndices.add(i));
+                    },
+              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 11),
+              child: Text(
+                ex.wordBank[i],
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 15.5,
+                ),
+              ),
+            );
+          }),
+        ),
       ],
     );
   }
@@ -2186,58 +2223,6 @@ class _LessonScreenState extends State<LessonScreen>
     );
   }
 
-  Widget _buildFreeText(BuildContext context) {
-    final ex = _exercise;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  ex.prompt,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 19,
-                  ),
-                ),
-                if (ex.hint.isNotEmpty) ...[
-                  const SizedBox(height: 6),
-                  Text(
-                    ex.hint,
-                    style: Theme.of(context)
-                        .textTheme
-                        .bodyMedium
-                        ?.copyWith(fontSize: 13),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        TextField(
-          controller: _textController,
-          enabled: !_checked,
-          maxLines: 3,
-          textCapitalization: TextCapitalization.sentences,
-          onChanged: (_) => setState(() {}),
-          decoration: const InputDecoration(
-            hintText: 'Type your Spanish translation here...',
-          ),
-        ),
-        const SizedBox(height: 14),
-        SpanishAccentBar(
-          controller: _textController,
-          onChanged: () => setState(() {}),
-        ),
-      ],
-    );
-  }
-
   Widget _buildCheckBar(BuildContext context) {
     return Container(
       key: const ValueKey('check_bar'),
@@ -2256,6 +2241,7 @@ class _LessonScreenState extends State<LessonScreen>
         ? (isDark ? const Color(0xFF1A3316) : AppColors.emeraldSoft)
         : (isDark ? const Color(0xFF3E191B) : AppColors.coralSoft);
     final accent = _lastCorrect ? AppColors.emerald : AppColors.coral;
+    final audioPhrase = _spanishPhraseFor(_exercise);
 
     return Container(
       key: ValueKey('feedback_${_currentIndex}_$_lastCorrect'),
@@ -2290,31 +2276,28 @@ class _LessonScreenState extends State<LessonScreen>
                   ),
                 ),
               ),
-              if (_exercise.audioText.isNotEmpty)
+              if (audioPhrase.isNotEmpty) ...[
                 IconButton(
-                  onPressed: () =>
-                      widget.appState.audio.speak(_exercise.audioText),
+                  tooltip: 'Replay 1.0x',
+                  onPressed: () => widget.appState.audio.speak(audioPhrase),
                   icon: Icon(Icons.volume_up_rounded, color: accent),
                 ),
+                IconButton(
+                  tooltip: 'Replay slow 0.65x',
+                  onPressed: () =>
+                      widget.appState.audio.speak(audioPhrase, slow: true),
+                  icon: const Text('🐢', style: TextStyle(fontSize: 18)),
+                ),
+              ],
             ],
           ),
-          if (_accentNote && _correctDisplay.isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Text(
-              'Pay attention to accents: $_correctDisplay',
-              style: const TextStyle(
-                fontWeight: FontWeight.w800,
-                fontSize: 14,
-                color: AppColors.streakOrangeDark,
-              ),
-            ),
-          ] else if (!_lastCorrect && _correctDisplay.isNotEmpty) ...[
+          if (!_lastCorrect && _correctDisplay.isNotEmpty) ...[
             const SizedBox(height: 6),
             Text(
               'Correct answer: $_correctDisplay',
               style: TextStyle(
                 fontWeight: FontWeight.w800,
-                fontSize: 14,
+                fontSize: 14.5,
                 color: accent,
               ),
             ),

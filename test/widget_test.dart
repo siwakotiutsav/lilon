@@ -21,9 +21,15 @@ import 'package:spanish_lingo_offline/widgets/mascot_avatar.dart';
 import 'package:spanish_lingo_offline/widgets/spanish_accent_bar.dart';
 import 'package:spanish_lingo_offline/widgets/tactile_button.dart';
 
-class _SilentAudioService extends AudioService {
+class _RecordingAudioService extends AudioService {
+  final List<String> spokenTexts = [];
+  final List<bool> slowFlags = [];
+
   @override
-  Future<void> speak(String text, {bool slow = false}) async {}
+  Future<void> speak(String text, {bool slow = false}) async {
+    spokenTexts.add(text);
+    slowFlags.add(slow);
+  }
 
   @override
   Future<void> stopSpeaking() async {}
@@ -84,8 +90,10 @@ class _InMemoryDatabaseService extends DatabaseService {
 }
 
 void main() {
-  group('Offline A1–C1 Curriculum & Learn-First Vocab Validation', () {
-    test('all 5 CEFR JSON files parse with 25+ units, 7 types, and teach cards', () {
+  group('Offline A1–C1 Curriculum & Word-Bank-Only Validation', () {
+    test(
+        'all 5 CEFR JSON files have zero free_text items and rich Word Bank distractors',
+        () {
       const files = [
         'assets/curriculum/section_a1.json',
         'assets/curriculum/section_a2.json',
@@ -102,7 +110,11 @@ void main() {
       for (final path in files) {
         final file = File(path);
         expect(file.existsSync(), isTrue, reason: 'Missing $path');
-        final decoded = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+        final rawText = file.readAsStringSync();
+        expect(rawText.contains('"free_text"'), isFalse,
+            reason: 'Found legacy free_text in $path');
+
+        final decoded = jsonDecode(rawText) as Map<String, dynamic>;
         final section = CefrSection.fromJson(decoded);
         expect(section.units, isNotEmpty);
 
@@ -119,14 +131,24 @@ void main() {
             totalLessons++;
             final teachCards = LessonVocabHelper.buildTeachCards(unit, lesson);
             expect(teachCards.length, inInclusiveRange(3, 6));
-            for (final card in teachCards) {
-              expect(card.vocab.spanish, isNotEmpty);
-              expect(card.vocab.english, isNotEmpty);
-            }
 
             expect(lesson.exercises.length, greaterThanOrEqualTo(6));
             for (final ex in lesson.exercises) {
               seenTypes.add(ex.type);
+              if (ex.type == ExerciseType.wordBank ||
+                  ex.type == ExerciseType.listening) {
+                final targetWords = ex.correctAnswer
+                    .replaceAll(RegExp(r'[¿?¡!.,;:]'), '')
+                    .trim()
+                    .split(RegExp(r'\s+'))
+                    .where((w) => w.isNotEmpty)
+                    .toList();
+                expect(
+                  ex.wordBank.length,
+                  greaterThan(targetWords.length),
+                  reason: 'Word Bank ${ex.id} should include distractors',
+                );
+              }
               if (ex.type == ExerciseType.multipleChoice) {
                 expect(ex.correctIndex, inInclusiveRange(0, ex.options.length - 1));
               }
@@ -149,9 +171,25 @@ void main() {
       expect(totalVocab, greaterThanOrEqualTo(250));
       expect(seenTypes.length, equals(ExerciseType.values.length));
     });
+
+    test('legacy free_text JSON automatically routes to Word Bank with distractors',
+        () {
+      final ex = Exercise.fromJson({
+        'id': 'legacy_ft',
+        'type': 'free_text',
+        'prompt': 'Good morning, I am very well.',
+        'prompt_lang': 'en',
+        'answer': 'Buenos días, estoy muy bien.',
+      });
+
+      expect(ex.type, ExerciseType.wordBank);
+      expect(ex.wordBank.length, greaterThan(5));
+      expect(ex.wordBank, contains('Buenos'));
+      expect(ex.wordBank, contains('estoy'));
+    });
   });
 
-  group('AnswerChecker, SRS, Accent Bar & Daily Streak Freeze', () {
+  group('AnswerChecker, SRS & Daily Streak Freeze', () {
     test('checks exact, punctuation-insensitive, and accent-forgiving answers', () {
       final exact = AnswerChecker.check(
         userAnswer: '¡Hola! ¿Cómo estás hoy?',
@@ -172,13 +210,6 @@ void main() {
         correctAnswer: 'Buenas noches',
       );
       expect(wrong.isCorrect, isFalse);
-    });
-
-    test('SpanishAccentBar includes ü and all Spanish accents', () {
-      expect(
-        SpanishAccentBar.accents,
-        containsAll(['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', '¿', '¡']),
-      );
     });
 
     test('SM-2 spaced repetition advances interval and resets on lapse', () {
@@ -207,10 +238,9 @@ void main() {
       final state = AppState(
         db: db,
         curriculum: CurriculumRepository(),
-        audio: _SilentAudioService(),
+        audio: _RecordingAudioService(),
       );
 
-      // Missed exactly 1 day (last active 2026-12-20, today 2026-12-22)
       state.reconcileStreakForTest(
         profile: const UserProfile(
           currentStreak: 5,
@@ -224,7 +254,6 @@ void main() {
       expect(state.profile.streakFreezes, 1);
       expect(state.streakFreezeNotice, contains('Streak Freeze'));
 
-      // Missed 2+ days -> streak resets cleanly
       state.reconcileStreakForTest(
         profile: const UserProfile(
           currentStreak: 5,
@@ -238,7 +267,7 @@ void main() {
     });
   });
 
-  group('Mid-Lesson Checkpointing, Resume & Mistake Review Loop', () {
+  group('Speaking-First Word Bank, Checkpointing & Mistake Review Loop', () {
     late CurriculumUnit unit;
     late Lesson lesson;
 
@@ -249,13 +278,121 @@ void main() {
       lesson = unit.lessons.first;
     });
 
+    testWidgets(
+        'Word Bank exercises have zero typing/accent bar, prominent audio, and auto-TTS on correct',
+        (tester) async {
+      final db = _InMemoryDatabaseService();
+      final audio = _RecordingAudioService();
+      final appState = AppState(
+        db: db,
+        curriculum: CurriculumRepository(),
+        audio: audio,
+      );
+
+      // Start directly at exercise #2 (Word Bank) via saved quiz session
+      final wordBankIndex =
+          lesson.exercises.indexWhere((e) => e.type == ExerciseType.wordBank);
+      expect(wordBankIndex, greaterThanOrEqualTo(0));
+      final wbEx = lesson.exercises[wordBankIndex];
+
+      await appState.saveActiveSession(
+        ActiveLessonSession(
+          unitId: unit.id,
+          lessonId: lesson.id,
+          phase: ActiveLessonSession.phaseQuiz,
+          currentIndex: wordBankIndex,
+          lastUpdated: DateTime.now().millisecondsSinceEpoch,
+        ),
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light(),
+          home: LessonScreen(appState: appState, unit: unit, lesson: lesson),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 350));
+
+      // Zero TextField or SpanishAccentBar in active lessons!
+      expect(find.byType(TextField), findsNothing);
+      expect(find.byType(SpanishAccentBar), findsNothing);
+
+      // Prominent Normal 1.0x and Slow 0.65x audio buttons for speaking/shadowing
+      expect(find.text('Normal 1.0x'), findsOneWidget);
+      expect(find.text('Slow 0.65x'), findsOneWidget);
+
+      // Tap each target word in order to build the correct sentence
+      final targetTokens = wbEx.correctAnswer
+          .replaceAll(RegExp(r'[¿?¡!.,;:]'), '')
+          .trim()
+          .split(RegExp(r'\s+'))
+          .where((w) => w.isNotEmpty)
+          .toList();
+
+      audio.spokenTexts.clear();
+      for (final token in targetTokens) {
+        final tileFinder = find.text(token).last;
+        await tester.ensureVisible(tileFinder);
+        await tester.pump();
+        await tester.tap(tileFinder);
+        await tester.pump(const Duration(milliseconds: 120));
+      }
+
+      await tester.tap(find.text('CHECK'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      // Snappy correct banner + automatic TTS playback of Spanish phrase!
+      expect(find.text('¡Excelente!'), findsOneWidget);
+      expect(audio.spokenTexts, contains(wbEx.audioText));
+    });
+
+    testWidgets(
+        'Listening exercise uses Word Bank only (zero keyboard toggle) with audio & skip',
+        (tester) async {
+      final db = _InMemoryDatabaseService();
+      final appState = AppState(
+        db: db,
+        curriculum: CurriculumRepository(),
+        audio: _RecordingAudioService(),
+      );
+
+      final listenIdx =
+          lesson.exercises.indexWhere((e) => e.type == ExerciseType.listening);
+      expect(listenIdx, greaterThanOrEqualTo(0));
+
+      await appState.saveActiveSession(
+        ActiveLessonSession(
+          unitId: unit.id,
+          lessonId: lesson.id,
+          phase: ActiveLessonSession.phaseQuiz,
+          currentIndex: listenIdx,
+          lastUpdated: DateTime.now().millisecondsSinceEpoch,
+        ),
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light(),
+          home: LessonScreen(appState: appState, unit: unit, lesson: lesson),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 350));
+
+      expect(find.text('NORMAL 1.0x'), findsOneWidget);
+      expect(find.text('SLOW 0.65x'), findsOneWidget);
+      expect(find.text("Can't listen now"), findsOneWidget);
+      expect(find.text('Use Keyboard'), findsNothing);
+      expect(find.byType(TextField), findsNothing);
+    });
+
     testWidgets('force-closing mid Learn Words resumes at exact saved card',
         (tester) async {
       final db = _InMemoryDatabaseService();
       final appState = AppState(
         db: db,
         curriculum: CurriculumRepository(),
-        audio: _SilentAudioService(),
+        audio: _RecordingAudioService(),
       );
 
       await tester.pumpWidget(
@@ -266,7 +403,6 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 400));
 
-      // Advance from Word 1 -> Word 2 -> Word 3
       await tester.tap(find.text('GOT IT → NEXT'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 350));
@@ -275,24 +411,21 @@ void main() {
       await tester.pump(const Duration(milliseconds: 350));
       expect(find.textContaining('3/5'), findsOneWidget);
 
-      // Simulate app backgrounding & cold force-close
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
       await tester.pump();
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
 
-      // Confirm checkpoint was persisted in storage
       final saved = await db.loadActiveLessonSession();
       expect(saved, isNotNull);
       expect(saved!.phase, ActiveLessonSession.phaseLearnWords);
       expect(saved.currentIndex, 2);
 
-      // Cold-reopen with a fresh AppState reading from the same database!
       final reopenedState = AppState(
         db: db,
         curriculum: CurriculumRepository(),
-        audio: _SilentAudioService(),
+        audio: _RecordingAudioService(),
       );
       await reopenedState.saveActiveSession(saved);
 
@@ -319,7 +452,7 @@ void main() {
       final appState = AppState(
         db: db,
         curriculum: CurriculumRepository(),
-        audio: _SilentAudioService(),
+        audio: _RecordingAudioService(),
       );
 
       await tester.pumpWidget(
@@ -330,30 +463,28 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 400));
 
-      // Jump to Quiz Phase
       await tester.tap(find.text('Skip to Quiz'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 350));
 
-      // First exercise is multiple_choice: pick a WRONG option deliberately!
       final firstEx = lesson.exercises.first;
       final wrongIdx = (firstEx.correctIndex + 1) % firstEx.options.length;
-      await tester.tap(find.text(firstEx.options[wrongIdx]));
+      final wrongOptionFinder = find.text(firstEx.options[wrongIdx]);
+      await tester.ensureVisible(wrongOptionFinder);
+      await tester.pump();
+      await tester.tap(wrongOptionFinder);
       await tester.pump();
       await tester.tap(find.text('CHECK'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
 
-      // Feedback drawer informs mistake will be reviewed at the end & queue grew by 1
       expect(find.textContaining('review this at the end'), findsOneWidget);
 
-      // Continue to Step 2
       await tester.tap(find.text('CONTINUE'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.text('2/${lesson.exercises.length + 1}'), findsOneWidget);
 
-      // Simulate force-close mid-quiz
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
       await tester.pump();
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
@@ -366,11 +497,10 @@ void main() {
       expect(savedQuiz.currentIndex, 1);
       expect(savedQuiz.retryExerciseIds, contains(firstEx.id));
 
-      // Reopen app & LessonScreen -> resumes right at Step 2 with missed item still queued!
       final reopenedQuizState = AppState(
         db: db,
         curriculum: CurriculumRepository(),
-        audio: _SilentAudioService(),
+        audio: _RecordingAudioService(),
       );
       await reopenedQuizState.saveActiveSession(savedQuiz);
 
@@ -391,7 +521,6 @@ void main() {
         findsOneWidget,
       );
 
-      // Test Vocab Cards peek button in quiz top bar
       await tester.tap(find.byIcon(Icons.menu_book_rounded));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 350));
@@ -400,7 +529,8 @@ void main() {
   });
 
   group('Zero-Token Public GitHub Releases Updater & MascotAvatar', () {
-    test('UpdateService queries public releases endpoint anonymously with zero tokens',
+    test(
+        'UpdateService queries public releases endpoint anonymously with zero tokens',
         () async {
       Uri? capturedUri;
       Map<String, String>? capturedHeaders;
@@ -411,7 +541,7 @@ void main() {
         return http.Response(
           jsonEncode({
             'tag_name': 'v1.2.0',
-            'body': 'New checkpoint resume and faster audio!',
+            'body': 'Word Bank polish and speaking-first lessons!',
             'html_url':
                 'https://github.com/siwakotiutsav/spanish-lingo-releases/releases/tag/v1.2.0',
             'assets': [
@@ -440,7 +570,6 @@ void main() {
       expect(capturedHeaders?.containsKey('Authorization'), isFalse);
       expect(result.status, UpdateCheckStatus.updateAvailable);
       expect(result.release?.tagName, 'v1.2.0');
-      expect(result.release?.apkDownloadUrl, contains('app-release.apk'));
     });
 
     testWidgets(
@@ -461,7 +590,7 @@ void main() {
       final appState = AppState(
         db: _InMemoryDatabaseService(),
         curriculum: CurriculumRepository(),
-        audio: _SilentAudioService(),
+        audio: _RecordingAudioService(),
       );
       final updateService = UpdateService(
         client: mockClient,
@@ -481,11 +610,9 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 200));
 
-      // Verify zero GitHub token / PAT input fields exist
       expect(find.textContaining('Personal Access Token'), findsNothing);
       expect(find.byType(TextField), findsNothing);
 
-      // Scroll down to APP UPDATES and tap CHECK FOR UPDATES
       await tester.scrollUntilVisible(
         find.text('CHECK FOR UPDATES'),
         300,

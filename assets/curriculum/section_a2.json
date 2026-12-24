@@ -365,16 +365,29 @@
             },
             {
               "id": "a2_u1_l1_e7",
-              "type": "free_text",
-              "prompt": "I prefer to pay in cash today.",
+              "type": "word_bank",
+              "prompt": "That watch is cheaper than this one.",
               "prompt_lang": "en",
-              "audio_text": "Prefiero pagar en efectivo hoy.",
-              "answer": "Prefiero pagar en efectivo hoy.",
+              "audio_text": "Ese reloj es más barato que este.",
+              "answer": "Ese reloj es más barato que este.",
               "accepted": [
-                "Prefiero pagar en efectivo hoy"
+                "Ese reloj es mas barato que este"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"En efectivo\" is the standard phrase for paying in cash.",
+              "word_bank": [
+                "reloj",
+                "más",
+                "que",
+                "talla",
+                "recibo",
+                "Ese",
+                "mercado",
+                "descuento",
+                "este",
+                "barato",
+                "es"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Comparisons use \"más + adjective + que\". \"Barato\" agrees with masculine \"reloj\".",
               "vocab_id": "a2_u1_v2"
             }
           ]
@@ -540,16 +553,29 @@
             },
             {
               "id": "a2_u1_l2_e7",
-              "type": "free_text",
-              "prompt": "That watch is cheaper than this one.",
+              "type": "word_bank",
+              "prompt": "I always keep the receipt just in case.",
               "prompt_lang": "en",
-              "audio_text": "Ese reloj es más barato que este.",
-              "answer": "Ese reloj es más barato que este.",
+              "audio_text": "Guardo siempre el recibo por si acaso.",
+              "answer": "Guardo siempre el recibo por si acaso.",
               "accepted": [
-                "Ese reloj es mas barato que este"
+                "Siempre guardo el recibo por si acaso"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Comparisons use \"más + adjective + que\". \"Barato\" agrees with masculine \"reloj\".",
+              "word_bank": [
+                "Guardo",
+                "efectivo",
+                "recibo",
+                "si",
+                "el",
+                "acaso",
+                "mercado",
+                "siempre",
+                "por",
+                "tarjeta",
+                "descuento"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Por si acaso\" is a handy idiom meaning \"just in case\".",
               "vocab_id": "a2_u1_v4"
             }
           ]
@@ -715,16 +741,27 @@
             },
             {
               "id": "a2_u1_l3_e7",
-              "type": "free_text",
-              "prompt": "I always keep the receipt just in case.",
+              "type": "word_bank",
+              "prompt": "I prefer to pay in cash today.",
               "prompt_lang": "en",
-              "audio_text": "Guardo siempre el recibo por si acaso.",
-              "answer": "Guardo siempre el recibo por si acaso.",
+              "audio_text": "Prefiero pagar en efectivo hoy.",
+              "answer": "Prefiero pagar en efectivo hoy.",
               "accepted": [
-                "Siempre guardo el recibo por si acaso"
+                "Prefiero pagar en efectivo hoy"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Por si acaso\" is a handy idiom meaning \"just in case\".",
+              "word_bank": [
+                "pagar",
+                "efectivo",
+                "caro",
+                "tarjeta",
+                "Prefiero",
+                "recibo",
+                "barato",
+                "hoy",
+                "en"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"En efectivo\" is the standard phrase for paying in cash.",
               "vocab_id": "a2_u1_v6"
             }
           ]
@@ -888,16 +925,29 @@
             },
             {
               "id": "a2_u1_l4_e7",
-              "type": "free_text",
-              "prompt": "I prefer to pay in cash today.",
+              "type": "word_bank",
+              "prompt": "That watch is cheaper than this one.",
               "prompt_lang": "en",
-              "audio_text": "Prefiero pagar en efectivo hoy.",
-              "answer": "Prefiero pagar en efectivo hoy.",
+              "audio_text": "Ese reloj es más barato que este.",
+              "answer": "Ese reloj es más barato que este.",
               "accepted": [
-                "Prefiero pagar en efectivo hoy"
+                "Ese reloj es mas barato que este"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"En efectivo\" is the standard phrase for paying in cash.",
+              "word_bank": [
+                "este",
+                "tarjeta",
+                "precio",
+                "barato",
+                "que",
+                "caro",
+                "es",
+                "el",
+                "Ese",
+                "más",
+                "reloj"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Comparisons use \"más + adjective + que\". \"Barato\" agrees with masculine \"reloj\".",
               "vocab_id": "a2_u1_v8"
             }
           ]
@@ -1236,16 +1286,28 @@
             },
             {
               "id": "a2_u2_l1_e7",
-              "type": "free_text",
-              "prompt": "Go straight and turn left.",
+              "type": "word_bank",
+              "prompt": "I need my passport and my ticket.",
               "prompt_lang": "en",
-              "audio_text": "Siga derecho y gire a la izquierda.",
-              "answer": "Siga derecho y gire a la izquierda.",
+              "audio_text": "Necesito mi pasaporte y mi boleto.",
+              "answer": "Necesito mi pasaporte y mi boleto.",
               "accepted": [
-                "Siga derecho y gire a la izquierda"
+                "Necesito mi pasaporte y mi boleto"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"A la izquierda\" means \"to the left\".",
+              "word_bank": [
+                "Necesito",
+                "mi",
+                "mi",
+                "de",
+                "pasaporte",
+                "boleto",
+                "y",
+                "calle",
+                "esquina",
+                "lejos"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"El pasaporte\" is masculine, and \"mi\" works for both genders.",
               "vocab_id": "a2_u2_v2"
             }
           ]
@@ -1413,16 +1475,29 @@
             },
             {
               "id": "a2_u2_l2_e7",
-              "type": "free_text",
-              "prompt": "I need my passport and my ticket.",
+              "type": "word_bank",
+              "prompt": "What time does the next bus leave?",
               "prompt_lang": "en",
-              "audio_text": "Necesito mi pasaporte y mi boleto.",
-              "answer": "Necesito mi pasaporte y mi boleto.",
+              "audio_text": "¿A qué hora sale el próximo autobús?",
+              "answer": "¿A qué hora sale el próximo autobús?",
               "accepted": [
-                "Necesito mi pasaporte y mi boleto"
+                "A que hora sale el proximo autobus"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"El pasaporte\" is masculine, and \"mi\" works for both genders.",
+              "word_bank": [
+                "qué",
+                "sale",
+                "el",
+                "cerca",
+                "próximo",
+                "boleto",
+                "maleta",
+                "hora",
+                "autobús",
+                "A",
+                "aeropuerto"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Sale\" is the third-person singular of \"salir\" (to leave/depart).",
               "vocab_id": "a2_u2_v4"
             }
           ]
@@ -1588,16 +1663,29 @@
             },
             {
               "id": "a2_u2_l3_e7",
-              "type": "free_text",
-              "prompt": "What time does the next bus leave?",
+              "type": "word_bank",
+              "prompt": "Go straight and turn left.",
               "prompt_lang": "en",
-              "audio_text": "¿A qué hora sale el próximo autobús?",
-              "answer": "¿A qué hora sale el próximo autobús?",
+              "audio_text": "Siga derecho y gire a la izquierda.",
+              "answer": "Siga derecho y gire a la izquierda.",
               "accepted": [
-                "A que hora sale el proximo autobus"
+                "Siga derecho y gire a la izquierda"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Sale\" is the third-person singular of \"salir\" (to leave/depart).",
+              "word_bank": [
+                "Siga",
+                "y",
+                "izquierda",
+                "derecha",
+                "aeropuerto",
+                "derecho",
+                "el",
+                "la",
+                "a",
+                "boleto",
+                "gire"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"A la izquierda\" means \"to the left\".",
               "vocab_id": "a2_u2_v6"
             }
           ]
@@ -1764,16 +1852,28 @@
             },
             {
               "id": "a2_u2_l4_e7",
-              "type": "free_text",
-              "prompt": "Go straight and turn left.",
+              "type": "word_bank",
+              "prompt": "I need my passport and my ticket.",
               "prompt_lang": "en",
-              "audio_text": "Siga derecho y gire a la izquierda.",
-              "answer": "Siga derecho y gire a la izquierda.",
+              "audio_text": "Necesito mi pasaporte y mi boleto.",
+              "answer": "Necesito mi pasaporte y mi boleto.",
               "accepted": [
-                "Siga derecho y gire a la izquierda"
+                "Necesito mi pasaporte y mi boleto"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"A la izquierda\" means \"to the left\".",
+              "word_bank": [
+                "mi",
+                "y",
+                "boleto",
+                "la",
+                "esquina",
+                "calle",
+                "mi",
+                "Necesito",
+                "pasaporte",
+                "derecha"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"El pasaporte\" is masculine, and \"mi\" works for both genders.",
               "vocab_id": "a2_u2_v8"
             }
           ]
@@ -2114,16 +2214,27 @@
             },
             {
               "id": "a2_u3_l1_e7",
-              "type": "free_text",
-              "prompt": "I am carrying an umbrella because it is raining.",
+              "type": "word_bank",
+              "prompt": "I am cold, I need my coat.",
               "prompt_lang": "en",
-              "audio_text": "Llevo un paraguas porque está lloviendo.",
-              "answer": "Llevo un paraguas porque está lloviendo.",
+              "audio_text": "Tengo frío, necesito mi abrigo.",
+              "answer": "Tengo frío, necesito mi abrigo.",
               "accepted": [
-                "Llevo un paraguas porque esta lloviendo"
+                "Tengo frio necesito mi abrigo"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"El paraguas\" is singular even though it ends in -s (literally \"stops waters\").",
+              "word_bank": [
+                "Estoy",
+                "mi",
+                "Hace",
+                "camiseta",
+                "Soy",
+                "abrigo",
+                "necesito",
+                "Tengo",
+                "frío"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "People \"have\" cold/heat in Spanish: \"Tengo frío\".",
               "vocab_id": "a2_u3_v2"
             }
           ]
@@ -2288,16 +2399,29 @@
             },
             {
               "id": "a2_u3_l2_e7",
-              "type": "free_text",
-              "prompt": "I am cold, I need my coat.",
+              "type": "word_bank",
+              "prompt": "She is wearing new and comfortable shoes.",
               "prompt_lang": "en",
-              "audio_text": "Tengo frío, necesito mi abrigo.",
-              "answer": "Tengo frío, necesito mi abrigo.",
+              "audio_text": "Ella lleva unos zapatos nuevos y cómodos.",
+              "answer": "Ella lleva unos zapatos nuevos y cómodos.",
               "accepted": [
-                "Tengo frio necesito mi abrigo"
+                "Ella lleva unos zapatos nuevos y comodos"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "People \"have\" cold/heat in Spanish: \"Tengo frío\".",
+              "word_bank": [
+                "Ella",
+                "lleva",
+                "unos",
+                "nuevos",
+                "verano",
+                "camiseta",
+                "cómodos",
+                "la",
+                "invierno",
+                "zapatos",
+                "y"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Lleva\" is the él/ella form of \"llevar\".",
               "vocab_id": "a2_u3_v4"
             }
           ]
@@ -2463,16 +2587,28 @@
             },
             {
               "id": "a2_u3_l3_e7",
-              "type": "free_text",
-              "prompt": "She is wearing new and comfortable shoes.",
+              "type": "word_bank",
+              "prompt": "I am carrying an umbrella because it is raining.",
               "prompt_lang": "en",
-              "audio_text": "Ella lleva unos zapatos nuevos y cómodos.",
-              "answer": "Ella lleva unos zapatos nuevos y cómodos.",
+              "audio_text": "Llevo un paraguas porque está lloviendo.",
+              "answer": "Llevo un paraguas porque está lloviendo.",
               "accepted": [
-                "Ella lleva unos zapatos nuevos y comodos"
+                "Llevo un paraguas porque esta lloviendo"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Lleva\" is the él/ella form of \"llevar\".",
+              "word_bank": [
+                "está",
+                "zapatos",
+                "lloviendo",
+                "paraguas",
+                "un",
+                "Llevo",
+                "porque",
+                "verano",
+                "invierno",
+                "los"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"El paraguas\" is singular even though it ends in -s (literally \"stops waters\").",
               "vocab_id": "a2_u3_v6"
             }
           ]
@@ -2636,16 +2772,27 @@
             },
             {
               "id": "a2_u3_l4_e7",
-              "type": "free_text",
-              "prompt": "I am carrying an umbrella because it is raining.",
+              "type": "word_bank",
+              "prompt": "I am cold, I need my coat.",
               "prompt_lang": "en",
-              "audio_text": "Llevo un paraguas porque está lloviendo.",
-              "answer": "Llevo un paraguas porque está lloviendo.",
+              "audio_text": "Tengo frío, necesito mi abrigo.",
+              "answer": "Tengo frío, necesito mi abrigo.",
               "accepted": [
-                "Llevo un paraguas porque esta lloviendo"
+                "Tengo frio necesito mi abrigo"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"El paraguas\" is singular even though it ends in -s (literally \"stops waters\").",
+              "word_bank": [
+                "los",
+                "necesito",
+                "mi",
+                "llover",
+                "paraguas",
+                "zapatos",
+                "Tengo",
+                "frío",
+                "abrigo"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "People \"have\" cold/heat in Spanish: \"Tengo frío\".",
               "vocab_id": "a2_u3_v8"
             }
           ]
@@ -2983,16 +3130,29 @@
             },
             {
               "id": "a2_u4_l1_e7",
-              "type": "free_text",
-              "prompt": "My legs hurt after running.",
+              "type": "word_bank",
+              "prompt": "I have a fever and I must rest at home.",
               "prompt_lang": "en",
-              "audio_text": "Me duelen las piernas después de correr.",
-              "answer": "Me duelen las piernas después de correr.",
+              "audio_text": "Tengo fiebre y debo descansar en casa.",
+              "answer": "Tengo fiebre y debo descansar en casa.",
               "accepted": [
-                "Me duelen las piernas despues de correr"
+                "Tengo fiebre y debo descansar en casa"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Plural \"las piernas\" requires plural \"duelen\".",
+              "word_bank": [
+                "y",
+                "descansar",
+                "Tengo",
+                "casa",
+                "en",
+                "espalda",
+                "sano",
+                "fiebre",
+                "medicina",
+                "debo",
+                "farmacia"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "After \"debo\" (I must/should), use the infinitive \"descansar\".",
               "vocab_id": "a2_u4_v2"
             }
           ]
@@ -3160,16 +3320,27 @@
             },
             {
               "id": "a2_u4_l2_e7",
-              "type": "free_text",
-              "prompt": "I have a fever and I must rest at home.",
+              "type": "word_bank",
+              "prompt": "How do you feel this morning?",
               "prompt_lang": "en",
-              "audio_text": "Tengo fiebre y debo descansar en casa.",
-              "answer": "Tengo fiebre y debo descansar en casa.",
+              "audio_text": "¿Cómo te sientes esta mañana?",
+              "answer": "¿Cómo te sientes esta mañana?",
               "accepted": [
-                "Tengo fiebre y debo descansar en casa"
+                "Como te sientes esta manana"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "After \"debo\" (I must/should), use the infinitive \"descansar\".",
+              "word_bank": [
+                "sientes",
+                "esta",
+                "estómago",
+                "Cómo",
+                "fiebre",
+                "garganta",
+                "el",
+                "mañana",
+                "te"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Te sientes\" is the tú form of \"sentirse\".",
               "vocab_id": "a2_u4_v4"
             }
           ]
@@ -3334,16 +3505,29 @@
             },
             {
               "id": "a2_u4_l3_e7",
-              "type": "free_text",
-              "prompt": "How do you feel this morning?",
+              "type": "word_bank",
+              "prompt": "My legs hurt after running.",
               "prompt_lang": "en",
-              "audio_text": "¿Cómo te sientes esta mañana?",
-              "answer": "¿Cómo te sientes esta mañana?",
+              "audio_text": "Me duelen las piernas después de correr.",
+              "answer": "Me duelen las piernas después de correr.",
               "accepted": [
-                "Como te sientes esta manana"
+                "Me duelen las piernas despues de correr"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Te sientes\" is the tú form of \"sentirse\".",
+              "word_bank": [
+                "Me",
+                "duelen",
+                "correr",
+                "piernas",
+                "después",
+                "de",
+                "las",
+                "siente",
+                "tienen",
+                "la",
+                "cabeza"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Plural \"las piernas\" requires plural \"duelen\".",
               "vocab_id": "a2_u4_v6"
             }
           ]
@@ -3509,16 +3693,29 @@
             },
             {
               "id": "a2_u4_l4_e7",
-              "type": "free_text",
-              "prompt": "My legs hurt after running.",
+              "type": "word_bank",
+              "prompt": "I have a fever and I must rest at home.",
               "prompt_lang": "en",
-              "audio_text": "Me duelen las piernas después de correr.",
-              "answer": "Me duelen las piernas después de correr.",
+              "audio_text": "Tengo fiebre y debo descansar en casa.",
+              "answer": "Tengo fiebre y debo descansar en casa.",
               "accepted": [
-                "Me duelen las piernas despues de correr"
+                "Tengo fiebre y debo descansar en casa"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Plural \"las piernas\" requires plural \"duelen\".",
+              "word_bank": [
+                "fiebre",
+                "debo",
+                "en",
+                "descansar",
+                "/",
+                "Tengo",
+                "saludable",
+                "hospital",
+                "trabajar",
+                "y",
+                "casa"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "After \"debo\" (I must/should), use the infinitive \"descansar\".",
               "vocab_id": "a2_u4_v8"
             }
           ]
@@ -3862,16 +4059,28 @@
             },
             {
               "id": "a2_u5_l1_e7",
-              "type": "free_text",
-              "prompt": "I have to clean my bedroom today.",
+              "type": "word_bank",
+              "prompt": "Can you take out the trash tonight?",
               "prompt_lang": "en",
-              "audio_text": "Tengo que limpiar mi dormitorio hoy.",
-              "answer": "Tengo que limpiar mi dormitorio hoy.",
+              "audio_text": "¿Puedes sacar la basura esta noche?",
+              "answer": "¿Puedes sacar la basura esta noche?",
               "accepted": [
-                "Tengo que limpiar mi dormitorio hoy"
+                "Puedes sacar la basura esta noche"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Tener que + infinitive\" means \"to have to do something\".",
+              "word_bank": [
+                "esta",
+                "cocina",
+                "basura",
+                "llave",
+                "sacar",
+                "cama",
+                "Puedes",
+                "la",
+                "noche",
+                "mesa"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Sacar la basura\" is the standard phrase for taking out the trash.",
               "vocab_id": "a2_u5_v2"
             }
           ]
@@ -4036,16 +4245,31 @@
             },
             {
               "id": "a2_u5_l2_e7",
-              "type": "free_text",
-              "prompt": "Can you take out the trash tonight?",
+              "type": "word_bank",
+              "prompt": "The keys are on the living room table.",
               "prompt_lang": "en",
-              "audio_text": "¿Puedes sacar la basura esta noche?",
-              "answer": "¿Puedes sacar la basura esta noche?",
+              "audio_text": "Las llaves están sobre la mesa de la sala.",
+              "answer": "Las llaves están sobre la mesa de la sala.",
               "accepted": [
-                "Puedes sacar la basura esta noche"
+                "Las llaves estan sobre la mesa de la sala"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Sacar la basura\" is the standard phrase for taking out the trash.",
+              "word_bank": [
+                "están",
+                "la",
+                "cama",
+                "los",
+                "de",
+                "sala",
+                "la",
+                "mesa",
+                "sobre",
+                "platos",
+                "llaves",
+                "basura",
+                "Las"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Specific items (\"las llaves\") use \"están\" for location.",
               "vocab_id": "a2_u5_v4"
             }
           ]
@@ -4213,16 +4437,28 @@
             },
             {
               "id": "a2_u5_l3_e7",
-              "type": "free_text",
-              "prompt": "The keys are on the living room table.",
+              "type": "word_bank",
+              "prompt": "I have to clean my bedroom today.",
               "prompt_lang": "en",
-              "audio_text": "Las llaves están sobre la mesa de la sala.",
-              "answer": "Las llaves están sobre la mesa de la sala.",
+              "audio_text": "Tengo que limpiar mi dormitorio hoy.",
+              "answer": "Tengo que limpiar mi dormitorio hoy.",
               "accepted": [
-                "Las llaves estan sobre la mesa de la sala"
+                "Tengo que limpiar mi dormitorio hoy"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Specific items (\"las llaves\") use \"están\" for location.",
+              "word_bank": [
+                "hoy",
+                "mi",
+                "sala",
+                "cocinar",
+                "los",
+                "dormitorio",
+                "basura",
+                "Tengo",
+                "que",
+                "limpiar"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Tener que + infinitive\" means \"to have to do something\".",
               "vocab_id": "a2_u5_v6"
             }
           ]
@@ -4391,16 +4627,28 @@
             },
             {
               "id": "a2_u5_l4_e7",
-              "type": "free_text",
-              "prompt": "I have to clean my bedroom today.",
+              "type": "word_bank",
+              "prompt": "Can you take out the trash tonight?",
               "prompt_lang": "en",
-              "audio_text": "Tengo que limpiar mi dormitorio hoy.",
-              "answer": "Tengo que limpiar mi dormitorio hoy.",
+              "audio_text": "¿Puedes sacar la basura esta noche?",
+              "answer": "¿Puedes sacar la basura esta noche?",
               "accepted": [
-                "Tengo que limpiar mi dormitorio hoy"
+                "Puedes sacar la basura esta noche"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Tener que + infinitive\" means \"to have to do something\".",
+              "word_bank": [
+                "esta",
+                "sacar",
+                "la",
+                "el",
+                "Puedes",
+                "cocina",
+                "sala",
+                "basura",
+                "dormitorio",
+                "noche"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Sacar la basura\" is the standard phrase for taking out the trash.",
               "vocab_id": "a2_u5_v8"
             }
           ]
@@ -4775,16 +5023,30 @@
             },
             {
               "id": "a2_u6_l1_e7",
-              "type": "free_text",
-              "prompt": "On Saturday we went to a music concert.",
+              "type": "word_bank",
+              "prompt": "Did you swim at the beach on the weekend?",
               "prompt_lang": "en",
-              "audio_text": "El sábado fuimos a un concierto de música.",
-              "answer": "El sábado fuimos a un concierto de música.",
+              "audio_text": "¿Nadaste en la playa el fin de semana?",
+              "answer": "¿Nadaste en la playa el fin de semana?",
               "accepted": [
-                "El sabado fuimos a un concierto de musica"
+                "Nadaste en la playa el fin de semana"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Fuimos\" is the nosotros preterite form of \"ir\".",
+              "word_bank": [
+                "Nadaste",
+                "la",
+                "fin",
+                "anoche",
+                "el",
+                "en",
+                "de",
+                "película",
+                "guitarra",
+                "deporte",
+                "playa",
+                "semana"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Preterite tú ending for -ar verbs is -aste (never add an extra -s!).",
               "vocab_id": "a2_u6_v2"
             }
           ]
@@ -4952,16 +5214,29 @@
             },
             {
               "id": "a2_u6_l2_e7",
-              "type": "free_text",
-              "prompt": "Did you swim at the beach on the weekend?",
+              "type": "word_bank",
+              "prompt": "We ate ice cream after playing tennis.",
               "prompt_lang": "en",
-              "audio_text": "¿Nadaste en la playa el fin de semana?",
-              "answer": "¿Nadaste en la playa el fin de semana?",
+              "audio_text": "Comimos helado después de jugar al tenis.",
+              "answer": "Comimos helado después de jugar al tenis.",
               "accepted": [
-                "Nadaste en la playa el fin de semana"
+                "Comimos helado despues de jugar al tenis"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Preterite tú ending for -ar verbs is -aste (never add an extra -s!).",
+              "word_bank": [
+                "helado",
+                "Comimos",
+                "Comí",
+                "jugar",
+                "Comió",
+                "Comieron",
+                "de",
+                "tenis",
+                "al",
+                "después",
+                "ayer"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Preterite nosotros of -er/-ir verbs ends in -imos: comimos.",
               "vocab_id": "a2_u6_v4"
             }
           ]
@@ -5129,16 +5404,30 @@
             },
             {
               "id": "a2_u6_l3_e7",
-              "type": "free_text",
-              "prompt": "We ate ice cream after playing tennis.",
+              "type": "word_bank",
+              "prompt": "On Saturday we went to a music concert.",
               "prompt_lang": "en",
-              "audio_text": "Comimos helado después de jugar al tenis.",
-              "answer": "Comimos helado después de jugar al tenis.",
+              "audio_text": "El sábado fuimos a un concierto de música.",
+              "answer": "El sábado fuimos a un concierto de música.",
               "accepted": [
-                "Comimos helado despues de jugar al tenis"
+                "El sabado fuimos a un concierto de musica"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Preterite nosotros of -er/-ir verbs ends in -imos: comimos.",
+              "word_bank": [
+                "fuimos",
+                "fui",
+                "un",
+                "música",
+                "semana",
+                "partido",
+                "El",
+                "sábado",
+                "a",
+                "concierto",
+                "de",
+                "fin"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "\"Fuimos\" is the nosotros preterite form of \"ir\".",
               "vocab_id": "a2_u6_v6"
             }
           ]
@@ -5306,16 +5595,30 @@
             },
             {
               "id": "a2_u6_l4_e7",
-              "type": "free_text",
-              "prompt": "On Saturday we went to a music concert.",
+              "type": "word_bank",
+              "prompt": "Did you swim at the beach on the weekend?",
               "prompt_lang": "en",
-              "audio_text": "El sábado fuimos a un concierto de música.",
-              "answer": "El sábado fuimos a un concierto de música.",
+              "audio_text": "¿Nadaste en la playa el fin de semana?",
+              "answer": "¿Nadaste en la playa el fin de semana?",
               "accepted": [
-                "El sabado fuimos a un concierto de musica"
+                "Nadaste en la playa el fin de semana"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "\"Fuimos\" is the nosotros preterite form of \"ir\".",
+              "word_bank": [
+                "nadar",
+                "fin",
+                "concierto",
+                "Nadaste",
+                "playa",
+                "de",
+                "semana",
+                "pintar",
+                "en",
+                "guitarra",
+                "la",
+                "el"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Preterite tú ending for -ar verbs is -aste (never add an extra -s!).",
               "vocab_id": "a2_u6_v8"
             }
           ]
@@ -5484,16 +5787,29 @@
             },
             {
               "id": "a2_u6_l5_e7",
-              "type": "free_text",
-              "prompt": "Did you swim at the beach on the weekend?",
+              "type": "word_bank",
+              "prompt": "We ate ice cream after playing tennis.",
               "prompt_lang": "en",
-              "audio_text": "¿Nadaste en la playa el fin de semana?",
-              "answer": "¿Nadaste en la playa el fin de semana?",
+              "audio_text": "Comimos helado después de jugar al tenis.",
+              "answer": "Comimos helado después de jugar al tenis.",
               "accepted": [
-                "Nadaste en la playa el fin de semana"
+                "Comimos helado despues de jugar al tenis"
               ],
-              "hint": "Use the accent bar below (á é í ó ú ñ ¿ ¡) for accurate Spanish spelling.",
-              "explanation": "Preterite tú ending for -ar verbs is -aste (never add an extra -s!).",
+              "word_bank": [
+                "Comimos",
+                "jugar",
+                "después",
+                "de",
+                "tenis",
+                "al",
+                "película",
+                "el",
+                "deporte",
+                "helado",
+                "la"
+              ],
+              "hint": "Tap the Spanish word tiles in order and practice saying it aloud!",
+              "explanation": "Preterite nosotros of -er/-ir verbs ends in -imos: comimos.",
               "vocab_id": "a2_u6_v10"
             }
           ]
