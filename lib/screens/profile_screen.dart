@@ -27,7 +27,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   late final UpdateService _updateService;
 
-  String _installedVersion = '3.0.0';
+  String _installedVersion = '3.1.0';
   bool _checkingUpdates = false;
   UpdateCheckResult? _updateResult;
   bool _downloadingApk = false;
@@ -49,16 +49,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
     appState.audio.refreshWhisperStatus();
   }
 
-  Future<void> _downloadWhisperModel() async {
+  Future<void> _downloadWhisperModel(WhisperModelTier tier) async {
     appState.hapticMedium();
     setState(() {
       _whisperDownloading = true;
       _whisperProgress = 0.0;
       _whisperStatusText =
-          'Connecting to download ${WhisperModelManager.totalSizeLabel} Spanish Whisper...';
+          'Downloading ${tier.displayName} (${tier.sizeLabel})...';
     });
     try {
       await appState.audio.downloadWhisperModel(
+        tier: tier,
+        warmLanguageCode:
+            appState.activeSpeechCapabilities.asrLanguageCode ?? 'es',
         onProgress: (p) {
           if (!mounted) return;
           setState(() {
@@ -71,7 +74,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
       setState(() {
         _whisperDownloading = false;
         _whisperStatusText =
-            'Installed & SHA-256 verified! Hands-free Spanish speaking is ready offline.';
+            '${tier.displayName} installed & SHA-256 verified offline!';
+      });
+    } on WhisperDownloadCancelledException {
+      if (!mounted) return;
+      setState(() {
+        _whisperDownloading = false;
+        _whisperStatusText = 'Download cancelled.';
       });
     } catch (e) {
       if (!mounted) return;
@@ -82,28 +91,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
-  Future<void> _verifyWhisperIntegrity() async {
+  Future<void> _verifyWhisperIntegrity(WhisperModelTier tier) async {
     appState.hapticLight();
     setState(() {
       _whisperVerifying = true;
-      _whisperStatusText = 'Verifying SHA-256 checksums...';
+      _whisperStatusText = 'Verifying SHA-256 checksums for ${tier.displayName}...';
     });
-    final ok = await appState.audio.whisperModels.verifyIntegrity();
+    final ok = await appState.audio.whisperModels.verifyIntegrity(tier: tier);
     if (!mounted) return;
     setState(() {
       _whisperVerifying = false;
       _whisperStatusText = ok
-          ? 'Integrity check passed! All 3 Whisper ONNX files verified.'
-          : 'Integrity mismatch detected. Please re-download the voice pack.';
+          ? 'Integrity check passed! All 3 ONNX files for ${tier.displayName} verified.'
+          : 'Integrity mismatch detected. Please re-download ${tier.displayName}.';
     });
   }
 
-  Future<void> _deleteWhisperModel() async {
+  Future<void> _deleteWhisperModel(WhisperModelTier tier) async {
     appState.hapticLight();
-    await appState.audio.deleteWhisperModel();
+    await appState.audio.deleteWhisperModel(tier: tier);
     if (!mounted) return;
     setState(() {
-      _whisperStatusText = 'Offline Whisper voice pack removed.';
+      _whisperStatusText = '${tier.displayName} removed to free ${tier.sizeLabel}.';
     });
   }
 
@@ -935,9 +944,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         const SizedBox(height: 18),
 
-        // SPEAKING ENGINE (Optional On-Demand Offline Multilingual Whisper)
+        // SPEAKING ENGINE (Optional On-Demand Multilingual Whisper Model Manager)
         const Text(
-          'SPEAKING ENGINE (OFFLINE WHISPER)',
+          'SPEAKING ENGINE (MULTILINGUAL WHISPER)',
           style: TextStyle(
             fontWeight: FontWeight.w900,
             fontSize: 12,
@@ -946,9 +955,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ),
         const SizedBox(height: 8),
-        ValueListenableBuilder<bool>(
-          valueListenable: appState.audio.whisperInstalledNotifier,
-          builder: (ctx, installed, _) {
+        ValueListenableBuilder<Set<WhisperModelTier>>(
+          valueListenable: appState.audio.installedTiersNotifier,
+          builder: (ctx, installedTiers, _) {
             return Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
@@ -957,23 +966,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   children: [
                     Row(
                       children: [
-                        Container(
-                          width: 42,
-                          height: 42,
-                          decoration: BoxDecoration(
-                            color: (installed
-                                    ? AppColors.emerald
-                                    : AppColors.sky)
-                                .withValues(alpha: 0.16),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Icon(
-                            installed
-                                ? Icons.graphic_eq_rounded
-                                : Icons.download_for_offline_rounded,
-                            color:
-                                installed ? AppColors.emerald : AppColors.sky,
-                          ),
+                        const MascotAvatar(
+                          character: CharacterType.parrot,
+                          mood: MascotMood.speaking,
+                          size: 46,
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -981,7 +977,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Text(
-                                WhisperModelManager.modelDisplayName,
+                                'Offline Multilingual Whisper (sherpa-onnx)',
                                 style: TextStyle(
                                   fontWeight: FontWeight.w800,
                                   fontSize: 14.5,
@@ -989,13 +985,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                installed
-                                    ? 'Installed & ready 100% offline • Auto-VAD + Live Highlights'
-                                    : 'Optional ~${WhisperModelManager.totalSizeLabel} on-demand download • Locked to Spanish (es)',
+                                'Supports Spanish & English (verified) and Nepali, Hindi & Mandarin (experimental). Indigenous Nepal languages stay disabled until dedicated models exist.',
                                 style: Theme.of(ctx)
                                     .textTheme
                                     .bodyMedium
-                                    ?.copyWith(fontSize: 12),
+                                    ?.copyWith(fontSize: 11.5),
                               ),
                             ],
                           ),
@@ -1013,79 +1007,134 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               const AlwaysStoppedAnimation(AppColors.emerald),
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 6),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          onPressed: appState.audio.cancelWhisperDownload,
+                          child: const Text(
+                            'Cancel Download',
+                            style: TextStyle(color: AppColors.coral),
+                          ),
+                        ),
+                      ),
                     ],
                     if (_whisperStatusText != null) ...[
                       Text(
                         _whisperStatusText!,
                         style: TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: _whisperStatusText!.contains('failed') ||
                                   _whisperStatusText!.contains('No internet') ||
-                                  _whisperStatusText!.contains('mismatch')
+                                  _whisperStatusText!.contains('mismatch') ||
+                                  _whisperStatusText!.contains('cancelled')
                               ? AppColors.coral
                               : AppColors.emeraldDark,
                         ),
                       ),
                       const SizedBox(height: 10),
                     ],
-                    if (!installed)
-                      TactileButton(
-                        key: const ValueKey('settings_download_whisper_btn'),
-                        color: AppColors.emerald,
-                        onPressed:
-                            _whisperDownloading ? null : _downloadWhisperModel,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
+                    ...WhisperModelTier.values.map((tier) {
+                      final isInstalled = installedTiers.contains(tier);
+                      return Container(
+                        margin: const EdgeInsets.only(bottom: 10),
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: Theme.of(ctx)
+                              .colorScheme
+                              .surfaceContainerHighest,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Icon(
-                              Icons.download_rounded,
-                              color: Colors.white,
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    '${tier.displayName} (${tier.sizeLabel})',
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 13.5,
+                                    ),
+                                  ),
+                                ),
+                                if (isInstalled)
+                                  const Icon(
+                                    Icons.check_circle_rounded,
+                                    color: AppColors.emerald,
+                                    size: 18,
+                                  ),
+                              ],
                             ),
-                            const SizedBox(width: 8),
+                            const SizedBox(height: 3),
                             Text(
-                              _whisperDownloading
-                                  ? 'DOWNLOADING...'
-                                  : 'DOWNLOAD OFFLINE SPANISH VOICE (${WhisperModelManager.totalSizeLabel})',
-                              style: const TextStyle(fontSize: 12.5),
+                              '${tier.summary} • v${tier.version} • ${tier.license}',
+                              style: Theme.of(ctx)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(fontSize: 11.5),
                             ),
+                            const SizedBox(height: 8),
+                            if (!isInstalled)
+                              SizedBox(
+                                width: double.infinity,
+                                child: FilledButton.icon(
+                                  key: ValueKey(
+                                    'settings_download_whisper_${tier.name}',
+                                  ),
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor:
+                                        tier == WhisperModelTier.tiny
+                                            ? AppColors.emerald
+                                            : AppColors.sky,
+                                  ),
+                                  onPressed: _whisperDownloading
+                                      ? null
+                                      : () => _downloadWhisperModel(tier),
+                                  icon: const Icon(
+                                    Icons.download_rounded,
+                                    size: 18,
+                                  ),
+                                  label: Text(
+                                    'Download ${tier.name.toUpperCase()} (${tier.sizeLabel})',
+                                  ),
+                                ),
+                              )
+                            else
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: OutlinedButton.icon(
+                                      onPressed: _whisperVerifying
+                                          ? null
+                                          : () => _verifyWhisperIntegrity(tier),
+                                      icon: const Icon(
+                                        Icons.verified_user_rounded,
+                                        size: 16,
+                                      ),
+                                      label: const Text('Verify SHA-256'),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  OutlinedButton.icon(
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor: AppColors.coral,
+                                    ),
+                                    onPressed: () => _deleteWhisperModel(tier),
+                                    icon: const Icon(
+                                      Icons.delete_outline_rounded,
+                                      size: 16,
+                                    ),
+                                    label: const Text('Remove'),
+                                  ),
+                                ],
+                              ),
                           ],
                         ),
-                      )
-                    else
-                      Row(
-                        children: [
-                          Expanded(
-                            child: OutlinedButton.icon(
-                              onPressed: _whisperVerifying
-                                  ? null
-                                  : _verifyWhisperIntegrity,
-                              icon: const Icon(
-                                Icons.verified_user_rounded,
-                                size: 18,
-                              ),
-                              label: Text(
-                                _whisperVerifying
-                                    ? 'Verifying...'
-                                    : 'Verify SHA-256',
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          OutlinedButton.icon(
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: AppColors.coral,
-                            ),
-                            onPressed: _deleteWhisperModel,
-                            icon: const Icon(
-                              Icons.delete_outline_rounded,
-                              size: 18,
-                            ),
-                            label: const Text('Remove'),
-                          ),
-                        ],
-                      ),
+                      );
+                    }),
                   ],
                 ),
               ),

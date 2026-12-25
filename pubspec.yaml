@@ -2,7 +2,7 @@ name: spanish_lingo_offline
 description: "LILON (Learn Indigenous Languages of Nepal) — Speak Your Roots. Offline-first multilingual language learning platform built on the verified Spanish engine."
 publish_to: 'none'
 
-version: 3.0.0+6
+version: 3.1.0+7
 
 environment:
   sdk: '>=3.5.0 <4.0.0'
@@ -32,6 +32,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/branding/
     - assets/curriculum/
     - assets/language_packs/
     - assets/mascots/
@@ -39,6 +40,8 @@ flutter:
     - assets/mascots/base/adult_female/
     - assets/mascots/base/boy/
     - assets/mascots/base/girl/
+    - assets/mascots/base/dog/
+    - assets/mascots/base/parrot/
     - assets/mascots/clothing/neutral/
     - assets/mascots/clothing/tamang/
     - assets/mascots/clothing/newar/

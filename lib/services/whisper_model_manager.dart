@@ -6,6 +6,59 @@ import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+enum WhisperModelTier {
+  tiny(
+    id: 'sherpa-onnx-whisper-tiny-multilingual-int8',
+    displayName: 'Whisper Tiny Multilingual (int8)',
+    version: '1.0.0',
+    license: 'MIT (OpenAI Whisper) / Apache-2.0 (sherpa-onnx)',
+    encoderFileName: 'tiny-encoder.int8.onnx',
+    decoderFileName: 'tiny-decoder.int8.onnx',
+    tokensFileName: 'tiny-tokens.txt',
+    summary: 'Fastest & lightest (~99 MB). Verified for Spanish & English; experimental for Nepali, Hindi & Mandarin.',
+  ),
+  base(
+    id: 'sherpa-onnx-whisper-base-multilingual-int8',
+    displayName: 'Whisper Base Multilingual (int8)',
+    version: '1.0.0',
+    license: 'MIT (OpenAI Whisper) / Apache-2.0 (sherpa-onnx)',
+    encoderFileName: 'base-encoder.int8.onnx',
+    decoderFileName: 'base-decoder.int8.onnx',
+    tokensFileName: 'base-tokens.txt',
+    summary: 'Higher multilingual accuracy (~153 MB). Recommended if practicing Nepali, Hindi, or Mandarin offline.',
+  );
+
+  final String id;
+  final String displayName;
+  final String version;
+  final String license;
+  final String encoderFileName;
+  final String decoderFileName;
+  final String tokensFileName;
+  final String summary;
+
+  const WhisperModelTier({
+    required this.id,
+    required this.displayName,
+    required this.version,
+    required this.license,
+    required this.encoderFileName,
+    required this.decoderFileName,
+    required this.tokensFileName,
+    required this.summary,
+  });
+
+  List<WhisperModelFileSpec> get files =>
+      this == WhisperModelTier.tiny
+          ? WhisperModelManager.tinyFiles
+          : WhisperModelManager.baseFiles;
+
+  int get totalBytes => files.fold<int>(0, (s, f) => s + f.expectedBytes);
+
+  String get sizeLabel =>
+      '${(totalBytes / (1024 * 1024)).toStringAsFixed(0)} MB';
+}
+
 class WhisperModelFileSpec {
   final String fileName;
   final String label;
@@ -23,11 +76,13 @@ class WhisperModelFileSpec {
 }
 
 class WhisperModelPaths {
+  final WhisperModelTier tier;
   final String encoderPath;
   final String decoderPath;
   final String tokensPath;
 
   const WhisperModelPaths({
+    this.tier = WhisperModelTier.tiny,
     required this.encoderPath,
     required this.decoderPath,
     required this.tokensPath,
@@ -50,44 +105,82 @@ class WhisperDownloadProgress {
   });
 }
 
-/// Manages optional, on-demand downloading, SHA-256 integrity verification,
-/// and local storage of the quantized `int8` multilingual Whisper `tiny` model
-/// for `sherpa_onnx` — keeping the base Android APK lightweight.
+class WhisperDownloadCancelledException implements Exception {
+  const WhisperDownloadCancelledException();
+  @override
+  String toString() => 'Download cancelled.';
+}
+
+/// Manages optional, on-demand downloading, cancellation, SHA-256 integrity
+/// verification, versioning, and removal of quantized `int8` multilingual
+/// Whisper models for `sherpa_onnx` (Tiny ~99 MB and Base ~153 MB).
 class WhisperModelManager {
+  // Backward-compatible static aliases
   static const String modelId = 'sherpa-onnx-whisper-tiny-multilingual-int8';
   static const String modelDisplayName =
-      'Multilingual Whisper Tiny (int8, Spanish-locked)';
-  static const String baseUrl =
+      'Multilingual Whisper Tiny (int8, Offline ASR)';
+  static const String tinyBaseUrl =
       'https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny/resolve/main';
+  static const String baseBaseUrl =
+      'https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/main';
 
-  static const List<WhisperModelFileSpec> requiredFiles = [
+  static const List<WhisperModelFileSpec> tinyFiles = [
     WhisperModelFileSpec(
       fileName: 'tiny-tokens.txt',
       label: 'Vocabulary tokens',
-      downloadUrl: '$baseUrl/tiny-tokens.txt',
+      downloadUrl: '$tinyBaseUrl/tiny-tokens.txt',
       expectedBytes: 816730,
       sha256Hex:
           'b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126',
     ),
     WhisperModelFileSpec(
       fileName: 'tiny-encoder.int8.onnx',
-      label: 'Audio encoder (int8)',
-      downloadUrl: '$baseUrl/tiny-encoder.int8.onnx',
+      label: 'Audio encoder (tiny int8)',
+      downloadUrl: '$tinyBaseUrl/tiny-encoder.int8.onnx',
       expectedBytes: 12937772,
       sha256Hex:
           'd24fb083ae3b1041fc24e97971d60e280c9342201fbb67b0ab428a8b4a51a434',
     ),
     WhisperModelFileSpec(
       fileName: 'tiny-decoder.int8.onnx',
-      label: 'Spanish decoder (int8)',
-      downloadUrl: '$baseUrl/tiny-decoder.int8.onnx',
+      label: 'Multilingual decoder (tiny int8)',
+      downloadUrl: '$tinyBaseUrl/tiny-decoder.int8.onnx',
       expectedBytes: 89855401,
       sha256Hex:
           'd2fece8dd42771f1df975c6c0445770d0c292bf7547c2cae04a6c0cc57540925',
     ),
   ];
 
-  static int get totalExpectedBytes => requiredFiles.fold<int>(
+  static const List<WhisperModelFileSpec> baseFiles = [
+    WhisperModelFileSpec(
+      fileName: 'base-tokens.txt',
+      label: 'Vocabulary tokens',
+      downloadUrl: '$baseBaseUrl/base-tokens.txt',
+      expectedBytes: 816730,
+      sha256Hex:
+          'b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126',
+    ),
+    WhisperModelFileSpec(
+      fileName: 'base-encoder.int8.onnx',
+      label: 'Audio encoder (base int8)',
+      downloadUrl: '$baseBaseUrl/base-encoder.int8.onnx',
+      expectedBytes: 29120534,
+      sha256Hex:
+          '0b8fb1304b6109976038efff5ace81720e00386f3ff6b54ee8c75291ca0a1e11',
+    ),
+    WhisperModelFileSpec(
+      fileName: 'base-decoder.int8.onnx',
+      label: 'Multilingual decoder (base int8)',
+      downloadUrl: '$baseBaseUrl/base-decoder.int8.onnx',
+      expectedBytes: 130672026,
+      sha256Hex:
+          '9759d217388a01b3a4c7c15533201067b48ae819c4daafc8624e64b9409dc02d',
+    ),
+  ];
+
+  static const List<WhisperModelFileSpec> requiredFiles = tinyFiles;
+
+  static int get totalExpectedBytes => tinyFiles.fold<int>(
         0,
         (sum, f) => sum + f.expectedBytes,
       );
@@ -97,7 +190,8 @@ class WhisperModelManager {
 
   final http.Client _client;
   final Future<Directory> Function()? _directoryResolver;
-  final List<WhisperModelFileSpec> _files;
+  final List<WhisperModelFileSpec>? _overrideFiles;
+  bool _cancelRequested = false;
 
   WhisperModelManager({
     http.Client? client,
@@ -105,28 +199,45 @@ class WhisperModelManager {
     List<WhisperModelFileSpec>? files,
   })  : _client = client ?? http.Client(),
         _directoryResolver = directoryResolver,
-        _files = files ?? requiredFiles;
+        _overrideFiles = files;
 
-  Future<Directory> getModelDirectory() async {
+  List<WhisperModelFileSpec> _filesForTier(WhisperModelTier tier) =>
+      _overrideFiles ?? tier.files;
+
+  void cancelDownload() {
+    _cancelRequested = true;
+  }
+
+  Future<Directory> getModelDirectory({
+    WhisperModelTier tier = WhisperModelTier.tiny,
+  }) async {
     final baseDir = _directoryResolver != null
         ? await _directoryResolver()
         : await getApplicationSupportDirectory();
-    final dir = Directory(p.join(baseDir.path, 'whisper_models', modelId));
+    final dir = Directory(p.join(baseDir.path, 'whisper_models', tier.id));
     if (!await dir.exists()) {
       await dir.create(recursive: true);
     }
     return dir;
   }
 
-  /// Fast check: returns true if all 3 Whisper files exist with expected sizes.
-  Future<bool> isModelInstalled() async {
+  /// Checks whether a specific tier (or ANY installed Whisper tier when
+  /// [tier] is omitted) is installed cleanly on device.
+  Future<bool> isModelInstalled({WhisperModelTier? tier}) async {
+    if (tier != null) {
+      return _isTierInstalled(tier);
+    }
+    if (await _isTierInstalled(WhisperModelTier.base)) return true;
+    return _isTierInstalled(WhisperModelTier.tiny);
+  }
+
+  Future<bool> _isTierInstalled(WhisperModelTier tier) async {
     try {
-      final dir = await getModelDirectory();
-      for (final spec in _files) {
+      final dir = await getModelDirectory(tier: tier);
+      for (final spec in _filesForTier(tier)) {
         final file = File(p.join(dir.path, spec.fileName));
         if (!await file.exists()) return false;
-        final len = await file.length();
-        if (len != spec.expectedBytes) return false;
+        if (await file.length() != spec.expectedBytes) return false;
       }
       return true;
     } catch (_) {
@@ -134,11 +245,12 @@ class WhisperModelManager {
     }
   }
 
-  /// Full cryptographic SHA-256 verification of all installed model files.
-  Future<bool> verifyIntegrity() async {
+  Future<bool> verifyIntegrity({
+    WhisperModelTier tier = WhisperModelTier.tiny,
+  }) async {
     try {
-      final dir = await getModelDirectory();
-      for (final spec in _files) {
+      final dir = await getModelDirectory(tier: tier);
+      for (final spec in _filesForTier(tier)) {
         final file = File(p.join(dir.path, spec.fileName));
         if (!await file.exists()) return false;
         if (await file.length() != spec.expectedBytes) return false;
@@ -153,45 +265,65 @@ class WhisperModelManager {
     }
   }
 
-  Future<WhisperModelPaths?> getInstalledPaths() async {
-    if (!await isModelInstalled()) return null;
-    final dir = await getModelDirectory();
-    return WhisperModelPaths(
-      encoderPath: p.join(dir.path, 'tiny-encoder.int8.onnx'),
-      decoderPath: p.join(dir.path, 'tiny-decoder.int8.onnx'),
-      tokensPath: p.join(dir.path, 'tiny-tokens.txt'),
-    );
-  }
+  /// Resolves the best installed Whisper model paths (prefers [preferredTier],
+  /// otherwise falls back to whichever verified multilingual tier is installed).
+  Future<WhisperModelPaths?> getInstalledPaths({
+    WhisperModelTier? preferredTier,
+  }) async {
+    final candidates = preferredTier != null
+        ? [
+            preferredTier,
+            ...WhisperModelTier.values.where((t) => t != preferredTier),
+          ]
+        : [WhisperModelTier.base, WhisperModelTier.tiny];
 
-  Future<int> getInstalledSizeBytes() async {
-    try {
-      final dir = await getModelDirectory();
-      int total = 0;
-      for (final spec in _files) {
-        final file = File(p.join(dir.path, spec.fileName));
-        if (await file.exists()) {
-          total += await file.length();
-        }
+    for (final tier in candidates) {
+      if (await _isTierInstalled(tier)) {
+        final dir = await getModelDirectory(tier: tier);
+        return WhisperModelPaths(
+          tier: tier,
+          encoderPath: p.join(dir.path, tier.encoderFileName),
+          decoderPath: p.join(dir.path, tier.decoderFileName),
+          tokensPath: p.join(dir.path, tier.tokensFileName),
+        );
       }
-      return total;
-    } catch (_) {
-      return 0;
     }
+    return null;
   }
 
-  /// Downloads all missing or unverified Whisper model files with live progress
-  /// and streaming SHA-256 verification (atomic write via `.part` files).
+  Future<int> getTotalStorageBytes() async {
+    int total = 0;
+    for (final tier in WhisperModelTier.values) {
+      try {
+        final dir = await getModelDirectory(tier: tier);
+        for (final spec in _filesForTier(tier)) {
+          final file = File(p.join(dir.path, spec.fileName));
+          if (await file.exists()) {
+            total += await file.length();
+          }
+        }
+      } catch (_) {}
+    }
+    return total;
+  }
+
+  /// Downloads all missing files for [tier] with live progress, cancellation
+  /// support, and streaming SHA-256 verification.
   Future<WhisperModelPaths> downloadModel({
+    WhisperModelTier tier = WhisperModelTier.tiny,
     void Function(WhisperDownloadProgress progress)? onProgress,
   }) async {
-    final dir = await getModelDirectory();
-    final totalAllBytes = _files.fold<int>(0, (s, f) => s + f.expectedBytes);
+    _cancelRequested = false;
+    final files = _filesForTier(tier);
+    final dir = await getModelDirectory(tier: tier);
+    final totalAllBytes = files.fold<int>(0, (s, f) => s + f.expectedBytes);
     int completedPriorBytes = 0;
 
-    for (final spec in _files) {
+    for (final spec in files) {
+      if (_cancelRequested) throw const WhisperDownloadCancelledException();
+
       final targetFile = File(p.join(dir.path, spec.fileName));
 
-      // Skip already-verified files so interrupted downloads resume cleanly
       if (await targetFile.exists() &&
           await targetFile.length() == spec.expectedBytes) {
         onProgress?.call(
@@ -217,20 +349,19 @@ class WhisperModelManager {
       }
 
       final req = http.Request('GET', Uri.parse(spec.downloadUrl));
-      req.headers['User-Agent'] = 'SpanishLingoOffline-Android';
+      req.headers['User-Agent'] = 'LILON-Offline-Android';
 
       http.StreamedResponse response;
       try {
-        response = await _client
-            .send(req)
-            .timeout(const Duration(seconds: 30));
+        response =
+            await _client.send(req).timeout(const Duration(seconds: 30));
       } on TimeoutException {
         throw Exception(
           'Download timed out while fetching ${spec.label}. Check your internet connection and retry.',
         );
       } on SocketException {
         throw Exception(
-          'No internet connection. Connect to Wi-Fi to download the offline Spanish voice pack.',
+          'No internet connection. Connect to Wi-Fi to download the offline speech model.',
         );
       }
 
@@ -247,18 +378,18 @@ class WhisperModelManager {
 
       try {
         await for (final chunk in response.stream) {
+          if (_cancelRequested) {
+            throw const WhisperDownloadCancelledException();
+          }
           sink.add(chunk);
           hashInput.add(chunk);
           fileReceived += chunk.length;
           final overallReceived = completedPriorBytes + fileReceived;
-          final mbDone =
-              (overallReceived / (1024 * 1024)).toStringAsFixed(1);
-          final mbTotal =
-              (totalAllBytes / (1024 * 1024)).toStringAsFixed(1);
+          final mbDone = (overallReceived / (1024 * 1024)).toStringAsFixed(1);
+          final mbTotal = (totalAllBytes / (1024 * 1024)).toStringAsFixed(1);
           onProgress?.call(
             WhisperDownloadProgress(
-              progress:
-                  (overallReceived / totalAllBytes).clamp(0.0, 0.99),
+              progress: (overallReceived / totalAllBytes).clamp(0.0, 0.99),
               receivedBytes: overallReceived,
               totalBytes: totalAllBytes,
               statusText: 'Downloading ${spec.label} ($mbDone / $mbTotal MB)',
@@ -278,8 +409,8 @@ class WhisperModelManager {
 
       onProgress?.call(
         WhisperDownloadProgress(
-          progress: ((completedPriorBytes + fileReceived) / totalAllBytes)
-              .clamp(0.0, 0.99),
+          progress:
+              ((completedPriorBytes + fileReceived) / totalAllBytes).clamp(0.0, 0.99),
           receivedBytes: completedPriorBytes + fileReceived,
           totalBytes: totalAllBytes,
           statusText: 'Verifying SHA-256 for ${spec.label}...',
@@ -307,21 +438,25 @@ class WhisperModelManager {
         progress: 1.0,
         receivedBytes: totalAllBytes,
         totalBytes: totalAllBytes,
-        statusText: 'Offline Spanish Whisper ready!',
+        statusText: '${tier.displayName} ready offline!',
       ),
     );
 
     return WhisperModelPaths(
-      encoderPath: p.join(dir.path, 'tiny-encoder.int8.onnx'),
-      decoderPath: p.join(dir.path, 'tiny-decoder.int8.onnx'),
-      tokensPath: p.join(dir.path, 'tiny-tokens.txt'),
+      tier: tier,
+      encoderPath: p.join(dir.path, tier.encoderFileName),
+      decoderPath: p.join(dir.path, tier.decoderFileName),
+      tokensPath: p.join(dir.path, tier.tokensFileName),
     );
   }
 
-  Future<void> deleteModel() async {
-    final dir = await getModelDirectory();
-    if (await dir.exists()) {
-      await dir.delete(recursive: true);
+  Future<void> deleteModel({WhisperModelTier? tier}) async {
+    final targets = tier != null ? [tier] : WhisperModelTier.values;
+    for (final t in targets) {
+      final dir = await getModelDirectory(tier: t);
+      if (await dir.exists()) {
+        await dir.delete(recursive: true);
+      }
     }
   }
 

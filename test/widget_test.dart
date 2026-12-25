@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:spanish_lingo_offline/models/curriculum_models.dart';
 import 'package:spanish_lingo_offline/models/language_models.dart';
 import 'package:spanish_lingo_offline/models/user_progress_models.dart';
+import 'package:spanish_lingo_offline/screens/language_catalog_screen.dart';
 import 'package:spanish_lingo_offline/screens/lesson_screen.dart';
 import 'package:spanish_lingo_offline/screens/onboarding_screen.dart';
 import 'package:spanish_lingo_offline/screens/profile_screen.dart';
@@ -40,15 +41,19 @@ class _FakeWhisperModelManager extends WhisperModelManager {
   _FakeWhisperModelManager({this.installed = false});
 
   @override
-  Future<bool> isModelInstalled() async => installed;
+  Future<bool> isModelInstalled({WhisperModelTier? tier}) async => installed;
 
   @override
-  Future<WhisperModelPaths?> getInstalledPaths() async {
+  Future<WhisperModelPaths?> getInstalledPaths({
+    WhisperModelTier? preferredTier,
+  }) async {
     if (!installed) return null;
-    return const WhisperModelPaths(
-      encoderPath: '/fake/tiny-encoder.int8.onnx',
-      decoderPath: '/fake/tiny-decoder.int8.onnx',
-      tokensPath: '/fake/tiny-tokens.txt',
+    final tier = preferredTier ?? WhisperModelTier.tiny;
+    return WhisperModelPaths(
+      tier: tier,
+      encoderPath: '/fake/${tier.encoderFileName}',
+      decoderPath: '/fake/${tier.decoderFileName}',
+      tokensPath: '/fake/${tier.tokensFileName}',
     );
   }
 }
@@ -57,6 +62,7 @@ class _FakeWhisperTranscriber implements WhisperTranscriber {
   final List<String> responses;
   int _callCount = 0;
   bool _ready = false;
+  String? _activeLang;
 
   _FakeWhisperTranscriber([this.responses = const []]);
 
@@ -64,8 +70,15 @@ class _FakeWhisperTranscriber implements WhisperTranscriber {
   bool get isReady => _ready;
 
   @override
-  Future<void> ensureInitialized(WhisperModelPaths paths) async {
+  String? get activeLanguageCode => _activeLang;
+
+  @override
+  Future<void> ensureInitialized(
+    WhisperModelPaths paths, {
+    String languageCode = 'es',
+  }) async {
     _ready = true;
+    _activeLang = languageCode;
   }
 
   @override
@@ -79,6 +92,7 @@ class _FakeWhisperTranscriber implements WhisperTranscriber {
   @override
   Future<void> dispose() async {
     _ready = false;
+    _activeLang = null;
   }
 }
 
@@ -418,9 +432,11 @@ void main() {
       expect(migrated.interfaceLanguage, 'en');
       expect(migrated.hintNudgeDismissed, isFalse);
       expect(migrated.streakFreezes, 2);
-      // Legacy v2 avatar IDs map cleanly without error
-      expect(CharacterType.fromId('toucan'), CharacterType.adultFemale);
+      // Legacy v2 avatar IDs & legacy 'aarav' map cleanly to LILON 6-mascot family
+      expect(CharacterType.fromId('toucan'), CharacterType.parrot);
       expect(CharacterType.fromId('fox'), CharacterType.boy);
+      expect(CharacterType.fromId('aarav'), CharacterType.boy);
+      expect(CharacterType.boy.name, 'Ram');
     });
 
     test('Daily Streak Freeze protects 1 missed day automatically', () {
@@ -1158,12 +1174,17 @@ void main() {
         isFalse,
       );
 
-      // Nepali has verified Beginner Pack, textLessons=true, unverified speech disabled
+      // Nepali has verified Beginner Pack, textLessons=true, experimental Whisper ASR, unverified TTS disabled
       final ne = LilonLanguageCatalog.byId('ne');
       expect(ne.availability, CourseAvailability.beginnerAvailable);
+      expect(ne.supportedLevelLabel, contains('Beginner Foundations'));
       expect(ne.dialectById('ne-NP').capabilities.textLessons, isTrue);
       expect(ne.dialectById('ne-NP').capabilities.ttsVerified, isFalse);
-      expect(ne.dialectById('ne-NP').capabilities.asrVerified, isFalse);
+      expect(ne.dialectById('ne-NP').capabilities.asrVerified, isTrue);
+      expect(ne.dialectById('ne-NP').capabilities.verificationStatus,
+          'experimental');
+      expect(ne.dialectById('ne-NP').capabilities.pronunciationScoringVerified,
+          isFalse);
 
       // Distinct varieties stored separately & never conflated
       final tamang = LilonLanguageCatalog.byId('tamang');
@@ -1238,9 +1259,9 @@ void main() {
         expect(state.activeLanguageId, 'ne');
         expect(state.curriculum.activeLanguageId, 'ne');
         expect(state.curriculum.allLessons.length, 4);
-        // Unsupported speech disabled automatically for Nepali!
+        // Unsupported TTS disabled automatically for Nepali while Whisper ASR (experimental) is available
         expect(state.isActiveLanguageTtsSupported, isFalse);
-        expect(state.isActiveLanguageAsrSupported, isFalse);
+        expect(state.isActiveLanguageAsrSupported, isTrue);
         expect(audio.ttsEnabled, isFalse);
         // Spanish progress does NOT leak into Nepali!
         expect(state.totalCompletedLessons, 0);
@@ -1356,6 +1377,180 @@ void main() {
       );
       expect(find.byKey(const ValueKey('onboard_learn_tamang')), findsOneWidget);
       expect(find.byKey(const ValueKey('onboard_learn_ne')), findsOneWidget);
+    });
+  });
+
+  group('LILON v3.1.0 Public Repo, App Icons, Nepali Download, Ram/Kale/Gopi & Multilingual Whisper',
+      () {
+    test('All redesigned Nepal-inspired Android launcher & adaptive icons exist',
+        () {
+      const expectedIcons = [
+        'android/app/src/main/res/mipmap-mdpi/ic_launcher.png',
+        'android/app/src/main/res/mipmap-hdpi/ic_launcher.png',
+        'android/app/src/main/res/mipmap-xhdpi/ic_launcher.png',
+        'android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png',
+        'android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png',
+        'android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png',
+        'android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png',
+        'android/app/src/main/res/drawable/ic_launcher_background_gradient.xml',
+        'android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml',
+        'assets/branding/lilon_icon_512.png',
+        'assets/branding/lilon_icon_192.png',
+      ];
+      for (final path in expectedIcons) {
+        final f = File(path);
+        expect(f.existsSync(), isTrue, reason: 'Missing icon asset: $path');
+        expect(f.lengthSync(), greaterThan(100),
+            reason: 'Icon asset looks empty: $path');
+      }
+    });
+
+    testWidgets(
+        'Ram rename, Kale (Dog) & Gopi (Parrot) render across all moods and persist in Profile',
+        (tester) async {
+      expect(CharacterType.values.length, 6);
+      expect(CharacterType.boy.name, 'Ram');
+      expect(CharacterType.dog.name, 'Kale');
+      expect(CharacterType.parrot.name, 'Gopi');
+      expect(CharacterType.fromId('aarav'), CharacterType.boy);
+
+      final db = _InMemoryDatabaseService();
+      final appState = AppState(
+        db: db,
+        curriculum: CurriculumRepository(),
+        audio: _RecordingAudioService(),
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light(),
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: Column(
+                children: const [
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      MascotAvatar(character: CharacterType.boy, mood: MascotMood.happy, size: 54),
+                      MascotAvatar(character: CharacterType.dog, mood: MascotMood.excited, size: 54),
+                      MascotAvatar(character: CharacterType.dog, mood: MascotMood.sleeping, size: 54),
+                      MascotAvatar(character: CharacterType.parrot, mood: MascotMood.speaking, size: 54),
+                      MascotAvatar(character: CharacterType.parrot, mood: MascotMood.listening, size: 54),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(find.byType(MascotAvatar), findsNWidgets(5));
+
+      await appState.setProfileAvatar(CharacterType.dog.id);
+      expect((await db.loadProfile()).avatarId, 'dog');
+      await appState.setProfileAvatar(CharacterType.parrot.id);
+      expect((await db.loadProfile()).avatarId, 'parrot');
+    });
+
+    testWidgets(
+        'Nepali card shows Beginner Course Available, Download Nepali button -> Start Learning after install',
+        (tester) async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_ne_ui_test_');
+      try {
+        final db = _InMemoryDatabaseService();
+        final neJsonStr = File('assets/language_packs/ne_np_beginner_v1.json')
+            .readAsStringSync();
+        final packMgr = LanguagePackManager(
+          directoryResolver: () async => tmpDir,
+          assetLoader: (_) async => neJsonStr,
+        );
+        final appState = AppState(
+          db: db,
+          curriculum: CurriculumRepository(),
+          audio: _RecordingAudioService(),
+          packManager: packMgr,
+        );
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light(),
+            home: LanguageCatalogScreen(appState: appState),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 150));
+
+        expect(find.textContaining('Nepali (नेपाली)'), findsOneWidget);
+        expect(find.text('Beginner course available'), findsOneWidget);
+        expect(find.byKey(const ValueKey('card_download_ne')), findsOneWidget);
+        expect(find.textContaining('Download Nepali'), findsOneWidget);
+
+        // Tap direct Download Nepali button -> installs offline & flips to Start Learning!
+        await tester.runAsync(() async {
+          await tester.tap(find.byKey(const ValueKey('card_download_ne')));
+          await Future<void>.delayed(const Duration(milliseconds: 150));
+        });
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 200));
+
+        expect(appState.isPackInstalled('ne'), isTrue);
+        expect(find.byKey(const ValueKey('card_start_ne')), findsOneWidget);
+        expect(find.text('Start Learning'), findsOneWidget);
+      } finally {
+        if (tmpDir.existsSync()) {
+          tmpDir.deleteSync(recursive: true);
+        }
+      }
+    });
+
+    test(
+        'Multilingual sherpa-onnx configures dynamic languages, supports Devanagari SpeechGrader, and rejects unsupported languages gracefully',
+        () async {
+      // 1. Unicode Devanagari normalization & matching
+      expect(
+        SpeechGrader.normalize('नमस्ते, तपाईंलाई कस्तो छ?'),
+        'नमस्ते तपाईंलाई कस्तो छ',
+      );
+      final neGrade = SpeechGrader.grade(
+        transcript: 'नमस्ते धन्यवाद',
+        targetSentence: 'नमस्ते, धन्यवाद।',
+        isFinal: true,
+      );
+      expect(neGrade.passed, isTrue);
+      expect(neGrade.matchedCount, 2);
+
+      // 2. Dynamic language selection in SpeakingSessionController
+      final fakeAudio = _FakePcmAudioSource(permissionGranted: true);
+      final fakeTranscriber = _FakeWhisperTranscriber(['नमस्ते']);
+      final controller = SpeakingSessionController(
+        modelManager: _FakeWhisperModelManager(installed: true),
+        transcriber: fakeTranscriber,
+        audioSource: fakeAudio,
+      );
+
+      // Supported Nepali language initializes Whisper with languageCode = 'ne'
+      await controller.startForTarget('नमस्ते', languageCode: 'ne');
+      expect(fakeTranscriber.activeLanguageCode, 'ne');
+      expect(controller.state, SpeakingSessionState.armed);
+
+      // Unsupported indigenous language ('tamang') fails gracefully without passing to Whisper!
+      await controller.startForTarget('ल्हासोल', languageCode: 'tamang');
+      expect(controller.state, SpeakingSessionState.unsupportedLanguage);
+
+      // WhisperIsolateEngine rejects unsupported language codes cleanly
+      final realEngine = WhisperIsolateEngine();
+      await expectLater(
+        realEngine.ensureInitialized(
+          const WhisperModelPaths(
+            encoderPath: 'a',
+            decoderPath: 'b',
+            tokensPath: 'c',
+          ),
+          languageCode: 'tamang',
+        ),
+        throwsA(isA<UnsupportedError>()),
+      );
+
+      controller.dispose();
     });
   });
 }

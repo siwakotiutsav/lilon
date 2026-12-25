@@ -98,11 +98,11 @@ jobs:
           body: |
             ## LILON — Learn Indigenous Languages of Nepal (${{ steps.version.outputs.tag }})
             *"Speak Your Roots."*
-            - Rebranded to **LILON** while preserving 100% of existing Spanish A1–C1 lessons, progress, offline TTS, and hands-free Spanish Whisper (`sherpa_onnx`) + Auto-VAD + live word highlighting
-            - Multilingual architecture separating interface languages (English & Nepali built-in; ES/HI/ZH configurable), known languages, and learning languages + distinct dialects
-            - Modular downloadable language packs with SHA-256 verification (including Verified Beginner Nepali `ne-NP`), safe pack removal preserving progress, and independent per-language SQLite tracking
-            - 4 recurring original LILON human companions (*Bikram, Sita, Aarav, Maya*) with modular verified cultural clothing packs (Tamang, Newar, Gurung, Magar, Limbu, Maithili, Dangaura Tharu) + neutral fallback
-            - Retrieval-grounded offline AI Language Tutor & per-dialect Speech Capability Registry
-            - Built from private commit `${{ github.sha }}` (binary APK only — no source code)
+            - Original Nepal-inspired LILON adaptive launcher icon (open book + Himalayan peaks + speech bubble)
+            - Direct one-tap "Download Nepali" -> "Start Learning" offline installation for the Verified Beginner Nepali Foundations pack (2 Units, 4 Lessons)
+            - 6-character LILON mascot family: Bikram, Sita, Ram (renamed from Aarav), Maya + Kale (loyal Nepal dog) & Gopi (speaking parrot)
+            - Dynamic multilingual `sherpa_onnx` Whisper engine (Tiny ~99 MB & Base ~153 MB with cancel, SHA-256 check, Unicode Devanagari/CJK/Latin word matching & honest Speech Capability Registry)
+            - 100% of Spanish A1–C1 lessons, offline TTS, Auto-VAD speaking, mid-lesson checkpoints & independent SQLite v4 progress preserved
+            - Built from public repo commit `${{ github.sha }}` (binary APK only)
           files: build/app/outputs/flutter-apk/app-release.apk
           make_latest: true

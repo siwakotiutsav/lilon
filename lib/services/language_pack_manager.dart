@@ -94,15 +94,7 @@ class LanguagePackManager {
       throw const FormatException('Invalid language pack JSON structure.');
     }
 
-    // Only allow verified or published packs to be installed for active lessons!
-    final verification =
-        decoded['verification'] as Map<String, dynamic>? ?? const {};
-    final statusStr = (verification['status'] as String?) ?? 'unverified';
-    if (statusStr != 'verified' && statusStr != 'published') {
-      throw StateError(
-        'Pack verification status is "$statusStr"; only verified packs may be installed.',
-      );
-    }
+    validatePackPayload(decoded, expectedLanguageId: course.languageId);
 
     final bytes = utf8.encode(rawJson);
     final digest = sha256.convert(bytes).toString();
@@ -179,5 +171,43 @@ class LanguagePackManager {
       return jsonDecode(raw) as Map<String, dynamic>;
     }
     throw FileSystemException('Language pack file missing', pack.localPath);
+  }
+
+  /// Validates the modular pack manifest, verification state, and lesson
+  /// structure before installation so corrupt or incomplete packs fail clearly.
+  static void validatePackPayload(
+    Map<String, dynamic> decoded, {
+    required String expectedLanguageId,
+  }) {
+    final langInfo = decoded['language_info'];
+    if (langInfo is! Map<String, dynamic>) {
+      throw const FormatException('Language pack is missing language_info.');
+    }
+    if (langInfo['language_id'] != expectedLanguageId) {
+      throw FormatException(
+        'Language pack mismatch: expected "$expectedLanguageId", got "${langInfo['language_id']}".',
+      );
+    }
+
+    final verification =
+        decoded['verification'] as Map<String, dynamic>? ?? const {};
+    final statusStr = (verification['status'] as String?) ?? 'unverified';
+    if (statusStr != 'verified' && statusStr != 'published') {
+      throw StateError(
+        'Pack verification status is "$statusStr"; only verified or published packs may be installed.',
+      );
+    }
+
+    final sections = decoded['sections'];
+    if (sections is! List || sections.isEmpty) {
+      throw const FormatException(
+        'Language pack contains no verified learning sections.',
+      );
+    }
+    final firstSec = sections.first as Map<String, dynamic>;
+    final units = firstSec['units'];
+    if (units is! List || units.isEmpty) {
+      throw const FormatException('Language pack contains no verified units.');
+    }
   }
 }

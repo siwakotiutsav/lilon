@@ -158,12 +158,12 @@ class _LearnScreenState extends State<LearnScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Choose CEFR Section',
+                  'Choose Section • ${appState.activeCourse.name}',
                   style: Theme.of(ctx).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'All 5 sections (A1–C1) are 100% unlocked — jump anywhere anytime!',
+                  '${appState.activeCourse.supportedLevelLabel} — jump anywhere anytime!',
                   style: Theme.of(ctx).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 14),

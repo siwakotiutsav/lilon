@@ -1,8 +1,10 @@
 ﻿{
   "brand": "LILON",
   "tagline": "Speak Your Roots.",
-  "characters": ["adult_male", "adult_female", "boy", "girl"],
-  "animations": ["idle", "happy", "thinking", "speaking", "listening", "encouraging", "celebrating"],
+  "characters": ["adult_male", "adult_female", "boy", "girl", "dog", "parrot"],
+  "human_characters": ["Bikram", "Sita", "Ram", "Maya"],
+  "animal_companions": ["Kale (Dog)", "Gopi (Parrot)"],
+  "animations": ["idle", "happy", "thinking", "speaking", "listening", "encouraging", "celebrating", "sleeping", "excited"],
   "verified_clothing_packs": ["neutral", "tamang", "newar", "gurung", "magar", "tharu_dangaura", "limbu", "maithili"],
-  "policy": "Original fictional illustrated characters rendered via lightweight modular vector layers. Languages or regional varieties without community-verified traditional dress use neutral LILON attire."
+  "policy": "Original fictional illustrated LILON companions rendered via lightweight modular vector layers. Human mascots wear verified cultural attire or neutral LILON attire; Kale and Gopi feature subtle optional Nepal-inspired accessories."
 }

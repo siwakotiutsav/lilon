@@ -9,6 +9,9 @@ import 'whisper_isolate_engine.dart';
 import 'whisper_model_manager.dart';
 
 enum SpeakingSessionState {
+  /// Active learning language does not have a verified offline ASR model yet.
+  unsupportedLanguage,
+
   /// Optional multilingual Whisper model is not downloaded yet.
   modelNotDownloaded,
 
@@ -152,10 +155,12 @@ class SpeakingSessionController extends ChangeNotifier {
       _state == SpeakingSessionState.armed ||
       _state == SpeakingSessionState.speaking;
 
-  /// Arms a new target Spanish sentence. Automatically checks model readiness,
-  /// warms up the persistent Whisper isolate, and arms the hands-free mic!
+  /// Arms a new target sentence for [languageCode] (dynamically configured
+  /// from the Speech Capability Registry — never hardcoded to Spanish!).
   Future<void> startForTarget(
     String targetSentence, {
+    String? languageCode = 'es',
+    WhisperModelTier? preferredTier,
     bool requestPermissionIfNeeded = true,
   }) async {
     final gen = ++_sessionGeneration;
@@ -176,7 +181,16 @@ class SpeakingSessionController extends ChangeNotifier {
       passThreshold: passThreshold,
     );
 
-    final paths = await modelManager.getInstalledPaths();
+    final langCode = languageCode?.trim().toLowerCase() ?? '';
+    if (langCode.isEmpty ||
+        !WhisperIsolateEngine.whisperSupportedLanguageCodes
+            .contains(langCode)) {
+      _setState(SpeakingSessionState.unsupportedLanguage);
+      return;
+    }
+
+    final paths =
+        await modelManager.getInstalledPaths(preferredTier: preferredTier);
     if (_disposed || gen != _sessionGeneration) return;
 
     if (paths == null) {
@@ -184,10 +198,10 @@ class SpeakingSessionController extends ChangeNotifier {
       return;
     }
 
-    if (!transcriber.isReady) {
+    if (!transcriber.isReady || transcriber.activeLanguageCode != langCode) {
       _setState(SpeakingSessionState.loadingModel);
       try {
-        await transcriber.ensureInitialized(paths);
+        await transcriber.ensureInitialized(paths, languageCode: langCode);
       } catch (e) {
         if (_disposed || gen != _sessionGeneration) return;
         _errorMessage = 'Could not load offline Whisper engine: $e';
@@ -210,8 +224,16 @@ class SpeakingSessionController extends ChangeNotifier {
   }
 
   /// Re-arms the mic after a retry or permission grant.
-  Future<void> retry() async {
-    await startForTarget(_targetSentence, requestPermissionIfNeeded: true);
+  Future<void> retry({
+    String? languageCode,
+    WhisperModelTier? preferredTier,
+  }) async {
+    await startForTarget(
+      _targetSentence,
+      languageCode: languageCode ?? transcriber.activeLanguageCode ?? 'es',
+      preferredTier: preferredTier,
+      requestPermissionIfNeeded: true,
+    );
   }
 
   Future<void> _armHandsFreeMic(int gen) async {

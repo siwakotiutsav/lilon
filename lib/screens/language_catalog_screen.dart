@@ -210,7 +210,8 @@ class _LanguageCatalogScreenState extends State<LanguageCatalogScreen> {
                             const SizedBox(height: 10),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: CharacterType.values.map((c) {
+                              children:
+                                  CharacterType.humanCompanions.map((c) {
                                 return Column(
                                   children: [
                                     MascotAvatar(
@@ -376,7 +377,7 @@ class _LanguageCatalogScreenState extends State<LanguageCatalogScreen> {
                             );
                           },
                           child: Text(
-                            'INSTALL VERIFIED PACK (${course.sizeLabel}) & START',
+                            'DOWNLOAD ${course.name.toUpperCase()} (${course.sizeLabel})',
                           ),
                         )
                       else ...[
@@ -392,7 +393,7 @@ class _LanguageCatalogScreenState extends State<LanguageCatalogScreen> {
                               if (ctx.mounted) Navigator.pop(ctx);
                             },
                             child: Text(
-                              'SWITCH TO ${course.name.toUpperCase()} (${dialect.name})',
+                              'START LEARNING ${course.name.toUpperCase()}',
                             ),
                           )
                         else
@@ -613,81 +614,174 @@ class _LanguageCatalogScreenState extends State<LanguageCatalogScreen> {
           ),
           const SizedBox(height: 10),
 
-          // Full Catalog List
+          // Full Catalog List (with direct one-tap Download / Start Learning buttons!)
           ..._filteredCourses.map((course) {
             final installed = appState.isPackInstalled(course.languageId);
+            final isActive = appState.activeLanguageId == course.languageId;
             final badgeColor = _availabilityColor(course.availability);
+            final defaultDialectId = course.dialects.first.dialectId;
             return Card(
-              margin: const EdgeInsets.only(bottom: 9),
-              child: ListTile(
+              margin: const EdgeInsets.only(bottom: 10),
+              child: InkWell(
                 key: ValueKey('catalog_item_${course.languageId}'),
+                borderRadius: BorderRadius.circular(18),
                 onTap: () => _openCourseDetailSheet(course),
-                leading: MascotAvatar(
-                  character: CharacterType.adultFemale,
-                  clothingPack: course.dialects.first.clothingPack,
-                  size: 46,
-                ),
-                title: Text(
-                  '${course.name} (${course.nativeName})',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 14.5,
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          MascotAvatar(
+                            character: CharacterType.adultFemale,
+                            clothingPack: course.dialects.first.clothingPack,
+                            size: 48,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '${course.name} (${course.nativeName})',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w900,
+                                    fontSize: 15,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  '${course.supportedLevelLabel} • ${course.writingSystem}',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyMedium
+                                      ?.copyWith(fontSize: 11.5),
+                                ),
+                                const SizedBox(height: 5),
+                                Wrap(
+                                  spacing: 6,
+                                  runSpacing: 4,
+                                  children: [
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 7,
+                                        vertical: 2,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color:
+                                            badgeColor.withValues(alpha: 0.16),
+                                        borderRadius: BorderRadius.circular(7),
+                                      ),
+                                      child: Text(
+                                        _availabilityLabel(course.availability),
+                                        style: TextStyle(
+                                          fontSize: 10.5,
+                                          fontWeight: FontWeight.w900,
+                                          color: badgeColor,
+                                        ),
+                                      ),
+                                    ),
+                                    if (installed)
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 7,
+                                          vertical: 2,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: AppColors.emerald
+                                              .withValues(alpha: 0.14),
+                                          borderRadius:
+                                              BorderRadius.circular(7),
+                                        ),
+                                        child: Text(
+                                          isActive
+                                              ? 'ACTIVE ✓'
+                                              : 'OFFLINE READY ✓',
+                                          style: const TextStyle(
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.w900,
+                                            color: AppColors.emeraldDark,
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Icon(Icons.chevron_right_rounded),
+                        ],
+                      ),
+                      if (course.hasInstallablePack) ...[
+                        const SizedBox(height: 10),
+                        SizedBox(
+                          width: double.infinity,
+                          child: !installed
+                              ? FilledButton.icon(
+                                  key: ValueKey(
+                                    'card_download_${course.languageId}',
+                                  ),
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor: AppColors.emerald,
+                                  ),
+                                  onPressed: _installingLangId != null
+                                      ? null
+                                      : () => _installAndOptionallySwitch(
+                                            course,
+                                            defaultDialectId,
+                                            switchAfter: false,
+                                          ),
+                                  icon: const Icon(
+                                    Icons.download_for_offline_rounded,
+                                    size: 18,
+                                  ),
+                                  label: Text(
+                                    'Download ${course.name} (${course.sizeLabel} • Instant Offline)',
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                )
+                              : FilledButton.icon(
+                                  key: ValueKey(
+                                    'card_start_${course.languageId}',
+                                  ),
+                                  style: FilledButton.styleFrom(
+                                    backgroundColor: isActive
+                                        ? AppColors.sky
+                                        : AppColors.emerald,
+                                  ),
+                                  onPressed: () async {
+                                    await appState.switchLearningLanguage(
+                                      course.languageId,
+                                      dialectId: appState
+                                              .enrollmentFor(course.languageId)
+                                              ?.dialectId ??
+                                          defaultDialectId,
+                                    );
+                                    if (context.mounted) {
+                                      Navigator.pop(context);
+                                    }
+                                  },
+                                  icon: const Icon(
+                                    Icons.play_arrow_rounded,
+                                    size: 20,
+                                  ),
+                                  label: Text(
+                                    isActive
+                                        ? 'Continue Learning ${course.name}'
+                                        : 'Start Learning',
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
-                subtitle: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '${course.dialects.length} ${course.dialects.length == 1 ? 'variety' : 'varieties'} • ${course.writingSystem}',
-                      style: const TextStyle(fontSize: 11.5),
-                    ),
-                    const SizedBox(height: 4),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 4,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 7,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: badgeColor.withValues(alpha: 0.16),
-                            borderRadius: BorderRadius.circular(7),
-                          ),
-                          child: Text(
-                            _availabilityLabel(course.availability),
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w900,
-                              color: badgeColor,
-                            ),
-                          ),
-                        ),
-                        if (installed)
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 7,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColors.emerald.withValues(alpha: 0.14),
-                              borderRadius: BorderRadius.circular(7),
-                            ),
-                            child: const Text(
-                              'OFFLINE READY ✓',
-                              style: TextStyle(
-                                fontSize: 10,
-                                fontWeight: FontWeight.w900,
-                                color: AppColors.emeraldDark,
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ],
-                ),
-                trailing: const Icon(Icons.chevron_right_rounded),
               ),
             );
           }),

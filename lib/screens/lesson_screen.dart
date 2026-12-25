@@ -208,8 +208,16 @@ class _LessonScreenState extends State<LessonScreen>
   bool get _isMistakeReview => _currentIndex >= _firstPassTotal;
 
   CharacterType get _currentCharacter {
-    final cast = CharacterType.values;
-    return cast[(widget.lesson.order + _currentIndex) % cast.length];
+    // Gopi the parrot guides listening & speaking drills; Kale celebrates combos!
+    if (_exercise.type == ExerciseType.listening ||
+        _exercise.type == ExerciseType.speaking) {
+      return CharacterType.parrot;
+    }
+    if (_comboStreak >= 3) {
+      return CharacterType.dog;
+    }
+    final humans = CharacterType.humanCompanions;
+    return humans[(widget.lesson.order + _currentIndex) % humans.length];
   }
 
   String _spanishPhraseFor(Exercise ex) {
@@ -2600,11 +2608,24 @@ class _LessonScreenState extends State<LessonScreen>
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const Spacer(),
-                  MascotAvatar(
-                    character: chosenAvatar,
-                    clothingPack: widget.appState.activeClothingPack,
-                    mood: MascotMood.celebrating,
-                    size: 146,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      MascotAvatar(
+                        character: chosenAvatar,
+                        clothingPack: widget.appState.activeClothingPack,
+                        mood: MascotMood.celebrating,
+                        size: 132,
+                      ),
+                      if (chosenAvatar != CharacterType.dog) ...[
+                        const SizedBox(width: 12),
+                        const MascotAvatar(
+                          character: CharacterType.dog,
+                          mood: MascotMood.excited,
+                          size: 98,
+                        ),
+                      ],
+                    ],
                   ),
                   const SizedBox(height: 20),
                   Text(

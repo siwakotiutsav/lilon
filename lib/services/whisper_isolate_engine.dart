@@ -6,23 +6,35 @@ import 'package:sherpa_onnx/sherpa_onnx.dart' as sherpa;
 
 import 'whisper_model_manager.dart';
 
-/// Abstraction for offline Spanish speech transcription so UI & session
-/// controllers can run on the real persistent Whisper background isolate in
-/// production and deterministic fakes in tests.
+/// Abstraction for offline multilingual Whisper speech recognition so UI &
+/// session controllers run on the persistent background isolate in production
+/// and deterministic fakes in tests.
 abstract class WhisperTranscriber {
   bool get isReady;
-  Future<void> ensureInitialized(WhisperModelPaths paths);
+  String? get activeLanguageCode;
+  Future<void> ensureInitialized(
+    WhisperModelPaths paths, {
+    String languageCode = 'es',
+  });
   Future<String> transcribe(Float32List samples, {int sampleRate = 16000});
   Future<void> dispose();
 }
 
-/// Persistent background-isolate `sherpa_onnx` Whisper engine strictly locked to
-/// Spanish (`language: 'es'`, `task: 'transcribe'`).
-///
-/// Keeping the recognizer alive inside a dedicated worker [Isolate] guarantees:
-/// 1. Zero UI-thread jank or dropped frames during model loading or decoding.
-/// 2. Instant subsequent decodes without re-reading ONNX weights from disk.
+/// Persistent background-isolate `sherpa_onnx` Whisper engine supporting
+/// dynamic explicit language configuration (`es`, `en`, `ne`, `hi`, `zh`) —
+/// never hardcoding Spanish and never loading multiple large models in RAM.
 class WhisperIsolateEngine implements WhisperTranscriber {
+  /// Documented language codes supported by multilingual OpenAI Whisper models
+  /// within LILON's catalog. Indigenous languages NOT supported by Whisper
+  /// (Tamang, Nepal Bhasa, Gurung, Magar, Limbu, Tharu, etc.) are rejected here!
+  static const Set<String> whisperSupportedLanguageCodes = {
+    'es',
+    'en',
+    'ne',
+    'hi',
+    'zh',
+  };
+
   Isolate? _isolate;
   SendPort? _workerSendPort;
   ReceivePort? _mainReceivePort;
@@ -33,20 +45,40 @@ class WhisperIsolateEngine implements WhisperTranscriber {
   int _nextRequestId = 1;
   bool _ready = false;
   WhisperModelPaths? _loadedPaths;
+  String? _activeLanguageCode;
 
   @override
   bool get isReady => _ready;
 
   @override
-  Future<void> ensureInitialized(WhisperModelPaths paths) async {
+  String? get activeLanguageCode => _activeLanguageCode;
+
+  @override
+  Future<void> ensureInitialized(
+    WhisperModelPaths paths, {
+    String languageCode = 'es',
+  }) async {
+    final normalizedLang = languageCode.trim().toLowerCase();
+    if (!whisperSupportedLanguageCodes.contains(normalizedLang)) {
+      throw UnsupportedError(
+        'Multilingual Whisper does not have verified support for language code "$normalizedLang".',
+      );
+    }
+
     if (_ready &&
+        _activeLanguageCode == normalizedLang &&
         _loadedPaths?.encoderPath == paths.encoderPath &&
         _loadedPaths?.decoderPath == paths.decoderPath) {
       return;
     }
 
     if (_initCompleter != null) {
-      return _initCompleter!.future;
+      await _initCompleter!.future;
+      if (_ready &&
+          _activeLanguageCode == normalizedLang &&
+          _loadedPaths?.encoderPath == paths.encoderPath) {
+        return;
+      }
     }
 
     final completer = Completer<void>();
@@ -69,6 +101,7 @@ class WhisperIsolateEngine implements WhisperTranscriber {
           if (type == 'init_ok') {
             _ready = true;
             _loadedPaths = paths;
+            _activeLanguageCode = normalizedLang;
             if (!completer.isCompleted) completer.complete();
           } else if (type == 'init_error') {
             _ready = false;
@@ -93,18 +126,18 @@ class WhisperIsolateEngine implements WhisperTranscriber {
       _isolate = await Isolate.spawn<SendPort>(
         _whisperWorkerMain,
         mainPort.sendPort,
-        debugName: 'SpanishWhisperWorker',
+        debugName: 'LilonWhisperWorker',
       );
 
-      _workerSendPort = await handshake.future
-          .timeout(const Duration(seconds: 10));
+      _workerSendPort =
+          await handshake.future.timeout(const Duration(seconds: 10));
 
       _workerSendPort!.send({
         'cmd': 'init',
         'encoder': paths.encoderPath,
         'decoder': paths.decoderPath,
         'tokens': paths.tokensPath,
-        'language': 'es', // Strictly Spanish-locked!
+        'language': normalizedLang,
         'task': 'transcribe',
         'numThreads': 2,
       });
@@ -135,7 +168,6 @@ class WhisperIsolateEngine implements WhisperTranscriber {
     final completer = Completer<String>();
     _pendingRequests[id] = completer;
 
-    // Transfer raw Float32 bytes cleanly across isolate boundary
     final transferable = TransferableTypedData.fromList([
       samples.buffer.asUint8List(
         samples.offsetInBytes,
@@ -162,6 +194,7 @@ class WhisperIsolateEngine implements WhisperTranscriber {
   Future<void> _disposeWorkerOnly() async {
     _ready = false;
     _loadedPaths = null;
+    _activeLanguageCode = null;
     for (final c in _pendingRequests.values) {
       if (!c.isCompleted) c.complete('');
     }
@@ -187,7 +220,6 @@ class WhisperIsolateEngine implements WhisperTranscriber {
   }
 }
 
-/// Top-level worker isolate entry point.
 void _whisperWorkerMain(SendPort mainPort) {
   final workerPort = ReceivePort();
   mainPort.send(workerPort.sendPort);
@@ -251,7 +283,6 @@ void _whisperWorkerMain(SendPort mainPort) {
           stream.acceptWaveform(samples: samples, sampleRate: sampleRate);
           rec.decode(stream);
           final rawText = rec.getResult(stream).text.trim();
-          // Strip occasional Whisper non-speech bracket annotations like [Música] or (risas)
           final cleaned = rawText
               .replaceAll(RegExp(r'\[[^\]]*\]'), '')
               .replaceAll(RegExp(r'\([^\)]*\)'), '')

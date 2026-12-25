@@ -5,17 +5,21 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'whisper_isolate_engine.dart';
 import 'whisper_model_manager.dart';
 
-/// Unified offline audio coordinator:
-/// - Android offline Text-to-Speech (`flutter_tts`) in `es-MX` / `es-ES`
-///   at normal (`1.0x`) and slow turtle (`0.65x`) speeds.
-/// - On-demand multilingual Whisper (`sherpa_onnx`, quantized int8, locked to
-///   `language: 'es'`) running in a persistent background isolate.
+/// Unified offline multilingual audio coordinator for LILON:
+/// - Verified Android offline Text-to-Speech (`flutter_tts`) strictly matching
+///   the active learning language (NEVER substitutes Spanish or Hindi for an
+///   unsupported indigenous or Nepali language).
+/// - On-demand multilingual Whisper (`sherpa_onnx`, quantized int8 Tiny ~99 MB
+///   and Base ~153 MB) running dynamically for supported language codes
+///   (`es`, `en`, `ne`, `hi`, `zh`) on a persistent background isolate.
 class AudioService {
   final FlutterTts _tts = FlutterTts();
   final WhisperModelManager whisperModels;
   final WhisperTranscriber whisperEngine;
 
   final ValueNotifier<bool> whisperInstalledNotifier = ValueNotifier<bool>(false);
+  final ValueNotifier<Set<WhisperModelTier>> installedTiersNotifier =
+      ValueNotifier<Set<WhisperModelTier>>({});
 
   String _locale = 'es-MX';
   bool _ttsInitialized = false;
@@ -29,6 +33,7 @@ class AudioService {
 
   String get locale => _locale;
   bool get isWhisperInstalled => whisperInstalledNotifier.value;
+  Set<WhisperModelTier> get installedTiers => installedTiersNotifier.value;
 
   Future<void> init({String locale = 'es-MX'}) async {
     _locale = locale;
@@ -45,54 +50,82 @@ class AudioService {
   }
 
   Future<bool> refreshWhisperStatus() async {
-    final installed = await whisperModels.isModelInstalled();
+    final tiers = <WhisperModelTier>{};
+    for (final tier in WhisperModelTier.values) {
+      if (await whisperModels.isModelInstalled(tier: tier)) {
+        tiers.add(tier);
+      }
+    }
+    installedTiersNotifier.value = tiers;
+    final installed = tiers.isNotEmpty || await whisperModels.isModelInstalled();
     whisperInstalledNotifier.value = installed;
     return installed;
   }
 
   Future<void> downloadWhisperModel({
+    WhisperModelTier tier = WhisperModelTier.tiny,
+    String warmLanguageCode = 'es',
     void Function(WhisperDownloadProgress progress)? onProgress,
   }) async {
-    final paths = await whisperModels.downloadModel(onProgress: onProgress);
-    whisperInstalledNotifier.value = true;
-    // Warm up the background isolate asynchronously after download finishes
-    try {
-      await whisperEngine.ensureInitialized(paths);
-    } catch (e) {
-      debugPrint('Whisper warm-up notice: $e');
+    final paths = await whisperModels.downloadModel(
+      tier: tier,
+      onProgress: onProgress,
+    );
+    await refreshWhisperStatus();
+    if (WhisperIsolateEngine.whisperSupportedLanguageCodes
+        .contains(warmLanguageCode)) {
+      try {
+        await whisperEngine.ensureInitialized(
+          paths,
+          languageCode: warmLanguageCode,
+        );
+      } catch (e) {
+        debugPrint('Whisper warm-up notice: $e');
+      }
     }
   }
 
-  Future<void> deleteWhisperModel() async {
-    await whisperEngine.dispose();
-    await whisperModels.deleteModel();
-    whisperInstalledNotifier.value = false;
+  void cancelWhisperDownload() {
+    whisperModels.cancelDownload();
   }
 
-  Future<void> setLocale(String locale) async {
+  Future<void> deleteWhisperModel({WhisperModelTier? tier}) async {
+    await whisperEngine.dispose();
+    await whisperModels.deleteModel(tier: tier);
+    await refreshWhisperStatus();
+  }
+
+  /// Checks strictly whether the device has a TTS voice for [locale] without
+  /// substituting a completely different language.
+  Future<bool> setLocale(String locale) async {
     _locale = locale;
     try {
       final isAvailable = await _tts.isLanguageAvailable(locale);
       if (isAvailable == true || isAvailable == 1) {
         await _tts.setLanguage(locale);
-      } else {
-        // Fallback to general Spanish if specific regional voice isn't installed
+        return true;
+      }
+      // Only fall back between regional Spanish variants (es-MX <-> es-ES).
+      // NEVER substitute Spanish or Hindi for Nepali or indigenous languages!
+      if (locale.startsWith('es')) {
         final fallback = locale == 'es-MX' ? 'es-ES' : 'es-MX';
         final fbAvail = await _tts.isLanguageAvailable(fallback);
         if (fbAvail == true || fbAvail == 1) {
           await _tts.setLanguage(fallback);
-        } else {
-          await _tts.setLanguage('es');
+          return true;
         }
+        await _tts.setLanguage('es');
+        return true;
       }
+      return false;
     } catch (e) {
-      debugPrint('TTS setLocale fallback: $e');
+      debugPrint('TTS setLocale notice: $e');
+      return false;
     }
   }
 
-  /// Speaks Spanish text completely offline via Android TTS.
-  /// On Android flutter_tts, speechRate 0.50 corresponds to 1.0x normal speed,
-  /// and 0.325 corresponds to ~0.65x slow turtle speed.
+  /// Speaks target text completely offline via Android TTS ONLY when verified
+  /// TTS is enabled for the active language.
   Future<void> speak(String text, {bool slow = false}) async {
     if (!ttsEnabled) return;
     final cleaned = text.trim();
@@ -115,7 +148,6 @@ class AudioService {
     } catch (_) {}
   }
 
-  /// Plays a crisp tactile feedback sound on correct speaking auto-advance.
   Future<void> playCorrectChime() async {
     try {
       await SystemSound.play(SystemSoundType.click);
@@ -126,5 +158,6 @@ class AudioService {
     await stopSpeaking();
     await whisperEngine.dispose();
     whisperInstalledNotifier.dispose();
+    installedTiersNotifier.dispose();
   }
 }

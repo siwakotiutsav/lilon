@@ -87,18 +87,26 @@ class _LilonAppState extends State<LilonApp> {
     }
 
     if (!_appState.isLoaded) {
-      return const Scaffold(
+      return Scaffold(
         body: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              MascotAvatar(
-                character: CharacterType.adultFemale,
-                mood: MascotMood.happy,
-                size: 118,
+              ClipRRect(
+                borderRadius: BorderRadius.circular(28),
+                child: Image.asset(
+                  'assets/branding/lilon_icon_192.png',
+                  width: 116,
+                  height: 116,
+                  errorBuilder: (_, __, ___) => const MascotAvatar(
+                    character: CharacterType.adultFemale,
+                    mood: MascotMood.happy,
+                    size: 116,
+                  ),
+                ),
               ),
-              SizedBox(height: 18),
-              Text(
+              const SizedBox(height: 18),
+              const Text(
                 'LILON',
                 style: TextStyle(
                   fontWeight: FontWeight.w900,
@@ -107,13 +115,13 @@ class _LilonAppState extends State<LilonApp> {
                   color: AppColors.emerald,
                 ),
               ),
-              SizedBox(height: 4),
-              Text(
+              const SizedBox(height: 4),
+              const Text(
                 'Learn Indigenous Languages of Nepal',
                 style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
               ),
-              SizedBox(height: 4),
-              Text(
+              const SizedBox(height: 4),
+              const Text(
                 '"Speak Your Roots."',
                 style: TextStyle(
                   fontWeight: FontWeight.w700,

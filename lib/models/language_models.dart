@@ -112,6 +112,9 @@ class SpeechCapabilities {
   final bool ttsVerified;
   final bool asrVerified;
   final bool pronunciationScoringVerified;
+  final bool modelDownloadRequired;
+  final String? recommendedAsrModel;
+  final String verificationStatus; // 'verified', 'experimental', 'pending', 'unsupported'
   final String? ttsLocale;
   final String? asrLanguageCode;
   final String notes;
@@ -124,19 +127,25 @@ class SpeechCapabilities {
     required this.ttsVerified,
     required this.asrVerified,
     required this.pronunciationScoringVerified,
+    this.modelDownloadRequired = false,
+    this.recommendedAsrModel,
+    this.verificationStatus = 'pending',
     this.ttsLocale,
     this.asrLanguageCode,
     this.notes = '',
   });
 
   Map<String, dynamic> toJson() => {
-        'language': language,
+        'language_id': language,
         'dialect': dialect,
         'text_lessons': textLessons,
-        'native_audio': nativeAudio,
-        'tts_verified': ttsVerified,
-        'asr_verified': asrVerified,
-        'pronunciation_scoring_verified': pronunciationScoringVerified,
+        'native_audio_available': nativeAudio,
+        'tts_supported': ttsVerified,
+        'asr_supported': asrVerified,
+        'pronunciation_scoring': pronunciationScoringVerified,
+        'model_download_required': modelDownloadRequired,
+        'recommended_asr_model': recommendedAsrModel,
+        'verification_status': verificationStatus,
         'tts_locale': ttsLocale,
         'asr_language_code': asrLanguageCode,
         'notes': notes,
@@ -144,14 +153,27 @@ class SpeechCapabilities {
 
   factory SpeechCapabilities.fromJson(Map<String, dynamic> json) {
     return SpeechCapabilities(
-      language: (json['language'] as String?) ?? '',
+      language: (json['language_id'] as String?) ??
+          (json['language'] as String?) ??
+          '',
       dialect: (json['dialect'] as String?) ?? '',
       textLessons: (json['text_lessons'] as bool?) ?? false,
-      nativeAudio: (json['native_audio'] as bool?) ?? false,
-      ttsVerified: (json['tts_verified'] as bool?) ?? false,
-      asrVerified: (json['asr_verified'] as bool?) ?? false,
+      nativeAudio: (json['native_audio_available'] as bool?) ??
+          (json['native_audio'] as bool?) ??
+          false,
+      ttsVerified: (json['tts_supported'] as bool?) ??
+          (json['tts_verified'] as bool?) ??
+          false,
+      asrVerified: (json['asr_supported'] as bool?) ??
+          (json['asr_verified'] as bool?) ??
+          false,
       pronunciationScoringVerified:
-          (json['pronunciation_scoring_verified'] as bool?) ?? false,
+          (json['pronunciation_scoring'] as bool?) ??
+              (json['pronunciation_scoring_verified'] as bool?) ??
+              false,
+      modelDownloadRequired: (json['model_download_required'] as bool?) ?? false,
+      recommendedAsrModel: json['recommended_asr_model'] as String?,
+      verificationStatus: (json['verification_status'] as String?) ?? 'pending',
       ttsLocale: json['tts_locale'] as String?,
       asrLanguageCode: json['asr_language_code'] as String?,
       notes: (json['notes'] as String?) ?? '',
@@ -206,6 +228,7 @@ class LanguageCourseSpec {
   final String regionSummary;
   final bool isNepalLanguage;
   final CourseAvailability availability;
+  final String supportedLevelLabel;
   final ContentVerificationStatus verificationStatus;
   final String packVersion;
   final int estimatedPackBytes;
@@ -224,6 +247,7 @@ class LanguageCourseSpec {
     required this.regionSummary,
     required this.isNepalLanguage,
     required this.availability,
+    this.supportedLevelLabel = 'No verified lessons yet',
     required this.verificationStatus,
     this.packVersion = '0.0.0',
     this.estimatedPackBytes = 0,
@@ -531,7 +555,7 @@ class LilonLanguageCatalog {
   /// Complete LILON catalog prioritizing Nepal's 20 candidate languages,
   /// preserving the full Spanish A1–C1 course, and listing English/Hindi/Mandarin.
   static final List<LanguageCourseSpec> courses = [
-    // 1. NEPALI (Verified Beginner Pack — modular installable language pack)
+    // 1. NEPALI (Verified Beginner Pack — instant offline bundled install!)
     LanguageCourseSpec(
       languageId: 'ne',
       isoCode: 'ne',
@@ -541,27 +565,36 @@ class LilonLanguageCatalog {
       regionSummary: 'National lingua franca across Nepal',
       isNepalLanguage: true,
       availability: CourseAvailability.beginnerAvailable,
+      supportedLevelLabel: 'Beginner Foundations (2 Units • 4 Lessons)',
       verificationStatus: ContentVerificationStatus.verified,
       packVersion: '1.0.0',
-      estimatedPackBytes: 24576,
+      estimatedPackBytes: 18432,
       isPrebundled: false,
       bundledPackAssetPath: 'assets/language_packs/ne_np_beginner_v1.json',
       sourceIds: const ['lilon_ne_beginner', 'mozilla_common_voice'],
       culturalNote:
-          'Nepali serves as a bridge language across Nepal and uses the Devanagari script. LILON includes a verified Beginner Foundations pack with transliteration.',
-      dialects: [
+          'Nepali serves as a bridge language across Nepal and uses the Devanagari script. LILON includes a verified Beginner Foundations pack with transliteration (installs directly offline with zero internet required).',
+      dialects: const [
         DialectVariety(
           dialectId: 'ne-NP',
           name: 'Standard Nepali (Kathmandu)',
           nativeName: 'मानक नेपाली',
           region: 'Kathmandu Valley & national standard',
           clothingPack: CulturalClothingPack.neutral,
-          capabilities: _unverifiedCaps(
-            'ne',
-            'ne-NP',
+          capabilities: SpeechCapabilities(
+            language: 'ne',
+            dialect: 'ne-NP',
             textLessons: true,
+            nativeAudio: false,
+            ttsVerified: false,
+            asrVerified: true,
+            pronunciationScoringVerified: false,
+            modelDownloadRequired: true,
+            recommendedAsrModel: 'sherpa-onnx-whisper-base-multilingual-int8',
+            verificationStatus: 'experimental',
+            asrLanguageCode: 'ne',
             notes:
-                'Verified text lessons & phonetic transliteration ready. Offline TTS & Whisper ASR are disabled until validated across Android devices.',
+                'Verified Beginner Foundations text lessons ready offline. Multilingual Whisper supports Nepali ASR (Whisper Base ~153 MB recommended over Tiny for Devanagari accuracy; experimental). Offline TTS is disabled until validated—never substitutes Hindi/Spanish.',
           ),
         ),
       ],
@@ -1123,13 +1156,14 @@ class LilonLanguageCatalog {
       regionSummary: 'Latin America & Spain (Complete A1–C1 Course)',
       isNepalLanguage: false,
       availability: CourseAvailability.available,
+      supportedLevelLabel: 'Complete A1–C1 (27 Units • 116 Lessons)',
       verificationStatus: ContentVerificationStatus.published,
       packVersion: '2.1.0',
       estimatedPackBytes: 940000,
       isPrebundled: true,
       sourceIds: const ['lilon_es_curriculum'],
       culturalNote:
-          'Complete A1–C1 course (27 units, 116 lessons, 928 exercises) preserved with offline TTS and Spanish-locked Whisper hands-free speaking.',
+          'Complete A1–C1 course (27 units, 116 lessons, 928 exercises) preserved with offline TTS and multilingual Whisper hands-free speaking.',
       dialects: const [
         DialectVariety(
           dialectId: 'es-MX',
@@ -1145,10 +1179,13 @@ class LilonLanguageCatalog {
             ttsVerified: true,
             asrVerified: true,
             pronunciationScoringVerified: false,
+            modelDownloadRequired: true,
+            recommendedAsrModel: 'sherpa-onnx-whisper-tiny-multilingual-int8',
+            verificationStatus: 'verified',
             ttsLocale: 'es-MX',
             asrLanguageCode: 'es',
             notes:
-                'Offline Android TTS (es-MX) and optional on-demand multilingual Whisper ASR (es) verified. Word-level fuzzy matching used (not phoneme scoring).',
+                'Offline Android TTS (es-MX) and optional on-demand multilingual Whisper ASR (es) verified. Word-level transcript matching used (not phoneme pronunciation scoring).',
           ),
         ),
         DialectVariety(
@@ -1165,6 +1202,9 @@ class LilonLanguageCatalog {
             ttsVerified: true,
             asrVerified: true,
             pronunciationScoringVerified: false,
+            modelDownloadRequired: true,
+            recommendedAsrModel: 'sherpa-onnx-whisper-tiny-multilingual-int8',
+            verificationStatus: 'verified',
             ttsLocale: 'es-ES',
             asrLanguageCode: 'es',
             notes:
@@ -1174,7 +1214,7 @@ class LilonLanguageCatalog {
       ],
     ),
 
-    // 22. ENGLISH (Future verified course)
+    // 22. ENGLISH (Future verified course; Whisper & Android TTS model-capable)
     LanguageCourseSpec(
       languageId: 'en',
       isoCode: 'en',
@@ -1185,19 +1225,34 @@ class LilonLanguageCatalog {
       isNepalLanguage: false,
       availability: CourseAvailability.inDevelopment,
       verificationStatus: ContentVerificationStatus.underReview,
-      dialects: [
+      dialects: const [
         DialectVariety(
           dialectId: 'en-US',
           name: 'International English',
           nativeName: 'English',
           region: 'Global',
           clothingPack: CulturalClothingPack.neutral,
-          capabilities: _unverifiedCaps('en', 'en-US'),
+          capabilities: SpeechCapabilities(
+            language: 'en',
+            dialect: 'en-US',
+            textLessons: false,
+            nativeAudio: false,
+            ttsVerified: true,
+            asrVerified: true,
+            pronunciationScoringVerified: false,
+            modelDownloadRequired: true,
+            recommendedAsrModel: 'sherpa-onnx-whisper-tiny-multilingual-int8',
+            verificationStatus: 'verified',
+            ttsLocale: 'en-US',
+            asrLanguageCode: 'en',
+            notes:
+                'Multilingual Whisper (en) and Android TTS (en-US) supported; verified course pack is in development.',
+          ),
         ),
       ],
     ),
 
-    // 23. HINDI (Future verified course)
+    // 23. HINDI (Future verified course; Whisper multilingual capable)
     LanguageCourseSpec(
       languageId: 'hi',
       isoCode: 'hi',
@@ -1209,19 +1264,34 @@ class LilonLanguageCatalog {
       availability: CourseAvailability.inDevelopment,
       verificationStatus: ContentVerificationStatus.underReview,
       sourceIds: const ['universal_dependencies'],
-      dialects: [
+      dialects: const [
         DialectVariety(
           dialectId: 'hi-IN',
           name: 'Standard Hindi',
           nativeName: 'मानक हिन्दी',
           region: 'South Asia',
           clothingPack: CulturalClothingPack.neutral,
-          capabilities: _unverifiedCaps('hi', 'hi-IN'),
+          capabilities: SpeechCapabilities(
+            language: 'hi',
+            dialect: 'hi-IN',
+            textLessons: false,
+            nativeAudio: false,
+            ttsVerified: false,
+            asrVerified: true,
+            pronunciationScoringVerified: false,
+            modelDownloadRequired: true,
+            recommendedAsrModel: 'sherpa-onnx-whisper-base-multilingual-int8',
+            verificationStatus: 'experimental',
+            ttsLocale: 'hi-IN',
+            asrLanguageCode: 'hi',
+            notes:
+                'Multilingual Whisper supports Hindi ASR (Base ~153 MB recommended); offline TTS requires validated voice pack and course pack is in development.',
+          ),
         ),
       ],
     ),
 
-    // 24. MANDARIN CHINESE (Future verified course)
+    // 24. MANDARIN CHINESE (Future verified course; Whisper multilingual capable)
     LanguageCourseSpec(
       languageId: 'zh',
       isoCode: 'zh',
@@ -1232,14 +1302,29 @@ class LilonLanguageCatalog {
       isNepalLanguage: false,
       availability: CourseAvailability.inDevelopment,
       verificationStatus: ContentVerificationStatus.underReview,
-      dialects: [
+      dialects: const [
         DialectVariety(
           dialectId: 'zh-CN',
           name: 'Standard Mandarin',
           nativeName: '普通话',
           region: 'Standard Mandarin',
           clothingPack: CulturalClothingPack.neutral,
-          capabilities: _unverifiedCaps('zh', 'zh-CN'),
+          capabilities: SpeechCapabilities(
+            language: 'zh',
+            dialect: 'zh-CN',
+            textLessons: false,
+            nativeAudio: false,
+            ttsVerified: false,
+            asrVerified: true,
+            pronunciationScoringVerified: false,
+            modelDownloadRequired: true,
+            recommendedAsrModel: 'sherpa-onnx-whisper-base-multilingual-int8',
+            verificationStatus: 'experimental',
+            ttsLocale: 'zh-CN',
+            asrLanguageCode: 'zh',
+            notes:
+                'Multilingual Whisper supports Mandarin ASR (Base ~153 MB recommended); tone pronunciation scoring and course pack are in development.',
+          ),
         ),
       ],
     ),

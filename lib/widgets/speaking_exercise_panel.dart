@@ -9,17 +9,20 @@ import '../theme/app_theme.dart';
 import '../utils/speech_grader.dart';
 import '../utils/word_hint_lookup.dart';
 import 'hintable_spanish_text.dart';
+import 'mascot_avatar.dart';
 import 'pulsing_audio_button.dart';
 import 'tactile_button.dart';
 
-/// Duolingo-grade hands-free offline Spanish speaking widget:
-/// - Live word-by-word highlighting (matched words turn emerald green in real
-///   time, missed words turn soft amber on final check, and words remain
-///   tappable for zero-penalty meaning/phonetic hints).
-/// - Hands-free Auto-VAD mic orb (automatically arms & stops after ~1.2s of
-///   silence — no manual Stop button required).
-/// - One-tap on-demand Whisper download with progress bar when not yet
-///   installed, plus `"Can't speak now"` skip button.
+/// Duolingo-grade hands-free multilingual offline speaking panel guided by
+/// **Gopi the Parrot**:
+/// - Dynamically configures `sherpa_onnx` Whisper from the active language's
+///   Speech Capability Registry (never hardcoded to Spanish).
+/// - Live Unicode word-by-word highlighting (emerald green on recognized words,
+///   neutral pending, soft amber missed on final check).
+/// - Hands-free Auto-VAD (~1.2s silence auto-stop, zero manual Stop button).
+/// - Honest feedback: displays recognized word match count (never fabricates
+///   pronunciation accuracy scores when phoneme assessment is unavailable).
+/// - Graceful fallback when ASR is unsupported or Whisper isn't downloaded yet.
 class SpeakingExercisePanel extends StatefulWidget {
   final AppState appState;
   final String targetSentence;
@@ -66,6 +69,17 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
 
   Timer? _autoArmTimer;
 
+  String? get _activeAsrLangCode =>
+      widget.appState.activeSpeechCapabilities.asrVerified
+          ? widget.appState.activeSpeechCapabilities.asrLanguageCode
+          : null;
+
+  WhisperModelTier get _recommendedTier =>
+      widget.appState.activeSpeechCapabilities.recommendedAsrModel ==
+              WhisperModelTier.base.id
+          ? WhisperModelTier.base
+          : WhisperModelTier.tiny;
+
   @override
   void initState() {
     super.initState();
@@ -89,10 +103,13 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
 
     _controller.addListener(_onControllerChanged);
 
-    // Slight delay so the prompt card renders smoothly before arming hands-free VAD
     _autoArmTimer = Timer(const Duration(milliseconds: 220), () {
       if (mounted && !widget.locked) {
-        _controller.startForTarget(widget.targetSentence);
+        _controller.startForTarget(
+          widget.targetSentence,
+          languageCode: _activeAsrLangCode,
+          preferredTier: _recommendedTier,
+        );
       }
     });
   }
@@ -104,7 +121,11 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
       _activeHint = null;
       _autoArmTimer?.cancel();
       if (!widget.locked) {
-        _controller.startForTarget(widget.targetSentence);
+        _controller.startForTarget(
+          widget.targetSentence,
+          languageCode: _activeAsrLangCode,
+          preferredTier: _recommendedTier,
+        );
       }
     } else if (!oldWidget.locked && widget.locked) {
       _controller.stopSession();
@@ -133,17 +154,19 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
     widget.onPassed(result, transcript);
   }
 
-  Future<void> _downloadWhisperInline() async {
+  Future<void> _downloadWhisperInline(WhisperModelTier tier) async {
     widget.appState.hapticLight();
     setState(() {
       _downloading = true;
       _downloadProgress = 0.0;
-      _downloadStatus = 'Preparing multilingual Whisper (es)...';
+      _downloadStatus = 'Preparing ${tier.displayName}...';
       _downloadError = null;
     });
 
     try {
       await widget.appState.audio.downloadWhisperModel(
+        tier: tier,
+        warmLanguageCode: _activeAsrLangCode ?? 'es',
         onProgress: (p) {
           if (!mounted) return;
           setState(() {
@@ -155,9 +178,19 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
       if (!mounted) return;
       setState(() {
         _downloading = false;
-        _downloadStatus = 'Offline Spanish Voice ready!';
+        _downloadStatus = '${tier.displayName} ready offline!';
       });
-      await _controller.startForTarget(widget.targetSentence);
+      await _controller.startForTarget(
+        widget.targetSentence,
+        languageCode: _activeAsrLangCode,
+        preferredTier: tier,
+      );
+    } on WhisperDownloadCancelledException {
+      if (!mounted) return;
+      setState(() {
+        _downloading = false;
+        _downloadError = 'Download cancelled.';
+      });
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -168,12 +201,16 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
   }
 
   void _playTts({bool slow = false}) {
+    if (!widget.appState.isActiveLanguageTtsSupported) return;
     widget.appState.hapticLight();
-    // Pause mic briefly so TTS audio doesn't feed back into Whisper
     _controller.stopSession().then((_) async {
       await widget.appState.audio.speak(widget.targetSentence, slow: slow);
       if (mounted && !widget.locked) {
-        await _controller.startForTarget(widget.targetSentence);
+        await _controller.startForTarget(
+          widget.targetSentence,
+          languageCode: _activeAsrLangCode,
+          preferredTier: _recommendedTier,
+        );
       }
     });
   }
@@ -198,11 +235,27 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
     });
   }
 
+  MascotMood _gopiMoodFor(SpeakingSessionState state) {
+    return switch (state) {
+      SpeakingSessionState.passed => MascotMood.celebrating,
+      SpeakingSessionState.speaking => MascotMood.listening,
+      SpeakingSessionState.armed => MascotMood.listening,
+      SpeakingSessionState.finalizing => MascotMood.thinking,
+      SpeakingSessionState.loadingModel => MascotMood.thinking,
+      SpeakingSessionState.needsRetry => MascotMood.encouraging,
+      SpeakingSessionState.unsupportedLanguage => MascotMood.encouraging,
+      SpeakingSessionState.error => MascotMood.encouraging,
+      _ => MascotMood.neutral,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final grade = _controller.gradeResult;
     final state = _controller.state;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final courseName = widget.appState.activeCourse.name;
+    final ttsSupported = widget.appState.isActiveLanguageTtsSupported;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -225,18 +278,18 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
                         color: AppColors.emerald.withValues(alpha: 0.14),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Row(
+                      child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
+                          const Icon(
                             Icons.graphic_eq_rounded,
                             size: 13,
                             color: AppColors.emeraldDark,
                           ),
-                          SizedBox(width: 4),
+                          const SizedBox(width: 4),
                           Text(
-                            'SPANISH WHISPER • HANDS-FREE',
-                            style: TextStyle(
+                            '${courseName.toUpperCase()} WHISPER • HANDS-FREE',
+                            style: const TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w900,
                               letterSpacing: 0.5,
@@ -262,7 +315,7 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
                 ),
                 const SizedBox(height: 12),
 
-                // Live highlighted Spanish words (tap any word for zero-penalty hint)
+                // Live highlighted target words (tap any word for zero-penalty hint)
                 Wrap(
                   spacing: 6,
                   runSpacing: 8,
@@ -363,29 +416,40 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
                   ),
                 ],
 
-                const SizedBox(height: 14),
-                Wrap(
-                  spacing: 10,
-                  runSpacing: 8,
-                  children: [
-                    PulsingAudioButton(
-                      label: 'Normal 1.0x',
-                      onPressed: () => _playTts(slow: false),
-                    ),
-                    PulsingAudioButton(
-                      slow: true,
-                      label: 'Slow 0.65x',
-                      onPressed: () => _playTts(slow: true),
-                    ),
-                  ],
-                ),
+                if (ttsSupported) ...[
+                  const SizedBox(height: 14),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 8,
+                    children: [
+                      PulsingAudioButton(
+                        label: 'Normal 1.0x',
+                        onPressed: () => _playTts(slow: false),
+                      ),
+                      PulsingAudioButton(
+                        slow: true,
+                        label: 'Slow 0.65x',
+                        onPressed: () => _playTts(slow: true),
+                      ),
+                    ],
+                  ),
+                ] else ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    'Verified TTS audio is not yet available for $courseName — use the phonetic guide above.',
+                    style: Theme.of(context)
+                        .textTheme
+                        .bodyMedium
+                        ?.copyWith(fontSize: 11.5),
+                  ),
+                ],
               ],
             ),
           ),
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 16),
 
-        // Main Hands-Free State Area
+        // Main Hands-Free State Area with Gopi the Parrot companion!
         _buildSpeakingStateArea(context, state, grade),
 
         const SizedBox(height: 10),
@@ -408,7 +472,67 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
     SpeakingSessionState state,
     SpeechGradeResult grade,
   ) {
-    // 1. Whisper model not yet downloaded -> One-tap Download prompt + fallback
+    final courseName = widget.appState.activeCourse.name;
+    final recTier = _recommendedTier;
+
+    // 0. Unsupported ASR language -> Gopi honestly explains without faking!
+    if (state == SpeakingSessionState.unsupportedLanguage) {
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.gold.withValues(alpha: 0.14),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: AppColors.goldDark.withValues(alpha: 0.4),
+            width: 1.5,
+          ),
+        ),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                const MascotAvatar(
+                  character: CharacterType.parrot,
+                  mood: MascotMood.encouraging,
+                  size: 62,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Gopi • Speech Model Needed',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w900,
+                          fontSize: 14.5,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        'Verified offline speech recognition is not yet available for $courseName. Practice saying the phrase aloud using the phonetic guide.',
+                        style: const TextStyle(fontSize: 12.5, height: 1.35),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            if (widget.onSelfCheckPassed != null) ...[
+              const SizedBox(height: 12),
+              TactileButton(
+                color: AppColors.emerald,
+                onPressed: widget.locked ? null : widget.onSelfCheckPassed,
+                child: const Text('I PRACTICED ALOUD — CONTINUE'),
+              ),
+            ],
+          ],
+        ),
+      );
+    }
+
+    // 1. Whisper model not yet downloaded -> One-tap Download prompt + Cancel
     if (state == SpeakingSessionState.modelNotDownloaded) {
       return Container(
         width: double.infinity,
@@ -423,29 +547,37 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
         ),
         child: Column(
           children: [
-            const Row(
+            Row(
               children: [
-                Icon(Icons.download_for_offline_rounded,
-                    color: AppColors.sky, size: 26),
-                SizedBox(width: 10),
+                const MascotAvatar(
+                  character: CharacterType.parrot,
+                  mood: MascotMood.neutral,
+                  size: 58,
+                ),
+                const SizedBox(width: 10),
                 Expanded(
-                  child: Text(
-                    'Download Offline Spanish Voice',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w900,
-                      fontSize: 15.5,
-                    ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Download Offline $courseName Voice',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w900,
+                          fontSize: 15,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        'Gopi uses ${recTier.displayName} (${recTier.sizeLabel}) with hands-free auto-stop & live word highlighting.',
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodyMedium
+                            ?.copyWith(fontSize: 12, height: 1.3),
+                      ),
+                    ],
                   ),
                 ),
               ],
-            ),
-            const SizedBox(height: 6),
-            Text(
-              'One-time ${WhisperModelManager.totalSizeLabel} quantized multilingual Whisper pack (Spanish-locked, 100% offline with hands-free auto-stop & live green word highlighting).',
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
-                  ?.copyWith(fontSize: 12.5, height: 1.35),
             ),
             const SizedBox(height: 12),
             if (_downloading) ...[
@@ -466,24 +598,45 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
                   fontWeight: FontWeight.w700,
                 ),
               ),
+              TextButton(
+                onPressed: widget.appState.audio.cancelWhisperDownload,
+                child: const Text(
+                  'Cancel Download',
+                  style: TextStyle(color: AppColors.coral),
+                ),
+              ),
             ] else ...[
               TactileButton(
                 color: AppColors.sky,
-                onPressed: widget.locked ? null : _downloadWhisperInline,
+                onPressed: widget.locked
+                    ? null
+                    : () => _downloadWhisperInline(WhisperModelTier.tiny),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const Icon(Icons.download_rounded, color: Colors.white),
                     const SizedBox(width: 8),
                     Text(
-                      'DOWNLOAD OFFLINE SPANISH VOICE (${WhisperModelManager.totalSizeLabel})',
-                      style: const TextStyle(fontSize: 13),
+                      'DOWNLOAD WHISPER TINY (${WhisperModelTier.tiny.sizeLabel})',
+                      style: const TextStyle(fontSize: 12.5),
                     ),
                   ],
                 ),
               ),
-              if (widget.onSelfCheckPassed != null) ...[
+              if (recTier == WhisperModelTier.base) ...[
                 const SizedBox(height: 8),
+                OutlinedButton.icon(
+                  onPressed: widget.locked
+                      ? null
+                      : () => _downloadWhisperInline(WhisperModelTier.base),
+                  icon: const Icon(Icons.high_quality_rounded, size: 18),
+                  label: Text(
+                    'Download Whisper Base (${WhisperModelTier.base.sizeLabel}, better for $courseName)',
+                  ),
+                ),
+              ],
+              if (widget.onSelfCheckPassed != null) ...[
+                const SizedBox(height: 6),
                 TextButton(
                   onPressed: widget.locked ? null : widget.onSelfCheckPassed,
                   child: const Text(
@@ -516,7 +669,12 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
         children: [
           TactileButton(
             color: AppColors.sky,
-            onPressed: widget.locked ? null : _controller.retry,
+            onPressed: widget.locked
+                ? null
+                : () => _controller.retry(
+                      languageCode: _activeAsrLangCode,
+                      preferredTier: _recommendedTier,
+                    ),
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
             child: const Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -544,29 +702,27 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
 
     // 3. Loading Whisper model in background isolate
     if (state == SpeakingSessionState.loadingModel) {
-      return const Padding(
-        padding: EdgeInsets.symmetric(vertical: 16),
-        child: Column(
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SizedBox(
-              width: 34,
-              height: 34,
-              child: CircularProgressIndicator(
-                strokeWidth: 3.5,
-                valueColor: AlwaysStoppedAnimation(AppColors.emerald),
-              ),
+            const MascotAvatar(
+              character: CharacterType.parrot,
+              mood: MascotMood.thinking,
+              size: 56,
             ),
-            SizedBox(height: 10),
+            const SizedBox(width: 12),
             Text(
-              'Warming up offline Spanish Whisper...',
-              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5),
+              'Gopi is warming up offline $courseName Whisper...',
+              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
             ),
           ],
         ),
       );
     }
 
-    // 4. Hands-free Pulsing Mic Orb (Armed / Speaking / Finalizing / Passed / Retry)
+    // 4. Hands-free Pulsing Mic Orb alongside Gopi the Parrot!
     final isListening = state == SpeakingSessionState.armed ||
         state == SpeakingSessionState.speaking;
     final orbColor = switch (state) {
@@ -578,14 +734,15 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
       _ => AppColors.sky,
     };
 
+    // Honest recognition feedback (never claims fake phoneme pronunciation scores!)
     final statusTitle = switch (state) {
-      SpeakingSessionState.armed => 'Listening… speak in Spanish',
+      SpeakingSessionState.armed => 'Gopi is listening… speak in $courseName',
       SpeakingSessionState.speaking => 'Hearing you… pause briefly when done',
-      SpeakingSessionState.finalizing => 'Checking pronunciation…',
+      SpeakingSessionState.finalizing => 'Checking recognized words…',
       SpeakingSessionState.passed =>
-        '¡Excelente! ${grade.percentScore}% matched',
+        'Recognized ${grade.matchedCount}/${grade.totalWords} target words!',
       SpeakingSessionState.needsRetry =>
-        'Almost! ${grade.percentScore}% matched — tap mic to try again',
+        'Recognized ${grade.matchedCount}/${grade.totalWords} words — tap mic to try again',
       SpeakingSessionState.error =>
         _controller.errorMessage ?? 'Microphone hiccup — tap to retry',
       _ => 'Ready',
@@ -593,73 +750,89 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
 
     return Column(
       children: [
-        GestureDetector(
-          key: const ValueKey('hands_free_mic_orb'),
-          onTap: widget.locked
-              ? null
-              : () {
-                  if (state == SpeakingSessionState.needsRetry ||
-                      state == SpeakingSessionState.error) {
-                    _controller.retry();
-                  }
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            MascotAvatar(
+              key: const ValueKey('gopi_speaking_companion'),
+              character: CharacterType.parrot,
+              mood: _gopiMoodFor(state),
+              size: 68,
+            ),
+            const SizedBox(width: 18),
+            GestureDetector(
+              key: const ValueKey('hands_free_mic_orb'),
+              onTap: widget.locked
+                  ? null
+                  : () {
+                      if (state == SpeakingSessionState.needsRetry ||
+                          state == SpeakingSessionState.error) {
+                        _controller.retry(
+                          languageCode: _activeAsrLangCode,
+                          preferredTier: _recommendedTier,
+                        );
+                      }
+                    },
+              child: AnimatedBuilder(
+                animation: _pulseAnim,
+                builder: (context, child) {
+                  final levelBoost = isListening
+                      ? (_controller.micLevel * 0.22 + _pulseAnim.value * 0.08)
+                      : 0.0;
+                  return Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      if (isListening)
+                        Container(
+                          width: 90 + (levelBoost * 64),
+                          height: 90 + (levelBoost * 64),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: orbColor.withValues(alpha: 0.16),
+                          ),
+                        ),
+                      if (isListening)
+                        Container(
+                          width: 78 + (levelBoost * 32),
+                          height: 78 + (levelBoost * 32),
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: orbColor.withValues(alpha: 0.26),
+                          ),
+                        ),
+                      child!,
+                    ],
+                  );
                 },
-          child: AnimatedBuilder(
-            animation: _pulseAnim,
-            builder: (context, child) {
-              final levelBoost = isListening
-                  ? (_controller.micLevel * 0.22 + _pulseAnim.value * 0.08)
-                  : 0.0;
-              return Stack(
-                alignment: Alignment.center,
-                children: [
-                  if (isListening)
-                    Container(
-                      width: 96 + (levelBoost * 72),
-                      height: 96 + (levelBoost * 72),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: orbColor.withValues(alpha: 0.16),
+                child: Container(
+                  width: 70,
+                  height: 70,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: orbColor,
+                    boxShadow: [
+                      BoxShadow(
+                        color: orbColor.withValues(alpha: 0.35),
+                        blurRadius: 14,
+                        offset: const Offset(0, 5),
                       ),
-                    ),
-                  if (isListening)
-                    Container(
-                      width: 82 + (levelBoost * 36),
-                      height: 82 + (levelBoost * 36),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: orbColor.withValues(alpha: 0.26),
-                      ),
-                    ),
-                  child!,
-                ],
-              );
-            },
-            child: Container(
-              width: 74,
-              height: 74,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: orbColor,
-                boxShadow: [
-                  BoxShadow(
-                    color: orbColor.withValues(alpha: 0.35),
-                    blurRadius: 14,
-                    offset: const Offset(0, 5),
+                    ],
                   ),
-                ],
-              ),
-              child: Icon(
-                switch (state) {
-                  SpeakingSessionState.passed => Icons.check_rounded,
-                  SpeakingSessionState.needsRetry => Icons.refresh_rounded,
-                  SpeakingSessionState.finalizing => Icons.hourglass_top_rounded,
-                  _ => Icons.mic_rounded,
-                },
-                color: Colors.white,
-                size: 34,
+                  child: Icon(
+                    switch (state) {
+                      SpeakingSessionState.passed => Icons.check_rounded,
+                      SpeakingSessionState.needsRetry => Icons.refresh_rounded,
+                      SpeakingSessionState.finalizing =>
+                        Icons.hourglass_top_rounded,
+                      _ => Icons.mic_rounded,
+                    },
+                    color: Colors.white,
+                    size: 32,
+                  ),
+                ),
               ),
             ),
-          ),
+          ],
         ),
         const SizedBox(height: 12),
         Text(
@@ -674,12 +847,12 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
         if (isListening) ...[
           const SizedBox(height: 3),
           Text(
-            'Auto-stops after ~1.2s of silence — no stop button needed',
+            'Auto-stops after ~1.2s of silence — transcript word matching (not phoneme scoring)',
             textAlign: TextAlign.center,
             style: Theme.of(context)
                 .textTheme
                 .bodyMedium
-                ?.copyWith(fontSize: 11.5),
+                ?.copyWith(fontSize: 11),
           ),
         ],
         if (_controller.liveTranscript.isNotEmpty) ...[
