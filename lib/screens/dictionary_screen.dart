@@ -52,7 +52,8 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
             controller: _searchController,
             onChanged: (_) => setState(() {}),
             decoration: InputDecoration(
-              hintText: 'Search ${widget.appState.curriculum.allVocab.length} Spanish & English words...',
+              hintText:
+                  'Search ${widget.appState.curriculum.allVocab.length} ${widget.appState.activeCourse.name} & English words...',
               prefixIcon: const Icon(Icons.search_rounded),
               suffixIcon: _searchController.text.isNotEmpty
                   ? IconButton(
@@ -221,9 +222,20 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                                   ),
                                 ),
                                 IconButton(
-                                  onPressed: () {
+                                  onPressed: () async {
                                     widget.appState.hapticLight();
-                                    widget.appState.audio.speak(v.spanish);
+                                    final res =
+                                        await widget.appState.speakTargetText(
+                                      v.spanish,
+                                      audioClip: v.audio,
+                                    );
+                                    if (!res.played && context.mounted) {
+                                      ScaffoldMessenger.of(context)
+                                        ..hideCurrentSnackBar()
+                                        ..showSnackBar(
+                                          SnackBar(content: Text(res.message)),
+                                        );
+                                    }
                                   },
                                   icon: const Icon(
                                     Icons.volume_up_rounded,
@@ -231,10 +243,21 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                                   ),
                                 ),
                                 IconButton(
-                                  onPressed: () {
+                                  onPressed: () async {
                                     widget.appState.hapticLight();
-                                    widget.appState.audio
-                                        .speak(v.spanish, slow: true);
+                                    final res =
+                                        await widget.appState.speakTargetText(
+                                      v.spanish,
+                                      slow: true,
+                                      audioClip: v.audio,
+                                    );
+                                    if (!res.played && context.mounted) {
+                                      ScaffoldMessenger.of(context)
+                                        ..hideCurrentSnackBar()
+                                        ..showSnackBar(
+                                          SnackBar(content: Text(res.message)),
+                                        );
+                                    }
                                   },
                                   icon: const Text(
                                     '🐢',

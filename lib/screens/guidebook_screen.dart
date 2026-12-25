@@ -110,9 +110,17 @@ class GuidebookScreen extends StatelessWidget {
                   child: Row(
                     children: [
                       IconButton(
-                        onPressed: () {
+                        onPressed: () async {
                           appState.hapticLight();
-                          appState.audio.speak(phrase.spanish);
+                          final res =
+                              await appState.speakTargetText(phrase.spanish);
+                          if (!res.played && context.mounted) {
+                            ScaffoldMessenger.of(context)
+                              ..hideCurrentSnackBar()
+                              ..showSnackBar(
+                                SnackBar(content: Text(res.message)),
+                              );
+                          }
                         },
                         icon: const Icon(
                           Icons.volume_up_rounded,
@@ -121,9 +129,19 @@ class GuidebookScreen extends StatelessWidget {
                         tooltip: 'Listen normal speed',
                       ),
                       IconButton(
-                        onPressed: () {
+                        onPressed: () async {
                           appState.hapticLight();
-                          appState.audio.speak(phrase.spanish, slow: true);
+                          final res = await appState.speakTargetText(
+                            phrase.spanish,
+                            slow: true,
+                          );
+                          if (!res.played && context.mounted) {
+                            ScaffoldMessenger.of(context)
+                              ..hideCurrentSnackBar()
+                              ..showSnackBar(
+                                SnackBar(content: Text(res.message)),
+                              );
+                          }
                         },
                         icon: const Text('🐢', style: TextStyle(fontSize: 18)),
                         tooltip: 'Listen slow speed',
@@ -203,7 +221,17 @@ class GuidebookScreen extends StatelessWidget {
                       if (rule.exampleEs.isNotEmpty) ...[
                         const SizedBox(height: 10),
                         InkWell(
-                          onTap: () => appState.audio.speak(rule.exampleEs),
+                          onTap: () async {
+                            final res =
+                                await appState.speakTargetText(rule.exampleEs);
+                            if (!res.played && context.mounted) {
+                              ScaffoldMessenger.of(context)
+                                ..hideCurrentSnackBar()
+                                ..showSnackBar(
+                                  SnackBar(content: Text(res.message)),
+                                );
+                            }
+                          },
                           borderRadius: BorderRadius.circular(12),
                           child: Container(
                             width: double.infinity,

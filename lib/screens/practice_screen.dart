@@ -7,6 +7,7 @@ import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../utils/answer_checker.dart';
 import '../widgets/mascot_avatar.dart';
+import '../widgets/pulsing_audio_button.dart';
 import '../widgets/spanish_accent_bar.dart';
 import '../widgets/speaking_exercise_panel.dart';
 import '../widgets/tactile_button.dart';
@@ -106,16 +107,20 @@ class PracticeScreen extends StatelessWidget {
         ),
         const SizedBox(height: 12),
 
-        // 2. Listening & Speaking Drills (respects verified speech capabilities!)
+        // 2. Listening & Speaking Drills (Gopi-guided, respects verified speech capabilities!)
         _PracticeCard(
           title: 'Listening & Speaking Drills',
-          subtitle: appState.isActiveLanguageAsrSupported
-              ? 'Hands-free offline Whisper speaking & 1.0x / 0.65x listening for ${appState.activeCourse.name}.'
-              : 'Verified speech recognition & TTS are not yet available for ${appState.activeCourse.name} (${appState.activeDialect.name}).',
+          subtitle: (appState.isActiveLanguageTtsSupported ||
+                  appState.isActiveLanguageAsrSupported)
+              ? 'Gopi guides reference playback (0.75x–1.25x), record & replay comparison, and offline Whisper for ${appState.activeCourse.name}.'
+              : 'Pronunciation audio is not available for ${appState.activeCourse.name} (${appState.activeDialect.name}) yet.',
           badge: appState.isActiveLanguageAsrSupported
-              ? 'WHISPER + TTS'
-              : 'UNSUPPORTED YET',
-          color: appState.isActiveLanguageAsrSupported
+              ? 'GOPI • WHISPER + AUDIO'
+              : (appState.isActiveLanguageTtsSupported
+                  ? 'GOPI • LISTEN & COMPARE'
+                  : 'AUDIO UNAVAILABLE'),
+          color: (appState.isActiveLanguageTtsSupported ||
+                  appState.isActiveLanguageAsrSupported)
               ? AppColors.sky
               : AppColors.lightSubtext,
           icon: Icons.hearing_rounded,
@@ -125,7 +130,7 @@ class PracticeScreen extends StatelessWidget {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(
-                    'Verified speech models are not yet available for ${appState.activeCourse.name}. Text lessons & flashcards remain available!',
+                    'Pronunciation audio is not available for ${appState.activeCourse.name} yet. Text lessons & flashcards remain available!',
                   ),
                 ),
               );
@@ -561,6 +566,12 @@ class _ListeningSpeakingScreenState extends State<_ListeningSpeakingScreen> {
         padding: const EdgeInsets.all(18),
         child: Column(
           children: [
+            GopiPronunciationCompareCard(
+              appState: widget.appState,
+              targetText: _currentPhrase,
+              translation: _item.exampleEn,
+            ),
+            const SizedBox(height: 12),
             SpeakingExercisePanel(
               key: ValueKey('practice_speaking_$_index'),
               appState: widget.appState,

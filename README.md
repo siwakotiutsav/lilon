@@ -10,7 +10,18 @@ LILON (*working brand name pending final trademark clearance*) is a **noncommerc
 
 ---
 
-## Downloadable Language Courses (v3.2.0)
+## Universal Multilingual Audio & Speech Architecture (v3.3.0)
+- **Nepali Audio Fixed (`ne-NP`):** Nepali lessons now speak words and sentences aloud via a 5-tier universal audio router:
+  1. Verified native-speaker recordings (local/bundled audio clips)
+  2. On-demand offline **`sherpa-onnx` Piper neural TTS** (`vits-piper-ne_NP-chitwan-medium-int8`, **20.2 MB**, `CC0-1.0` — using `NepaliDevanagariPhonemizer` with `OfflineTtsGenerationConfig.phonemeCodepoints` so it works 100% offline on `sherpa_onnx` v2.0+ without GPL `espeak-ng`)
+  3. Strictly validated Android system TTS (`ne-NP` only — **never** substitutes Hindi or Spanish!)
+  4. Optional online TTS (disabled by default)
+  5. Honest unavailable message (`"Pronunciation audio is not available for this lesson yet."`)
+- **Tap-to-Hear, Replay & Speed Controls (`0.75x` / `1.0x` / `1.25x`):** Integrated across Lesson Cards, Dictionary, Guidebooks, and Practice Hub with loading states and non-overlapping playback.
+- **Gopi the Parrot Speaking & Comparison Companion:** Learners can hear reference audio, record their own voice, and replay to compare side-by-side without fabricated pronunciation percentages.
+- **24-Language Capability Matrix:** See [`docs/LANGUAGE_SPEECH_CAPABILITIES.md`](docs/LANGUAGE_SPEECH_CAPABILITIES.md) for verified model availability, licenses, download sizes, and `WORKING` / `EXPERIMENTAL` / `NATIVE REVIEW REQUIRED` / `UNAVAILABLE` status across all 20 Nepal + 4 core languages.
+
+## Downloadable Language Courses (v3.2.0–v3.3.0)
 
 | Language | Variety / Dialect | Units | Lessons | Vocab | Exercises | Pack Size | Verification Status | Speech / Audio |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :--- |

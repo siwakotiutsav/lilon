@@ -17,14 +17,21 @@
     "attribution": "LILON Verified Beginner Nepali Foundations Pack (Standard Kathmandu-register Nepali)"
   },
   "capabilities": {
-    "language": "ne",
+    "language_id": "ne",
     "dialect": "ne-NP",
     "text_lessons": true,
-    "native_audio": false,
-    "tts_verified": false,
-    "asr_verified": false,
-    "pronunciation_scoring_verified": false,
-    "notes": "Verified text lessons with Devanagari script and phonetic romanization. Native speaker audio and verified speech models are planned."
+    "native_audio_available": false,
+    "offline_tts_available": true,
+    "android_tts_available": true,
+    "online_tts_available": false,
+    "tts_supported": true,
+    "asr_supported": true,
+    "pronunciation_scoring": false,
+    "recommended_tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+    "tts_model_license": "CC0-1.0 (OHF-Voice / Piper)",
+    "tts_locale": "ne-NP",
+    "asr_language_code": "ne",
+    "notes": "Verified Nepali Foundations pack with strictly validated Android ne-NP TTS and optional on-demand offline sherpa-onnx neural Piper Nepali voice (20.2 MB, CC0). Never substitutes Hindi or Spanish."
   },
   "sections": [
     {

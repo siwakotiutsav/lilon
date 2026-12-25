@@ -139,18 +139,90 @@ class InterfaceLanguage {
   });
 }
 
-/// Verified per-language & per-dialect speech capability registry.
+/// Structured per-word / per-sentence pronunciation audio metadata.
+/// Every audio asset explicitly declares its language, dialect, source,
+/// license, and verification status.
+class AudioClipMetadata {
+  final String languageId;
+  final String dialect;
+  final String wordId;
+  final String text;
+  final String? audioSource;
+  final String? audioPath;
+  final String? ttsModel;
+  final bool voiceVerified;
+  final bool audioAvailable;
+  final String license;
+  final String verificationStatus; // 'verified' | 'experimental' | 'pending' | 'unavailable'
+
+  const AudioClipMetadata({
+    required this.languageId,
+    required this.dialect,
+    required this.wordId,
+    required this.text,
+    this.audioSource,
+    this.audioPath,
+    this.ttsModel,
+    this.voiceVerified = false,
+    this.audioAvailable = false,
+    this.license = '',
+    this.verificationStatus = 'pending',
+  });
+
+  Map<String, dynamic> toJson() => {
+        'language_id': languageId,
+        'dialect': dialect,
+        'word_id': wordId,
+        'text': text,
+        'audio_source': audioSource,
+        'audio_path': audioPath,
+        'tts_model': ttsModel,
+        'voice_verified': voiceVerified,
+        'audio_available': audioAvailable,
+        'license': license,
+        'verification_status': verificationStatus,
+      };
+
+  factory AudioClipMetadata.fromJson(Map<String, dynamic> json) {
+    return AudioClipMetadata(
+      languageId: (json['language_id'] as String?) ?? '',
+      dialect: (json['dialect'] as String?) ?? '',
+      wordId: (json['word_id'] as String?) ?? '',
+      text: (json['text'] as String?) ?? '',
+      audioSource: json['audio_source'] as String?,
+      audioPath: json['audio_path'] as String?,
+      ttsModel: json['tts_model'] as String?,
+      voiceVerified: (json['voice_verified'] as bool?) ?? false,
+      audioAvailable: (json['audio_available'] as bool?) ?? false,
+      license: (json['license'] as String?) ?? '',
+      verificationStatus: (json['verification_status'] as String?) ?? 'pending',
+    );
+  }
+}
+
+/// Verified per-language & per-dialect speech capability registry separating
+/// Native Audio, Offline TTS (`sherpa-onnx`), Android System TTS, Optional
+/// Online TTS, ASR (`sherpa-onnx` Whisper), and Pronunciation Assessment.
 /// Features marked false MUST be gracefully disabled in the UI.
 class SpeechCapabilities {
   final String language;
   final String dialect;
   final bool textLessons;
   final bool nativeAudio;
+  final bool offlineTtsAvailable;
+  final bool androidTtsAvailable;
+  final bool onlineTtsAvailable;
   final bool ttsVerified;
   final bool asrVerified;
   final bool pronunciationScoringVerified;
   final bool modelDownloadRequired;
   final String? recommendedAsrModel;
+  final String? recommendedTtsModelId;
+  final String? ttsModelSource;
+  final String? ttsModelLicense;
+  final int ttsModelSizeBytes;
+  final String ttsModelStatus; // 'WORKING' | 'EXPERIMENTAL' | 'NATIVE REVIEW REQUIRED' | 'UNAVAILABLE'
+  final String asrStatus; // 'WORKING' | 'EXPERIMENTAL' | 'UNAVAILABLE'
   final String verificationStatus; // 'verified', 'experimental', 'pending', 'unsupported'
   final String? ttsLocale;
   final String? asrLanguageCode;
@@ -161,27 +233,53 @@ class SpeechCapabilities {
     required this.dialect,
     required this.textLessons,
     required this.nativeAudio,
+    this.offlineTtsAvailable = false,
+    this.androidTtsAvailable = false,
+    this.onlineTtsAvailable = false,
     required this.ttsVerified,
     required this.asrVerified,
     required this.pronunciationScoringVerified,
     this.modelDownloadRequired = false,
     this.recommendedAsrModel,
+    this.recommendedTtsModelId,
+    this.ttsModelSource,
+    this.ttsModelLicense,
+    this.ttsModelSizeBytes = 0,
+    this.ttsModelStatus = 'UNAVAILABLE',
+    this.asrStatus = 'UNAVAILABLE',
     this.verificationStatus = 'pending',
     this.ttsLocale,
     this.asrLanguageCode,
     this.notes = '',
   });
 
+  bool get hasAnyValidatedAudio =>
+      nativeAudio || offlineTtsAvailable || androidTtsAvailable || ttsVerified;
+
+  String get ttsModelSizeLabel {
+    if (ttsModelSizeBytes <= 0) return 'N/A';
+    return '${(ttsModelSizeBytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+  }
+
   Map<String, dynamic> toJson() => {
         'language_id': language,
         'dialect': dialect,
         'text_lessons': textLessons,
         'native_audio_available': nativeAudio,
+        'offline_tts_available': offlineTtsAvailable,
+        'android_tts_available': androidTtsAvailable,
+        'online_tts_available': onlineTtsAvailable,
         'tts_supported': ttsVerified,
         'asr_supported': asrVerified,
         'pronunciation_scoring': pronunciationScoringVerified,
         'model_download_required': modelDownloadRequired,
         'recommended_asr_model': recommendedAsrModel,
+        'recommended_tts_model': recommendedTtsModelId,
+        'tts_model_source': ttsModelSource,
+        'tts_model_license': ttsModelLicense,
+        'tts_model_size_bytes': ttsModelSizeBytes,
+        'tts_model_status': ttsModelStatus,
+        'asr_status': asrStatus,
         'verification_status': verificationStatus,
         'tts_locale': ttsLocale,
         'asr_language_code': asrLanguageCode,
@@ -198,6 +296,9 @@ class SpeechCapabilities {
       nativeAudio: (json['native_audio_available'] as bool?) ??
           (json['native_audio'] as bool?) ??
           false,
+      offlineTtsAvailable: (json['offline_tts_available'] as bool?) ?? false,
+      androidTtsAvailable: (json['android_tts_available'] as bool?) ?? false,
+      onlineTtsAvailable: (json['online_tts_available'] as bool?) ?? false,
       ttsVerified: (json['tts_supported'] as bool?) ??
           (json['tts_verified'] as bool?) ??
           false,
@@ -210,6 +311,12 @@ class SpeechCapabilities {
               false,
       modelDownloadRequired: (json['model_download_required'] as bool?) ?? false,
       recommendedAsrModel: json['recommended_asr_model'] as String?,
+      recommendedTtsModelId: json['recommended_tts_model'] as String?,
+      ttsModelSource: json['tts_model_source'] as String?,
+      ttsModelLicense: json['tts_model_license'] as String?,
+      ttsModelSizeBytes: (json['tts_model_size_bytes'] as int?) ?? 0,
+      ttsModelStatus: (json['tts_model_status'] as String?) ?? 'UNAVAILABLE',
+      asrStatus: (json['asr_status'] as String?) ?? 'UNAVAILABLE',
       verificationStatus: (json['verification_status'] as String?) ?? 'pending',
       ttsLocale: json['tts_locale'] as String?,
       asrLanguageCode: json['asr_language_code'] as String?,
@@ -638,16 +745,30 @@ class LilonLanguageCatalog {
     String lang,
     String dialect, {
     bool textLessons = false,
+    String? candidateMmsIso,
     String notes = 'Speech models and native audio have not been verified yet.',
   }) {
+    final hasMms = candidateMmsIso != null && candidateMmsIso.isNotEmpty;
     return SpeechCapabilities(
       language: lang,
       dialect: dialect,
       textLessons: textLessons,
       nativeAudio: false,
+      offlineTtsAvailable: false,
+      androidTtsAvailable: false,
+      onlineTtsAvailable: false,
       ttsVerified: false,
       asrVerified: false,
       pronunciationScoringVerified: false,
+      recommendedTtsModelId: hasMms ? 'facebook/mms-tts-$candidateMmsIso' : null,
+      ttsModelSource: hasMms
+          ? 'https://huggingface.co/facebook/mms-tts-$candidateMmsIso (ONNX export: OpenVoiceOS-Model-Exports/vits-$candidateMmsIso-mms-graphemes)'
+          : null,
+      ttsModelLicense: hasMms ? 'CC-BY-NC-4.0' : null,
+      ttsModelSizeBytes: hasMms ? 114038456 : 0,
+      ttsModelStatus: hasMms ? 'NATIVE REVIEW REQUIRED' : 'UNAVAILABLE',
+      asrStatus: 'UNAVAILABLE',
+      verificationStatus: 'unsupported',
       notes: notes,
     );
   }
@@ -686,15 +807,26 @@ class LilonLanguageCatalog {
             dialect: 'ne-NP',
             textLessons: true,
             nativeAudio: false,
-            ttsVerified: false,
+            offlineTtsAvailable: true,
+            androidTtsAvailable: true,
+            onlineTtsAvailable: false,
+            ttsVerified: true,
             asrVerified: true,
             pronunciationScoringVerified: false,
             modelDownloadRequired: true,
             recommendedAsrModel: 'sherpa-onnx-whisper-base-multilingual-int8',
+            recommendedTtsModelId: 'vits-piper-ne_NP-chitwan-medium-int8',
+            ttsModelSource:
+                'https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models',
+            ttsModelLicense: 'CC0-1.0 (OHF-Voice / Piper)',
+            ttsModelSizeBytes: 21181235,
+            ttsModelStatus: 'EXPERIMENTAL',
+            asrStatus: 'EXPERIMENTAL',
             verificationStatus: 'experimental',
+            ttsLocale: 'ne-NP',
             asrLanguageCode: 'ne',
             notes:
-                'Verified Beginner Foundations text lessons ready offline. Multilingual Whisper supports Nepali ASR (Whisper Base ~153 MB recommended over Tiny for Devanagari accuracy; experimental). Offline TTS is disabled until validated—never substitutes Hindi/Spanish.',
+                'Nepali audio enabled via strictly validated Android system TTS (ne-NP, zero wrong-language fallback) AND optional on-demand offline sherpa-onnx neural Piper voice (vits-piper-ne_NP-chitwan-medium-int8, 20.2 MB, CC0). Whisper Base (~153 MB) supports experimental Nepali ASR.',
           ),
         ),
       ],
@@ -745,8 +877,9 @@ class LilonLanguageCatalog {
             'tamang',
             'tamang_eastern',
             textLessons: false,
+            candidateMmsIso: 'taj',
             notes:
-                'Eastern Tamang (taj) is tracked separately from Western Tamang (tdg) and awaits its own verified lexicon.',
+                'Eastern Tamang (taj) is tracked separately from Western Tamang (tdg). Meta MMS-TTS (facebook/mms-tts-taj, CC-BY-NC-4.0) exists upstream but requires sherpa-onnx packaging and native speaker validation before enabling.',
           ),
         ),
       ],
@@ -789,8 +922,9 @@ class LilonLanguageCatalog {
             'nepal_bhasa',
             'new_kathmandu_patan',
             textLessons: true,
+            candidateMmsIso: 'new',
             notes:
-                'Source-checked Kathmandu–Patan Newar text & vocabulary pack (457 words, 93 lessons) ready offline. Awaiting native-speaker review. Nwāchā Munā speech corpus lacks an explicit redistribution license so native audio/ASR remain disabled.',
+                'Source-checked Kathmandu–Patan Newar text & vocabulary pack (457 words, 93 lessons) ready offline. Upstream Meta MMS-TTS (facebook/mms-tts-new, CC-BY-NC-4.0) requires sherpa-onnx metadata conversion & native speaker validation before enabling; Nwāchā Munā lacks a redistribution license.',
           ),
         ),
         DialectVariety(
@@ -849,8 +983,9 @@ class LilonLanguageCatalog {
             'maithili',
             'mai_nepal_standard',
             textLessons: true,
+            candidateMmsIso: 'mai',
             notes:
-                'Source-checked Maithili text, greeting, and vocabulary pack (181 words/phrases, 39 lessons) ready offline. Awaiting native-speaker review. Verified offline TTS/ASR are not yet available and are disabled gracefully.',
+                'Source-checked Maithili text, greeting, and vocabulary pack (181 words/phrases, 39 lessons) ready offline. Upstream Meta MMS-TTS (facebook/mms-tts-mai, CC-BY-NC-4.0) requires sherpa-onnx metadata conversion & native speaker validation before enabling.',
           ),
         ),
       ],
@@ -899,7 +1034,13 @@ class LilonLanguageCatalog {
           nativeName: 'अवधी (नेपाल)',
           region: 'Kapilvastu, Banke, Rupandehi',
           clothingPack: CulturalClothingPack.neutral,
-          capabilities: _unverifiedCaps('awadhi', 'awa_nepal'),
+          capabilities: _unverifiedCaps(
+            'awadhi',
+            'awa_nepal',
+            candidateMmsIso: 'awa',
+            notes:
+                'Upstream Meta MMS-TTS (facebook/mms-tts-awa, CC-BY-NC-4.0) exists; requires sherpa-onnx conversion & native validation.',
+          ),
         ),
       ],
     ),
@@ -945,7 +1086,13 @@ class LilonLanguageCatalog {
           nativeName: 'डंगौरा थारू',
           region: 'Dang, Banke, Bardiya, Kailali',
           clothingPack: CulturalClothingPack.tharuDangaura,
-          capabilities: _unverifiedCaps('tharu', 'tharu_dangaura'),
+          capabilities: _unverifiedCaps(
+            'tharu',
+            'tharu_dangaura',
+            candidateMmsIso: 'thl',
+            notes:
+                'Upstream Meta MMS-TTS (facebook/mms-tts-thl, CC-BY-NC-4.0) covers Dangaura Tharu (thl) only; not used for Kathoriya Tharu (tkt). Requires sherpa-onnx conversion & native review.',
+          ),
         ),
         DialectVariety(
           dialectId: 'tharu_rana',
@@ -993,7 +1140,13 @@ class LilonLanguageCatalog {
           nativeName: 'पान्थरे लिम्बू',
           region: 'Panchthar & Ilam',
           clothingPack: CulturalClothingPack.limbu,
-          capabilities: _unverifiedCaps('limbu', 'limbu_panthare'),
+          capabilities: _unverifiedCaps(
+            'limbu',
+            'limbu_panthare',
+            candidateMmsIso: 'lif',
+            notes:
+                'Upstream Meta MMS-TTS (facebook/mms-tts-lif, CC-BY-NC-4.0) exists; requires sherpa-onnx conversion & native validation.',
+          ),
         ),
         DialectVariety(
           dialectId: 'limbu_phedappe',
@@ -1096,7 +1249,13 @@ class LilonLanguageCatalog {
           nativeName: 'सोलुखुम्बु शेर्पा',
           region: 'Khumbu & Solu',
           clothingPack: CulturalClothingPack.neutral,
-          capabilities: _unverifiedCaps('sherpa', 'sherpa_solukhumbu'),
+          capabilities: _unverifiedCaps(
+            'sherpa',
+            'sherpa_solukhumbu',
+            candidateMmsIso: 'xsr',
+            notes:
+                'Upstream Meta MMS-TTS (facebook/mms-tts-xsr, CC-BY-NC-4.0) exists; requires sherpa-onnx conversion & native validation.',
+          ),
         ),
       ],
     ),
@@ -1215,7 +1374,13 @@ class LilonLanguageCatalog {
           nativeName: 'कोइँच',
           region: 'Okhaldhunga & Ramechhap',
           clothingPack: CulturalClothingPack.neutral,
-          capabilities: _unverifiedCaps('sunuwar', 'sunuwar_koints'),
+          capabilities: _unverifiedCaps(
+            'sunuwar',
+            'sunuwar_koints',
+            candidateMmsIso: 'suz',
+            notes:
+                'Upstream Meta MMS-TTS (facebook/mms-tts-suz, CC-BY-NC-4.0) exists; requires sherpa-onnx conversion & native validation.',
+          ),
         ),
       ],
     ),
@@ -1261,7 +1426,13 @@ class LilonLanguageCatalog {
           nativeName: 'पूर्वी धिमाल',
           region: 'Jhapa',
           clothingPack: CulturalClothingPack.neutral,
-          capabilities: _unverifiedCaps('dhimal', 'dhimal_eastern'),
+          capabilities: _unverifiedCaps(
+            'dhimal',
+            'dhimal_eastern',
+            candidateMmsIso: 'dhi',
+            notes:
+                'Upstream Meta MMS-TTS (facebook/mms-tts-dhi, CC-BY-NC-4.0) exists; requires sherpa-onnx conversion & native validation.',
+          ),
         ),
         DialectVariety(
           dialectId: 'dhimal_western',
@@ -1351,16 +1522,26 @@ class LilonLanguageCatalog {
             dialect: 'es-MX',
             textLessons: true,
             nativeAudio: false,
+            offlineTtsAvailable: true,
+            androidTtsAvailable: true,
+            onlineTtsAvailable: false,
             ttsVerified: true,
             asrVerified: true,
             pronunciationScoringVerified: false,
             modelDownloadRequired: true,
             recommendedAsrModel: 'sherpa-onnx-whisper-tiny-multilingual-int8',
+            recommendedTtsModelId: 'vits-piper-es_MX-ald-medium-int8',
+            ttsModelSource:
+                'https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models',
+            ttsModelLicense: 'MIT / CC0 (Piper)',
+            ttsModelSizeBytes: 21286092,
+            ttsModelStatus: 'WORKING',
+            asrStatus: 'WORKING',
             verificationStatus: 'verified',
             ttsLocale: 'es-MX',
             asrLanguageCode: 'es',
             notes:
-                'Offline Android TTS (es-MX) and optional on-demand multilingual Whisper ASR (es) verified. Word-level transcript matching used (not phoneme pronunciation scoring).',
+                'Offline Android TTS (es-MX), optional sherpa-onnx Piper voice (20.3 MB), and optional on-demand multilingual Whisper ASR (es) verified. Word-level transcript matching used (not phoneme pronunciation scoring).',
           ),
         ),
         DialectVariety(
@@ -1374,11 +1555,21 @@ class LilonLanguageCatalog {
             dialect: 'es-ES',
             textLessons: true,
             nativeAudio: false,
+            offlineTtsAvailable: true,
+            androidTtsAvailable: true,
+            onlineTtsAvailable: false,
             ttsVerified: true,
             asrVerified: true,
             pronunciationScoringVerified: false,
             modelDownloadRequired: true,
             recommendedAsrModel: 'sherpa-onnx-whisper-tiny-multilingual-int8',
+            recommendedTtsModelId: 'vits-piper-es_MX-ald-medium-int8',
+            ttsModelSource:
+                'https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models',
+            ttsModelLicense: 'MIT / CC0 (Piper)',
+            ttsModelSizeBytes: 21286092,
+            ttsModelStatus: 'WORKING',
+            asrStatus: 'WORKING',
             verificationStatus: 'verified',
             ttsLocale: 'es-ES',
             asrLanguageCode: 'es',
@@ -1412,16 +1603,26 @@ class LilonLanguageCatalog {
             dialect: 'en-US',
             textLessons: false,
             nativeAudio: false,
+            offlineTtsAvailable: true,
+            androidTtsAvailable: true,
+            onlineTtsAvailable: false,
             ttsVerified: true,
             asrVerified: true,
             pronunciationScoringVerified: false,
             modelDownloadRequired: true,
             recommendedAsrModel: 'sherpa-onnx-whisper-tiny-multilingual-int8',
+            recommendedTtsModelId: 'vits-piper-en_US-amy-medium-int8',
+            ttsModelSource:
+                'https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models',
+            ttsModelLicense: 'MIT / CC0 (Piper)',
+            ttsModelSizeBytes: 21076377,
+            ttsModelStatus: 'WORKING',
+            asrStatus: 'WORKING',
             verificationStatus: 'verified',
             ttsLocale: 'en-US',
             asrLanguageCode: 'en',
             notes:
-                'Multilingual Whisper (en) and Android TTS (en-US) supported; verified course pack is in development.',
+                'Multilingual Whisper (en), Android TTS (en-US), and optional sherpa-onnx Piper voice (20.1 MB) supported; verified course pack is in development.',
           ),
         ),
       ],
@@ -1451,16 +1652,26 @@ class LilonLanguageCatalog {
             dialect: 'hi-IN',
             textLessons: false,
             nativeAudio: false,
-            ttsVerified: false,
+            offlineTtsAvailable: true,
+            androidTtsAvailable: true,
+            onlineTtsAvailable: false,
+            ttsVerified: true,
             asrVerified: true,
             pronunciationScoringVerified: false,
             modelDownloadRequired: true,
             recommendedAsrModel: 'sherpa-onnx-whisper-base-multilingual-int8',
+            recommendedTtsModelId: 'vits-piper-hi_IN-rohan-medium-int8',
+            ttsModelSource:
+                'https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models',
+            ttsModelLicense: 'MIT / CC0 (Piper)',
+            ttsModelSizeBytes: 21076377,
+            ttsModelStatus: 'EXPERIMENTAL',
+            asrStatus: 'EXPERIMENTAL',
             verificationStatus: 'experimental',
             ttsLocale: 'hi-IN',
             asrLanguageCode: 'hi',
             notes:
-                'Multilingual Whisper supports Hindi ASR (Base ~153 MB recommended); offline TTS requires validated voice pack and course pack is in development.',
+                'Multilingual Whisper supports Hindi ASR (Base ~153 MB recommended); Android TTS (hi-IN) and optional sherpa-onnx Piper voice (20.1 MB) available; course pack is in development.',
           ),
         ),
       ],
@@ -1489,16 +1700,26 @@ class LilonLanguageCatalog {
             dialect: 'zh-CN',
             textLessons: false,
             nativeAudio: false,
-            ttsVerified: false,
+            offlineTtsAvailable: true,
+            androidTtsAvailable: true,
+            onlineTtsAvailable: false,
+            ttsVerified: true,
             asrVerified: true,
             pronunciationScoringVerified: false,
             modelDownloadRequired: true,
             recommendedAsrModel: 'sherpa-onnx-whisper-base-multilingual-int8',
+            recommendedTtsModelId: 'vits-piper-zh_CN-huayan-medium',
+            ttsModelSource:
+                'https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models',
+            ttsModelLicense: 'MIT / CC0 (Piper)',
+            ttsModelSizeBytes: 67213721,
+            ttsModelStatus: 'EXPERIMENTAL',
+            asrStatus: 'EXPERIMENTAL',
             verificationStatus: 'experimental',
             ttsLocale: 'zh-CN',
             asrLanguageCode: 'zh',
             notes:
-                'Multilingual Whisper supports Mandarin ASR (Base ~153 MB recommended); tone pronunciation scoring and course pack are in development.',
+                'Multilingual Whisper supports Mandarin ASR (Base ~153 MB recommended); Android TTS (zh-CN) and optional sherpa-onnx Piper voice (64.1 MB) available; tone pronunciation scoring and course pack are in development.',
           ),
         ),
       ],

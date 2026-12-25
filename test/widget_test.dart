@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -16,11 +17,14 @@ import 'package:spanish_lingo_offline/screens/lesson_screen.dart';
 import 'package:spanish_lingo_offline/screens/onboarding_screen.dart';
 import 'package:spanish_lingo_offline/screens/profile_screen.dart';
 import 'package:spanish_lingo_offline/services/ai_tutor_service.dart';
+import 'package:spanish_lingo_offline/services/audio_playback_engine.dart';
 import 'package:spanish_lingo_offline/services/audio_service.dart';
 import 'package:spanish_lingo_offline/services/curriculum_repository.dart';
 import 'package:spanish_lingo_offline/services/database_service.dart';
 import 'package:spanish_lingo_offline/services/language_pack_manager.dart';
+import 'package:spanish_lingo_offline/services/sherpa_tts_engine.dart';
 import 'package:spanish_lingo_offline/services/speaking_session_controller.dart';
+import 'package:spanish_lingo_offline/services/tts_model_manager.dart';
 import 'package:spanish_lingo_offline/services/update_service.dart';
 import 'package:spanish_lingo_offline/services/whisper_isolate_engine.dart';
 import 'package:spanish_lingo_offline/services/whisper_model_manager.dart';
@@ -28,10 +32,12 @@ import 'package:spanish_lingo_offline/state/app_state.dart';
 import 'package:spanish_lingo_offline/theme/app_theme.dart';
 import 'package:spanish_lingo_offline/utils/answer_checker.dart';
 import 'package:spanish_lingo_offline/utils/lesson_vocab_helper.dart';
+import 'package:spanish_lingo_offline/utils/nepali_phonemizer.dart';
 import 'package:spanish_lingo_offline/utils/speech_grader.dart';
 import 'package:spanish_lingo_offline/utils/vad_state_machine.dart';
 import 'package:spanish_lingo_offline/widgets/hintable_spanish_text.dart';
 import 'package:spanish_lingo_offline/widgets/mascot_avatar.dart';
+import 'package:spanish_lingo_offline/widgets/pulsing_audio_button.dart';
 import 'package:spanish_lingo_offline/widgets/spanish_accent_bar.dart';
 import 'package:spanish_lingo_offline/widgets/speaking_exercise_panel.dart';
 import 'package:spanish_lingo_offline/widgets/tactile_button.dart';
@@ -140,10 +146,13 @@ Uint8List _makePcm16Chunk({required int durationMs, required double amplitude}) 
 class _RecordingAudioService extends AudioService {
   final List<String> spokenTexts = [];
   final List<bool> slowFlags = [];
+  final List<double> speeds = [];
 
   _RecordingAudioService({
     bool whisperInstalled = false,
     WhisperTranscriber? fakeTranscriber,
+    super.playbackEngine,
+    super.comparisonRecorder,
   }) : super(
           whisperModels: _FakeWhisperModelManager(installed: whisperInstalled),
           whisperEngine: fakeTranscriber ?? _FakeWhisperTranscriber(),
@@ -152,9 +161,25 @@ class _RecordingAudioService extends AudioService {
   }
 
   @override
-  Future<void> speak(String text, {bool slow = false}) async {
+  Future<AudioPlaybackResult> speakUniversal({
+    required String text,
+    String? languageId,
+    SpeechCapabilities? capabilities,
+    AudioClipMetadata? audioClip,
+    double? speed,
+    bool slow = false,
+  }) async {
+    if (capabilities != null && !capabilities.hasAnyValidatedAudio) {
+      return AudioPlaybackResult.unavailableDefault;
+    }
     spokenTexts.add(text);
     slowFlags.add(slow);
+    speeds.add(slow ? 0.75 : (speed ?? playbackSpeed));
+    return const AudioPlaybackResult(
+      played: true,
+      source: AudioPlaybackSource.androidSystemTts,
+      message: 'Recorded test playback',
+    );
   }
 
   @override
@@ -162,6 +187,121 @@ class _RecordingAudioService extends AudioService {
 
   @override
   Future<void> playCorrectChime() async {}
+}
+
+class _FakeSystemTtsBackend implements SystemTtsBackend {
+  final Set<String> supportedLocales;
+  final List<String> spoken = [];
+  final List<String> usedLocales = [];
+  final List<double> rates = [];
+  String? _currentLocale;
+
+  _FakeSystemTtsBackend(this.supportedLocales);
+
+  @override
+  Future<void> init() async {}
+
+  @override
+  Future<bool> isLanguageAvailable(String locale) async =>
+      supportedLocales.contains(locale);
+
+  @override
+  Future<void> setLanguage(String locale) async {
+    _currentLocale = locale;
+  }
+
+  @override
+  Future<void> setSpeechRate(double rate) async {
+    rates.add(rate);
+  }
+
+  @override
+  Future<void> speak(String text) async {
+    spoken.add(text);
+    usedLocales.add(_currentLocale ?? '');
+  }
+
+  @override
+  Future<void> stop() async {}
+}
+
+class _FakeAudioPlayerBackend implements AudioPlayerBackend {
+  final List<String> playedFiles = [];
+  final List<String> playedAssets = [];
+  final List<double> playedRates = [];
+
+  @override
+  Future<void> playFile(String filePath, {double playbackRate = 1.0}) async {
+    playedFiles.add(filePath);
+    playedRates.add(playbackRate);
+  }
+
+  @override
+  Future<void> playAsset(String assetPath, {double playbackRate = 1.0}) async {
+    playedAssets.add(assetPath);
+    playedRates.add(playbackRate);
+  }
+
+  @override
+  Future<void> stop() async {}
+
+  @override
+  Future<void> dispose() async {}
+}
+
+class _FakeOfflineTtsSynthesizer implements OfflineTtsSynthesizer {
+  final String fakeWavPath;
+  final List<String> synthesizedTexts = [];
+  final List<double> synthesizedSpeeds = [];
+  String? _activeId;
+
+  _FakeOfflineTtsSynthesizer(this.fakeWavPath);
+
+  @override
+  String? get activeModelId => _activeId;
+
+  @override
+  Future<String> synthesizeToWav({
+    required InstalledTtsModelPaths modelPaths,
+    required String text,
+    double speed = 1.0,
+  }) async {
+    _activeId = modelPaths.spec.modelId;
+    synthesizedTexts.add(text);
+    synthesizedSpeeds.add(speed);
+    return fakeWavPath;
+  }
+
+  @override
+  Future<void> dispose() async {
+    _activeId = null;
+  }
+}
+
+class _FakeComparisonRecorder implements VoiceComparisonRecorder {
+  final String recordedFilePath;
+  bool started = false;
+  bool stopped = false;
+
+  _FakeComparisonRecorder(this.recordedFilePath);
+
+  @override
+  Future<bool> hasPermission() async => true;
+
+  @override
+  Future<String> startRecording() async {
+    started = true;
+    return recordedFilePath;
+  }
+
+  @override
+  Future<String?> stopRecording() async {
+    stopped = true;
+    return recordedFilePath;
+  }
+
+  @override
+  Future<void> dispose() async {}
 }
 
 class _InMemoryDatabaseService extends DatabaseService {
@@ -1174,12 +1314,15 @@ void main() {
         isFalse,
       );
 
-      // Nepali has verified Beginner Pack, textLessons=true, experimental Whisper ASR, unverified TTS disabled
+      // Nepali has verified Beginner Pack, textLessons=true, Nepali Android + offline Piper TTS & experimental Whisper ASR
       final ne = LilonLanguageCatalog.byId('ne');
       expect(ne.availability, CourseAvailability.beginnerAvailable);
       expect(ne.supportedLevelLabel, contains('Beginner Foundations'));
       expect(ne.dialectById('ne-NP').capabilities.textLessons, isTrue);
-      expect(ne.dialectById('ne-NP').capabilities.ttsVerified, isFalse);
+      expect(ne.dialectById('ne-NP').capabilities.ttsVerified, isTrue);
+      expect(ne.dialectById('ne-NP').capabilities.androidTtsAvailable, isTrue);
+      expect(ne.dialectById('ne-NP').capabilities.offlineTtsAvailable, isTrue);
+      expect(ne.dialectById('ne-NP').capabilities.ttsLocale, 'ne-NP');
       expect(ne.dialectById('ne-NP').capabilities.asrVerified, isTrue);
       expect(ne.dialectById('ne-NP').capabilities.verificationStatus,
           'experimental');
@@ -1265,10 +1408,11 @@ void main() {
         expect(state.activeLanguageId, 'ne');
         expect(state.curriculum.activeLanguageId, 'ne');
         expect(state.curriculum.allLessons.length, 4);
-        // Unsupported TTS disabled automatically for Nepali while Whisper ASR (experimental) is available
-        expect(state.isActiveLanguageTtsSupported, isFalse);
+        // Nepali now supports validated ne-NP TTS & offline Piper voice alongside experimental Whisper ASR
+        expect(state.isActiveLanguageTtsSupported, isTrue);
         expect(state.isActiveLanguageAsrSupported, isTrue);
-        expect(audio.ttsEnabled, isFalse);
+        expect(audio.ttsEnabled, isTrue);
+        expect(audio.locale, 'ne-NP');
         // Spanish progress does NOT leak into Nepali!
         expect(state.totalCompletedLessons, 0);
 
@@ -1786,6 +1930,308 @@ void main() {
       } finally {
         if (tmpDir.existsSync()) {
           tmpDir.deleteSync(recursive: true);
+        }
+      }
+    });
+  });
+
+  group('LILON v3.3.0 Universal Multilingual Audio, Nepali TTS Fix, Speed Controls & Gopi Compare', () {
+    test('NepaliDevanagariPhonemizer converts Nepali words & digits into Piper IPA codepoints', () {
+      final namaste = NepaliDevanagariPhonemizer.toIpa('नमस्ते');
+      expect(namaste, isNotEmpty);
+      expect(namaste, contains('nʌmʌst̪e'));
+
+      final ghar = NepaliDevanagariPhonemizer.toIpa('घर');
+      expect(ghar, 'ɡɦʌɾ'); // Natural Nepali final-schwa deletion
+
+      final sentences = NepaliDevanagariPhonemizer.toCodepointSentences(
+        'नमस्ते। मलाई पानी चाहिन्छ। १ २ ३',
+      );
+      expect(sentences.length, 3);
+      for (final s in sentences) {
+        expect(s, isNotEmpty);
+      }
+    });
+
+    test('Universal AudioService enforces 5-tier priority, fixes Nepali TTS, and NEVER falls back to wrong languages', () async {
+      final tmpDir = await Directory.systemTemp.createTemp('lilon_audio_prio_');
+      try {
+        final nativeWav = File('${tmpDir.path}/native_namaste.wav')
+          ..writeAsBytesSync(List<int>.filled(64, 1));
+        final synthWav = File('${tmpDir.path}/synth_ne.wav')
+          ..writeAsBytesSync(List<int>.filled(64, 2));
+
+        final fakePlayer = _FakeAudioPlayerBackend();
+        final fakeSysTts = _FakeSystemTtsBackend({'es-MX', 'ne-NP'});
+        final fakeSherpa = _FakeOfflineTtsSynthesizer(synthWav.path);
+        final ttsMgr = TtsModelManager(directoryResolver: () async => tmpDir);
+
+        final svc = AudioService(
+          systemTts: fakeSysTts,
+          playbackEngine: AudioPlaybackEngine(backend: fakePlayer),
+          ttsModels: ttsMgr,
+          sherpaTts: fakeSherpa,
+          whisperModels: _FakeWhisperModelManager(),
+          whisperEngine: _FakeWhisperTranscriber(),
+        );
+
+        final neCaps = LilonLanguageCatalog.byId('ne').dialectById('ne-NP').capabilities;
+
+        // Priority 1: Verified native recording takes precedence over TTS
+        final p1 = await svc.speakUniversal(
+          text: 'नमस्ते',
+          languageId: 'ne',
+          capabilities: neCaps,
+          speed: 0.75,
+          audioClip: AudioClipMetadata(
+            languageId: 'ne',
+            dialect: 'ne-NP',
+            wordId: 'ne_v1',
+            text: 'नमस्ते',
+            audioSource: 'native_speaker',
+            audioPath: nativeWav.path,
+            voiceVerified: true,
+            audioAvailable: true,
+            license: 'CC-BY-4.0',
+            verificationStatus: 'verified',
+          ),
+        );
+        expect(p1.played, isTrue);
+        expect(p1.source, AudioPlaybackSource.nativeRecording);
+        expect(fakePlayer.playedFiles.last, nativeWav.path);
+        expect(fakePlayer.playedRates.last, 0.75);
+
+        // Priority 3: Strictly validated Android ne-NP TTS plays Nepali when no native/offline model installed
+        final p3 = await svc.speakUniversal(
+          text: 'धन्यवाद',
+          languageId: 'ne',
+          capabilities: neCaps,
+          speed: 1.25,
+        );
+        expect(p3.played, isTrue);
+        expect(p3.source, AudioPlaybackSource.androidSystemTts);
+        expect(fakeSysTts.spoken.last, 'धन्यवाद');
+        expect(fakeSysTts.usedLocales.last, 'ne-NP');
+
+        // Priority 2: Once offline Nepali sherpa-onnx model is installed, it takes precedence over Android TTS!
+        final neSpec = TtsModelManager.primarySpecForLanguage('ne')!;
+        final neModelDir = await ttsMgr.modelDirectory(neSpec);
+        await neModelDir.create(recursive: true);
+        await File('${neModelDir.path}/model.onnx')
+            .writeAsBytes(List<int>.filled(2048, 7));
+        await File('${neModelDir.path}/tokens.txt')
+            .writeAsString('_ 0\n^ 1\n\$ 2\na 14\nb 15\n');
+
+        final p2 = await svc.speakUniversal(
+          text: 'पानी',
+          languageId: 'ne',
+          capabilities: neCaps,
+          speed: 1.0,
+        );
+        expect(p2.played, isTrue);
+        expect(p2.source, AudioPlaybackSource.offlineSherpaTts);
+        expect(fakeSherpa.synthesizedTexts.last, 'पानी');
+        expect(fakePlayer.playedFiles.last, synthWav.path);
+
+        // Priority 5 (Strict anti-fallback): Tamang/Maithili/Tharu/Newar NEVER use Hindi/Spanish/Nepali TTS!
+        final spokenBefore = fakeSysTts.spoken.length;
+        for (final langId in ['tamang', 'maithili', 'tharu', 'nepal_bhasa']) {
+          final caps = LilonLanguageCatalog.byId(langId).dialects.first.capabilities;
+          final res = await svc.speakUniversal(
+            text: 'test',
+            languageId: langId,
+            capabilities: caps,
+          );
+          expect(res.played, isFalse);
+          expect(res.source, AudioPlaybackSource.unavailable);
+          expect(
+            res.message,
+            'Pronunciation audio is not available for this lesson yet.',
+          );
+        }
+        expect(fakeSysTts.spoken.length, spokenBefore);
+
+        // Device WITHOUT Android ne-NP and WITHOUT offline Piper model returns honest unavailable + downloadable spec (NEVER falls back to Hindi!)
+        final noNeSysTts = _FakeSystemTtsBackend({'es-MX', 'hi-IN'});
+        final noNeSvc = AudioService(
+          systemTts: noNeSysTts,
+          playbackEngine: AudioPlaybackEngine(backend: fakePlayer),
+          ttsModels: TtsModelManager(
+            directoryResolver: () async => Directory('${tmpDir.path}/empty_tts'),
+          ),
+          sherpaTts: fakeSherpa,
+          whisperModels: _FakeWhisperModelManager(),
+          whisperEngine: _FakeWhisperTranscriber(),
+        );
+        final noNeRes = await noNeSvc.speakUniversal(
+          text: 'नमस्ते',
+          languageId: 'ne',
+          capabilities: neCaps,
+        );
+        expect(noNeRes.played, isFalse);
+        expect(noNeRes.downloadableVoice?.languageId, 'ne');
+        expect(noNeSysTts.spoken, isEmpty);
+      } finally {
+        if (await tmpDir.exists()) {
+          await tmpDir.delete(recursive: true);
+        }
+      }
+    });
+
+    test('TtsModelManager downloads, extracts .tar.bz2 offline voice pack, caches locally & deletes cleanly', () async {
+      final tmpDir = await Directory.systemTemp.createTemp('lilon_tts_dl_');
+      try {
+        // Build a real valid .tar.bz2 archive in memory
+        final archive = Archive()
+          ..addFile(ArchiveFile('ne_NP-chitwan-medium.int8.onnx', 2048, List<int>.filled(2048, 42)))
+          ..addFile(ArchiveFile('tokens.txt', 16, utf8.encode('_ 0\na 14\nb 15\n')));
+        final tarBytes = TarEncoder().encode(archive);
+        final bz2Bytes = BZip2Encoder().encode(tarBytes);
+
+        final client = MockClient.streaming((req, _) async {
+          return http.StreamedResponse(
+            Stream.value(bz2Bytes),
+            200,
+            contentLength: bz2Bytes.length,
+          );
+        });
+
+        final mgr = TtsModelManager(
+          client: client,
+          directoryResolver: () async => tmpDir,
+        );
+        final neSpec = TtsModelManager.primarySpecForLanguage('ne')!;
+        expect(await mgr.isModelInstalled(neSpec), isFalse);
+
+        final installed = await mgr.downloadModel(neSpec);
+        expect(File(installed.onnxPath).existsSync(), isTrue);
+        expect(File(installed.tokensPath).existsSync(), isTrue);
+        expect(await mgr.isModelInstalled(neSpec), isTrue);
+
+        await mgr.deleteModel(neSpec);
+        expect(await mgr.isModelInstalled(neSpec), isFalse);
+      } finally {
+        if (await tmpDir.exists()) {
+          await tmpDir.delete(recursive: true);
+        }
+      }
+    });
+
+    testWidgets('Nepali lesson plays audible word/sentence at 0.75x/1.0x/1.25x & Gopi Record/Replay Compare works', (tester) async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_ne_audio_ui_');
+      try {
+        final recFile = File('${tmpDir.path}/self_rec.wav')
+          ..writeAsBytesSync(List<int>.filled(64, 5));
+        final fakePlayer = _FakeAudioPlayerBackend();
+        final fakeRecorder = _FakeComparisonRecorder(recFile.path);
+        final audio = _RecordingAudioService(
+          playbackEngine: AudioPlaybackEngine(backend: fakePlayer),
+          comparisonRecorder: fakeRecorder,
+        );
+        final db = _InMemoryDatabaseService();
+        final packMgr = LanguagePackManager(
+          directoryResolver: () async => tmpDir,
+          assetLoader: (p) async => File(p).readAsString(),
+        );
+        final appState = AppState(
+          db: db,
+          curriculum: CurriculumRepository(),
+          audio: audio,
+          packManager: packMgr,
+        );
+
+        await tester.runAsync(() async {
+          await appState.installLanguagePack('ne', dialectId: 'ne-NP');
+          await appState.switchLearningLanguage('ne', dialectId: 'ne-NP');
+        });
+
+        final neUnit = appState.curriculum.allUnits.first;
+        final neLesson = neUnit.lessons.first;
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light(),
+            home: LessonScreen(
+              appState: appState,
+              unit: neUnit,
+              lesson: neLesson,
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 450));
+
+        // Nepali auto-spoke first word!
+        expect(audio.spokenTexts, contains('नमस्ते'));
+
+        // Switch playback speed to 1.25x and tap Listen
+        await tester.tap(find.byKey(const ValueKey('speed_1_25x')));
+        await tester.pump();
+        expect(appState.playbackSpeed, 1.25);
+
+        await tester.tap(find.text('Listen'));
+        await tester.pump();
+        expect(audio.speeds.last, 1.25);
+
+        // Tap Slow 0.75x
+        await tester.tap(find.text('Slow 0.75x'));
+        await tester.pump();
+        expect(audio.speeds.last, 0.75);
+
+        // Verify Gopi Listen -> Record -> Stop -> Replay Compare widget
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light(),
+            home: Scaffold(
+              body: GopiPronunciationCompareCard(
+                appState: appState,
+                targetText: 'नमस्ते',
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+
+        await tester.tap(find.byKey(const ValueKey('gopi_play_reference')));
+        await tester.pump();
+        expect(audio.spokenTexts.last, 'नमस्ते');
+
+        await tester.tap(find.byKey(const ValueKey('gopi_record_toggle')));
+        await tester.pump();
+        expect(fakeRecorder.started, isTrue);
+
+        await tester.tap(find.byKey(const ValueKey('gopi_record_toggle')));
+        await tester.pump();
+        expect(fakeRecorder.stopped, isTrue);
+
+        await tester.tap(find.byKey(const ValueKey('gopi_replay_mine')));
+        await tester.pump();
+        expect(fakePlayer.playedFiles, contains(recFile.path));
+      } finally {
+        if (tmpDir.existsSync()) {
+          tmpDir.deleteSync(recursive: true);
+        }
+      }
+    });
+
+    test('All 20 Nepal + 4 Core languages exist in Speech Capability Registry with honest statuses & zero fake pronunciation scores', () {
+      expect(LilonLanguageCatalog.courses.length, 24);
+      final reportFile = File('docs/LANGUAGE_SPEECH_CAPABILITIES.md');
+      expect(reportFile.existsSync(), isTrue);
+
+      for (final course in LilonLanguageCatalog.courses) {
+        for (final d in course.dialects) {
+          expect(
+            d.capabilities.pronunciationScoringVerified,
+            isFalse,
+            reason: 'Must never fabricate pronunciation scoring for ${course.name}',
+          );
+          if (course.isNepalLanguage && course.languageId != 'ne') {
+            expect(
+              d.capabilities.androidTtsAvailable,
+              isFalse,
+              reason: 'Indigenous language ${course.name} must not silently use Android TTS',
+            );
+          }
         }
       }
     });

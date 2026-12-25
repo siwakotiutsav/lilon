@@ -12,6 +12,7 @@ import '../services/audio_service.dart';
 import '../services/curriculum_repository.dart';
 import '../services/database_service.dart';
 import '../services/language_pack_manager.dart';
+import '../services/tts_model_manager.dart';
 import '../utils/lesson_vocab_helper.dart';
 import '../utils/word_hint_lookup.dart';
 
@@ -70,8 +71,19 @@ class AppState extends ChangeNotifier {
       activeCourse.dialectById(_profile.activeDialectId);
   SpeechCapabilities get activeSpeechCapabilities => activeDialect.capabilities;
   CulturalClothingPack get activeClothingPack => activeDialect.clothingPack;
-  bool get isActiveLanguageTtsSupported => activeSpeechCapabilities.ttsVerified;
+  bool get isActiveLanguageTtsSupported =>
+      activeSpeechCapabilities.hasAnyValidatedAudio ||
+      audio.installedTtsModelIds.any(
+        (id) => TtsModelManager.specById(id)?.languageId == activeLanguageId,
+      );
   bool get isActiveLanguageAsrSupported => activeSpeechCapabilities.asrVerified;
+  double get playbackSpeed => audio.playbackSpeed;
+
+  void setPlaybackSpeed(double speed) {
+    audio.setPlaybackSpeed(speed);
+    hapticLight();
+    notifyListeners();
+  }
 
   bool isPackInstalled(String languageId) {
     final spec = LilonLanguageCatalog.maybeById(languageId);
@@ -108,7 +120,7 @@ class AppState extends ChangeNotifier {
     try {
       await _reloadFromDb();
       await _loadActiveLanguageCurriculum();
-      audio.ttsEnabled = activeSpeechCapabilities.ttsVerified;
+      audio.setActiveCapabilities(activeSpeechCapabilities);
       final ttsLocale = activeSpeechCapabilities.ttsLocale ?? _profile.ttsLocale;
       await audio.init(locale: ttsLocale);
       _isLoaded = true;
@@ -119,12 +131,25 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Speaks text ONLY when verified offline TTS is supported for the active
-  /// learning language (prevents reading Devanagari/indigenous scripts with an
-  /// unverified wrong-language voice).
-  Future<void> speakTargetText(String text, {bool slow = false}) async {
-    if (!isActiveLanguageTtsSupported) return;
-    await audio.speak(text, slow: slow);
+  /// Universal audio router respecting the 5-tier priority chain:
+  /// 1. Verified native recording -> 2. Installed sherpa-onnx offline TTS ->
+  /// 3. Strictly validated Android TTS -> 4. Optional online TTS -> 5. Honest
+  /// unavailable status (NEVER substitutes another language's voice!).
+  Future<AudioPlaybackResult> speakTargetText(
+    String text, {
+    bool slow = false,
+    double? speed,
+    AudioClipMetadata? audioClip,
+  }) async {
+    audio.setActiveCapabilities(activeSpeechCapabilities);
+    return audio.speakUniversal(
+      text: text,
+      languageId: activeLanguageId,
+      capabilities: activeSpeechCapabilities,
+      audioClip: audioClip,
+      slow: slow,
+      speed: speed,
+    );
   }
 
   /// Allows tests to index loaded vocabulary cleanly without full asset bundle load.
@@ -277,8 +302,8 @@ class AppState extends ChangeNotifier {
 
     await _reloadLanguageScopedProgress(targetActiveId);
     await _loadActiveLanguageCurriculum();
-    audio.ttsEnabled = activeSpeechCapabilities.ttsVerified;
-    if (activeSpeechCapabilities.ttsVerified &&
+    audio.setActiveCapabilities(activeSpeechCapabilities);
+    if (activeSpeechCapabilities.androidTtsAvailable &&
         activeSpeechCapabilities.ttsLocale != null) {
       await audio.setLocale(activeSpeechCapabilities.ttsLocale!);
     }
@@ -383,9 +408,9 @@ class AppState extends ChangeNotifier {
 
     await _reloadLanguageScopedProgress(languageId);
     await _loadActiveLanguageCurriculum();
-    audio.ttsEnabled = activeSpeechCapabilities.ttsVerified;
+    audio.setActiveCapabilities(activeSpeechCapabilities);
 
-    if (activeSpeechCapabilities.ttsVerified &&
+    if (activeSpeechCapabilities.androidTtsAvailable &&
         activeSpeechCapabilities.ttsLocale != null) {
       await audio.setLocale(activeSpeechCapabilities.ttsLocale!);
     }

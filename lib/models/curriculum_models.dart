@@ -1,3 +1,5 @@
+import 'language_models.dart';
+
 enum ExerciseType {
   wordBank,
   multipleChoice,
@@ -254,6 +256,7 @@ class VocabItem {
   final String cefr;
   final String source;
   final String verificationStatus;
+  final AudioClipMetadata? audio;
 
   const VocabItem({
     required this.id,
@@ -268,6 +271,7 @@ class VocabItem {
     required this.cefr,
     this.source = '',
     this.verificationStatus = '',
+    this.audio,
   });
 
   factory VocabItem.fromJson(
@@ -275,6 +279,7 @@ class VocabItem {
     required String unitId,
     required String cefr,
   }) {
+    final rawAudio = json['audio'];
     return VocabItem(
       id: json['id'] as String,
       spanish: json['es'] as String,
@@ -288,6 +293,9 @@ class VocabItem {
       cefr: cefr,
       source: json['source'] as String? ?? '',
       verificationStatus: json['verification_status'] as String? ?? '',
+      audio: rawAudio is Map<String, dynamic>
+          ? AudioClipMetadata.fromJson(rawAudio)
+          : null,
     );
   }
 }

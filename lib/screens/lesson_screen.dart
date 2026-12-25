@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/curriculum_models.dart';
+import '../models/language_models.dart';
 import '../models/user_progress_models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
@@ -133,8 +134,13 @@ class _LessonScreenState extends State<LessonScreen>
       } else {
         _autoSpeakTimer?.cancel();
         _autoSpeakTimer = Timer(const Duration(milliseconds: 350), () {
-          if (mounted && _phase == _LessonPhase.learnWords) {
-            widget.appState.audio.speak(_teachCards.first.vocab.spanish);
+          if (mounted &&
+              _phase == _LessonPhase.learnWords &&
+              widget.appState.isActiveLanguageTtsSupported) {
+            widget.appState.speakTargetText(
+              _teachCards.first.vocab.spanish,
+              audioClip: _teachCards.first.vocab.audio,
+            );
           }
         });
       }
@@ -347,14 +353,38 @@ class _LessonScreenState extends State<LessonScreen>
     }
   }
 
-  void _playTeachAudio(String text, {bool slow = false}) {
+  Future<void> _playTeachAudio(
+    String text, {
+    bool slow = false,
+    double? speed,
+    AudioClipMetadata? audioClip,
+  }) async {
     widget.appState.hapticLight();
-    widget.appState.audio.speak(text, slow: slow);
     setState(() => _teachAudioPulse = true);
     _teachPulseTimer?.cancel();
     _teachPulseTimer = Timer(const Duration(milliseconds: 900), () {
       if (mounted) setState(() => _teachAudioPulse = false);
     });
+    final res = await widget.appState.speakTargetText(
+      text,
+      slow: slow,
+      speed: speed,
+      audioClip: audioClip,
+    );
+    if (!mounted) return;
+    if (!res.played) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              res.message.isNotEmpty
+                  ? res.message
+                  : 'Pronunciation audio is not available for this lesson yet.',
+            ),
+          ),
+        );
+    }
   }
 
   void _showVocabPeekSheet(BuildContext context) {
@@ -1041,7 +1071,12 @@ class _LessonScreenState extends State<LessonScreen>
                     overridePhase: _LessonPhase.learnWords,
                     overrideIndex: idx,
                   );
-                  widget.appState.audio.speak(_teachCards[idx].vocab.spanish);
+                  if (widget.appState.isActiveLanguageTtsSupported) {
+                    widget.appState.speakTargetText(
+                      _teachCards[idx].vocab.spanish,
+                      audioClip: _teachCards[idx].vocab.audio,
+                    );
+                  }
                 },
                 itemBuilder: (context, idx) {
                   final card = _teachCards[idx];
@@ -1131,22 +1166,67 @@ class _LessonScreenState extends State<LessonScreen>
                               ),
                             ],
                             const SizedBox(height: 18),
-                            Wrap(
-                              spacing: 12,
-                              runSpacing: 10,
-                              alignment: WrapAlignment.center,
-                              children: [
-                                PulsingAudioButton(
-                                  label: 'Listen 1.0x',
-                                  onPressed: () => _playTeachAudio(v.spanish),
-                                ),
-                                PulsingAudioButton(
-                                  slow: true,
-                                  label: 'Slow 0.65x',
-                                  onPressed: () =>
-                                      _playTeachAudio(v.spanish, slow: true),
-                                ),
-                              ],
+                            ValueListenableBuilder<bool>(
+                              valueListenable:
+                                  widget.appState.audio.isAudioLoadingNotifier,
+                              builder: (_, loading, __) {
+                                return Column(
+                                  children: [
+                                    Wrap(
+                                      spacing: 12,
+                                      runSpacing: 10,
+                                      alignment: WrapAlignment.center,
+                                      children: [
+                                        PulsingAudioButton(
+                                          label: 'Listen',
+                                          loading: loading,
+                                          onPressed: () => _playTeachAudio(
+                                            v.spanish,
+                                            audioClip: v.audio,
+                                          ),
+                                        ),
+                                        PulsingAudioButton(
+                                          slow: true,
+                                          label: 'Slow 0.75x',
+                                          loading: loading,
+                                          onPressed: () => _playTeachAudio(
+                                            v.spanish,
+                                            slow: true,
+                                            audioClip: v.audio,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    if (widget.appState
+                                        .isActiveLanguageTtsSupported) ...[
+                                      const SizedBox(height: 10),
+                                      ValueListenableBuilder<double>(
+                                        valueListenable: widget.appState.audio
+                                            .playbackSpeedNotifier,
+                                        builder: (_, spd, __) =>
+                                            PlaybackSpeedBar(
+                                          currentSpeed: spd,
+                                          onChanged:
+                                              widget.appState.setPlaybackSpeed,
+                                        ),
+                                      ),
+                                    ] else ...[
+                                      const SizedBox(height: 8),
+                                      Text(
+                                        'Pronunciation audio is not available for this lesson yet.',
+                                        textAlign: TextAlign.center,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium
+                                            ?.copyWith(
+                                              fontSize: 12,
+                                              fontStyle: FontStyle.italic,
+                                            ),
+                                      ),
+                                    ],
+                                  ],
+                                );
+                              },
                             ),
                             if (v.exampleEs.isNotEmpty) ...[
                               const SizedBox(height: 20),

@@ -101,14 +101,11 @@ jobs:
           body: |
             ## LILON — Learn Indigenous Languages of Nepal (${{ steps.version.outputs.tag }})
             *"Speak Your Roots."*
-            - Four new downloadable, source-traceable, dialect-pure offline language courses:
-              - **Nepal Bhasa (Kathmandu–Patan, `new`):** 20 units, 93 lessons, 457 vocabulary entries, 558 exercises
-              - **Tamang (Western Tamang — Sahu, `tdg`):** 18 units, 77 lessons, 373 vocabulary entries, 462 exercises
-              - **Maithili (Standard Mithila/Janakpur, `mai`):** 14 units, 39 lessons, 181 vocabulary entries, 234 exercises
-              - **Tharu (Kathoriya Tharu, `tkt`):** 9 units, 17 lessons, 71 vocabulary entries, 102 exercises
-            - Structured GitHub language databases in `language_packs/` with automated schema, Unicode, distractor, and attribution validation (`tool/validate_language_packs.dart`)
-            - Retrieval-grounded bilingual AI Tutor (English + Nepali explanations with source citations and strict refusal to guess)
-            - Preserves 100% of Spanish A1–C1, Nepali Foundations, 6 mascots (Bikram, Sita, Ram, Maya, Kale, Gopi), verified cultural attire, `sherpa-onnx` Whisper, and independent SQLite v4 progress
+            - **Fixed Nepali Audio & Universal 5-Tier Multilingual Speech System:** Strictly validated Android `ne-NP` TTS + downloadable offline `sherpa-onnx` neural Piper Nepali voice (`vits-piper-ne_NP-chitwan-medium-int8`, 20.2 MB, CC0) via Devanagari IPA phonemizer — zero wrong-language fallback
+            - **Playback Speeds (`0.75x` / `1.0x` / `1.25x`), Replay & Loading States** across Lessons, Dictionary, Guidebooks & Practice
+            - **Gopi the Parrot Listen → Record → Replay → Compare** speaking practice with honest feedback (no fake pronunciation scores)
+            - **Offline Voice Pack Manager** in Profile Settings (download/cancel/remove without deleting progress) + complete 24-language Speech Capability Matrix (`docs/LANGUAGE_SPEECH_CAPABILITIES.md`)
+            - Preserves 100% of Spanish A1–C1, Nepali Foundations, Tamang, Maithili, Tharu, Nepal Bhasa, 6 mascots, Whisper ASR & independent SQLite v4 progress
             - Built from public repo commit `${{ github.sha }}` (binary APK only)
           files: build/app/outputs/flutter-apk/app-release.apk
           make_latest: true

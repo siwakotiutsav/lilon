@@ -303,7 +303,14 @@ class _LanguageCatalogScreenState extends State<LanguageCatalogScreen> {
                               children: [
                                 _CapChip('Text Lessons', caps.textLessons),
                                 _CapChip('Native Audio', caps.nativeAudio),
-                                _CapChip('Verified TTS', caps.ttsVerified),
+                                _CapChip(
+                                  'Offline TTS',
+                                  caps.offlineTtsAvailable,
+                                ),
+                                _CapChip(
+                                  'Android TTS',
+                                  caps.androidTtsAvailable,
+                                ),
                                 _CapChip('Verified ASR', caps.asrVerified),
                                 _CapChip(
                                   'Pronunciation Score',
@@ -311,6 +318,19 @@ class _LanguageCatalogScreenState extends State<LanguageCatalogScreen> {
                                 ),
                               ],
                             ),
+                            if (caps.recommendedTtsModelId != null) ...[
+                              const SizedBox(height: 8),
+                              Text(
+                                'TTS Model: ${caps.recommendedTtsModelId} (${caps.ttsModelSizeLabel} • ${caps.ttsModelLicense ?? 'Verify license'} • ${caps.ttsModelStatus})',
+                                style: Theme.of(ctx)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.copyWith(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                              ),
+                            ],
                             if (caps.notes.isNotEmpty) ...[
                               const SizedBox(height: 8),
                               Text(

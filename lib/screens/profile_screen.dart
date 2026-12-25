@@ -2,11 +2,13 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/language_models.dart';
+import '../services/tts_model_manager.dart';
 import '../services/update_service.dart';
 import '../services/whisper_model_manager.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/mascot_avatar.dart';
+import '../widgets/pulsing_audio_button.dart';
 import '../widgets/tactile_button.dart';
 import 'language_catalog_screen.dart';
 
@@ -27,7 +29,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   late final UpdateService _updateService;
 
-  String _installedVersion = '3.1.0';
+  String _installedVersion = '3.3.0';
   bool _checkingUpdates = false;
   UpdateCheckResult? _updateResult;
   bool _downloadingApk = false;
@@ -39,6 +41,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
   String? _whisperStatusText;
   bool _whisperVerifying = false;
 
+  String? _downloadingTtsModelId;
+  double _ttsDownloadProgress = 0.0;
+  String? _ttsStatusText;
+
   AppState get appState => widget.appState;
 
   @override
@@ -47,6 +53,55 @@ class _ProfileScreenState extends State<ProfileScreen> {
     _updateService = widget.updateService ?? UpdateService();
     _loadInstalledVersion();
     appState.audio.refreshWhisperStatus();
+    appState.audio.refreshTtsModelStatus();
+  }
+
+  Future<void> _downloadTtsVoice(TtsVoiceModelSpec spec) async {
+    appState.hapticMedium();
+    setState(() {
+      _downloadingTtsModelId = spec.modelId;
+      _ttsDownloadProgress = 0.0;
+      _ttsStatusText = 'Downloading ${spec.displayName} (${spec.sizeLabel})...';
+    });
+    try {
+      await appState.audio.downloadTtsModel(
+        spec,
+        onProgress: (p) {
+          if (!mounted) return;
+          setState(() {
+            _ttsDownloadProgress = p.progress;
+            _ttsStatusText = p.statusText;
+          });
+        },
+      );
+      if (!mounted) return;
+      setState(() {
+        _downloadingTtsModelId = null;
+        _ttsStatusText = '${spec.displayName} installed & ready offline!';
+      });
+    } on TtsDownloadCancelledException {
+      if (!mounted) return;
+      setState(() {
+        _downloadingTtsModelId = null;
+        _ttsStatusText = 'Voice download cancelled.';
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _downloadingTtsModelId = null;
+        _ttsStatusText = e.toString().replaceFirst('Exception: ', '');
+      });
+    }
+  }
+
+  Future<void> _deleteTtsVoice(TtsVoiceModelSpec spec) async {
+    appState.hapticLight();
+    await appState.audio.deleteTtsModel(spec);
+    if (!mounted) return;
+    setState(() {
+      _ttsStatusText =
+          '${spec.displayName} removed (${spec.sizeLabel} freed; progress preserved).';
+    });
   }
 
   Future<void> _downloadWhisperModel(WhisperModelTier tier) async {
@@ -930,6 +985,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
               ),
               const Divider(height: 1),
+              ListTile(
+                leading: const Icon(Icons.speed_rounded),
+                title: const Text(
+                  'Pronunciation Playback Speed',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
+                subtitle: Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: ValueListenableBuilder<double>(
+                    valueListenable: appState.audio.playbackSpeedNotifier,
+                    builder: (_, spd, __) => PlaybackSpeedBar(
+                      currentSpeed: spd,
+                      onChanged: appState.setPlaybackSpeed,
+                    ),
+                  ),
+                ),
+              ),
+              const Divider(height: 1),
               SwitchListTile(
                 secondary: const Icon(Icons.vibration_rounded),
                 title: const Text(
@@ -941,6 +1014,127 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ],
           ),
+        ),
+        const SizedBox(height: 18),
+
+        // OFFLINE VOICE PACKS (sherpa-onnx Neural TTS — Nepali & Core Languages)
+        const Text(
+          'OFFLINE VOICE PACKS (SHERPA-ONNX NEURAL TTS)',
+          style: TextStyle(
+            fontWeight: FontWeight.w900,
+            fontSize: 12,
+            letterSpacing: 0.8,
+            color: AppColors.sky,
+          ),
+        ),
+        const SizedBox(height: 8),
+        ValueListenableBuilder<Set<String>>(
+          valueListenable: appState.audio.installedTtsModelIdsNotifier,
+          builder: (ctx, installedIds, _) {
+            return Card(
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Download optional offline neural voices (no login or API token required). Removing a voice frees storage without touching your progress.',
+                      style: TextStyle(fontSize: 12.5, height: 1.35),
+                    ),
+                    if (_downloadingTtsModelId != null) ...[
+                      const SizedBox(height: 10),
+                      LinearProgressIndicator(
+                        value: _ttsDownloadProgress,
+                        valueColor:
+                            const AlwaysStoppedAnimation(AppColors.sky),
+                      ),
+                      const SizedBox(height: 6),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              _ttsStatusText ?? 'Downloading...',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: appState.audio.cancelTtsDownload,
+                            child: const Text('Cancel'),
+                          ),
+                        ],
+                      ),
+                    ] else if (_ttsStatusText != null) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        _ttsStatusText!,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.emeraldDark,
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 10),
+                    ...TtsModelManager.catalog.map((spec) {
+                      final installed = installedIds.contains(spec.modelId);
+                      final busy = _downloadingTtsModelId != null;
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    spec.displayName,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 13,
+                                    ),
+                                  ),
+                                  Text(
+                                    '${spec.dialectId} • ${spec.sizeLabel} • ${spec.license} • ${spec.statusLabel}',
+                                    style: Theme.of(ctx)
+                                        .textTheme
+                                        .bodyMedium
+                                        ?.copyWith(fontSize: 11),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            if (installed)
+                              OutlinedButton(
+                                key: ValueKey('remove_tts_${spec.modelId}'),
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: AppColors.coral,
+                                ),
+                                onPressed: busy
+                                    ? null
+                                    : () => _deleteTtsVoice(spec),
+                                child: const Text('Remove'),
+                              )
+                            else
+                              FilledButton(
+                                key: ValueKey('download_tts_${spec.modelId}'),
+                                onPressed: busy
+                                    ? null
+                                    : () => _downloadTtsVoice(spec),
+                                child: Text(spec.sizeLabel),
+                              ),
+                          ],
+                        ),
+                      );
+                    }),
+                  ],
+                ),
+              ),
+            );
+          },
         ),
         const SizedBox(height: 18),
 
