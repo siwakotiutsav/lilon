@@ -643,7 +643,9 @@ class _LearnScreenState extends State<LearnScreen> {
                           ),
                         ),
                         Text(
-                          'Tap to switch A1–C1 • All units freely open',
+                          appState.activeLanguageId == 'es'
+                              ? 'Tap to switch A1–C1 • All units freely open'
+                              : '${appState.activeDialect.name} • Tap to switch sections',
                           style: Theme.of(context)
                               .textTheme
                               .bodyMedium

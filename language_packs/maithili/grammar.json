@@ -1,0 +1,275 @@
+{
+  "language_id": "maithili",
+  "dialect_id": "mai_nepal_standard",
+  "verification_status": "LINGUIST_REVIEW_REQUIRED",
+  "count": 16,
+  "topics": [
+    {
+      "grammar_id": "maithili_core_g16",
+      "unit_id": "maithili_u1",
+      "language_id": "maithili",
+      "dialect_id": "mai_nepal_standard",
+      "topic": "Writing Systems & SOV Order",
+      "explanation": "Maithili is an Indo-Aryan language with Subject–Object–Verb (SOV) word order. Today it is primarily written in Devanagari, while Mithilakshar (Tirhuta) is its historic traditional script.",
+      "examples": [],
+      "exceptions": "",
+      "source": "en_wiktionary_mai",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "maithili_core_g15",
+      "unit_id": "maithili_u1",
+      "language_id": "maithili",
+      "dialect_id": "mai_nepal_standard",
+      "topic": "Polite Greetings & Honorifics (अहाँ)",
+      "explanation": "Maithili features a rich honorific system. In everyday respectful speech, अहाँ (ahā̃, polite \"you\") is paired with honorific verb forms such as छी (chī): \"केना छी अहाँ?\" (How are you?).",
+      "examples": [
+        {
+          "target": "केना छी अहाँ। — हम ठीक छी, धन्यवाद।",
+          "english": "How are you? — I am fine, thank you."
+        }
+      ],
+      "exceptions": "",
+      "source": "tatoeba_mai",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "maithili_u1_g1",
+      "unit_id": "maithili_u1",
+      "language_id": "maithili",
+      "dialect_id": "mai_nepal_standard",
+      "topic": "Greetings & Introductions in Standard Maithili (Mithila / Janakpur)",
+      "explanation": "Start with attested greetings, polite expressions, and everyday responses in Maithili.",
+      "examples": [
+        {
+          "target": "हँ",
+          "english": "Yes"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "tatoeba_mai",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "maithili_u2_g2",
+      "unit_id": "maithili_u2",
+      "language_id": "maithili",
+      "dialect_id": "mai_nepal_standard",
+      "topic": "Pronouns & Core Basics in Standard Maithili (Mithila / Janakpur)",
+      "explanation": "Core pronouns (I, you, we, this, that) and essential question words documented in Maithili.",
+      "examples": [
+        {
+          "target": "ई",
+          "english": "(proximal) this one; he; she; it"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "tatoeba_mai",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "maithili_u3_g3",
+      "unit_id": "maithili_u3",
+      "language_id": "maithili",
+      "dialect_id": "mai_nepal_standard",
+      "topic": "Family & Relationships in Standard Maithili (Mithila / Janakpur)",
+      "explanation": "Kinship vocabulary is central to respectful address across Nepal's language communities.",
+      "examples": [
+        {
+          "target": "मीत",
+          "english": "Friend"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "tatoeba_mai",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "maithili_u4_g4",
+      "unit_id": "maithili_u4",
+      "language_id": "maithili",
+      "dialect_id": "mai_nepal_standard",
+      "topic": "Numbers & Counting in Standard Maithili (Mithila / Janakpur)",
+      "explanation": "Learn documented numbers and quantity terms in Maithili.",
+      "examples": [
+        {
+          "target": "एक",
+          "english": "One"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "tatoeba_mai",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "maithili_u5_g5",
+      "unit_id": "maithili_u5",
+      "language_id": "maithili",
+      "dialect_id": "mai_nepal_standard",
+      "topic": "Colors & Descriptions in Standard Maithili (Mithila / Janakpur)",
+      "explanation": "Describe people, places, colors, and physical properties with attested Maithili adjectives.",
+      "examples": [
+        {
+          "target": "झीसी",
+          "english": "Drizzle, light rain"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "tatoeba_mai",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "maithili_u6_g6",
+      "unit_id": "maithili_u6",
+      "language_id": "maithili",
+      "dialect_id": "mai_nepal_standard",
+      "topic": "Food & Drinks in Standard Maithili (Mithila / Janakpur)",
+      "explanation": "Essential hospitality, meal, grain, and drink vocabulary in Maithili.",
+      "examples": [
+        {
+          "target": "डिम्मा",
+          "english": "Egg"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "tatoeba_mai",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "maithili_u7_g7",
+      "unit_id": "maithili_u7",
+      "language_id": "maithili",
+      "dialect_id": "mai_nepal_standard",
+      "topic": "Everyday Objects & Essentials in Standard Maithili (Mithila / Janakpur)",
+      "explanation": "Attested everyday nouns and core terms in Maithili.",
+      "examples": [
+        {
+          "target": "आखर",
+          "english": "Letter, character (of an alphabet)"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "tatoeba_mai",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "maithili_u8_g8",
+      "unit_id": "maithili_u8",
+      "language_id": "maithili",
+      "dialect_id": "mai_nepal_standard",
+      "topic": "Body & Health in Standard Maithili (Mithila / Janakpur)",
+      "explanation": "Attested body-part and health vocabulary for Maithili.",
+      "examples": [
+        {
+          "target": "hāt’",
+          "english": "Hand"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "tatoeba_mai",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "maithili_u9_g9",
+      "unit_id": "maithili_u9",
+      "language_id": "maithili",
+      "dialect_id": "mai_nepal_standard",
+      "topic": "Home, Village & Places in Standard Maithili (Mithila / Janakpur)",
+      "explanation": "Vocabulary for homes, villages, roads, and everyday spaces in Maithili.",
+      "examples": [
+        {
+          "target": "किताप",
+          "english": "Book"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "tatoeba_mai",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "maithili_u10_g10",
+      "unit_id": "maithili_u10",
+      "language_id": "maithili",
+      "dialect_id": "mai_nepal_standard",
+      "topic": "Nature & Environment in Standard Maithili (Mithila / Janakpur)",
+      "explanation": "Natural landscape, sky, flora, and earth vocabulary attested in Maithili.",
+      "examples": [
+        {
+          "target": "चानी",
+          "english": "Silver"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "tatoeba_mai",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "maithili_u11_g11",
+      "unit_id": "maithili_u11",
+      "language_id": "maithili",
+      "dialect_id": "mai_nepal_standard",
+      "topic": "Animals & Birds in Standard Maithili (Mithila / Janakpur)",
+      "explanation": "Names of domestic and wild animals documented in Maithili.",
+      "examples": [
+        {
+          "target": "उड़ब",
+          "english": "To fly"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "tatoeba_mai",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "maithili_u12_g12",
+      "unit_id": "maithili_u12",
+      "language_id": "maithili",
+      "dialect_id": "mai_nepal_standard",
+      "topic": "Movement & Travel Verbs in Standard Maithili (Mithila / Janakpur)",
+      "explanation": "Action verbs describing movement, arrival, departure, and travel in Maithili.",
+      "examples": [
+        {
+          "target": "आएब",
+          "english": "To come"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "tatoeba_mai",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "maithili_u13_g13",
+      "unit_id": "maithili_u13",
+      "language_id": "maithili",
+      "dialect_id": "mai_nepal_standard",
+      "topic": "Speaking & Communication in Standard Maithili (Mithila / Janakpur)",
+      "explanation": "Verbs and words for conversation, storytelling, and everyday interaction.",
+      "examples": [
+        {
+          "target": "कहब",
+          "english": "To say, to speak"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "tatoeba_mai",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "maithili_u14_g14",
+      "unit_id": "maithili_u14",
+      "language_id": "maithili",
+      "dialect_id": "mai_nepal_standard",
+      "topic": "Common Everyday Verbs in Standard Maithili (Mithila / Janakpur)",
+      "explanation": "Frequently used verbs for daily routines and actions in Maithili.",
+      "examples": [
+        {
+          "target": "काटब",
+          "english": "To cut, slice"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "tatoeba_mai",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    }
+  ]
+}

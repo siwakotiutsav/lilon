@@ -1,0 +1,27 @@
+{
+  "language_id": "tharu",
+  "dialect_id": "tharu_kathoriya",
+  "sources": [
+    {
+      "source_id": "lexibank_asjp",
+      "name": "ASJP Database v20 Retrostandardized CLDF (lexibank/asjp — THARU_KATHARIYA)",
+      "url": "https://github.com/lexibank/asjp",
+      "dialect_coverage": "Kathoriya Tharu only (ISO: tkt, Glottocode: kath1250, Kailali)",
+      "license": "CC-BY-4.0",
+      "human_authored": true,
+      "redistribution_permitted": true,
+      "used_in_pack": true
+    },
+    {
+      "source_id": "hf_tharu_chat_excluded",
+      "name": "prajwal-panth/tharu-chat (Hugging Face)",
+      "url": "https://huggingface.co/datasets/prajwal-panth/tharu-chat",
+      "dialect_coverage": "Mixed Terai Tharu varieties",
+      "license": "MIT",
+      "human_authored": false,
+      "redistribution_permitted": true,
+      "used_in_pack": false,
+      "exclusion_reason": "Explicitly tagged synthetic-data and mixes multiple Tharu varieties; excluded under LILON non-fabrication and dialect-separation rules."
+    }
+  ]
+}

@@ -192,9 +192,17 @@ class LanguagePackManager {
     final verification =
         decoded['verification'] as Map<String, dynamic>? ?? const {};
     final statusStr = (verification['status'] as String?) ?? 'unverified';
-    if (statusStr != 'verified' && statusStr != 'published') {
+    final status = ContentVerificationStatus.fromWire(statusStr);
+    const installableStates = {
+      ContentVerificationStatus.sourceChecked,
+      ContentVerificationStatus.linguistReviewRequired,
+      ContentVerificationStatus.nativeSpeakerVerified,
+      ContentVerificationStatus.verified,
+      ContentVerificationStatus.published,
+    };
+    if (!installableStates.contains(status)) {
       throw StateError(
-        'Pack verification status is "$statusStr"; only verified or published packs may be installed.',
+        'Pack verification status is "$statusStr"; only source-checked, verified, or published packs may be installed.',
       );
     }
 

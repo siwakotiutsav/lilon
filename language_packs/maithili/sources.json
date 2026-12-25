@@ -1,0 +1,47 @@
+{
+  "language_id": "maithili",
+  "dialect_id": "mai_nepal_standard",
+  "sources": [
+    {
+      "source_id": "tatoeba_mai",
+      "name": "Tatoeba Maithili–English Sentence Corpus",
+      "url": "https://tatoeba.org/en/sentences/search?from=mai&to=eng",
+      "dialect_coverage": "Standard Devanagari Maithili (ISO: mai)",
+      "license": "CC-BY-2.0 FR",
+      "human_authored": true,
+      "redistribution_permitted": true,
+      "used_in_pack": true
+    },
+    {
+      "source_id": "en_wiktionary_mai",
+      "name": "English Wiktionary — Category:Maithili lemmas",
+      "url": "https://en.wiktionary.org/wiki/Category:Maithili_lemmas",
+      "dialect_coverage": "Standard Devanagari Maithili (ISO: mai)",
+      "license": "CC-BY-SA-4.0",
+      "human_authored": true,
+      "redistribution_permitted": true,
+      "used_in_pack": true
+    },
+    {
+      "source_id": "lexibank_lsi",
+      "name": "Linguistic Survey of India Retrostandardized CLDF (lexibank/lsi — BIHARIMAITHILI)",
+      "url": "https://github.com/lexibank/lsi",
+      "dialect_coverage": "Maithili (ISO: mai, Glottocode: mait1250)",
+      "license": "CC-BY-4.0",
+      "human_authored": true,
+      "redistribution_permitted": true,
+      "used_in_pack": true
+    },
+    {
+      "source_id": "facebook_flores",
+      "name": "Meta FLORES-200 Evaluation Benchmark",
+      "url": "https://huggingface.co/datasets/facebook/flores",
+      "dialect_coverage": "Maithili (mai_Deva)",
+      "license": "CC-BY-SA-4.0",
+      "human_authored": true,
+      "redistribution_permitted": true,
+      "used_in_pack": false,
+      "exclusion_reason": "Evaluation-only benchmark; intentionally excluded from training/teaching packs to avoid benchmark contamination."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "language_id": "maithili",
+  "dialect_id": "mai_nepal_standard",
+  "validated_at_utc": "2026-12-25T18:31:00.092478Z",
+  "automated_checks_passed": true,
+  "automated_validation_is_not_linguistic_verification": true,
+  "verification_status": "LINGUIST_REVIEW_REQUIRED",
+  "native_speaker_verified": false,
+  "counts_checked": {
+    "vocabulary": 181,
+    "lessons": 39,
+    "exercises": 234,
+    "sources": 4,
+    "licenses": 3
+  },
+  "error_count": 0,
+  "warning_count": 1,
+  "errors": [],
+  "warnings": [
+    "Content is LINGUIST_REVIEW_REQUIRED (source-checked from open linguistic corpora) and still requires native-speaker & linguist review before promotion to NATIVE_SPEAKER_VERIFIED."
+  ]
+}

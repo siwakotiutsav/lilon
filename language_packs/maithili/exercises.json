@@ -1,0 +1,4417 @@
+{
+  "language_id": "maithili",
+  "dialect_id": "mai_nepal_standard",
+  "verification_status": "LINGUIST_REVIEW_REQUIRED",
+  "count": 234,
+  "exercises": [
+    {
+      "id": "maithili_u1_l1_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v1",
+      "prompt": "हँ",
+      "prompt_lang": "es",
+      "options": [
+        "I'm fine, thank you",
+        "Yes",
+        "Congratulations",
+        "My name is Tom"
+      ],
+      "correct_index": 1,
+      "explanation": "हँ means \"Yes\" in Standard Maithili (Mithila / Janakpur). (Source: tatoeba_mai)",
+      "unit_id": "maithili_u1",
+      "lesson_id": "maithili_u1_l1"
+    },
+    {
+      "id": "maithili_u1_l1_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v2",
+      "prompt": "धन्यवाद",
+      "prompt_lang": "es",
+      "options": [
+        "Thank you",
+        "Hello",
+        "How are you",
+        "Yes"
+      ],
+      "correct_index": 0,
+      "explanation": "धन्यवाद means \"Thank you\" in Standard Maithili (Mithila / Janakpur). (Source: tatoeba_mai)",
+      "unit_id": "maithili_u1",
+      "lesson_id": "maithili_u1_l1"
+    },
+    {
+      "id": "maithili_u1_l1_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v1",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "हँ",
+          "en": "Yes"
+        },
+        {
+          "es": "धन्यवाद",
+          "en": "Thank you"
+        },
+        {
+          "es": "बधाई",
+          "en": "Congratulations"
+        },
+        {
+          "es": "प्रणाम",
+          "en": "Hello"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Greetings & Introductions.",
+      "unit_id": "maithili_u1",
+      "lesson_id": "maithili_u1_l1"
+    },
+    {
+      "id": "maithili_u1_l1_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v3",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Congratulations\"",
+      "prompt_lang": "en",
+      "options": [
+        "हँ",
+        "प्रणाम",
+        "हम ठीक छी, धन्यवाद",
+        "बधाई"
+      ],
+      "correct_index": 3,
+      "explanation": "\"Congratulations\" is \"बधाई\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u1",
+      "lesson_id": "maithili_u1_l1"
+    },
+    {
+      "id": "maithili_u1_l1_e5",
+      "type": "word_bank",
+      "vocab_id": "maithili_v5",
+      "prompt": "How are you",
+      "prompt_lang": "en",
+      "answer": "केना छी अहाँ",
+      "word_bank": [
+        "अहाँ",
+        "हमर",
+        "केना",
+        "धन्यवाद",
+        "छी",
+        "प्रणाम"
+      ],
+      "explanation": "केना छी अहाँ = \"How are you\" (Source: tatoeba_mai).",
+      "unit_id": "maithili_u1",
+      "lesson_id": "maithili_u1_l1"
+    },
+    {
+      "id": "maithili_u1_l1_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v5",
+      "prompt": "केना छी अहाँ",
+      "prompt_lang": "es",
+      "options": [
+        "Congratulations",
+        "Thank you",
+        "My name is Tom",
+        "How are you"
+      ],
+      "correct_index": 3,
+      "explanation": "केना छी अहाँ means \"How are you\" (Source: tatoeba_mai).",
+      "unit_id": "maithili_u1",
+      "lesson_id": "maithili_u1_l1"
+    },
+    {
+      "id": "maithili_u1_l2_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v6",
+      "prompt": "हमर नाम टॉम छी",
+      "prompt_lang": "es",
+      "options": [
+        "My name is Tom",
+        "Congratulations",
+        "Hello",
+        "Yes"
+      ],
+      "correct_index": 0,
+      "explanation": "हमर नाम टॉम छी means \"My name is Tom\" in Standard Maithili (Mithila / Janakpur). (Source: tatoeba_mai)",
+      "unit_id": "maithili_u1",
+      "lesson_id": "maithili_u1_l2"
+    },
+    {
+      "id": "maithili_u1_l2_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v7",
+      "prompt": "हम ठीक छी, धन्यवाद",
+      "prompt_lang": "es",
+      "options": [
+        "Yes",
+        "How are you",
+        "I'm fine, thank you",
+        "Congratulations"
+      ],
+      "correct_index": 2,
+      "explanation": "हम ठीक छी, धन्यवाद means \"I'm fine, thank you\" in Standard Maithili (Mithila / Janakpur). (Source: tatoeba_mai)",
+      "unit_id": "maithili_u1",
+      "lesson_id": "maithili_u1_l2"
+    },
+    {
+      "id": "maithili_u1_l2_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v6",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "हमर नाम टॉम छी",
+          "en": "My name is Tom"
+        },
+        {
+          "es": "हम ठीक छी, धन्यवाद",
+          "en": "I'm fine, thank you"
+        },
+        {
+          "es": "nahī̃",
+          "en": "No"
+        },
+        {
+          "es": "हँ",
+          "en": "Yes"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Greetings & Introductions.",
+      "unit_id": "maithili_u1",
+      "lesson_id": "maithili_u1_l2"
+    },
+    {
+      "id": "maithili_u1_l2_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v8",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"No\" (Nepali: hōina)",
+      "prompt_lang": "en",
+      "options": [
+        "केना छी अहाँ",
+        "हम ठीक छी, धन्यवाद",
+        "हँ",
+        "nahī̃"
+      ],
+      "correct_index": 3,
+      "explanation": "\"No\" is \"nahī̃\" (n̪ʌhĩː) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u1",
+      "lesson_id": "maithili_u1_l2"
+    },
+    {
+      "id": "maithili_u1_l2_e5",
+      "type": "word_bank",
+      "vocab_id": "maithili_v6",
+      "prompt": "My name is Tom",
+      "prompt_lang": "en",
+      "answer": "हमर नाम टॉम छी",
+      "word_bank": [
+        "धन्यवाद",
+        "प्रणाम",
+        "छी",
+        "हम",
+        "नाम",
+        "टॉम",
+        "हमर"
+      ],
+      "explanation": "हमर नाम टॉम छी = \"My name is Tom\" (Source: tatoeba_mai).",
+      "unit_id": "maithili_u1",
+      "lesson_id": "maithili_u1_l2"
+    },
+    {
+      "id": "maithili_u1_l2_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v1",
+      "prompt": "हँ",
+      "prompt_lang": "es",
+      "options": [
+        "Yes",
+        "Thank you",
+        "My name is Tom",
+        "How are you"
+      ],
+      "correct_index": 0,
+      "explanation": "हँ means \"Yes\" (Source: tatoeba_mai).",
+      "unit_id": "maithili_u1",
+      "lesson_id": "maithili_u1_l2"
+    },
+    {
+      "id": "maithili_u2_l1_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v9",
+      "prompt": "ई",
+      "prompt_lang": "es",
+      "options": [
+        "I",
+        "You",
+        "(honorific) you",
+        "(proximal) this one; he; she; it"
+      ],
+      "correct_index": 3,
+      "explanation": "ई means \"(proximal) this one; he; she; it\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l1"
+    },
+    {
+      "id": "maithili_u2_l1_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v10",
+      "prompt": "ऊ",
+      "prompt_lang": "es",
+      "options": [
+        "(distal) that one; he; she; that",
+        "(proximal, honorific) this one; he; she; this",
+        "(nonhonorific) you",
+        "You"
+      ],
+      "correct_index": 0,
+      "explanation": "ऊ means \"(distal) that one; he; she; that\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l1"
+    },
+    {
+      "id": "maithili_u2_l1_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v9",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "ई",
+          "en": "(proximal) this one; he; she; it"
+        },
+        {
+          "es": "ऊ",
+          "en": "(distal) that one; he; she; that"
+        },
+        {
+          "es": "ए",
+          "en": "(proximal, honorific) this one; he; she; this"
+        },
+        {
+          "es": "ओ",
+          "en": "(distal, honorific) that one; he; she; that"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Pronouns & Core Basics.",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l1"
+    },
+    {
+      "id": "maithili_u2_l1_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v11",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"(proximal, honorific) this one; he; she; this\"",
+      "prompt_lang": "en",
+      "options": [
+        "अहाँ",
+        "ए",
+        "tō̃h sab’",
+        "तोह"
+      ],
+      "correct_index": 1,
+      "explanation": "\"(proximal, honorific) this one; he; she; this\" is \"ए\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l1"
+    },
+    {
+      "id": "maithili_u2_l1_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v12",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "(distal, honorific) that one; he; she; that",
+      "answer": "ओ",
+      "options": [
+        "तोह",
+        "अहाँ",
+        "ओ",
+        "mē̃"
+      ],
+      "explanation": "ओ means \"(distal, honorific) that one; he; she; that\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l1"
+    },
+    {
+      "id": "maithili_u2_l1_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v13",
+      "prompt": "अहाँ",
+      "prompt_lang": "es",
+      "options": [
+        "(nonhonorific) you",
+        "You",
+        "I",
+        "(honorific) you"
+      ],
+      "correct_index": 3,
+      "explanation": "अहाँ means \"(honorific) you\" (Source: en_wiktionary_mai).",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l1"
+    },
+    {
+      "id": "maithili_u2_l2_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v14",
+      "prompt": "तोह",
+      "prompt_lang": "es",
+      "options": [
+        "(nonhonorific) you",
+        "You",
+        "We",
+        "(proximal, honorific) this one; he; she; this"
+      ],
+      "correct_index": 0,
+      "explanation": "तोह means \"(nonhonorific) you\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l2"
+    },
+    {
+      "id": "maithili_u2_l2_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v15",
+      "prompt": "k’assī (kʰʌssiː)",
+      "prompt_lang": "es",
+      "options": [
+        "He goat",
+        "We are",
+        "Our",
+        "You were"
+      ],
+      "correct_index": 0,
+      "explanation": "k’assī means \"He goat\" in Standard Maithili (Mithila / Janakpur) • Nepali: bōkō. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l2"
+    },
+    {
+      "id": "maithili_u2_l2_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v14",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "तोह",
+          "en": "(nonhonorific) you"
+        },
+        {
+          "es": "k’assī",
+          "en": "He goat"
+        },
+        {
+          "es": "kē",
+          "en": "Who?"
+        },
+        {
+          "es": "kōn",
+          "en": "What?"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Pronouns & Core Basics.",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l2"
+    },
+    {
+      "id": "maithili_u2_l2_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v16",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Who?\" (Nepali: kun)",
+      "prompt_lang": "en",
+      "options": [
+        "kē",
+        "hamarā sabahik",
+        "kiaik",
+        "ham t’ikáh^ü"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Who?\" is \"kē\" (keː) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l2"
+    },
+    {
+      "id": "maithili_u2_l2_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v17",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "What? • नेपाली: kyā",
+      "answer": "kōn",
+      "options": [
+        "kōn",
+        "hmaᵃrā lokᵃni t’ikáh^ü",
+        "mōr",
+        "kē"
+      ],
+      "explanation": "kōn means \"What?\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l2"
+    },
+    {
+      "id": "maithili_u2_l2_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v18",
+      "prompt": "kiaik",
+      "prompt_lang": "es",
+      "options": [
+        "I am",
+        "They are",
+        "Why?",
+        "He is"
+      ],
+      "correct_index": 2,
+      "explanation": "kiaik means \"Why?\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l2"
+    },
+    {
+      "id": "maithili_u2_l3_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v19",
+      "prompt": "mē̃ (mẽː)",
+      "prompt_lang": "es",
+      "options": [
+        "You",
+        "(nonhonorific) you",
+        "I",
+        "(honorific) you"
+      ],
+      "correct_index": 2,
+      "explanation": "mē̃ means \"I\" in Standard Maithili (Mithila / Janakpur) • Nepali: ma. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l3"
+    },
+    {
+      "id": "maithili_u2_l3_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v20",
+      "prompt": "mōr (moːr)",
+      "prompt_lang": "es",
+      "options": [
+        "They were",
+        "He was",
+        "He is",
+        "My"
+      ],
+      "correct_index": 3,
+      "explanation": "mōr means \"My\" in Standard Maithili (Mithila / Janakpur) • Nepali: mērō. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l3"
+    },
+    {
+      "id": "maithili_u2_l3_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v19",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "mē̃",
+          "en": "I"
+        },
+        {
+          "es": "mōr",
+          "en": "My"
+        },
+        {
+          "es": "ham sab’",
+          "en": "We"
+        },
+        {
+          "es": "hamarā sabahik",
+          "en": "Our"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Pronouns & Core Basics.",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l3"
+    },
+    {
+      "id": "maithili_u2_l3_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v21",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"We\" (Nepali: hāmi)",
+      "prompt_lang": "en",
+      "options": [
+        "mē̃",
+        "ए",
+        "ham sab’",
+        "तोह"
+      ],
+      "correct_index": 2,
+      "explanation": "\"We\" is \"ham sab’\" (hʌmsʌbʰ) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l3"
+    },
+    {
+      "id": "maithili_u2_l3_e5",
+      "type": "word_bank",
+      "vocab_id": "maithili_v21",
+      "prompt": "We",
+      "prompt_lang": "en",
+      "answer": "ham sab’",
+      "word_bank": [
+        "tō̃h",
+        "ए",
+        "sab’",
+        "mē̃",
+        "ham"
+      ],
+      "explanation": "ham sab’ = \"We\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l3"
+    },
+    {
+      "id": "maithili_u2_l3_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v23",
+      "prompt": "tō̃h sab’ (t̪õːhsʌbʰ)",
+      "prompt_lang": "es",
+      "options": [
+        "(honorific) you",
+        "(distal, honorific) that one; he; she; that",
+        "You",
+        "I"
+      ],
+      "correct_index": 2,
+      "explanation": "tō̃h sab’ means \"You\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l3"
+    },
+    {
+      "id": "maithili_u2_l4_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v24",
+      "prompt": "ham t’ikáh^ü (hʌmt̪ʰikáhy)",
+      "prompt_lang": "es",
+      "options": [
+        "We are",
+        "I was",
+        "He is",
+        "I am"
+      ],
+      "correct_index": 3,
+      "explanation": "ham t’ikáh^ü means \"I am\" in Standard Maithili (Mithila / Janakpur) • Nepali: ma ch’u. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l4"
+    },
+    {
+      "id": "maithili_u2_l4_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v25",
+      "prompt": "ō t’īk (oːt̪ʰiːk)",
+      "prompt_lang": "es",
+      "options": [
+        "He goat",
+        "Our",
+        "He is",
+        "He was"
+      ],
+      "correct_index": 2,
+      "explanation": "ō t’īk means \"He is\" in Standard Maithili (Mithila / Janakpur) • Nepali: tyō ch’a. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l4"
+    },
+    {
+      "id": "maithili_u2_l4_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v24",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "ham t’ikáh^ü",
+          "en": "I am"
+        },
+        {
+          "es": "ō t’īk",
+          "en": "He is"
+        },
+        {
+          "es": "hmaᵃrā lokᵃni t’ikáh^ü",
+          "en": "We are"
+        },
+        {
+          "es": "ahā̃ t’ikáhᵘ̃",
+          "en": "You are"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Pronouns & Core Basics.",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l4"
+    },
+    {
+      "id": "maithili_u2_l4_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v26",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"We are\" (Nepali: hāmi-haru ch’aũ)",
+      "prompt_lang": "en",
+      "options": [
+        "ō lokᵃni t’ikǎh",
+        "ham t’ikáh^ü",
+        "mōr",
+        "hmaᵃrā lokᵃni t’ikáh^ü"
+      ],
+      "correct_index": 3,
+      "explanation": "\"We are\" is \"hmaᵃrā lokᵃni t’ikáh^ü\" (hmʌărʌːlokăn̪it̪ʰikáhy) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l4"
+    },
+    {
+      "id": "maithili_u2_l4_e5",
+      "type": "word_bank",
+      "vocab_id": "maithili_v24",
+      "prompt": "I am",
+      "prompt_lang": "en",
+      "answer": "ham t’ikáh^ü",
+      "word_bank": [
+        "ham",
+        "k’assī",
+        "t’ikáh^ü",
+        "mōr",
+        "kōn"
+      ],
+      "explanation": "ham t’ikáh^ü = \"I am\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l4"
+    },
+    {
+      "id": "maithili_u2_l4_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v28",
+      "prompt": "ō lokᵃni t’ikǎh (oːlokăn̪it̪ʰikæh)",
+      "prompt_lang": "es",
+      "options": [
+        "I am",
+        "We were",
+        "They are",
+        "We are"
+      ],
+      "correct_index": 2,
+      "explanation": "ō lokᵃni t’ikǎh means \"They are\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l4"
+    },
+    {
+      "id": "maithili_u2_l5_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v29",
+      "prompt": "ham (hʌm)",
+      "prompt_lang": "es",
+      "options": [
+        "What?",
+        "They are",
+        "I was",
+        "I am"
+      ],
+      "correct_index": 2,
+      "explanation": "ham means \"I was\" in Standard Maithili (Mithila / Janakpur) • Nepali: ma t’iyē̃. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l5"
+    },
+    {
+      "id": "maithili_u2_l5_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v30",
+      "prompt": "ō ch’al (oːtʃʰʌl)",
+      "prompt_lang": "es",
+      "options": [
+        "He was",
+        "We are",
+        "He goat",
+        "Why?"
+      ],
+      "correct_index": 0,
+      "explanation": "ō ch’al means \"He was\" in Standard Maithili (Mithila / Janakpur) • Nepali: tyō t’iyō. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l5"
+    },
+    {
+      "id": "maithili_u2_l5_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v29",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "ham",
+          "en": "I was"
+        },
+        {
+          "es": "ō ch’al",
+          "en": "He was"
+        },
+        {
+          "es": "hamᵃrā sabah^ī ch’aláh^ū",
+          "en": "We were"
+        },
+        {
+          "es": "ahā̃ ch’aláh^ü",
+          "en": "You were"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Pronouns & Core Basics.",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l5"
+    },
+    {
+      "id": "maithili_u2_l5_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v31",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"We were\" (Nepali: hāmi-haru t’iyaũ)",
+      "prompt_lang": "en",
+      "options": [
+        "hamᵃrā sabah^ī ch’aláh^ū",
+        "hamarā sabahik",
+        "kiaik",
+        "kē"
+      ],
+      "correct_index": 0,
+      "explanation": "\"We were\" is \"hamᵃrā sabah^ī ch’aláh^ū\" (hʌmărʌːsʌbʌhiːtʃʰʌláhuː) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l5"
+    },
+    {
+      "id": "maithili_u2_l5_e5",
+      "type": "word_bank",
+      "vocab_id": "maithili_v30",
+      "prompt": "He was",
+      "prompt_lang": "en",
+      "answer": "ō ch’al",
+      "word_bank": [
+        "k’assī",
+        "ahā̃",
+        "ch’al",
+        "kē",
+        "ō"
+      ],
+      "explanation": "ō ch’al = \"He was\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l5"
+    },
+    {
+      "id": "maithili_u2_l5_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v33",
+      "prompt": "ō lokᵃni ch’alǎh (oːlokăn̪itʃʰʌlæh)",
+      "prompt_lang": "es",
+      "options": [
+        "We are",
+        "I am",
+        "They are",
+        "They were"
+      ],
+      "correct_index": 3,
+      "explanation": "ō lokᵃni ch’alǎh means \"They were\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l5"
+    },
+    {
+      "id": "maithili_u3_l1_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v34",
+      "prompt": "मीत",
+      "prompt_lang": "es",
+      "options": [
+        "Of a Father",
+        "Friend",
+        "Sister",
+        "Good man"
+      ],
+      "correct_index": 1,
+      "explanation": "मीत means \"Friend\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l1"
+    },
+    {
+      "id": "maithili_u3_l1_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v35",
+      "prompt": "bāp (bʌːp)",
+      "prompt_lang": "es",
+      "options": [
+        "Friend",
+        "Of a Father",
+        "Bad girl",
+        "Father"
+      ],
+      "correct_index": 3,
+      "explanation": "bāp means \"Father\" in Standard Maithili (Mithila / Janakpur) • Nepali: bābu. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l1"
+    },
+    {
+      "id": "maithili_u3_l1_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v34",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "मीत",
+          "en": "Friend"
+        },
+        {
+          "es": "bāp",
+          "en": "Father"
+        },
+        {
+          "es": "pitā-k",
+          "en": "Of a Father"
+        },
+        {
+          "es": "pitā-kē̃",
+          "en": "To a Father"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Family & Relationships.",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l1"
+    },
+    {
+      "id": "maithili_u3_l1_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v36",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Of a Father\" (Nepali: bābu-kō)",
+      "prompt_lang": "en",
+      "options": [
+        "bahīnⁱ",
+        "pitā-k",
+        "nīk byaktⁱ",
+        "putra"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Of a Father\" is \"pitā-k\" (pit̪ʌːk) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l1"
+    },
+    {
+      "id": "maithili_u3_l1_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v37",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "To a Father • नेपाली: bābu-lāi",
+      "answer": "pitā-kē̃",
+      "options": [
+        "pitā-kē̃",
+        "bāp",
+        "pitā-k",
+        "kanyā"
+      ],
+      "explanation": "pitā-kē̃ means \"To a Father\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l1"
+    },
+    {
+      "id": "maithili_u3_l1_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v38",
+      "prompt": "pitā-sã (pit̪ʌːsã)",
+      "prompt_lang": "es",
+      "options": [
+        "From a Father",
+        "Brother",
+        "Bad boy",
+        "Sister"
+      ],
+      "correct_index": 0,
+      "explanation": "pitā-sã means \"From a Father\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l1"
+    },
+    {
+      "id": "maithili_u3_l2_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v39",
+      "prompt": "māe (mʌːe)",
+      "prompt_lang": "es",
+      "options": [
+        "Bad girl",
+        "Good man",
+        "Mother",
+        "Bad boy"
+      ],
+      "correct_index": 2,
+      "explanation": "māe means \"Mother\" in Standard Maithili (Mithila / Janakpur) • Nepali: āmā. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l2"
+    },
+    {
+      "id": "maithili_u3_l2_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v40",
+      "prompt": "b’āe (bʰʌːe)",
+      "prompt_lang": "es",
+      "options": [
+        "Bad boy",
+        "Father",
+        "Brother",
+        "Good woman"
+      ],
+      "correct_index": 2,
+      "explanation": "b’āe means \"Brother\" in Standard Maithili (Mithila / Janakpur) • Nepali: dājyū. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l2"
+    },
+    {
+      "id": "maithili_u3_l2_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v39",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "māe",
+          "en": "Mother"
+        },
+        {
+          "es": "b’āe",
+          "en": "Brother"
+        },
+        {
+          "es": "bahīnⁱ",
+          "en": "Sister"
+        },
+        {
+          "es": "manuk’ya",
+          "en": "Man"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Family & Relationships.",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l2"
+    },
+    {
+      "id": "maithili_u3_l2_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v41",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Sister\" (Nepali: dīdī)",
+      "prompt_lang": "en",
+      "options": [
+        "pitā-sã",
+        "b’āe",
+        "bahīnⁱ",
+        "strī"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Sister\" is \"bahīnⁱ\" (bʌhiːn̪ĭ) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l2"
+    },
+    {
+      "id": "maithili_u3_l2_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v42",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "Man • नेपाली: mānis",
+      "answer": "manuk’ya",
+      "options": [
+        "manuk’ya",
+        "ad’ᵃlāh nēnā",
+        "b’āe",
+        "putra"
+      ],
+      "explanation": "manuk’ya means \"Man\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l2"
+    },
+    {
+      "id": "maithili_u3_l2_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v43",
+      "prompt": "strī (st̪riː)",
+      "prompt_lang": "es",
+      "options": [
+        "From a Father",
+        "Friend",
+        "Woman",
+        "Father"
+      ],
+      "correct_index": 2,
+      "explanation": "strī means \"Woman\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l2"
+    },
+    {
+      "id": "maithili_u3_l3_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v44",
+      "prompt": "nēnā (n̪eːn̪ʌː)",
+      "prompt_lang": "es",
+      "options": [
+        "Child",
+        "Brother",
+        "Good woman",
+        "Sister"
+      ],
+      "correct_index": 0,
+      "explanation": "nēnā means \"Child\" in Standard Maithili (Mithila / Janakpur) • Nepali: bālak’. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l3"
+    },
+    {
+      "id": "maithili_u3_l3_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v45",
+      "prompt": "putra (put̪rʌ)",
+      "prompt_lang": "es",
+      "options": [
+        "Son",
+        "Mother",
+        "Woman",
+        "Father"
+      ],
+      "correct_index": 0,
+      "explanation": "putra means \"Son\" in Standard Maithili (Mithila / Janakpur) • Nepali: ch’ōrō. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l3"
+    },
+    {
+      "id": "maithili_u3_l3_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v44",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "nēnā",
+          "en": "Child"
+        },
+        {
+          "es": "putra",
+          "en": "Son"
+        },
+        {
+          "es": "kanyā",
+          "en": "Daughter"
+        },
+        {
+          "es": "nīk byaktⁱ",
+          "en": "Good man"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Family & Relationships.",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l3"
+    },
+    {
+      "id": "maithili_u3_l3_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v46",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Daughter\" (Nepali: ch’ōrī)",
+      "prompt_lang": "en",
+      "options": [
+        "kanyā",
+        "bāp",
+        "putra",
+        "pitā-sã"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Daughter\" is \"kanyā\" (kʌn̪jʌː) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l3"
+    },
+    {
+      "id": "maithili_u3_l3_e5",
+      "type": "word_bank",
+      "vocab_id": "maithili_v47",
+      "prompt": "Good man",
+      "prompt_lang": "en",
+      "answer": "nīk byaktⁱ",
+      "word_bank": [
+        "nīk",
+        "bāp",
+        "pitā-sã",
+        "byaktⁱ"
+      ],
+      "explanation": "nīk byaktⁱ = \"Good man\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l3"
+    },
+    {
+      "id": "maithili_u3_l3_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v48",
+      "prompt": "nīk strī (n̪iːkst̪riː)",
+      "prompt_lang": "es",
+      "options": [
+        "Good woman",
+        "Son",
+        "Daughter",
+        "Good man"
+      ],
+      "correct_index": 0,
+      "explanation": "nīk strī means \"Good woman\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l3"
+    },
+    {
+      "id": "maithili_u3_l4_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v49",
+      "prompt": "ad’ᵃlāh nēnā (ʌd̪ʰălʌːhn̪eːn̪ʌː)",
+      "prompt_lang": "es",
+      "options": [
+        "Bad boy",
+        "Brother",
+        "From a Father",
+        "Good man"
+      ],
+      "correct_index": 0,
+      "explanation": "ad’ᵃlāh nēnā means \"Bad boy\" in Standard Maithili (Mithila / Janakpur) • Nepali: na-jāti kēṭō. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l4"
+    },
+    {
+      "id": "maithili_u3_l4_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v50",
+      "prompt": "ad’ᵃlāhⁱ kanyā (ʌd̪ʰălʌːhĭkʌn̪jʌː)",
+      "prompt_lang": "es",
+      "options": [
+        "Of a Father",
+        "Son",
+        "Bad girl",
+        "Sister"
+      ],
+      "correct_index": 2,
+      "explanation": "ad’ᵃlāhⁱ kanyā means \"Bad girl\" in Standard Maithili (Mithila / Janakpur) • Nepali: na-jāti kēṭī. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l4"
+    },
+    {
+      "id": "maithili_u3_l4_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v49",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "ad’ᵃlāh nēnā",
+          "en": "Bad boy"
+        },
+        {
+          "es": "ad’ᵃlāhⁱ kanyā",
+          "en": "Bad girl"
+        },
+        {
+          "es": "मीत",
+          "en": "Friend"
+        },
+        {
+          "es": "bāp",
+          "en": "Father"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Family & Relationships.",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l4"
+    },
+    {
+      "id": "maithili_u3_l4_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v34",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Friend\"",
+      "prompt_lang": "en",
+      "options": [
+        "मीत",
+        "kanyā",
+        "b’āe",
+        "pitā-sã"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Friend\" is \"मीत\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l4"
+    },
+    {
+      "id": "maithili_u3_l4_e5",
+      "type": "word_bank",
+      "vocab_id": "maithili_v49",
+      "prompt": "Bad boy",
+      "prompt_lang": "en",
+      "answer": "ad’ᵃlāh nēnā",
+      "word_bank": [
+        "bāp",
+        "b’āe",
+        "nēnā",
+        "ad’ᵃlāh",
+        "strī"
+      ],
+      "explanation": "ad’ᵃlāh nēnā = \"Bad boy\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l4"
+    },
+    {
+      "id": "maithili_u3_l4_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v35",
+      "prompt": "bāp (bʌːp)",
+      "prompt_lang": "es",
+      "options": [
+        "Mother",
+        "Of a Father",
+        "Father",
+        "Son"
+      ],
+      "correct_index": 2,
+      "explanation": "bāp means \"Father\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l4"
+    },
+    {
+      "id": "maithili_u4_l1_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v51",
+      "prompt": "एक (éka)",
+      "prompt_lang": "es",
+      "options": [
+        "Nine",
+        "Three",
+        "Four",
+        "One"
+      ],
+      "correct_index": 3,
+      "explanation": "एक means \"One\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l1"
+    },
+    {
+      "id": "maithili_u4_l1_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v52",
+      "prompt": "आठ",
+      "prompt_lang": "es",
+      "options": [
+        "Four",
+        "Eight",
+        "Nine",
+        "Two"
+      ],
+      "correct_index": 1,
+      "explanation": "आठ means \"Eight\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l1"
+    },
+    {
+      "id": "maithili_u4_l1_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v51",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "एक",
+          "en": "One"
+        },
+        {
+          "es": "आठ",
+          "en": "Eight"
+        },
+        {
+          "es": "चारि",
+          "en": "Four"
+        },
+        {
+          "es": "छऒ",
+          "en": "Six"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Numbers & Counting.",
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l1"
+    },
+    {
+      "id": "maithili_u4_l1_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v53",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Four\"",
+      "prompt_lang": "en",
+      "options": [
+        "bīs",
+        "तीन",
+        "सात",
+        "चारि"
+      ],
+      "correct_index": 3,
+      "explanation": "\"Four\" is \"चारि\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l1"
+    },
+    {
+      "id": "maithili_u4_l1_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v54",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "Six",
+      "answer": "छऒ",
+      "options": [
+        "नऒ",
+        "तीन",
+        "छऒ",
+        "चारि"
+      ],
+      "explanation": "छऒ means \"Six\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l1"
+    },
+    {
+      "id": "maithili_u4_l1_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v55",
+      "prompt": "तनकब",
+      "prompt_lang": "es",
+      "options": [
+        "One",
+        "First, foremost",
+        "Four",
+        "To get angry, lose one's temper"
+      ],
+      "correct_index": 3,
+      "explanation": "तनकब means \"To get angry, lose one's temper\" (Source: en_wiktionary_mai).",
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l1"
+    },
+    {
+      "id": "maithili_u4_l2_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v56",
+      "prompt": "तीन",
+      "prompt_lang": "es",
+      "options": [
+        "One",
+        "Three",
+        "Ten",
+        "Four"
+      ],
+      "correct_index": 1,
+      "explanation": "तीन means \"Three\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l2"
+    },
+    {
+      "id": "maithili_u4_l2_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v57",
+      "prompt": "प्रथम (prathama)",
+      "prompt_lang": "es",
+      "options": [
+        "One",
+        "Four",
+        "Two Fathers",
+        "First, foremost"
+      ],
+      "correct_index": 3,
+      "explanation": "प्रथम means \"First, foremost\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l2"
+    },
+    {
+      "id": "maithili_u4_l2_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v56",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "तीन",
+          "en": "Three"
+        },
+        {
+          "es": "प्रथम",
+          "en": "First, foremost"
+        },
+        {
+          "es": "दू",
+          "en": "Two"
+        },
+        {
+          "es": "नऒ",
+          "en": "Nine"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Numbers & Counting.",
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l2"
+    },
+    {
+      "id": "maithili_u4_l2_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v58",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Two\"",
+      "prompt_lang": "en",
+      "options": [
+        "नऒ",
+        "दू",
+        "एक",
+        "चारि"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Two\" is \"दू\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l2"
+    },
+    {
+      "id": "maithili_u4_l2_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v59",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "Nine",
+      "answer": "नऒ",
+      "options": [
+        "चारि",
+        "एक",
+        "छऒ",
+        "नऒ"
+      ],
+      "explanation": "नऒ means \"Nine\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l2"
+    },
+    {
+      "id": "maithili_u4_l2_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v60",
+      "prompt": "सात",
+      "prompt_lang": "es",
+      "options": [
+        "Three",
+        "Seven",
+        "Eight",
+        "Five"
+      ],
+      "correct_index": 1,
+      "explanation": "सात means \"Seven\" (Source: en_wiktionary_mai).",
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l2"
+    },
+    {
+      "id": "maithili_u4_l3_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v61",
+      "prompt": "pā̃ch (pãːtʃ)",
+      "prompt_lang": "es",
+      "options": [
+        "One",
+        "Six",
+        "Four",
+        "Five"
+      ],
+      "correct_index": 3,
+      "explanation": "pā̃ch means \"Five\" in Standard Maithili (Mithila / Janakpur) • Nepali: pā̃ch. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l3"
+    },
+    {
+      "id": "maithili_u4_l3_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v62",
+      "prompt": "das (d̪ʌs)",
+      "prompt_lang": "es",
+      "options": [
+        "Hundred",
+        "Ten",
+        "One",
+        "Five"
+      ],
+      "correct_index": 1,
+      "explanation": "das means \"Ten\" in Standard Maithili (Mithila / Janakpur) • Nepali: das. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l3"
+    },
+    {
+      "id": "maithili_u4_l3_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v61",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "pā̃ch",
+          "en": "Five"
+        },
+        {
+          "es": "das",
+          "en": "Ten"
+        },
+        {
+          "es": "dū pitā",
+          "en": "Two Fathers"
+        },
+        {
+          "es": "bīs",
+          "en": "Twenty"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Numbers & Counting.",
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l3"
+    },
+    {
+      "id": "maithili_u4_l3_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v63",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Two Fathers\" (Nepali: dui bābu-haru)",
+      "prompt_lang": "en",
+      "options": [
+        "नऒ",
+        "sai",
+        "dū pitā",
+        "pachās"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Two Fathers\" is \"dū pitā\" (d̪uːpit̪ʌː) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l3"
+    },
+    {
+      "id": "maithili_u4_l3_e5",
+      "type": "word_bank",
+      "vocab_id": "maithili_v63",
+      "prompt": "Two Fathers",
+      "prompt_lang": "en",
+      "answer": "dū pitā",
+      "word_bank": [
+        "dū",
+        "चारि",
+        "pachās",
+        "pitā",
+        "छऒ"
+      ],
+      "explanation": "dū pitā = \"Two Fathers\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l3"
+    },
+    {
+      "id": "maithili_u4_l3_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v65",
+      "prompt": "pachās (pʌtʃʌːs)",
+      "prompt_lang": "es",
+      "options": [
+        "Two Fathers",
+        "To get angry, lose one's temper",
+        "Hundred",
+        "Fifty"
+      ],
+      "correct_index": 3,
+      "explanation": "pachās means \"Fifty\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l3"
+    },
+    {
+      "id": "maithili_u5_l1_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v67",
+      "prompt": "झीसी",
+      "prompt_lang": "es",
+      "options": [
+        "Good men",
+        "Sweet",
+        "To walk fast, stride",
+        "Drizzle, light rain"
+      ],
+      "correct_index": 3,
+      "explanation": "झीसी means \"Drizzle, light rain\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u5",
+      "lesson_id": "maithili_u5_l1"
+    },
+    {
+      "id": "maithili_u5_l1_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v68",
+      "prompt": "धपरब",
+      "prompt_lang": "es",
+      "options": [
+        "Drizzle, light rain",
+        "Good men",
+        "Sweet",
+        "To walk fast, stride"
+      ],
+      "correct_index": 3,
+      "explanation": "धपरब means \"To walk fast, stride\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u5",
+      "lesson_id": "maithili_u5_l1"
+    },
+    {
+      "id": "maithili_u5_l1_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v67",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "झीसी",
+          "en": "Drizzle, light rain"
+        },
+        {
+          "es": "धपरब",
+          "en": "To walk fast, stride"
+        },
+        {
+          "es": "मण्डा",
+          "en": "Sweet"
+        },
+        {
+          "es": "nīk byaktⁱ lokᵃni",
+          "en": "Good men"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Colors & Descriptions.",
+      "unit_id": "maithili_u5",
+      "lesson_id": "maithili_u5_l1"
+    },
+    {
+      "id": "maithili_u5_l1_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v69",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Sweet\"",
+      "prompt_lang": "en",
+      "options": [
+        "nīk byaktⁱ lokᵃni",
+        "झीसी",
+        "मण्डा",
+        "nīk strī sab’"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Sweet\" is \"मण्डा\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u5",
+      "lesson_id": "maithili_u5_l1"
+    },
+    {
+      "id": "maithili_u5_l1_e5",
+      "type": "word_bank",
+      "vocab_id": "maithili_v70",
+      "prompt": "Good men",
+      "prompt_lang": "en",
+      "answer": "nīk byaktⁱ lokᵃni",
+      "word_bank": [
+        "lokᵃni",
+        "byaktⁱ",
+        "धपरब",
+        "मण्डा",
+        "nīk"
+      ],
+      "explanation": "nīk byaktⁱ lokᵃni = \"Good men\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u5",
+      "lesson_id": "maithili_u5_l1"
+    },
+    {
+      "id": "maithili_u5_l1_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v71",
+      "prompt": "nīk strī sab’ (n̪iːkst̪riːsʌbʰ)",
+      "prompt_lang": "es",
+      "options": [
+        "Good men",
+        "Drizzle, light rain",
+        "Sweet",
+        "Good women"
+      ],
+      "correct_index": 3,
+      "explanation": "nīk strī sab’ means \"Good women\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u5",
+      "lesson_id": "maithili_u5_l1"
+    },
+    {
+      "id": "maithili_u6_l1_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v72",
+      "prompt": "डिम्मा",
+      "prompt_lang": "es",
+      "options": [
+        "Rice pounded in water",
+        "Rice gruel",
+        "Water",
+        "Egg"
+      ],
+      "correct_index": 3,
+      "explanation": "डिम्मा means \"Egg\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u6",
+      "lesson_id": "maithili_u6_l1"
+    },
+    {
+      "id": "maithili_u6_l1_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v73",
+      "prompt": "खाएब",
+      "prompt_lang": "es",
+      "options": [
+        "Salt",
+        "Eat",
+        "To eat, subsist on",
+        "Water"
+      ],
+      "correct_index": 2,
+      "explanation": "खाएब means \"To eat, subsist on\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u6",
+      "lesson_id": "maithili_u6_l1"
+    },
+    {
+      "id": "maithili_u6_l1_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v72",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "डिम्मा",
+          "en": "Egg"
+        },
+        {
+          "es": "खाएब",
+          "en": "To eat, subsist on"
+        },
+        {
+          "es": "नून",
+          "en": "Salt"
+        },
+        {
+          "es": "पेआजु",
+          "en": "Onion"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Food & Drinks.",
+      "unit_id": "maithili_u6",
+      "lesson_id": "maithili_u6_l1"
+    },
+    {
+      "id": "maithili_u6_l1_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v74",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Salt\"",
+      "prompt_lang": "en",
+      "options": [
+        "नून",
+        "पिठार",
+        "jal",
+        "माँड़"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Salt\" is \"नून\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u6",
+      "lesson_id": "maithili_u6_l1"
+    },
+    {
+      "id": "maithili_u6_l1_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v75",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "Onion",
+      "answer": "पेआजु",
+      "options": [
+        "पेआजु",
+        "नून",
+        "jal",
+        "डिम्मा"
+      ],
+      "explanation": "पेआजु means \"Onion\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u6",
+      "lesson_id": "maithili_u6_l1"
+    },
+    {
+      "id": "maithili_u6_l1_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v76",
+      "prompt": "पिठार",
+      "prompt_lang": "es",
+      "options": [
+        "Rice pounded in water",
+        "Onion",
+        "Rice gruel",
+        "Water"
+      ],
+      "correct_index": 0,
+      "explanation": "पिठार means \"Rice pounded in water\" (Source: en_wiktionary_mai).",
+      "unit_id": "maithili_u6",
+      "lesson_id": "maithili_u6_l1"
+    },
+    {
+      "id": "maithili_u6_l2_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v77",
+      "prompt": "माँड़",
+      "prompt_lang": "es",
+      "options": [
+        "Rice gruel",
+        "Salt",
+        "Water",
+        "Egg"
+      ],
+      "correct_index": 0,
+      "explanation": "माँड़ means \"Rice gruel\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u6",
+      "lesson_id": "maithili_u6_l2"
+    },
+    {
+      "id": "maithili_u6_l2_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v78",
+      "prompt": "k’ā- (kʰʌː)",
+      "prompt_lang": "es",
+      "options": [
+        "To eat, subsist on",
+        "Rice pounded in water",
+        "Eat",
+        "Salt"
+      ],
+      "correct_index": 2,
+      "explanation": "k’ā- means \"Eat\" in Standard Maithili (Mithila / Janakpur) • Nepali: k’ā-. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u6",
+      "lesson_id": "maithili_u6_l2"
+    },
+    {
+      "id": "maithili_u6_l2_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v77",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "माँड़",
+          "en": "Rice gruel"
+        },
+        {
+          "es": "k’ā-",
+          "en": "Eat"
+        },
+        {
+          "es": "jal",
+          "en": "Water"
+        },
+        {
+          "es": "डिम्मा",
+          "en": "Egg"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Food & Drinks.",
+      "unit_id": "maithili_u6",
+      "lesson_id": "maithili_u6_l2"
+    },
+    {
+      "id": "maithili_u6_l2_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v79",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Water\" (Nepali: pāni)",
+      "prompt_lang": "en",
+      "options": [
+        "पेआजु",
+        "डिम्मा",
+        "jal",
+        "नून"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Water\" is \"jal\" (dʒʌl) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u6",
+      "lesson_id": "maithili_u6_l2"
+    },
+    {
+      "id": "maithili_u6_l2_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v72",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "Egg",
+      "answer": "डिम्मा",
+      "options": [
+        "माँड़",
+        "डिम्मा",
+        "jal",
+        "पेआजु"
+      ],
+      "explanation": "डिम्मा means \"Egg\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u6",
+      "lesson_id": "maithili_u6_l2"
+    },
+    {
+      "id": "maithili_u6_l2_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v72",
+      "prompt": "डिम्मा",
+      "prompt_lang": "es",
+      "options": [
+        "Rice gruel",
+        "Egg",
+        "Water",
+        "Salt"
+      ],
+      "correct_index": 1,
+      "explanation": "डिम्मा means \"Egg\" (Source: en_wiktionary_mai).",
+      "unit_id": "maithili_u6",
+      "lesson_id": "maithili_u6_l2"
+    },
+    {
+      "id": "maithili_u7_l1_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v80",
+      "prompt": "आखर",
+      "prompt_lang": "es",
+      "options": [
+        "Letter, character (of an alphabet)",
+        "Islam",
+        "Singer",
+        "Steel"
+      ],
+      "correct_index": 0,
+      "explanation": "आखर means \"Letter, character (of an alphabet)\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l1"
+    },
+    {
+      "id": "maithili_u7_l1_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v81",
+      "prompt": "इसलाम (islām)",
+      "prompt_lang": "es",
+      "options": [
+        "Steel",
+        "Letter, character (of an alphabet)",
+        "Carrot",
+        "Islam"
+      ],
+      "correct_index": 3,
+      "explanation": "इसलाम means \"Islam\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l1"
+    },
+    {
+      "id": "maithili_u7_l1_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v80",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "आखर",
+          "en": "Letter, character (of an alphabet)"
+        },
+        {
+          "es": "इसलाम",
+          "en": "Islam"
+        },
+        {
+          "es": "इसपात",
+          "en": "Steel"
+        },
+        {
+          "es": "अन्न",
+          "en": "Grain"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Everyday Objects & Essentials.",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l1"
+    },
+    {
+      "id": "maithili_u7_l1_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v82",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Steel\"",
+      "prompt_lang": "en",
+      "options": [
+        "खिखिर",
+        "दाग",
+        "इसपात",
+        "अन्न"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Steel\" is \"इसपात\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l1"
+    },
+    {
+      "id": "maithili_u7_l1_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v83",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "Grain",
+      "answer": "अन्न",
+      "options": [
+        "आखर",
+        "गहूँ",
+        "अन्न",
+        "इसपात"
+      ],
+      "explanation": "अन्न means \"Grain\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l1"
+    },
+    {
+      "id": "maithili_u7_l1_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v84",
+      "prompt": "उनैस",
+      "prompt_lang": "es",
+      "options": [
+        "Nineteen",
+        "Seventy",
+        "Fifteen",
+        "Sixty"
+      ],
+      "correct_index": 0,
+      "explanation": "उनैस means \"Nineteen\" (Source: en_wiktionary_mai).",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l1"
+    },
+    {
+      "id": "maithili_u7_l2_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v85",
+      "prompt": "गाजर",
+      "prompt_lang": "es",
+      "options": [
+        "Wheat",
+        "Fox",
+        "Carrot",
+        "Islam"
+      ],
+      "correct_index": 2,
+      "explanation": "गाजर means \"Carrot\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l2"
+    },
+    {
+      "id": "maithili_u7_l2_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v86",
+      "prompt": "चलचित्र",
+      "prompt_lang": "es",
+      "options": [
+        "Guava",
+        "Dream",
+        "Movie",
+        "Steel"
+      ],
+      "correct_index": 2,
+      "explanation": "चलचित्र means \"Movie\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l2"
+    },
+    {
+      "id": "maithili_u7_l2_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v85",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "गाजर",
+          "en": "Carrot"
+        },
+        {
+          "es": "चलचित्र",
+          "en": "Movie"
+        },
+        {
+          "es": "गहूँ",
+          "en": "Wheat"
+        },
+        {
+          "es": "गवैया",
+          "en": "Singer"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Everyday Objects & Essentials.",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l2"
+    },
+    {
+      "id": "maithili_u7_l2_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v87",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Wheat\"",
+      "prompt_lang": "en",
+      "options": [
+        "इसपात",
+        "लताम",
+        "आखर",
+        "गहूँ"
+      ],
+      "correct_index": 3,
+      "explanation": "\"Wheat\" is \"गहूँ\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l2"
+    },
+    {
+      "id": "maithili_u7_l2_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v88",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "Singer",
+      "answer": "गवैया",
+      "options": [
+        "भूगोल",
+        "अन्न",
+        "गवैया",
+        "चीठी"
+      ],
+      "explanation": "गवैया means \"Singer\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l2"
+    },
+    {
+      "id": "maithili_u7_l2_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v89",
+      "prompt": "जापत्री",
+      "prompt_lang": "es",
+      "options": [
+        "Letter, character (of an alphabet)",
+        "Fathers",
+        "Bark of nutmeg; mace",
+        "Wheat"
+      ],
+      "correct_index": 2,
+      "explanation": "जापत्री means \"Bark of nutmeg; mace\" (Source: en_wiktionary_mai).",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l2"
+    },
+    {
+      "id": "maithili_u7_l3_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v90",
+      "prompt": "खिखिर",
+      "prompt_lang": "es",
+      "options": [
+        "Fox",
+        "Guava",
+        "Grain",
+        "Wheat"
+      ],
+      "correct_index": 0,
+      "explanation": "खिखिर means \"Fox\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l3"
+    },
+    {
+      "id": "maithili_u7_l3_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v91",
+      "prompt": "चीठी (tɕiː.ʈʰiː)",
+      "prompt_lang": "es",
+      "options": [
+        "Wheat",
+        "Guava",
+        "Carrot",
+        "Letter (message)"
+      ],
+      "correct_index": 3,
+      "explanation": "चीठी means \"Letter (message)\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l3"
+    },
+    {
+      "id": "maithili_u7_l3_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v90",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "खिखिर",
+          "en": "Fox"
+        },
+        {
+          "es": "चीठी",
+          "en": "Letter (message)"
+        },
+        {
+          "es": "दाग",
+          "en": "Stain, spot"
+        },
+        {
+          "es": "पन्द्रह",
+          "en": "Fifteen"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Everyday Objects & Essentials.",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l3"
+    },
+    {
+      "id": "maithili_u7_l3_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v92",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Stain, spot\"",
+      "prompt_lang": "en",
+      "options": [
+        "दाग",
+        "pitā lokᵃni",
+        "खिखिर",
+        "अन्न"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Stain, spot\" is \"दाग\" (dāġ) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l3"
+    },
+    {
+      "id": "maithili_u7_l3_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v93",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "Fifteen",
+      "answer": "पन्द्रह",
+      "options": [
+        "उनैस",
+        "सत्तरि",
+        "सोड़ह",
+        "पन्द्रह"
+      ],
+      "explanation": "पन्द्रह means \"Fifteen\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l3"
+    },
+    {
+      "id": "maithili_u7_l3_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v94",
+      "prompt": "ताग",
+      "prompt_lang": "es",
+      "options": [
+        "Grain",
+        "Carrot",
+        "Thread",
+        "Islam"
+      ],
+      "correct_index": 2,
+      "explanation": "ताग means \"Thread\" (Source: en_wiktionary_mai).",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l3"
+    },
+    {
+      "id": "maithili_u7_l4_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v95",
+      "prompt": "धरि",
+      "prompt_lang": "es",
+      "options": [
+        "Movie",
+        "Carrot",
+        "Steel",
+        "(from ...) to"
+      ],
+      "correct_index": 3,
+      "explanation": "धरि means \"(from ...) to\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l4"
+    },
+    {
+      "id": "maithili_u7_l4_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v96",
+      "prompt": "भूगोल",
+      "prompt_lang": "es",
+      "options": [
+        "Fox",
+        "Stain, spot",
+        "Geography",
+        "Letter (message)"
+      ],
+      "correct_index": 2,
+      "explanation": "भूगोल means \"Geography\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l4"
+    },
+    {
+      "id": "maithili_u7_l4_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v95",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "धरि",
+          "en": "(from ...) to"
+        },
+        {
+          "es": "भूगोल",
+          "en": "Geography"
+        },
+        {
+          "es": "सपना",
+          "en": "Dream"
+        },
+        {
+          "es": "बेल",
+          "en": "Bael"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Everyday Objects & Essentials.",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l4"
+    },
+    {
+      "id": "maithili_u7_l4_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v97",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Dream\"",
+      "prompt_lang": "en",
+      "options": [
+        "जापत्री",
+        "सपना",
+        "आखर",
+        "इसपात"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Dream\" is \"सपना\" (svápna) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l4"
+    },
+    {
+      "id": "maithili_u7_l4_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v98",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "Bael",
+      "answer": "बेल",
+      "options": [
+        "ताग",
+        "खिखिर",
+        "बेल",
+        "गाजर"
+      ],
+      "explanation": "बेल means \"Bael\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l4"
+    },
+    {
+      "id": "maithili_u7_l4_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v99",
+      "prompt": "लताम",
+      "prompt_lang": "es",
+      "options": [
+        "Dream",
+        "Letter (message)",
+        "Letter, character (of an alphabet)",
+        "Guava"
+      ],
+      "correct_index": 3,
+      "explanation": "लताम means \"Guava\" (Source: en_wiktionary_mai).",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l4"
+    },
+    {
+      "id": "maithili_u7_l5_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v100",
+      "prompt": "राकस",
+      "prompt_lang": "es",
+      "options": [
+        "Letter (message)",
+        "Geography",
+        "Demon, monster",
+        "Movie"
+      ],
+      "correct_index": 2,
+      "explanation": "राकस means \"Demon, monster\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l5"
+    },
+    {
+      "id": "maithili_u7_l5_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v101",
+      "prompt": "सोड़ह",
+      "prompt_lang": "es",
+      "options": [
+        "Nineteen",
+        "Fifteen",
+        "Sixty",
+        "Sixteen"
+      ],
+      "correct_index": 3,
+      "explanation": "सोड़ह means \"Sixteen\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l5"
+    },
+    {
+      "id": "maithili_u7_l5_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v100",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "राकस",
+          "en": "Demon, monster"
+        },
+        {
+          "es": "सोड़ह",
+          "en": "Sixteen"
+        },
+        {
+          "es": "साठि",
+          "en": "Sixty"
+        },
+        {
+          "es": "सत्तरि",
+          "en": "Seventy"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Everyday Objects & Essentials.",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l5"
+    },
+    {
+      "id": "maithili_u7_l5_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v102",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Sixty\"",
+      "prompt_lang": "en",
+      "options": [
+        "सत्तरि",
+        "सोड़ह",
+        "साठि",
+        "पन्द्रह"
+      ],
+      "correct_index": 2,
+      "explanation": "\"Sixty\" is \"साठि\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l5"
+    },
+    {
+      "id": "maithili_u7_l5_e5",
+      "type": "word_bank",
+      "vocab_id": "maithili_v104",
+      "prompt": "Fathers",
+      "prompt_lang": "en",
+      "answer": "pitā lokᵃni",
+      "word_bank": [
+        "चीठी",
+        "इसपात",
+        "सपना",
+        "lokᵃni",
+        "pitā"
+      ],
+      "explanation": "pitā lokᵃni = \"Fathers\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l5"
+    },
+    {
+      "id": "maithili_u7_l5_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v104",
+      "prompt": "pitā lokᵃni (pit̪ʌːlokăn̪i)",
+      "prompt_lang": "es",
+      "options": [
+        "Carrot",
+        "Fathers",
+        "Letter (message)",
+        "Wheat"
+      ],
+      "correct_index": 1,
+      "explanation": "pitā lokᵃni means \"Fathers\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l5"
+    },
+    {
+      "id": "maithili_u8_l1_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v105",
+      "prompt": "hāt’ (hʌːt̪ʰ)",
+      "prompt_lang": "es",
+      "options": [
+        "Nose",
+        "Back",
+        "Head",
+        "Hand"
+      ],
+      "correct_index": 3,
+      "explanation": "hāt’ means \"Hand\" in Standard Maithili (Mithila / Janakpur) • Nepali: hāt. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l1"
+    },
+    {
+      "id": "maithili_u8_l1_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v106",
+      "prompt": "tabā (t̪ʌbʌː)",
+      "prompt_lang": "es",
+      "options": [
+        "Hand",
+        "Foot",
+        "Tongue",
+        "Head"
+      ],
+      "correct_index": 1,
+      "explanation": "tabā means \"Foot\" in Standard Maithili (Mithila / Janakpur) • Nepali: pāu. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l1"
+    },
+    {
+      "id": "maithili_u8_l1_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v105",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "hāt’",
+          "en": "Hand"
+        },
+        {
+          "es": "tabā",
+          "en": "Foot"
+        },
+        {
+          "es": "nā̃k",
+          "en": "Nose"
+        },
+        {
+          "es": "ā̃k’i",
+          "en": "Eye"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Body & Health.",
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l1"
+    },
+    {
+      "id": "maithili_u8_l1_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v107",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Nose\" (Nepali: nāk)",
+      "prompt_lang": "en",
+      "options": [
+        "ā̃k’i",
+        "karn",
+        "muk’",
+        "nā̃k"
+      ],
+      "correct_index": 3,
+      "explanation": "\"Nose\" is \"nā̃k\" (n̪ãːk) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l1"
+    },
+    {
+      "id": "maithili_u8_l1_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v108",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "Eye • नेपाली: ā̃k’ā",
+      "answer": "ā̃k’i",
+      "options": [
+        "hāt’",
+        "tabā",
+        "ā̃k’i",
+        "sir"
+      ],
+      "explanation": "ā̃k’i means \"Eye\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l1"
+    },
+    {
+      "id": "maithili_u8_l1_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v109",
+      "prompt": "muk’ (mukʰ)",
+      "prompt_lang": "es",
+      "options": [
+        "Eye",
+        "Hair",
+        "Nose",
+        "Mouth"
+      ],
+      "correct_index": 3,
+      "explanation": "muk’ means \"Mouth\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l1"
+    },
+    {
+      "id": "maithili_u8_l2_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v110",
+      "prompt": "dant (d̪ʌn̪t̪)",
+      "prompt_lang": "es",
+      "options": [
+        "Head",
+        "Belly",
+        "Tooth",
+        "Mouth"
+      ],
+      "correct_index": 2,
+      "explanation": "dant means \"Tooth\" in Standard Maithili (Mithila / Janakpur) • Nepali: dā̃t. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l2"
+    },
+    {
+      "id": "maithili_u8_l2_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v111",
+      "prompt": "karn (kʌrn̪)",
+      "prompt_lang": "es",
+      "options": [
+        "Belly",
+        "Tongue",
+        "Hand",
+        "Ear"
+      ],
+      "correct_index": 3,
+      "explanation": "karn means \"Ear\" in Standard Maithili (Mithila / Janakpur) • Nepali: kān. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l2"
+    },
+    {
+      "id": "maithili_u8_l2_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v110",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "dant",
+          "en": "Tooth"
+        },
+        {
+          "es": "karn",
+          "en": "Ear"
+        },
+        {
+          "es": "kēs",
+          "en": "Hair"
+        },
+        {
+          "es": "sir",
+          "en": "Head"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Body & Health.",
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l2"
+    },
+    {
+      "id": "maithili_u8_l2_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v112",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Hair\" (Nepali: kēs)",
+      "prompt_lang": "en",
+      "options": [
+        "tabā",
+        "kēs",
+        "hāt’",
+        "karn"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Hair\" is \"kēs\" (keːs) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l2"
+    },
+    {
+      "id": "maithili_u8_l2_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v113",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "Head • नेपाली: sir",
+      "answer": "sir",
+      "options": [
+        "hāt’",
+        "karn",
+        "pīṭ’i",
+        "sir"
+      ],
+      "explanation": "sir means \"Head\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l2"
+    },
+    {
+      "id": "maithili_u8_l2_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v114",
+      "prompt": "jihwā (dʒihwʌː)",
+      "prompt_lang": "es",
+      "options": [
+        "Hand",
+        "Head",
+        "Tongue",
+        "Ear"
+      ],
+      "correct_index": 2,
+      "explanation": "jihwā means \"Tongue\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l2"
+    },
+    {
+      "id": "maithili_u8_l3_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v115",
+      "prompt": "pēṭ (peːʈ)",
+      "prompt_lang": "es",
+      "options": [
+        "Head",
+        "Hair",
+        "Mouth",
+        "Belly"
+      ],
+      "correct_index": 3,
+      "explanation": "pēṭ means \"Belly\" in Standard Maithili (Mithila / Janakpur) • Nepali: pēṭ. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l3"
+    },
+    {
+      "id": "maithili_u8_l3_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v116",
+      "prompt": "pīṭ’i (piːʈʰi)",
+      "prompt_lang": "es",
+      "options": [
+        "Head",
+        "Back",
+        "Mouth",
+        "Foot"
+      ],
+      "correct_index": 1,
+      "explanation": "pīṭ’i means \"Back\" in Standard Maithili (Mithila / Janakpur) • Nepali: pīṭ’. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l3"
+    },
+    {
+      "id": "maithili_u8_l3_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v115",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "pēṭ",
+          "en": "Belly"
+        },
+        {
+          "es": "pīṭ’i",
+          "en": "Back"
+        },
+        {
+          "es": "hāt’",
+          "en": "Hand"
+        },
+        {
+          "es": "tabā",
+          "en": "Foot"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Body & Health.",
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l3"
+    },
+    {
+      "id": "maithili_u8_l3_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v105",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Hand\" (Nepali: hāt)",
+      "prompt_lang": "en",
+      "options": [
+        "pēṭ",
+        "sir",
+        "ā̃k’i",
+        "hāt’"
+      ],
+      "correct_index": 3,
+      "explanation": "\"Hand\" is \"hāt’\" (hʌːt̪ʰ) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l3"
+    },
+    {
+      "id": "maithili_u8_l3_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v106",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "Foot • नेपाली: pāu",
+      "answer": "tabā",
+      "options": [
+        "muk’",
+        "tabā",
+        "nā̃k",
+        "karn"
+      ],
+      "explanation": "tabā means \"Foot\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l3"
+    },
+    {
+      "id": "maithili_u8_l3_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v106",
+      "prompt": "tabā (t̪ʌbʌː)",
+      "prompt_lang": "es",
+      "options": [
+        "Belly",
+        "Eye",
+        "Mouth",
+        "Foot"
+      ],
+      "correct_index": 3,
+      "explanation": "tabā means \"Foot\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l3"
+    },
+    {
+      "id": "maithili_u9_l1_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v117",
+      "prompt": "किताप (kitāp)",
+      "prompt_lang": "es",
+      "options": [
+        "Down",
+        "Up",
+        "Book",
+        "Chair"
+      ],
+      "correct_index": 2,
+      "explanation": "किताप means \"Book\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u9",
+      "lesson_id": "maithili_u9_l1"
+    },
+    {
+      "id": "maithili_u9_l1_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v118",
+      "prompt": "माची (machiā)",
+      "prompt_lang": "es",
+      "options": [
+        "Up",
+        "Book",
+        "Chair",
+        "House"
+      ],
+      "correct_index": 2,
+      "explanation": "माची means \"Chair\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u9",
+      "lesson_id": "maithili_u9_l1"
+    },
+    {
+      "id": "maithili_u9_l1_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v117",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "किताप",
+          "en": "Book"
+        },
+        {
+          "es": "माची",
+          "en": "Chair"
+        },
+        {
+          "es": "ūpar",
+          "en": "Up"
+        },
+        {
+          "es": "nī̃chā",
+          "en": "Down"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Home, Village & Places.",
+      "unit_id": "maithili_u9",
+      "lesson_id": "maithili_u9_l1"
+    },
+    {
+      "id": "maithili_u9_l1_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v119",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Up\" (Nepali: māt’i)",
+      "prompt_lang": "en",
+      "options": [
+        "ūpar",
+        "माची",
+        "gṛh",
+        "nī̃chā"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Up\" is \"ūpar\" (uːpʌr) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u9",
+      "lesson_id": "maithili_u9_l1"
+    },
+    {
+      "id": "maithili_u9_l1_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v120",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "Down • नेपाली: tala",
+      "answer": "nī̃chā",
+      "options": [
+        "ūpar",
+        "gṛh",
+        "किताप",
+        "nī̃chā"
+      ],
+      "explanation": "nī̃chā means \"Down\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u9",
+      "lesson_id": "maithili_u9_l1"
+    },
+    {
+      "id": "maithili_u9_l1_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v121",
+      "prompt": "nikaṭ (n̪ikʌʈ)",
+      "prompt_lang": "es",
+      "options": [
+        "Far",
+        "Book",
+        "Near",
+        "House"
+      ],
+      "correct_index": 2,
+      "explanation": "nikaṭ means \"Near\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u9",
+      "lesson_id": "maithili_u9_l1"
+    },
+    {
+      "id": "maithili_u9_l2_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v122",
+      "prompt": "dūr (d̪uːr)",
+      "prompt_lang": "es",
+      "options": [
+        "Near",
+        "House",
+        "Up",
+        "Far"
+      ],
+      "correct_index": 3,
+      "explanation": "dūr means \"Far\" in Standard Maithili (Mithila / Janakpur) • Nepali: ṭāṛ’ō. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u9",
+      "lesson_id": "maithili_u9_l2"
+    },
+    {
+      "id": "maithili_u9_l2_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v123",
+      "prompt": "gṛh (gɽh)",
+      "prompt_lang": "es",
+      "options": [
+        "House",
+        "Chair",
+        "Up",
+        "Book"
+      ],
+      "correct_index": 0,
+      "explanation": "gṛh means \"House\" in Standard Maithili (Mithila / Janakpur) • Nepali: g’ar. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u9",
+      "lesson_id": "maithili_u9_l2"
+    },
+    {
+      "id": "maithili_u9_l2_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v122",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "dūr",
+          "en": "Far"
+        },
+        {
+          "es": "gṛh",
+          "en": "House"
+        },
+        {
+          "es": "किताप",
+          "en": "Book"
+        },
+        {
+          "es": "माची",
+          "en": "Chair"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Home, Village & Places.",
+      "unit_id": "maithili_u9",
+      "lesson_id": "maithili_u9_l2"
+    },
+    {
+      "id": "maithili_u9_l2_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v117",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Book\"",
+      "prompt_lang": "en",
+      "options": [
+        "gṛh",
+        "किताप",
+        "ūpar",
+        "माची"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Book\" is \"किताप\" (kitāp) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u9",
+      "lesson_id": "maithili_u9_l2"
+    },
+    {
+      "id": "maithili_u9_l2_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v118",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "Chair",
+      "answer": "माची",
+      "options": [
+        "किताप",
+        "ūpar",
+        "माची",
+        "nī̃chā"
+      ],
+      "explanation": "माची means \"Chair\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u9",
+      "lesson_id": "maithili_u9_l2"
+    },
+    {
+      "id": "maithili_u9_l2_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v118",
+      "prompt": "माची (machiā)",
+      "prompt_lang": "es",
+      "options": [
+        "Up",
+        "Down",
+        "House",
+        "Chair"
+      ],
+      "correct_index": 3,
+      "explanation": "माची means \"Chair\" (Source: en_wiktionary_mai).",
+      "unit_id": "maithili_u9",
+      "lesson_id": "maithili_u9_l2"
+    },
+    {
+      "id": "maithili_u10_l1_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v124",
+      "prompt": "चानी",
+      "prompt_lang": "es",
+      "options": [
+        "Fire",
+        "Iron",
+        "Star",
+        "Silver"
+      ],
+      "correct_index": 3,
+      "explanation": "चानी means \"Silver\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u10",
+      "lesson_id": "maithili_u10_l1"
+    },
+    {
+      "id": "maithili_u10_l1_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v125",
+      "prompt": "गाछ",
+      "prompt_lang": "es",
+      "options": [
+        "Fire",
+        "Leaf",
+        "Star",
+        "Tree"
+      ],
+      "correct_index": 3,
+      "explanation": "गाछ means \"Tree\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u10",
+      "lesson_id": "maithili_u10_l1"
+    },
+    {
+      "id": "maithili_u10_l1_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v124",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "चानी",
+          "en": "Silver"
+        },
+        {
+          "es": "गाछ",
+          "en": "Tree"
+        },
+        {
+          "es": "पान",
+          "en": "Leaf"
+        },
+        {
+          "es": "रवि",
+          "en": "(astronomy) Sun"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Nature & Environment.",
+      "unit_id": "maithili_u10",
+      "lesson_id": "maithili_u10_l1"
+    },
+    {
+      "id": "maithili_u10_l1_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v126",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Leaf\"",
+      "prompt_lang": "en",
+      "options": [
+        "lōh",
+        "रवि",
+        "चानी",
+        "पान"
+      ],
+      "correct_index": 3,
+      "explanation": "\"Leaf\" is \"पान\" (paːn) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u10",
+      "lesson_id": "maithili_u10_l1"
+    },
+    {
+      "id": "maithili_u10_l1_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v127",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "(astronomy) Sun",
+      "answer": "रवि",
+      "options": [
+        "sūrya",
+        "चानी",
+        "पान",
+        "रवि"
+      ],
+      "explanation": "रवि means \"(astronomy) Sun\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u10",
+      "lesson_id": "maithili_u10_l1"
+    },
+    {
+      "id": "maithili_u10_l1_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v128",
+      "prompt": "lōh (loːh)",
+      "prompt_lang": "es",
+      "options": [
+        "Leaf",
+        "Moon",
+        "Sun",
+        "Iron"
+      ],
+      "correct_index": 3,
+      "explanation": "lōh means \"Iron\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u10",
+      "lesson_id": "maithili_u10_l1"
+    },
+    {
+      "id": "maithili_u10_l2_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v129",
+      "prompt": "subarn (subʌrn̪)",
+      "prompt_lang": "es",
+      "options": [
+        "Leaf",
+        "(astronomy) Sun",
+        "Silver",
+        "Gold"
+      ],
+      "correct_index": 3,
+      "explanation": "subarn means \"Gold\" in Standard Maithili (Mithila / Janakpur) • Nepali: sun. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u10",
+      "lesson_id": "maithili_u10_l2"
+    },
+    {
+      "id": "maithili_u10_l2_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v130",
+      "prompt": "sūrya (suːrjʌ)",
+      "prompt_lang": "es",
+      "options": [
+        "Iron",
+        "Leaf",
+        "(astronomy) Sun",
+        "Sun"
+      ],
+      "correct_index": 3,
+      "explanation": "sūrya means \"Sun\" in Standard Maithili (Mithila / Janakpur) • Nepali: surjē. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u10",
+      "lesson_id": "maithili_u10_l2"
+    },
+    {
+      "id": "maithili_u10_l2_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v129",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "subarn",
+          "en": "Gold"
+        },
+        {
+          "es": "sūrya",
+          "en": "Sun"
+        },
+        {
+          "es": "chandramā",
+          "en": "Moon"
+        },
+        {
+          "es": "tārā",
+          "en": "Star"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Nature & Environment.",
+      "unit_id": "maithili_u10",
+      "lesson_id": "maithili_u10_l2"
+    },
+    {
+      "id": "maithili_u10_l2_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v131",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Moon\" (Nepali: chandramā)",
+      "prompt_lang": "en",
+      "options": [
+        "पान",
+        "चानी",
+        "sūrya",
+        "chandramā"
+      ],
+      "correct_index": 3,
+      "explanation": "\"Moon\" is \"chandramā\" (tʃʌn̪d̪rʌmʌː) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u10",
+      "lesson_id": "maithili_u10_l2"
+    },
+    {
+      "id": "maithili_u10_l2_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v132",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "Star • नेपाली: tārā",
+      "answer": "tārā",
+      "options": [
+        "agnⁱ",
+        "chandramā",
+        "lōh",
+        "tārā"
+      ],
+      "explanation": "tārā means \"Star\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u10",
+      "lesson_id": "maithili_u10_l2"
+    },
+    {
+      "id": "maithili_u10_l2_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v133",
+      "prompt": "agnⁱ (ʌgn̪ĭ)",
+      "prompt_lang": "es",
+      "options": [
+        "Leaf",
+        "Sun",
+        "Silver",
+        "Fire"
+      ],
+      "correct_index": 3,
+      "explanation": "agnⁱ means \"Fire\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u10",
+      "lesson_id": "maithili_u10_l2"
+    },
+    {
+      "id": "maithili_u11_l1_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v134",
+      "prompt": "उड़ब",
+      "prompt_lang": "es",
+      "options": [
+        "Bird",
+        "Cat",
+        "Cow urine",
+        "To fly"
+      ],
+      "correct_index": 3,
+      "explanation": "उड़ब means \"To fly\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u11",
+      "lesson_id": "maithili_u11_l1"
+    },
+    {
+      "id": "maithili_u11_l1_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v135",
+      "prompt": "गाय",
+      "prompt_lang": "es",
+      "options": [
+        "Cow",
+        "Dog (male)",
+        "Cat",
+        "Cow urine"
+      ],
+      "correct_index": 0,
+      "explanation": "गाय means \"Cow\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u11",
+      "lesson_id": "maithili_u11_l1"
+    },
+    {
+      "id": "maithili_u11_l1_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v134",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "उड़ब",
+          "en": "To fly"
+        },
+        {
+          "es": "गाय",
+          "en": "Cow"
+        },
+        {
+          "es": "गहुँत",
+          "en": "Cow urine"
+        },
+        {
+          "es": "g’ōṛā",
+          "en": "Horse (male)"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Animals & Birds.",
+      "unit_id": "maithili_u11",
+      "lesson_id": "maithili_u11_l1"
+    },
+    {
+      "id": "maithili_u11_l1_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v136",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Cow urine\"",
+      "prompt_lang": "en",
+      "options": [
+        "गाय",
+        "गहुँत",
+        "g’ōṛ",
+        "bakᵃrī"
+      ],
+      "correct_index": 1,
+      "explanation": "\"Cow urine\" is \"गहुँत\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u11",
+      "lesson_id": "maithili_u11_l1"
+    },
+    {
+      "id": "maithili_u11_l1_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v137",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "Horse (male) • नेपाली: g’ōṛō",
+      "answer": "g’ōṛā",
+      "options": [
+        "kukur",
+        "bilāṛⁱ",
+        "g’ōṛā",
+        "bakᵃrī"
+      ],
+      "explanation": "g’ōṛā means \"Horse (male)\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u11",
+      "lesson_id": "maithili_u11_l1"
+    },
+    {
+      "id": "maithili_u11_l1_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v138",
+      "prompt": "kukur",
+      "prompt_lang": "es",
+      "options": [
+        "Female goat",
+        "Cow",
+        "Horse (male)",
+        "Dog (male)"
+      ],
+      "correct_index": 3,
+      "explanation": "kukur means \"Dog (male)\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u11",
+      "lesson_id": "maithili_u11_l1"
+    },
+    {
+      "id": "maithili_u11_l2_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v139",
+      "prompt": "bakᵃrī (bʌkăriː)",
+      "prompt_lang": "es",
+      "options": [
+        "Female goat",
+        "Horse",
+        "Cow urine",
+        "Duck"
+      ],
+      "correct_index": 0,
+      "explanation": "bakᵃrī means \"Female goat\" in Standard Maithili (Mithila / Janakpur) • Nepali: bāk’rī. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u11",
+      "lesson_id": "maithili_u11_l2"
+    },
+    {
+      "id": "maithili_u11_l2_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v140",
+      "prompt": "g’ōṛ (gʰoːɽ)",
+      "prompt_lang": "es",
+      "options": [
+        "Cow urine",
+        "Horse",
+        "Female goat",
+        "Cat"
+      ],
+      "correct_index": 1,
+      "explanation": "g’ōṛ means \"Horse\" in Standard Maithili (Mithila / Janakpur) • Nepali: g’ōḍō. (Source: lexibank_lsi)",
+      "unit_id": "maithili_u11",
+      "lesson_id": "maithili_u11_l2"
+    },
+    {
+      "id": "maithili_u11_l2_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v139",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "bakᵃrī",
+          "en": "Female goat"
+        },
+        {
+          "es": "g’ōṛ",
+          "en": "Horse"
+        },
+        {
+          "es": "bilāṛⁱ",
+          "en": "Cat"
+        },
+        {
+          "es": "pakṣī",
+          "en": "Bird"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Animals & Birds.",
+      "unit_id": "maithili_u11",
+      "lesson_id": "maithili_u11_l2"
+    },
+    {
+      "id": "maithili_u11_l2_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v141",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"Cat\" (Nepali: birālō)",
+      "prompt_lang": "en",
+      "options": [
+        "bilāṛⁱ",
+        "pakṣī",
+        "kukur",
+        "battak"
+      ],
+      "correct_index": 0,
+      "explanation": "\"Cat\" is \"bilāṛⁱ\" (bilʌːɽĭ) in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u11",
+      "lesson_id": "maithili_u11_l2"
+    },
+    {
+      "id": "maithili_u11_l2_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v142",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "Bird • नेपाली: charā",
+      "answer": "pakṣī",
+      "options": [
+        "battak",
+        "kukur",
+        "bakᵃrī",
+        "pakṣī"
+      ],
+      "explanation": "pakṣī means \"Bird\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u11",
+      "lesson_id": "maithili_u11_l2"
+    },
+    {
+      "id": "maithili_u11_l2_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v143",
+      "prompt": "battak (bʌt̪t̪ʌk)",
+      "prompt_lang": "es",
+      "options": [
+        "Duck",
+        "Horse",
+        "Cow urine",
+        "Cat"
+      ],
+      "correct_index": 0,
+      "explanation": "battak means \"Duck\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u11",
+      "lesson_id": "maithili_u11_l2"
+    },
+    {
+      "id": "maithili_u12_l1_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v144",
+      "prompt": "आएब",
+      "prompt_lang": "es",
+      "options": [
+        "To come",
+        "Come",
+        "Run",
+        "Go"
+      ],
+      "correct_index": 0,
+      "explanation": "आएब means \"To come\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u12",
+      "lesson_id": "maithili_u12_l1"
+    },
+    {
+      "id": "maithili_u12_l1_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v145",
+      "prompt": "जाएब",
+      "prompt_lang": "es",
+      "options": [
+        "To go, leave, depart",
+        "To run",
+        "Run",
+        "To come"
+      ],
+      "correct_index": 0,
+      "explanation": "जाएब means \"To go, leave, depart\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u12",
+      "lesson_id": "maithili_u12_l1"
+    },
+    {
+      "id": "maithili_u12_l1_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v144",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "आएब",
+          "en": "To come"
+        },
+        {
+          "es": "जाएब",
+          "en": "To go, leave, depart"
+        },
+        {
+          "es": "दौड़ब",
+          "en": "To run"
+        },
+        {
+          "es": "jā-",
+          "en": "Go"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Movement & Travel Verbs.",
+      "unit_id": "maithili_u12",
+      "lesson_id": "maithili_u12_l1"
+    },
+    {
+      "id": "maithili_u12_l1_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v146",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"To run\"",
+      "prompt_lang": "en",
+      "options": [
+        "jā-",
+        "जाएब",
+        "दौड़ब",
+        "आएब"
+      ],
+      "correct_index": 2,
+      "explanation": "\"To run\" is \"दौड़ब\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u12",
+      "lesson_id": "maithili_u12_l1"
+    },
+    {
+      "id": "maithili_u12_l1_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v147",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "Go • नेपाली: jā-",
+      "answer": "jā-",
+      "options": [
+        "jā-",
+        "āb-",
+        "dauṛ-",
+        "आएब"
+      ],
+      "explanation": "jā- means \"Go\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u12",
+      "lesson_id": "maithili_u12_l1"
+    },
+    {
+      "id": "maithili_u12_l1_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v148",
+      "prompt": "āb- (ʌːb)",
+      "prompt_lang": "es",
+      "options": [
+        "Come",
+        "To run",
+        "To go, leave, depart",
+        "Run"
+      ],
+      "correct_index": 0,
+      "explanation": "āb- means \"Come\" (Source: lexibank_lsi).",
+      "unit_id": "maithili_u12",
+      "lesson_id": "maithili_u12_l1"
+    },
+    {
+      "id": "maithili_u13_l1_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v150",
+      "prompt": "कहब",
+      "prompt_lang": "es",
+      "options": [
+        "To see, to observe",
+        "To speak",
+        "To read",
+        "To say, to speak"
+      ],
+      "correct_index": 3,
+      "explanation": "कहब means \"To say, to speak\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u13",
+      "lesson_id": "maithili_u13_l1"
+    },
+    {
+      "id": "maithili_u13_l1_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v151",
+      "prompt": "जानब",
+      "prompt_lang": "es",
+      "options": [
+        "To know",
+        "To say, to speak",
+        "To speak",
+        "To listen"
+      ],
+      "correct_index": 0,
+      "explanation": "जानब means \"To know\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u13",
+      "lesson_id": "maithili_u13_l1"
+    },
+    {
+      "id": "maithili_u13_l1_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v150",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "कहब",
+          "en": "To say, to speak"
+        },
+        {
+          "es": "जानब",
+          "en": "To know"
+        },
+        {
+          "es": "देखब",
+          "en": "To see, to observe"
+        },
+        {
+          "es": "बाजब",
+          "en": "To speak"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Speaking & Communication.",
+      "unit_id": "maithili_u13",
+      "lesson_id": "maithili_u13_l1"
+    },
+    {
+      "id": "maithili_u13_l1_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v152",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"To see, to observe\"",
+      "prompt_lang": "en",
+      "options": [
+        "जानब",
+        "सीखब",
+        "देखब",
+        "पढ़ब"
+      ],
+      "correct_index": 2,
+      "explanation": "\"To see, to observe\" is \"देखब\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u13",
+      "lesson_id": "maithili_u13_l1"
+    },
+    {
+      "id": "maithili_u13_l1_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v153",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "To speak",
+      "answer": "बाजब",
+      "options": [
+        "बाजब",
+        "सुनब",
+        "देखब",
+        "सीखब"
+      ],
+      "explanation": "बाजब means \"To speak\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u13",
+      "lesson_id": "maithili_u13_l1"
+    },
+    {
+      "id": "maithili_u13_l1_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v154",
+      "prompt": "पढ़ब",
+      "prompt_lang": "es",
+      "options": [
+        "To learn",
+        "To speak",
+        "To see, to observe",
+        "To read"
+      ],
+      "correct_index": 3,
+      "explanation": "पढ़ब means \"To read\" (Source: en_wiktionary_mai).",
+      "unit_id": "maithili_u13",
+      "lesson_id": "maithili_u13_l1"
+    },
+    {
+      "id": "maithili_u13_l2_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v155",
+      "prompt": "सुनब",
+      "prompt_lang": "es",
+      "options": [
+        "To listen",
+        "To read",
+        "To see, to observe",
+        "To speak"
+      ],
+      "correct_index": 0,
+      "explanation": "सुनब means \"To listen\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u13",
+      "lesson_id": "maithili_u13_l2"
+    },
+    {
+      "id": "maithili_u13_l2_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v156",
+      "prompt": "सीखब",
+      "prompt_lang": "es",
+      "options": [
+        "To see, to observe",
+        "To read",
+        "To learn",
+        "To know"
+      ],
+      "correct_index": 2,
+      "explanation": "सीखब means \"To learn\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u13",
+      "lesson_id": "maithili_u13_l2"
+    },
+    {
+      "id": "maithili_u13_l2_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v155",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "सुनब",
+          "en": "To listen"
+        },
+        {
+          "es": "सीखब",
+          "en": "To learn"
+        },
+        {
+          "es": "कहब",
+          "en": "To say, to speak"
+        },
+        {
+          "es": "जानब",
+          "en": "To know"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Speaking & Communication.",
+      "unit_id": "maithili_u13",
+      "lesson_id": "maithili_u13_l2"
+    },
+    {
+      "id": "maithili_u13_l2_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v150",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"To say, to speak\"",
+      "prompt_lang": "en",
+      "options": [
+        "कहब",
+        "बाजब",
+        "देखब",
+        "सीखब"
+      ],
+      "correct_index": 0,
+      "explanation": "\"To say, to speak\" is \"कहब\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u13",
+      "lesson_id": "maithili_u13_l2"
+    },
+    {
+      "id": "maithili_u13_l2_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v151",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "To know",
+      "answer": "जानब",
+      "options": [
+        "पढ़ब",
+        "सीखब",
+        "सुनब",
+        "जानब"
+      ],
+      "explanation": "जानब means \"To know\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u13",
+      "lesson_id": "maithili_u13_l2"
+    },
+    {
+      "id": "maithili_u13_l2_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v151",
+      "prompt": "जानब",
+      "prompt_lang": "es",
+      "options": [
+        "To know",
+        "To read",
+        "To listen",
+        "To speak"
+      ],
+      "correct_index": 0,
+      "explanation": "जानब means \"To know\" (Source: en_wiktionary_mai).",
+      "unit_id": "maithili_u13",
+      "lesson_id": "maithili_u13_l2"
+    },
+    {
+      "id": "maithili_u14_l1_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v157",
+      "prompt": "काटब",
+      "prompt_lang": "es",
+      "options": [
+        "To pour out",
+        "To want, desire",
+        "To promise",
+        "To cut, slice"
+      ],
+      "correct_index": 3,
+      "explanation": "काटब means \"To cut, slice\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l1"
+    },
+    {
+      "id": "maithili_u14_l1_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v158",
+      "prompt": "करब",
+      "prompt_lang": "es",
+      "options": [
+        "To do (to perform or execute, to commit)",
+        "To open",
+        "To get, receive",
+        "To grope"
+      ],
+      "correct_index": 0,
+      "explanation": "करब means \"To do (to perform or execute, to commit)\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l1"
+    },
+    {
+      "id": "maithili_u14_l1_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v157",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "काटब",
+          "en": "To cut, slice"
+        },
+        {
+          "es": "करब",
+          "en": "To do (to perform or execute, to commit)"
+        },
+        {
+          "es": "चाहब",
+          "en": "To want, desire"
+        },
+        {
+          "es": "खोलब",
+          "en": "To open"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Common Everyday Verbs.",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l1"
+    },
+    {
+      "id": "maithili_u14_l1_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v159",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"To want, desire\"",
+      "prompt_lang": "en",
+      "options": [
+        "टकटोरब",
+        "चाहब",
+        "ढारब",
+        "ठठब"
+      ],
+      "correct_index": 1,
+      "explanation": "\"To want, desire\" is \"चाहब\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l1"
+    },
+    {
+      "id": "maithili_u14_l1_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v160",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "To open",
+      "answer": "खोलब",
+      "options": [
+        "झकझोरब",
+        "करब",
+        "खोलब",
+        "फेकब"
+      ],
+      "explanation": "खोलब means \"To open\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l1"
+    },
+    {
+      "id": "maithili_u14_l1_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v161",
+      "prompt": "चलब",
+      "prompt_lang": "es",
+      "options": [
+        "To recognise",
+        "To cut, slice",
+        "To throw away",
+        "To move"
+      ],
+      "correct_index": 3,
+      "explanation": "चलब means \"To move\" (Source: en_wiktionary_mai).",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l1"
+    },
+    {
+      "id": "maithili_u14_l2_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v162",
+      "prompt": "घोसब",
+      "prompt_lang": "es",
+      "options": [
+        "To proclaim, declare",
+        "To open",
+        "To shake, sway, tremble",
+        "To do (to perform or execute, to commit)"
+      ],
+      "correct_index": 0,
+      "explanation": "घोसब means \"To proclaim, declare\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l2"
+    },
+    {
+      "id": "maithili_u14_l2_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v163",
+      "prompt": "गछब",
+      "prompt_lang": "es",
+      "options": [
+        "To outwit, outdo",
+        "To promise",
+        "To move",
+        "To want, desire"
+      ],
+      "correct_index": 1,
+      "explanation": "गछब means \"To promise\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l2"
+    },
+    {
+      "id": "maithili_u14_l2_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v162",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "घोसब",
+          "en": "To proclaim, declare"
+        },
+        {
+          "es": "गछब",
+          "en": "To promise"
+        },
+        {
+          "es": "छकब",
+          "en": "To be outwitted or surpassed"
+        },
+        {
+          "es": "छकाएब",
+          "en": "To outwit, outdo"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Common Everyday Verbs.",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l2"
+    },
+    {
+      "id": "maithili_u14_l2_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v164",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"To be outwitted or surpassed\"",
+      "prompt_lang": "en",
+      "options": [
+        "छकब",
+        "थाकब",
+        "टकटोरब",
+        "बेचब"
+      ],
+      "correct_index": 0,
+      "explanation": "\"To be outwitted or surpassed\" is \"छकब\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l2"
+    },
+    {
+      "id": "maithili_u14_l2_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v165",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "To outwit, outdo",
+      "answer": "छकाएब",
+      "options": [
+        "काटब",
+        "गछब",
+        "चाहब",
+        "छकाएब"
+      ],
+      "explanation": "छकाएब means \"To outwit, outdo\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l2"
+    },
+    {
+      "id": "maithili_u14_l2_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v166",
+      "prompt": "झकझोरब",
+      "prompt_lang": "es",
+      "options": [
+        "To grope",
+        "To do (to perform or execute, to commit)",
+        "To pull and tug, shake violently",
+        "To open"
+      ],
+      "correct_index": 2,
+      "explanation": "झकझोरब means \"To pull and tug, shake violently\" (Source: en_wiktionary_mai).",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l2"
+    },
+    {
+      "id": "maithili_u14_l3_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v167",
+      "prompt": "टकटोरब",
+      "prompt_lang": "es",
+      "options": [
+        "To cut, slice",
+        "To promise",
+        "To grope",
+        "To move"
+      ],
+      "correct_index": 2,
+      "explanation": "टकटोरब means \"To grope\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l3"
+    },
+    {
+      "id": "maithili_u14_l3_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v168",
+      "prompt": "टकसब",
+      "prompt_lang": "es",
+      "options": [
+        "To budge, move aside, stir",
+        "To cut, slice",
+        "To recognise, identify",
+        "To open"
+      ],
+      "correct_index": 0,
+      "explanation": "टकसब means \"To budge, move aside, stir\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l3"
+    },
+    {
+      "id": "maithili_u14_l3_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v167",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "टकटोरब",
+          "en": "To grope"
+        },
+        {
+          "es": "टकसब",
+          "en": "To budge, move aside, stir"
+        },
+        {
+          "es": "ठठब",
+          "en": "To stand against"
+        },
+        {
+          "es": "डोलब",
+          "en": "To shake, sway, tremble"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Common Everyday Verbs.",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l3"
+    },
+    {
+      "id": "maithili_u14_l3_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v169",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"To stand against\"",
+      "prompt_lang": "en",
+      "options": [
+        "चलब",
+        "काटब",
+        "पहिचानब",
+        "ठठब"
+      ],
+      "correct_index": 3,
+      "explanation": "\"To stand against\" is \"ठठब\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l3"
+    },
+    {
+      "id": "maithili_u14_l3_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v170",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "To shake, sway, tremble",
+      "answer": "डोलब",
+      "options": [
+        "चिन्हब",
+        "करब",
+        "डोलब",
+        "गछब"
+      ],
+      "explanation": "डोलब means \"To shake, sway, tremble\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l3"
+    },
+    {
+      "id": "maithili_u14_l3_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v171",
+      "prompt": "ढारब",
+      "prompt_lang": "es",
+      "options": [
+        "To stand against",
+        "To pour out",
+        "To cut, slice",
+        "To move"
+      ],
+      "correct_index": 1,
+      "explanation": "ढारब means \"To pour out\" (Source: en_wiktionary_mai).",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l3"
+    },
+    {
+      "id": "maithili_u14_l4_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v172",
+      "prompt": "ढाहब",
+      "prompt_lang": "es",
+      "options": [
+        "To demolish, dismantle",
+        "To shake, sway, tremble",
+        "To proclaim, declare",
+        "To do (to perform or execute, to commit)"
+      ],
+      "correct_index": 0,
+      "explanation": "ढाहब means \"To demolish, dismantle\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l4"
+    },
+    {
+      "id": "maithili_u14_l4_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v173",
+      "prompt": "चिन्हब",
+      "prompt_lang": "es",
+      "options": [
+        "To want, desire",
+        "To open",
+        "To pour out",
+        "To recognise, identify"
+      ],
+      "correct_index": 3,
+      "explanation": "चिन्हब means \"To recognise, identify\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l4"
+    },
+    {
+      "id": "maithili_u14_l4_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v172",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "ढाहब",
+          "en": "To demolish, dismantle"
+        },
+        {
+          "es": "चिन्हब",
+          "en": "To recognise, identify"
+        },
+        {
+          "es": "थाकब",
+          "en": "To become tired, exhausted"
+        },
+        {
+          "es": "बढ़ब",
+          "en": "To increase (in amount or intensity)"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Common Everyday Verbs.",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l4"
+    },
+    {
+      "id": "maithili_u14_l4_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v174",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"To become tired, exhausted\"",
+      "prompt_lang": "en",
+      "options": [
+        "खोलब",
+        "पहिचानब",
+        "थाकब",
+        "झकझोरब"
+      ],
+      "correct_index": 2,
+      "explanation": "\"To become tired, exhausted\" is \"थाकब\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l4"
+    },
+    {
+      "id": "maithili_u14_l4_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v175",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "To increase (in amount or intensity)",
+      "answer": "बढ़ब",
+      "options": [
+        "ढारब",
+        "गछब",
+        "बढ़ब",
+        "बिगब"
+      ],
+      "explanation": "बढ़ब means \"To increase (in amount or intensity)\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l4"
+    },
+    {
+      "id": "maithili_u14_l4_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v176",
+      "prompt": "पीसब",
+      "prompt_lang": "es",
+      "options": [
+        "To grind",
+        "To stand against",
+        "To outwit, outdo",
+        "To do (to perform or execute, to commit)"
+      ],
+      "correct_index": 0,
+      "explanation": "पीसब means \"To grind\" (Source: en_wiktionary_mai).",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l4"
+    },
+    {
+      "id": "maithili_u14_l5_e1",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v177",
+      "prompt": "बेचब",
+      "prompt_lang": "es",
+      "options": [
+        "To recognise",
+        "To stand against",
+        "To increase (in amount or intensity)",
+        "To sell"
+      ],
+      "correct_index": 3,
+      "explanation": "बेचब means \"To sell\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l5"
+    },
+    {
+      "id": "maithili_u14_l5_e2",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v178",
+      "prompt": "पाएब",
+      "prompt_lang": "es",
+      "options": [
+        "To get, receive",
+        "To grope",
+        "To throw away",
+        "To do (to perform or execute, to commit)"
+      ],
+      "correct_index": 0,
+      "explanation": "पाएब means \"To get, receive\" in Standard Maithili (Mithila / Janakpur). (Source: en_wiktionary_mai)",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l5"
+    },
+    {
+      "id": "maithili_u14_l5_e3",
+      "type": "match_pairs",
+      "vocab_id": "maithili_v177",
+      "prompt": "Match the Standard Maithili (Mithila / Janakpur) words with their meanings",
+      "pairs": [
+        {
+          "es": "बेचब",
+          "en": "To sell"
+        },
+        {
+          "es": "पाएब",
+          "en": "To get, receive"
+        },
+        {
+          "es": "पहिचानब",
+          "en": "To recognise"
+        },
+        {
+          "es": "फेकब",
+          "en": "To throw, to hurl"
+        }
+      ],
+      "explanation": "Matched 4 attested Standard Maithili (Mithila / Janakpur) words from Common Everyday Verbs.",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l5"
+    },
+    {
+      "id": "maithili_u14_l5_e4",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v179",
+      "prompt": "Choose the Standard Maithili (Mithila / Janakpur) word for \"To recognise\"",
+      "prompt_lang": "en",
+      "options": [
+        "ठठब",
+        "पहिचानब",
+        "चाहब",
+        "गछब"
+      ],
+      "correct_index": 1,
+      "explanation": "\"To recognise\" is \"पहिचानब\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l5"
+    },
+    {
+      "id": "maithili_u14_l5_e5",
+      "type": "fill_blank",
+      "vocab_id": "maithili_v180",
+      "before": "Standard Maithili (Mithila / Janakpur): ",
+      "after": "",
+      "translation": "To throw, to hurl",
+      "answer": "फेकब",
+      "options": [
+        "फेकब",
+        "चिन्हब",
+        "पाएब",
+        "घोसब"
+      ],
+      "explanation": "फेकब means \"To throw, to hurl\" in Standard Maithili (Mithila / Janakpur).",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l5"
+    },
+    {
+      "id": "maithili_u14_l5_e6",
+      "type": "multiple_choice",
+      "vocab_id": "maithili_v181",
+      "prompt": "बिगब",
+      "prompt_lang": "es",
+      "options": [
+        "To move",
+        "To increase (in amount or intensity)",
+        "To cut, slice",
+        "To throw away"
+      ],
+      "correct_index": 3,
+      "explanation": "बिगब means \"To throw away\" (Source: en_wiktionary_mai).",
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l5"
+    }
+  ]
+}

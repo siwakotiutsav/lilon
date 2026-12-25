@@ -104,26 +104,44 @@ class AiTutorService {
       );
     }
 
-    // 4. Search verified vocabulary (target script, English, or pronunciation)
+    // 4. Search verified/source-checked vocabulary (target script, English, Nepali, or pronunciation)
+    final isNepaliUi = explanationLanguageCode == 'ne';
+    final queryTokens = rawLower
+        .split(RegExp(r'[\s,.;:!?()।"\-]+'))
+        .where((t) => t.isNotEmpty)
+        .toSet();
+    final normQueryTokens = normQuery
+        .split(' ')
+        .where((t) => t.isNotEmpty)
+        .toSet();
+
+    bool matchesTerm(String candidate, {required bool normalized}) {
+      if (candidate.isEmpty) return false;
+      final haystack = normalized ? normQuery : rawLower;
+      final tokens = normalized ? normQueryTokens : queryTokens;
+      if (haystack == candidate) return true;
+      if (tokens.contains(candidate)) return true;
+      // Only allow substring matching for multi-word phrases or whole-word boundaries
+      if (candidate.contains(' ') && haystack.contains(candidate)) return true;
+      return false;
+    }
+
     final matchedVocab = <VocabItem>[];
     for (final v in verifiedVocab) {
-      final targetLower = v.spanish.toLowerCase();
-      final pronLower = v.pronunciation.toLowerCase();
+      final targetLower = v.spanish.toLowerCase().trim();
+      final pronLower = v.pronunciation.toLowerCase().trim();
+      final nepLower = v.nepali.toLowerCase().trim();
       final normTarget = SpeechGrader.normalize(v.spanish);
       final normEng = SpeechGrader.normalize(v.english);
+      final normNep = SpeechGrader.normalize(v.nepali);
 
-      final directHit = (targetLower.isNotEmpty &&
-              (rawLower.contains(targetLower) ||
-                  targetLower.contains(rawLower))) ||
-          (normTarget.isNotEmpty &&
-              normQuery.isNotEmpty &&
-              (normQuery.contains(normTarget) ||
-                  normTarget.contains(normQuery))) ||
-          (normEng.length >= 3 &&
-              normQuery.isNotEmpty &&
-              (normQuery.contains(normEng) ||
-                  (normQuery.length >= 3 && normEng.contains(normQuery)))) ||
-          (pronLower.length >= 3 && rawLower.contains(pronLower));
+      final directHit = matchesTerm(targetLower, normalized: false) ||
+          matchesTerm(normTarget, normalized: true) ||
+          (normEng.length >= 3 && matchesTerm(normEng, normalized: true)) ||
+          (nepLower.length >= 2 &&
+              (matchesTerm(nepLower, normalized: false) ||
+                  matchesTerm(normNep, normalized: true))) ||
+          (pronLower.length >= 3 && matchesTerm(pronLower, normalized: false));
 
       if (directHit) {
         matchedVocab.add(v);
@@ -133,18 +151,35 @@ class AiTutorService {
 
     if (matchedVocab.isNotEmpty) {
       final buf = StringBuffer(
-        'From the verified ${course.name} (${dialect.name}) dictionary:\n',
+        isNepaliUi
+            ? '${course.name} (${dialect.name}) शब्दकोशबाट प्राप्त जानकारी:\n'
+            : 'From the ${course.name} (${dialect.name}) language database:\n',
       );
       final cites = <String>[];
       for (final v in matchedVocab) {
         buf.writeln('• ${v.spanish} = ${v.english}');
-        if (v.pronunciation.isNotEmpty) {
-          buf.writeln('  Pronunciation guide: /${v.pronunciation}/');
+        if (v.nepali.isNotEmpty) {
+          buf.writeln(
+            isNepaliUi
+                ? '  नेपाली अर्थ: ${v.nepali}'
+                : '  Nepali gloss: ${v.nepali}',
+          );
+        }
+        if (v.pronunciation.isNotEmpty && v.pronunciation != v.spanish) {
+          buf.writeln(
+            isNepaliUi
+                ? '  उच्चारण: /${v.pronunciation}/'
+                : '  Pronunciation guide: /${v.pronunciation}/',
+          );
         }
         if (v.exampleEs.isNotEmpty) {
           buf.writeln('  Example: "${v.exampleEs}" — ${v.exampleEn}');
         }
-        cites.add('Verified Vocab (${v.id})');
+        final srcLabel = v.source.isNotEmpty ? ' • ${v.source}' : '';
+        final revLabel = v.verificationStatus == 'LINGUIST_REVIEW_REQUIRED'
+            ? ' [Awaiting Native Review]'
+            : '';
+        cites.add('${v.id}$srcLabel$revLabel');
       }
       return TutorReply(
         answer: buf.toString().trim(),

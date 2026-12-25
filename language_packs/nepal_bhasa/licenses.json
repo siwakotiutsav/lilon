@@ -1,0 +1,21 @@
+{
+  "language_id": "nepal_bhasa",
+  "dialect_id": "new_kathmandu_patan",
+  "noncommercial_project": true,
+  "licenses": [
+    {
+      "spdx": "CC-BY-SA-4.0",
+      "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "applies_to": "Devanagari Newar lemmas extracted from English Wiktionary",
+      "attribution_required": true
+    },
+    {
+      "spdx": "CC-BY-4.0",
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "applies_to": "Kathmandu Newar forms & Nepali glosses from lexibank/halenepal and lexibank/liunewari",
+      "attribution_required": true
+    }
+  ]
+}

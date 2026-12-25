@@ -434,6 +434,24 @@ class _LanguageCatalogScreenState extends State<LanguageCatalogScreen> {
                               Expanded(
                                 child: OutlinedButton.icon(
                                   key: ValueKey(
+                                    'update_pack_${course.languageId}',
+                                  ),
+                                  onPressed: () {
+                                    Navigator.pop(ctx);
+                                    _installAndOptionallySwitch(
+                                      course,
+                                      selectedDialectId,
+                                      switchAfter: isActive,
+                                    );
+                                  },
+                                  icon: const Icon(Icons.sync_rounded),
+                                  label: const Text('Update Pack'),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: OutlinedButton.icon(
+                                  key: ValueKey(
                                     'remove_pack_${course.languageId}',
                                   ),
                                   style: OutlinedButton.styleFrom(
@@ -446,7 +464,7 @@ class _LanguageCatalogScreenState extends State<LanguageCatalogScreen> {
                                     if (ctx.mounted) Navigator.pop(ctx);
                                   },
                                   icon: const Icon(Icons.delete_outline_rounded),
-                                  label: const Text('Remove Pack'),
+                                  label: const Text('Remove'),
                                 ),
                               ),
                             ],
@@ -682,6 +700,30 @@ class _LanguageCatalogScreenState extends State<LanguageCatalogScreen> {
                                         ),
                                       ),
                                     ),
+                                    if (course.hasInstallablePack &&
+                                        course.verificationStatus ==
+                                            ContentVerificationStatus
+                                                .linguistReviewRequired)
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 7,
+                                          vertical: 2,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: AppColors.gold
+                                              .withValues(alpha: 0.18),
+                                          borderRadius:
+                                              BorderRadius.circular(7),
+                                        ),
+                                        child: const Text(
+                                          'AWAITING NATIVE REVIEW',
+                                          style: TextStyle(
+                                            fontSize: 9.5,
+                                            fontWeight: FontWeight.w900,
+                                            color: AppColors.goldDark,
+                                          ),
+                                        ),
+                                      ),
                                     if (installed)
                                       Container(
                                         padding: const EdgeInsets.symmetric(

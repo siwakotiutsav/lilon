@@ -1,0 +1,2390 @@
+{
+  "language_id": "tamang",
+  "dialect_id": "tamang_western",
+  "verification_status": "LINGUIST_REVIEW_REQUIRED",
+  "unit_count": 18,
+  "lesson_count": 77,
+  "lessons": [
+    {
+      "unit_id": "tamang_u1",
+      "lesson_id": "tamang_u1_l1",
+      "order": 1,
+      "lesson_title": "Pronouns & Core Basics 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (I, Thou, We (incl))"
+      ],
+      "vocabulary_ids": [
+        "tamang_v1",
+        "tamang_v2",
+        "tamang_v3",
+        "tamang_v4",
+        "tamang_v5"
+      ],
+      "grammar_concepts": [
+        "Pronouns & Core Basics in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u1_l1_e1",
+        "tamang_u1_l1_e2",
+        "tamang_u1_l1_e3",
+        "tamang_u1_l1_e4",
+        "tamang_u1_l1_e5",
+        "tamang_u1_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u1",
+      "lesson_id": "tamang_u1_l2",
+      "order": 2,
+      "lesson_title": "Pronouns & Core Basics 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Who, What, Not)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v6",
+        "tamang_v7",
+        "tamang_v8",
+        "tamang_v9",
+        "tamang_v10"
+      ],
+      "grammar_concepts": [
+        "Pronouns & Core Basics in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u1_l2_e1",
+        "tamang_u1_l2_e2",
+        "tamang_u1_l2_e3",
+        "tamang_u1_l2_e4",
+        "tamang_u1_l2_e5",
+        "tamang_u1_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u1",
+      "lesson_id": "tamang_u1_l3",
+      "order": 3,
+      "lesson_title": "Pronouns & Core Basics 3",
+      "learning_objectives": [
+        "Recognize and match 4 attested Western Tamang (Sahu) words (Person, Name, I)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v11",
+        "tamang_v12",
+        "tamang_v1",
+        "tamang_v2"
+      ],
+      "grammar_concepts": [
+        "Pronouns & Core Basics in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u1_l3_e1",
+        "tamang_u1_l3_e2",
+        "tamang_u1_l3_e3",
+        "tamang_u1_l3_e4",
+        "tamang_u1_l3_e5",
+        "tamang_u1_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u2",
+      "lesson_id": "tamang_u2_l1",
+      "order": 1,
+      "lesson_title": "Numbers & Counting 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Three, Four, Five)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v13",
+        "tamang_v14",
+        "tamang_v15",
+        "tamang_v16",
+        "tamang_v17"
+      ],
+      "grammar_concepts": [
+        "Numbers & Counting in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u2_l1_e1",
+        "tamang_u2_l1_e2",
+        "tamang_u2_l1_e3",
+        "tamang_u2_l1_e4",
+        "tamang_u2_l1_e5",
+        "tamang_u2_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u2",
+      "lesson_id": "tamang_u2_l2",
+      "order": 2,
+      "lesson_title": "Numbers & Counting 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Eight, Nine, Ten)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v18",
+        "tamang_v19",
+        "tamang_v20",
+        "tamang_v21",
+        "tamang_v22"
+      ],
+      "grammar_concepts": [
+        "Numbers & Counting in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u2_l2_e1",
+        "tamang_u2_l2_e2",
+        "tamang_u2_l2_e3",
+        "tamang_u2_l2_e4",
+        "tamang_u2_l2_e5",
+        "tamang_u2_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u2",
+      "lesson_id": "tamang_u2_l3",
+      "order": 3,
+      "lesson_title": "Numbers & Counting 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Twenty, Twenty-two, Twenty-nine)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v23",
+        "tamang_v24",
+        "tamang_v25",
+        "tamang_v26",
+        "tamang_v27"
+      ],
+      "grammar_concepts": [
+        "Numbers & Counting in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u2_l3_e1",
+        "tamang_u2_l3_e2",
+        "tamang_u2_l3_e3",
+        "tamang_u2_l3_e4",
+        "tamang_u2_l3_e5",
+        "tamang_u2_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u2",
+      "lesson_id": "tamang_u2_l4",
+      "order": 4,
+      "lesson_title": "Numbers & Counting 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Forty, Fifty, Sixty)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v28",
+        "tamang_v29",
+        "tamang_v30",
+        "tamang_v31",
+        "tamang_v32"
+      ],
+      "grammar_concepts": [
+        "Numbers & Counting in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u2_l4_e1",
+        "tamang_u2_l4_e2",
+        "tamang_u2_l4_e3",
+        "tamang_u2_l4_e4",
+        "tamang_u2_l4_e5",
+        "tamang_u2_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u2",
+      "lesson_id": "tamang_u2_l5",
+      "order": 5,
+      "lesson_title": "Numbers & Counting 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Ninety, Ninety-eight, Ninety-nine)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v33",
+        "tamang_v34",
+        "tamang_v35",
+        "tamang_v36",
+        "tamang_v37"
+      ],
+      "grammar_concepts": [
+        "Numbers & Counting in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u2_l5_e1",
+        "tamang_u2_l5_e2",
+        "tamang_u2_l5_e3",
+        "tamang_u2_l5_e4",
+        "tamang_u2_l5_e5",
+        "tamang_u2_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u3",
+      "lesson_id": "tamang_u3_l1",
+      "order": 1,
+      "lesson_title": "Colors & Descriptions 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Tight, Loose, Heavy)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v38",
+        "tamang_v39",
+        "tamang_v40",
+        "tamang_v41",
+        "tamang_v42"
+      ],
+      "grammar_concepts": [
+        "Colors & Descriptions in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u3_l1_e1",
+        "tamang_u3_l1_e2",
+        "tamang_u3_l1_e3",
+        "tamang_u3_l1_e4",
+        "tamang_u3_l1_e5",
+        "tamang_u3_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u3",
+      "lesson_id": "tamang_u3_l2",
+      "order": 2,
+      "lesson_title": "Colors & Descriptions 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Thin (density), Hard, Soft)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v43",
+        "tamang_v44",
+        "tamang_v45",
+        "tamang_v46",
+        "tamang_v47"
+      ],
+      "grammar_concepts": [
+        "Colors & Descriptions in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u3_l2_e1",
+        "tamang_u3_l2_e2",
+        "tamang_u3_l2_e3",
+        "tamang_u3_l2_e4",
+        "tamang_u3_l2_e5",
+        "tamang_u3_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u3",
+      "lesson_id": "tamang_u3_l3",
+      "order": 3,
+      "lesson_title": "Colors & Descriptions 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Flexible, Brittle, Slick)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v48",
+        "tamang_v49",
+        "tamang_v50",
+        "tamang_v51",
+        "tamang_v52"
+      ],
+      "grammar_concepts": [
+        "Colors & Descriptions in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u3_l3_e1",
+        "tamang_u3_l3_e2",
+        "tamang_u3_l3_e3",
+        "tamang_u3_l3_e4",
+        "tamang_u3_l3_e5",
+        "tamang_u3_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u3",
+      "lesson_id": "tamang_u3_l4",
+      "order": 4,
+      "lesson_title": "Colors & Descriptions 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Damp, Wet, Pleasant)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v53",
+        "tamang_v54",
+        "tamang_v55",
+        "tamang_v56",
+        "tamang_v57"
+      ],
+      "grammar_concepts": [
+        "Colors & Descriptions in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u3_l4_e1",
+        "tamang_u3_l4_e2",
+        "tamang_u3_l4_e3",
+        "tamang_u3_l4_e4",
+        "tamang_u3_l4_e5",
+        "tamang_u3_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u3",
+      "lesson_id": "tamang_u3_l5",
+      "order": 5,
+      "lesson_title": "Colors & Descriptions 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Salty, Fragrant, Fetid)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v58",
+        "tamang_v59",
+        "tamang_v60",
+        "tamang_v61",
+        "tamang_v62"
+      ],
+      "grammar_concepts": [
+        "Colors & Descriptions in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u3_l5_e1",
+        "tamang_u3_l5_e2",
+        "tamang_u3_l5_e3",
+        "tamang_u3_l5_e4",
+        "tamang_u3_l5_e5",
+        "tamang_u3_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u4",
+      "lesson_id": "tamang_u4_l1",
+      "order": 1,
+      "lesson_title": "Food & Drinks 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Sweet, Hot, spicy, Sour)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v63",
+        "tamang_v64",
+        "tamang_v65",
+        "tamang_v66",
+        "tamang_v67"
+      ],
+      "grammar_concepts": [
+        "Food & Drinks in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u4_l1_e1",
+        "tamang_u4_l1_e2",
+        "tamang_u4_l1_e3",
+        "tamang_u4_l1_e4",
+        "tamang_u4_l1_e5",
+        "tamang_u4_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u4",
+      "lesson_id": "tamang_u4_l2",
+      "order": 2,
+      "lesson_title": "Food & Drinks 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Vegetable patch, Drink, Eat)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v68",
+        "tamang_v69",
+        "tamang_v70",
+        "tamang_v71",
+        "tamang_v72"
+      ],
+      "grammar_concepts": [
+        "Food & Drinks in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u4_l2_e1",
+        "tamang_u4_l2_e2",
+        "tamang_u4_l2_e3",
+        "tamang_u4_l2_e4",
+        "tamang_u4_l2_e5",
+        "tamang_u4_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u4",
+      "lesson_id": "tamang_u4_l3",
+      "order": 3,
+      "lesson_title": "Food & Drinks 3",
+      "learning_objectives": [
+        "Recognize and match 4 attested Western Tamang (Sahu) words (Lay egg, Milk a cow, Sweet)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v73",
+        "tamang_v74",
+        "tamang_v63",
+        "tamang_v64"
+      ],
+      "grammar_concepts": [
+        "Food & Drinks in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u4_l3_e1",
+        "tamang_u4_l3_e2",
+        "tamang_u4_l3_e3",
+        "tamang_u4_l3_e4",
+        "tamang_u4_l3_e5",
+        "tamang_u4_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u5",
+      "lesson_id": "tamang_u5_l1",
+      "order": 1,
+      "lesson_title": "Everyday Objects & Essentials 1",
+      "learning_objectives": [
+        "Recognize and match 4 attested Western Tamang (Sahu) words (Can (be able to do something), Know (something), Let (s.o. do s.th.))"
+      ],
+      "vocabulary_ids": [
+        "tamang_v75",
+        "tamang_v76",
+        "tamang_v77",
+        "tamang_v78"
+      ],
+      "grammar_concepts": [
+        "Everyday Objects & Essentials in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u5_l1_e1",
+        "tamang_u5_l1_e2",
+        "tamang_u5_l1_e3",
+        "tamang_u5_l1_e4",
+        "tamang_u5_l1_e5",
+        "tamang_u5_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u6",
+      "lesson_id": "tamang_u6_l1",
+      "order": 1,
+      "lesson_title": "Home, Village & Places 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Road, Village, Town)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v79",
+        "tamang_v80",
+        "tamang_v81",
+        "tamang_v82",
+        "tamang_v83"
+      ],
+      "grammar_concepts": [
+        "Home, Village & Places in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u6_l1_e1",
+        "tamang_u6_l1_e2",
+        "tamang_u6_l1_e3",
+        "tamang_u6_l1_e4",
+        "tamang_u6_l1_e5",
+        "tamang_u6_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u6",
+      "lesson_id": "tamang_u6_l2",
+      "order": 2,
+      "lesson_title": "Home, Village & Places 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (House, Cow shed, Hog house)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v84",
+        "tamang_v85",
+        "tamang_v86",
+        "tamang_v87",
+        "tamang_v88"
+      ],
+      "grammar_concepts": [
+        "Home, Village & Places in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u6_l2_e1",
+        "tamang_u6_l2_e2",
+        "tamang_u6_l2_e3",
+        "tamang_u6_l2_e4",
+        "tamang_u6_l2_e5",
+        "tamang_u6_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u6",
+      "lesson_id": "tamang_u6_l3",
+      "order": 3,
+      "lesson_title": "Home, Village & Places 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Wall, Mud, Lime)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v89",
+        "tamang_v90",
+        "tamang_v91",
+        "tamang_v92",
+        "tamang_v93"
+      ],
+      "grammar_concepts": [
+        "Home, Village & Places in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u6_l3_e1",
+        "tamang_u6_l3_e2",
+        "tamang_u6_l3_e3",
+        "tamang_u6_l3_e4",
+        "tamang_u6_l3_e5",
+        "tamang_u6_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u6",
+      "lesson_id": "tamang_u6_l4",
+      "order": 4,
+      "lesson_title": "Home, Village & Places 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Beam, Rafter, Cane, rattan)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v94",
+        "tamang_v95",
+        "tamang_v96",
+        "tamang_v97",
+        "tamang_v98"
+      ],
+      "grammar_concepts": [
+        "Home, Village & Places in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u6_l4_e1",
+        "tamang_u6_l4_e2",
+        "tamang_u6_l4_e3",
+        "tamang_u6_l4_e4",
+        "tamang_u6_l4_e5",
+        "tamang_u6_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u6",
+      "lesson_id": "tamang_u6_l5",
+      "order": 5,
+      "lesson_title": "Home, Village & Places 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Ladder, Veranda, Doorway)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v99",
+        "tamang_v100",
+        "tamang_v101",
+        "tamang_v102",
+        "tamang_v103"
+      ],
+      "grammar_concepts": [
+        "Home, Village & Places in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u6_l5_e1",
+        "tamang_u6_l5_e2",
+        "tamang_u6_l5_e3",
+        "tamang_u6_l5_e4",
+        "tamang_u6_l5_e5",
+        "tamang_u6_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u7",
+      "lesson_id": "tamang_u7_l1",
+      "order": 1,
+      "lesson_title": "Nature & Environment 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Big, Long, Small)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v104",
+        "tamang_v105",
+        "tamang_v106",
+        "tamang_v107",
+        "tamang_v108"
+      ],
+      "grammar_concepts": [
+        "Nature & Environment in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u7_l1_e1",
+        "tamang_u7_l1_e2",
+        "tamang_u7_l1_e3",
+        "tamang_u7_l1_e4",
+        "tamang_u7_l1_e5",
+        "tamang_u7_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u7",
+      "lesson_id": "tamang_u7_l2",
+      "order": 2,
+      "lesson_title": "Nature & Environment 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Dog, Tree, Seed)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v109",
+        "tamang_v110",
+        "tamang_v111",
+        "tamang_v112",
+        "tamang_v113"
+      ],
+      "grammar_concepts": [
+        "Nature & Environment in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u7_l2_e1",
+        "tamang_u7_l2_e2",
+        "tamang_u7_l2_e3",
+        "tamang_u7_l2_e4",
+        "tamang_u7_l2_e5",
+        "tamang_u7_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u7",
+      "lesson_id": "tamang_u7_l3",
+      "order": 3,
+      "lesson_title": "Nature & Environment 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Bite, Hear, Sleep)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v114",
+        "tamang_v115",
+        "tamang_v116",
+        "tamang_v117",
+        "tamang_v118"
+      ],
+      "grammar_concepts": [
+        "Nature & Environment in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u7_l3_e1",
+        "tamang_u7_l3_e2",
+        "tamang_u7_l3_e3",
+        "tamang_u7_l3_e4",
+        "tamang_u7_l3_e5",
+        "tamang_u7_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u7",
+      "lesson_id": "tamang_u7_l4",
+      "order": 4,
+      "lesson_title": "Nature & Environment 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Fly, Sit, Stand)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v119",
+        "tamang_v120",
+        "tamang_v121",
+        "tamang_v122",
+        "tamang_v123"
+      ],
+      "grammar_concepts": [
+        "Nature & Environment in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u7_l4_e1",
+        "tamang_u7_l4_e2",
+        "tamang_u7_l4_e3",
+        "tamang_u7_l4_e4",
+        "tamang_u7_l4_e5",
+        "tamang_u7_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u7",
+      "lesson_id": "tamang_u7_l5",
+      "order": 5,
+      "lesson_title": "Nature & Environment 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Stone, Sand, Earth)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v124",
+        "tamang_v125",
+        "tamang_v126",
+        "tamang_v127",
+        "tamang_v128"
+      ],
+      "grammar_concepts": [
+        "Nature & Environment in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u7_l5_e1",
+        "tamang_u7_l5_e2",
+        "tamang_u7_l5_e3",
+        "tamang_u7_l5_e4",
+        "tamang_u7_l5_e5",
+        "tamang_u7_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u8",
+      "lesson_id": "tamang_u8_l1",
+      "order": 1,
+      "lesson_title": "Animals & Birds 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Animal, Rooster, Hen)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v129",
+        "tamang_v130",
+        "tamang_v131",
+        "tamang_v132",
+        "tamang_v133"
+      ],
+      "grammar_concepts": [
+        "Animals & Birds in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u8_l1_e1",
+        "tamang_u8_l1_e2",
+        "tamang_u8_l1_e3",
+        "tamang_u8_l1_e4",
+        "tamang_u8_l1_e5",
+        "tamang_u8_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u8",
+      "lesson_id": "tamang_u8_l2",
+      "order": 2,
+      "lesson_title": "Animals & Birds 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Duck, Pigeon, Pheasant)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v134",
+        "tamang_v135",
+        "tamang_v136",
+        "tamang_v137",
+        "tamang_v138"
+      ],
+      "grammar_concepts": [
+        "Animals & Birds in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u8_l2_e1",
+        "tamang_u8_l2_e2",
+        "tamang_u8_l2_e3",
+        "tamang_u8_l2_e4",
+        "tamang_u8_l2_e5",
+        "tamang_u8_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u8",
+      "lesson_id": "tamang_u8_l3",
+      "order": 3,
+      "lesson_title": "Animals & Birds 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Swallow, Nest, Wing)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v139",
+        "tamang_v140",
+        "tamang_v141",
+        "tamang_v142",
+        "tamang_v143"
+      ],
+      "grammar_concepts": [
+        "Animals & Birds in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u8_l3_e1",
+        "tamang_u8_l3_e2",
+        "tamang_u8_l3_e3",
+        "tamang_u8_l3_e4",
+        "tamang_u8_l3_e5",
+        "tamang_u8_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u8",
+      "lesson_id": "tamang_u8_l4",
+      "order": 4,
+      "lesson_title": "Animals & Birds 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Woodpecker, Owl, Hawk)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v144",
+        "tamang_v145",
+        "tamang_v146",
+        "tamang_v147",
+        "tamang_v148"
+      ],
+      "grammar_concepts": [
+        "Animals & Birds in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u8_l4_e1",
+        "tamang_u8_l4_e2",
+        "tamang_u8_l4_e3",
+        "tamang_u8_l4_e4",
+        "tamang_u8_l4_e5",
+        "tamang_u8_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u8",
+      "lesson_id": "tamang_u8_l5",
+      "order": 5,
+      "lesson_title": "Animals & Birds 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Large bat, Fur, Buffalo)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v149",
+        "tamang_v150",
+        "tamang_v151",
+        "tamang_v152",
+        "tamang_v153"
+      ],
+      "grammar_concepts": [
+        "Animals & Birds in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u8_l5_e1",
+        "tamang_u8_l5_e2",
+        "tamang_u8_l5_e3",
+        "tamang_u8_l5_e4",
+        "tamang_u8_l5_e5",
+        "tamang_u8_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u9",
+      "lesson_id": "tamang_u9_l1",
+      "order": 1,
+      "lesson_title": "Time, Days & Seasons 1",
+      "learning_objectives": [
+        "Recognize and match 4 attested Western Tamang (Sahu) words (Sun, Moon, Star)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v154",
+        "tamang_v155",
+        "tamang_v156",
+        "tamang_v157"
+      ],
+      "grammar_concepts": [
+        "Time, Days & Seasons in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u9_l1_e1",
+        "tamang_u9_l1_e2",
+        "tamang_u9_l1_e3",
+        "tamang_u9_l1_e4",
+        "tamang_u9_l1_e5",
+        "tamang_u9_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u10",
+      "lesson_id": "tamang_u10_l1",
+      "order": 1,
+      "lesson_title": "Movement & Travel Verbs 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Bring, Come, Approach)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v158",
+        "tamang_v159",
+        "tamang_v160",
+        "tamang_v161",
+        "tamang_v162"
+      ],
+      "grammar_concepts": [
+        "Movement & Travel Verbs in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u10_l1_e1",
+        "tamang_u10_l1_e2",
+        "tamang_u10_l1_e3",
+        "tamang_u10_l1_e4",
+        "tamang_u10_l1_e5",
+        "tamang_u10_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u10",
+      "lesson_id": "tamang_u10_l2",
+      "order": 2,
+      "lesson_title": "Movement & Travel Verbs 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Enter, Go out, Cause to go out)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v163",
+        "tamang_v164",
+        "tamang_v165",
+        "tamang_v166",
+        "tamang_v167"
+      ],
+      "grammar_concepts": [
+        "Movement & Travel Verbs in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u10_l2_e1",
+        "tamang_u10_l2_e2",
+        "tamang_u10_l2_e3",
+        "tamang_u10_l2_e4",
+        "tamang_u10_l2_e5",
+        "tamang_u10_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u10",
+      "lesson_id": "tamang_u10_l3",
+      "order": 3,
+      "lesson_title": "Movement & Travel Verbs 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Run away, Take, Push)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v168",
+        "tamang_v169",
+        "tamang_v170",
+        "tamang_v171",
+        "tamang_v172"
+      ],
+      "grammar_concepts": [
+        "Movement & Travel Verbs in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u10_l3_e1",
+        "tamang_u10_l3_e2",
+        "tamang_u10_l3_e3",
+        "tamang_u10_l3_e4",
+        "tamang_u10_l3_e5",
+        "tamang_u10_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u10",
+      "lesson_id": "tamang_u10_l4",
+      "order": 4,
+      "lesson_title": "Movement & Travel Verbs 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Descend, Accompany, Follow)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v173",
+        "tamang_v174",
+        "tamang_v175",
+        "tamang_v176",
+        "tamang_v177"
+      ],
+      "grammar_concepts": [
+        "Movement & Travel Verbs in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u10_l4_e1",
+        "tamang_u10_l4_e2",
+        "tamang_u10_l4_e3",
+        "tamang_u10_l4_e4",
+        "tamang_u10_l4_e5",
+        "tamang_u10_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u10",
+      "lesson_id": "tamang_u10_l5",
+      "order": 5,
+      "lesson_title": "Movement & Travel Verbs 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Draw back, Cause to draw back, Reach for)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v178",
+        "tamang_v179",
+        "tamang_v180",
+        "tamang_v181",
+        "tamang_v182"
+      ],
+      "grammar_concepts": [
+        "Movement & Travel Verbs in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u10_l5_e1",
+        "tamang_u10_l5_e2",
+        "tamang_u10_l5_e3",
+        "tamang_u10_l5_e4",
+        "tamang_u10_l5_e5",
+        "tamang_u10_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u11",
+      "lesson_id": "tamang_u11_l1",
+      "order": 1,
+      "lesson_title": "Speaking & Communication 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Tell, Talk, Speak (a language))"
+      ],
+      "vocabulary_ids": [
+        "tamang_v183",
+        "tamang_v184",
+        "tamang_v185",
+        "tamang_v186",
+        "tamang_v187"
+      ],
+      "grammar_concepts": [
+        "Speaking & Communication in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u11_l1_e1",
+        "tamang_u11_l1_e2",
+        "tamang_u11_l1_e3",
+        "tamang_u11_l1_e4",
+        "tamang_u11_l1_e5",
+        "tamang_u11_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u11",
+      "lesson_id": "tamang_u11_l2",
+      "order": 2,
+      "lesson_title": "Speaking & Communication 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Whisper, Murmur, Exaggerate)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v188",
+        "tamang_v189",
+        "tamang_v190",
+        "tamang_v191",
+        "tamang_v192"
+      ],
+      "grammar_concepts": [
+        "Speaking & Communication in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u11_l2_e1",
+        "tamang_u11_l2_e2",
+        "tamang_u11_l2_e3",
+        "tamang_u11_l2_e4",
+        "tamang_u11_l2_e5",
+        "tamang_u11_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u11",
+      "lesson_id": "tamang_u11_l3",
+      "order": 3,
+      "lesson_title": "Speaking & Communication 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Ask, Answer, Listen)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v193",
+        "tamang_v194",
+        "tamang_v195",
+        "tamang_v196",
+        "tamang_v197"
+      ],
+      "grammar_concepts": [
+        "Speaking & Communication in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u11_l3_e1",
+        "tamang_u11_l3_e2",
+        "tamang_u11_l3_e3",
+        "tamang_u11_l3_e4",
+        "tamang_u11_l3_e5",
+        "tamang_u11_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u11",
+      "lesson_id": "tamang_u11_l4",
+      "order": 4,
+      "lesson_title": "Speaking & Communication 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Request, Beg, Persuade)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v198",
+        "tamang_v199",
+        "tamang_v200",
+        "tamang_v201",
+        "tamang_v202"
+      ],
+      "grammar_concepts": [
+        "Speaking & Communication in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u11_l4_e1",
+        "tamang_u11_l4_e2",
+        "tamang_u11_l4_e3",
+        "tamang_u11_l4_e4",
+        "tamang_u11_l4_e5",
+        "tamang_u11_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u11",
+      "lesson_id": "tamang_u11_l5",
+      "order": 5,
+      "lesson_title": "Speaking & Communication 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Tempt, Seduce, Stagger)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v203",
+        "tamang_v204",
+        "tamang_v205",
+        "tamang_v206",
+        "tamang_v207"
+      ],
+      "grammar_concepts": [
+        "Speaking & Communication in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u11_l5_e1",
+        "tamang_u11_l5_e2",
+        "tamang_u11_l5_e3",
+        "tamang_u11_l5_e4",
+        "tamang_u11_l5_e5",
+        "tamang_u11_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u12",
+      "lesson_id": "tamang_u12_l1",
+      "order": 1,
+      "lesson_title": "Common Everyday Verbs 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Rob, Plunder, Attack)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v208",
+        "tamang_v209",
+        "tamang_v210",
+        "tamang_v211",
+        "tamang_v212"
+      ],
+      "grammar_concepts": [
+        "Common Everyday Verbs in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u12_l1_e1",
+        "tamang_u12_l1_e2",
+        "tamang_u12_l1_e3",
+        "tamang_u12_l1_e4",
+        "tamang_u12_l1_e5",
+        "tamang_u12_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u12",
+      "lesson_id": "tamang_u12_l2",
+      "order": 2,
+      "lesson_title": "Common Everyday Verbs 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Suspect s.o., Interrogate, Deny)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v213",
+        "tamang_v214",
+        "tamang_v215",
+        "tamang_v216",
+        "tamang_v217"
+      ],
+      "grammar_concepts": [
+        "Common Everyday Verbs in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u12_l2_e1",
+        "tamang_u12_l2_e2",
+        "tamang_u12_l2_e3",
+        "tamang_u12_l2_e4",
+        "tamang_u12_l2_e5",
+        "tamang_u12_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u12",
+      "lesson_id": "tamang_u12_l3",
+      "order": 3,
+      "lesson_title": "Common Everyday Verbs 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Fine s.o., Persecute, Torture)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v218",
+        "tamang_v219",
+        "tamang_v220",
+        "tamang_v221",
+        "tamang_v222"
+      ],
+      "grammar_concepts": [
+        "Common Everyday Verbs in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u12_l3_e1",
+        "tamang_u12_l3_e2",
+        "tamang_u12_l3_e3",
+        "tamang_u12_l3_e4",
+        "tamang_u12_l3_e5",
+        "tamang_u12_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u12",
+      "lesson_id": "tamang_u12_l4",
+      "order": 4,
+      "lesson_title": "Common Everyday Verbs 4",
+      "learning_objectives": [
+        "Recognize and match 4 attested Western Tamang (Sahu) words (Avenge, File a case, Give final judgement)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v223",
+        "tamang_v224",
+        "tamang_v225",
+        "tamang_v208"
+      ],
+      "grammar_concepts": [
+        "Common Everyday Verbs in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u12_l4_e1",
+        "tamang_u12_l4_e2",
+        "tamang_u12_l4_e3",
+        "tamang_u12_l4_e4",
+        "tamang_u12_l4_e5",
+        "tamang_u12_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u13",
+      "lesson_id": "tamang_u13_l1",
+      "order": 1,
+      "lesson_title": "People & Personal Qualities 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Young, Aged, Experienced)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v226",
+        "tamang_v227",
+        "tamang_v228",
+        "tamang_v229",
+        "tamang_v230"
+      ],
+      "grammar_concepts": [
+        "People & Personal Qualities in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u13_l1_e1",
+        "tamang_u13_l1_e2",
+        "tamang_u13_l1_e3",
+        "tamang_u13_l1_e4",
+        "tamang_u13_l1_e5",
+        "tamang_u13_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u13",
+      "lesson_id": "tamang_u13_l2",
+      "order": 2,
+      "lesson_title": "People & Personal Qualities 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Violent, Gentle, Alive)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v231",
+        "tamang_v232",
+        "tamang_v233",
+        "tamang_v234",
+        "tamang_v235"
+      ],
+      "grammar_concepts": [
+        "People & Personal Qualities in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u13_l2_e1",
+        "tamang_u13_l2_e2",
+        "tamang_u13_l2_e3",
+        "tamang_u13_l2_e4",
+        "tamang_u13_l2_e5",
+        "tamang_u13_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u13",
+      "lesson_id": "tamang_u13_l3",
+      "order": 3,
+      "lesson_title": "People & Personal Qualities 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Blind, Deaf, Attentive)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v236",
+        "tamang_v237",
+        "tamang_v238",
+        "tamang_v239",
+        "tamang_v240"
+      ],
+      "grammar_concepts": [
+        "People & Personal Qualities in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u13_l3_e1",
+        "tamang_u13_l3_e2",
+        "tamang_u13_l3_e3",
+        "tamang_u13_l3_e4",
+        "tamang_u13_l3_e5",
+        "tamang_u13_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u13",
+      "lesson_id": "tamang_u13_l4",
+      "order": 4,
+      "lesson_title": "People & Personal Qualities 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Intelligent, Ignorant, Clever (hands))"
+      ],
+      "vocabulary_ids": [
+        "tamang_v241",
+        "tamang_v242",
+        "tamang_v243",
+        "tamang_v244",
+        "tamang_v245"
+      ],
+      "grammar_concepts": [
+        "People & Personal Qualities in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u13_l4_e1",
+        "tamang_u13_l4_e2",
+        "tamang_u13_l4_e3",
+        "tamang_u13_l4_e4",
+        "tamang_u13_l4_e5",
+        "tamang_u13_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u13",
+      "lesson_id": "tamang_u13_l5",
+      "order": 5,
+      "lesson_title": "People & Personal Qualities 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Insane, Good, Evil)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v246",
+        "tamang_v247",
+        "tamang_v248",
+        "tamang_v249",
+        "tamang_v250"
+      ],
+      "grammar_concepts": [
+        "People & Personal Qualities in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u13_l5_e1",
+        "tamang_u13_l5_e2",
+        "tamang_u13_l5_e3",
+        "tamang_u13_l5_e4",
+        "tamang_u13_l5_e5",
+        "tamang_u13_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u14",
+      "lesson_id": "tamang_u14_l1",
+      "order": 1,
+      "lesson_title": "Space, Size & Directions 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Far, Broad, Narrow)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v251",
+        "tamang_v252",
+        "tamang_v253",
+        "tamang_v254",
+        "tamang_v255"
+      ],
+      "grammar_concepts": [
+        "Space, Size & Directions in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u14_l1_e1",
+        "tamang_u14_l1_e2",
+        "tamang_u14_l1_e3",
+        "tamang_u14_l1_e4",
+        "tamang_u14_l1_e5",
+        "tamang_u14_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u14",
+      "lesson_id": "tamang_u14_l2",
+      "order": 2,
+      "lesson_title": "Space, Size & Directions 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Low, Deep, Shallow)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v256",
+        "tamang_v257",
+        "tamang_v258",
+        "tamang_v259",
+        "tamang_v260"
+      ],
+      "grammar_concepts": [
+        "Space, Size & Directions in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u14_l2_e1",
+        "tamang_u14_l2_e2",
+        "tamang_u14_l2_e3",
+        "tamang_u14_l2_e4",
+        "tamang_u14_l2_e5",
+        "tamang_u14_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u14",
+      "lesson_id": "tamang_u14_l3",
+      "order": 3,
+      "lesson_title": "Space, Size & Directions 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Covered, Bare, Left)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v261",
+        "tamang_v262",
+        "tamang_v263",
+        "tamang_v264",
+        "tamang_v265"
+      ],
+      "grammar_concepts": [
+        "Space, Size & Directions in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u14_l3_e1",
+        "tamang_u14_l3_e2",
+        "tamang_u14_l3_e3",
+        "tamang_u14_l3_e4",
+        "tamang_u14_l3_e5",
+        "tamang_u14_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u14",
+      "lesson_id": "tamang_u14_l4",
+      "order": 4,
+      "lesson_title": "Space, Size & Directions 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Straight, Twisted, Flat)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v266",
+        "tamang_v267",
+        "tamang_v268",
+        "tamang_v269",
+        "tamang_v270"
+      ],
+      "grammar_concepts": [
+        "Space, Size & Directions in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u14_l4_e1",
+        "tamang_u14_l4_e2",
+        "tamang_u14_l4_e3",
+        "tamang_u14_l4_e4",
+        "tamang_u14_l4_e5",
+        "tamang_u14_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u14",
+      "lesson_id": "tamang_u14_l5",
+      "order": 5,
+      "lesson_title": "Space, Size & Directions 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Rough, Solid, Hollow)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v271",
+        "tamang_v272",
+        "tamang_v273",
+        "tamang_v274",
+        "tamang_v275"
+      ],
+      "grammar_concepts": [
+        "Space, Size & Directions in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u14_l5_e1",
+        "tamang_u14_l5_e2",
+        "tamang_u14_l5_e3",
+        "tamang_u14_l5_e4",
+        "tamang_u14_l5_e5",
+        "tamang_u14_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u15",
+      "lesson_id": "tamang_u15_l1",
+      "order": 1,
+      "lesson_title": "Shopping & Exchange 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Buy, Pay, Repay loan)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v276",
+        "tamang_v277",
+        "tamang_v278",
+        "tamang_v279",
+        "tamang_v280"
+      ],
+      "grammar_concepts": [
+        "Shopping & Exchange in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u15_l1_e1",
+        "tamang_u15_l1_e2",
+        "tamang_u15_l1_e3",
+        "tamang_u15_l1_e4",
+        "tamang_u15_l1_e5",
+        "tamang_u15_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u15",
+      "lesson_id": "tamang_u15_l2",
+      "order": 2,
+      "lesson_title": "Shopping & Exchange 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Lend things, Exchange money, Barter)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v281",
+        "tamang_v282",
+        "tamang_v283",
+        "tamang_v284",
+        "tamang_v285"
+      ],
+      "grammar_concepts": [
+        "Shopping & Exchange in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u15_l2_e1",
+        "tamang_u15_l2_e2",
+        "tamang_u15_l2_e3",
+        "tamang_u15_l2_e4",
+        "tamang_u15_l2_e5",
+        "tamang_u15_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u15",
+      "lesson_id": "tamang_u15_l3",
+      "order": 3,
+      "lesson_title": "Shopping & Exchange 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Weigh, Increase, Decrease)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v286",
+        "tamang_v287",
+        "tamang_v288",
+        "tamang_v289",
+        "tamang_v290"
+      ],
+      "grammar_concepts": [
+        "Shopping & Exchange in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u15_l3_e1",
+        "tamang_u15_l3_e2",
+        "tamang_u15_l3_e3",
+        "tamang_u15_l3_e4",
+        "tamang_u15_l3_e5",
+        "tamang_u15_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u15",
+      "lesson_id": "tamang_u15_l4",
+      "order": 4,
+      "lesson_title": "Shopping & Exchange 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Settle (marriage), Divorce, Desert)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v291",
+        "tamang_v292",
+        "tamang_v293",
+        "tamang_v294",
+        "tamang_v295"
+      ],
+      "grammar_concepts": [
+        "Shopping & Exchange in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u15_l4_e1",
+        "tamang_u15_l4_e2",
+        "tamang_u15_l4_e3",
+        "tamang_u15_l4_e4",
+        "tamang_u15_l4_e5",
+        "tamang_u15_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u15",
+      "lesson_id": "tamang_u15_l5",
+      "order": 5,
+      "lesson_title": "Shopping & Exchange 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Become purified, Inherit, Share)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v296",
+        "tamang_v297",
+        "tamang_v298",
+        "tamang_v299",
+        "tamang_v300"
+      ],
+      "grammar_concepts": [
+        "Shopping & Exchange in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u15_l5_e1",
+        "tamang_u15_l5_e2",
+        "tamang_u15_l5_e3",
+        "tamang_u15_l5_e4",
+        "tamang_u15_l5_e5",
+        "tamang_u15_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u16",
+      "lesson_id": "tamang_u16_l1",
+      "order": 1,
+      "lesson_title": "Emotions & Social Values 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Generosity, Greed, Cruelty)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v301",
+        "tamang_v302",
+        "tamang_v303",
+        "tamang_v304",
+        "tamang_v305"
+      ],
+      "grammar_concepts": [
+        "Emotions & Social Values in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u16_l1_e1",
+        "tamang_u16_l1_e2",
+        "tamang_u16_l1_e3",
+        "tamang_u16_l1_e4",
+        "tamang_u16_l1_e5",
+        "tamang_u16_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u16",
+      "lesson_id": "tamang_u16_l2",
+      "order": 2,
+      "lesson_title": "Emotions & Social Values 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Long life, Dwarf, Left-handed person)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v306",
+        "tamang_v307",
+        "tamang_v308",
+        "tamang_v309",
+        "tamang_v310"
+      ],
+      "grammar_concepts": [
+        "Emotions & Social Values in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u16_l2_e1",
+        "tamang_u16_l2_e2",
+        "tamang_u16_l2_e3",
+        "tamang_u16_l2_e4",
+        "tamang_u16_l2_e5",
+        "tamang_u16_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u16",
+      "lesson_id": "tamang_u16_l3",
+      "order": 3,
+      "lesson_title": "Emotions & Social Values 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Health, Injury, Wound)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v311",
+        "tamang_v312",
+        "tamang_v313",
+        "tamang_v314",
+        "tamang_v315"
+      ],
+      "grammar_concepts": [
+        "Emotions & Social Values in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u16_l3_e1",
+        "tamang_u16_l3_e2",
+        "tamang_u16_l3_e3",
+        "tamang_u16_l3_e4",
+        "tamang_u16_l3_e5",
+        "tamang_u16_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u16",
+      "lesson_id": "tamang_u16_l4",
+      "order": 4,
+      "lesson_title": "Emotions & Social Values 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Fever, Cough, Sneeze)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v316",
+        "tamang_v317",
+        "tamang_v318",
+        "tamang_v319",
+        "tamang_v320"
+      ],
+      "grammar_concepts": [
+        "Emotions & Social Values in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u16_l4_e1",
+        "tamang_u16_l4_e2",
+        "tamang_u16_l4_e3",
+        "tamang_u16_l4_e4",
+        "tamang_u16_l4_e5",
+        "tamang_u16_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u16",
+      "lesson_id": "tamang_u16_l5",
+      "order": 5,
+      "lesson_title": "Emotions & Social Values 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Leprosy, Tuberculosis, Malaria)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v321",
+        "tamang_v322",
+        "tamang_v323",
+        "tamang_v324",
+        "tamang_v325"
+      ],
+      "grammar_concepts": [
+        "Emotions & Social Values in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u16_l5_e1",
+        "tamang_u16_l5_e2",
+        "tamang_u16_l5_e3",
+        "tamang_u16_l5_e4",
+        "tamang_u16_l5_e5",
+        "tamang_u16_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u17",
+      "lesson_id": "tamang_u17_l1",
+      "order": 1,
+      "lesson_title": "Learning & Knowledge 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Read, Write, Learn)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v326",
+        "tamang_v327",
+        "tamang_v328",
+        "tamang_v329",
+        "tamang_v330"
+      ],
+      "grammar_concepts": [
+        "Learning & Knowledge in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u17_l1_e1",
+        "tamang_u17_l1_e2",
+        "tamang_u17_l1_e3",
+        "tamang_u17_l1_e4",
+        "tamang_u17_l1_e5",
+        "tamang_u17_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u17",
+      "lesson_id": "tamang_u17_l2",
+      "order": 2,
+      "lesson_title": "Learning & Knowledge 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Review, Repeat, Recite)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v331",
+        "tamang_v332",
+        "tamang_v333",
+        "tamang_v334",
+        "tamang_v335"
+      ],
+      "grammar_concepts": [
+        "Learning & Knowledge in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u17_l2_e1",
+        "tamang_u17_l2_e2",
+        "tamang_u17_l2_e3",
+        "tamang_u17_l2_e4",
+        "tamang_u17_l2_e5",
+        "tamang_u17_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u17",
+      "lesson_id": "tamang_u17_l3",
+      "order": 3,
+      "lesson_title": "Learning & Knowledge 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Forget, Doubt, See)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v336",
+        "tamang_v337",
+        "tamang_v338",
+        "tamang_v339",
+        "tamang_v340"
+      ],
+      "grammar_concepts": [
+        "Learning & Knowledge in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u17_l3_e1",
+        "tamang_u17_l3_e2",
+        "tamang_u17_l3_e3",
+        "tamang_u17_l3_e4",
+        "tamang_u17_l3_e5",
+        "tamang_u17_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u17",
+      "lesson_id": "tamang_u17_l4",
+      "order": 4,
+      "lesson_title": "Learning & Knowledge 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Resemble, Describe, Know)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v341",
+        "tamang_v342",
+        "tamang_v343",
+        "tamang_v344",
+        "tamang_v345"
+      ],
+      "grammar_concepts": [
+        "Learning & Knowledge in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u17_l4_e1",
+        "tamang_u17_l4_e2",
+        "tamang_u17_l4_e3",
+        "tamang_u17_l4_e4",
+        "tamang_u17_l4_e5",
+        "tamang_u17_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u17",
+      "lesson_id": "tamang_u17_l5",
+      "order": 5,
+      "lesson_title": "Learning & Knowledge 5",
+      "learning_objectives": [
+        "Recognize and match 4 attested Western Tamang (Sahu) words (Divide, Interpret, Understand)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v346",
+        "tamang_v347",
+        "tamang_v348",
+        "tamang_v326"
+      ],
+      "grammar_concepts": [
+        "Learning & Knowledge in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u17_l5_e1",
+        "tamang_u17_l5_e2",
+        "tamang_u17_l5_e3",
+        "tamang_u17_l5_e4",
+        "tamang_u17_l5_e5",
+        "tamang_u17_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u18",
+      "lesson_id": "tamang_u18_l1",
+      "order": 1,
+      "lesson_title": "Music, Dance & Culture 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Dance, Play, Sing)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v349",
+        "tamang_v350",
+        "tamang_v351",
+        "tamang_v352",
+        "tamang_v353"
+      ],
+      "grammar_concepts": [
+        "Music, Dance & Culture in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u18_l1_e1",
+        "tamang_u18_l1_e2",
+        "tamang_u18_l1_e3",
+        "tamang_u18_l1_e4",
+        "tamang_u18_l1_e5",
+        "tamang_u18_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u18",
+      "lesson_id": "tamang_u18_l2",
+      "order": 2,
+      "lesson_title": "Music, Dance & Culture 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Beat drum, Clap hands, Snap with fingers)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v354",
+        "tamang_v355",
+        "tamang_v356",
+        "tamang_v357",
+        "tamang_v358"
+      ],
+      "grammar_concepts": [
+        "Music, Dance & Culture in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u18_l2_e1",
+        "tamang_u18_l2_e2",
+        "tamang_u18_l2_e3",
+        "tamang_u18_l2_e4",
+        "tamang_u18_l2_e5",
+        "tamang_u18_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u18",
+      "lesson_id": "tamang_u18_l3",
+      "order": 3,
+      "lesson_title": "Music, Dance & Culture 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Gossip, Joke, Amuse)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v359",
+        "tamang_v360",
+        "tamang_v361",
+        "tamang_v362",
+        "tamang_v363"
+      ],
+      "grammar_concepts": [
+        "Music, Dance & Culture in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u18_l3_e1",
+        "tamang_u18_l3_e2",
+        "tamang_u18_l3_e3",
+        "tamang_u18_l3_e4",
+        "tamang_u18_l3_e5",
+        "tamang_u18_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u18",
+      "lesson_id": "tamang_u18_l4",
+      "order": 4,
+      "lesson_title": "Music, Dance & Culture 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Travel, Prepare, Decide)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v364",
+        "tamang_v365",
+        "tamang_v366",
+        "tamang_v367",
+        "tamang_v368"
+      ],
+      "grammar_concepts": [
+        "Music, Dance & Culture in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u18_l4_e1",
+        "tamang_u18_l4_e2",
+        "tamang_u18_l4_e3",
+        "tamang_u18_l4_e4",
+        "tamang_u18_l4_e5",
+        "tamang_u18_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tamang_u18",
+      "lesson_id": "tamang_u18_l5",
+      "order": 5,
+      "lesson_title": "Music, Dance & Culture 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Western Tamang (Sahu) words (Pass by, Point, Load)"
+      ],
+      "vocabulary_ids": [
+        "tamang_v369",
+        "tamang_v370",
+        "tamang_v371",
+        "tamang_v372",
+        "tamang_v373"
+      ],
+      "grammar_concepts": [
+        "Music, Dance & Culture in Western Tamang (Sahu)"
+      ],
+      "exercise_ids": [
+        "tamang_u18_l5_e1",
+        "tamang_u18_l5_e2",
+        "tamang_u18_l5_e3",
+        "tamang_u18_l5_e4",
+        "tamang_u18_l5_e5",
+        "tamang_u18_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    }
+  ]
+}

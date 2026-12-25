@@ -245,23 +245,29 @@ class VocabItem {
   final String id;
   final String spanish;
   final String english;
+  final String nepali;
   final String partOfSpeech;
   final String pronunciation;
   final String exampleEs;
   final String exampleEn;
   final String unitId;
   final String cefr;
+  final String source;
+  final String verificationStatus;
 
   const VocabItem({
     required this.id,
     required this.spanish,
     required this.english,
+    this.nepali = '',
     required this.partOfSpeech,
     required this.pronunciation,
     required this.exampleEs,
     required this.exampleEn,
     required this.unitId,
     required this.cefr,
+    this.source = '',
+    this.verificationStatus = '',
   });
 
   factory VocabItem.fromJson(
@@ -273,12 +279,15 @@ class VocabItem {
       id: json['id'] as String,
       spanish: json['es'] as String,
       english: json['en'] as String,
+      nepali: json['ne'] as String? ?? '',
       partOfSpeech: json['pos'] as String? ?? 'phrase',
       pronunciation: json['phonetic'] as String? ?? '',
       exampleEs: json['example_es'] as String? ?? '',
       exampleEn: json['example_en'] as String? ?? '',
       unitId: unitId,
       cefr: cefr,
+      source: json['source'] as String? ?? '',
+      verificationStatus: json['verification_status'] as String? ?? '',
     );
   }
 }

@@ -1,0 +1,2907 @@
+{
+  "language_id": "nepal_bhasa",
+  "dialect_id": "new_kathmandu_patan",
+  "verification_status": "LINGUIST_REVIEW_REQUIRED",
+  "unit_count": 20,
+  "lesson_count": 93,
+  "lessons": [
+    {
+      "unit_id": "nepal_bhasa_u1",
+      "lesson_id": "nepal_bhasa_u1_l1",
+      "order": 1,
+      "lesson_title": "Pronouns & Core Basics 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (This, I, Thou)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v1",
+        "nepal_bhasa_v2",
+        "nepal_bhasa_v3",
+        "nepal_bhasa_v4",
+        "nepal_bhasa_v5"
+      ],
+      "grammar_concepts": [
+        "Pronouns & Core Basics in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u1_l1_e1",
+        "nepal_bhasa_u1_l1_e2",
+        "nepal_bhasa_u1_l1_e3",
+        "nepal_bhasa_u1_l1_e4",
+        "nepal_bhasa_u1_l1_e5",
+        "nepal_bhasa_u1_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new",
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u1",
+      "lesson_id": "nepal_bhasa_u1_l2",
+      "order": 2,
+      "lesson_title": "Pronouns & Core Basics 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Not, Woman, Person)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v6",
+        "nepal_bhasa_v7",
+        "nepal_bhasa_v8",
+        "nepal_bhasa_v9",
+        "nepal_bhasa_v10"
+      ],
+      "grammar_concepts": [
+        "Pronouns & Core Basics in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u1_l2_e1",
+        "nepal_bhasa_u1_l2_e2",
+        "nepal_bhasa_u1_l2_e3",
+        "nepal_bhasa_u1_l2_e4",
+        "nepal_bhasa_u1_l2_e5",
+        "nepal_bhasa_u1_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal",
+        "lexibank_liunewari"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u1",
+      "lesson_id": "nepal_bhasa_u1_l3",
+      "order": 3,
+      "lesson_title": "Pronouns & Core Basics 3",
+      "learning_objectives": [
+        "Recognize and match 4 attested Kathmandu–Patan (Yen–Yala) words (I [first person singular], The name, This)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v11",
+        "nepal_bhasa_v12",
+        "nepal_bhasa_v1",
+        "nepal_bhasa_v2"
+      ],
+      "grammar_concepts": [
+        "Pronouns & Core Basics in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u1_l3_e1",
+        "nepal_bhasa_u1_l3_e2",
+        "nepal_bhasa_u1_l3_e3",
+        "nepal_bhasa_u1_l3_e4",
+        "nepal_bhasa_u1_l3_e5",
+        "nepal_bhasa_u1_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_liunewari",
+        "en_wiktionary_new",
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u2",
+      "lesson_id": "nepal_bhasa_u2_l1",
+      "order": 1,
+      "lesson_title": "Family & Relationships 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Paternal grandfather, Father, King, monarch)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v13",
+        "nepal_bhasa_v14",
+        "nepal_bhasa_v15",
+        "nepal_bhasa_v16",
+        "nepal_bhasa_v17"
+      ],
+      "grammar_concepts": [
+        "Family & Relationships in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u2_l1_e1",
+        "nepal_bhasa_u2_l1_e2",
+        "nepal_bhasa_u2_l1_e3",
+        "nepal_bhasa_u2_l1_e4",
+        "nepal_bhasa_u2_l1_e5",
+        "nepal_bhasa_u2_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u2",
+      "lesson_id": "nepal_bhasa_u2_l2",
+      "order": 2,
+      "lesson_title": "Family & Relationships 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Boy, male child, Girl, female child, Daughter)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v18",
+        "nepal_bhasa_v19",
+        "nepal_bhasa_v20",
+        "nepal_bhasa_v21",
+        "nepal_bhasa_v22"
+      ],
+      "grammar_concepts": [
+        "Family & Relationships in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u2_l2_e1",
+        "nepal_bhasa_u2_l2_e2",
+        "nepal_bhasa_u2_l2_e3",
+        "nepal_bhasa_u2_l2_e4",
+        "nepal_bhasa_u2_l2_e5",
+        "nepal_bhasa_u2_l2_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new",
+        "lexibank_liunewari"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u2",
+      "lesson_id": "nepal_bhasa_u2_l3",
+      "order": 3,
+      "lesson_title": "Family & Relationships 3",
+      "learning_objectives": [
+        "Recognize and match 4 attested Kathmandu–Patan (Yen–Yala) words (The woman, The son, Paternal grandfather)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v23",
+        "nepal_bhasa_v24",
+        "nepal_bhasa_v13",
+        "nepal_bhasa_v14"
+      ],
+      "grammar_concepts": [
+        "Family & Relationships in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u2_l3_e1",
+        "nepal_bhasa_u2_l3_e2",
+        "nepal_bhasa_u2_l3_e3",
+        "nepal_bhasa_u2_l3_e4",
+        "nepal_bhasa_u2_l3_e5",
+        "nepal_bhasa_u2_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_liunewari",
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u3",
+      "lesson_id": "nepal_bhasa_u3_l1",
+      "order": 1,
+      "lesson_title": "Numbers & Counting 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Tear (from one's eyes), One, Two)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v25",
+        "nepal_bhasa_v26",
+        "nepal_bhasa_v27",
+        "nepal_bhasa_v28",
+        "nepal_bhasa_v29"
+      ],
+      "grammar_concepts": [
+        "Numbers & Counting in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u3_l1_e1",
+        "nepal_bhasa_u3_l1_e2",
+        "nepal_bhasa_u3_l1_e3",
+        "nepal_bhasa_u3_l1_e4",
+        "nepal_bhasa_u3_l1_e5",
+        "nepal_bhasa_u3_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u3",
+      "lesson_id": "nepal_bhasa_u3_l2",
+      "order": 2,
+      "lesson_title": "Numbers & Counting 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Number, Three, Count)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v30",
+        "nepal_bhasa_v31",
+        "nepal_bhasa_v32",
+        "nepal_bhasa_v33",
+        "nepal_bhasa_v34"
+      ],
+      "grammar_concepts": [
+        "Numbers & Counting in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u3_l2_e1",
+        "nepal_bhasa_u3_l2_e2",
+        "nepal_bhasa_u3_l2_e3",
+        "nepal_bhasa_u3_l2_e4",
+        "nepal_bhasa_u3_l2_e5",
+        "nepal_bhasa_u3_l2_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new",
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u3",
+      "lesson_id": "nepal_bhasa_u3_l3",
+      "order": 3,
+      "lesson_title": "Numbers & Counting 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Eight, Nine, Ten)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v35",
+        "nepal_bhasa_v36",
+        "nepal_bhasa_v37",
+        "nepal_bhasa_v38",
+        "nepal_bhasa_v39"
+      ],
+      "grammar_concepts": [
+        "Numbers & Counting in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u3_l3_e1",
+        "nepal_bhasa_u3_l3_e2",
+        "nepal_bhasa_u3_l3_e3",
+        "nepal_bhasa_u3_l3_e4",
+        "nepal_bhasa_u3_l3_e5",
+        "nepal_bhasa_u3_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u3",
+      "lesson_id": "nepal_bhasa_u3_l4",
+      "order": 4,
+      "lesson_title": "Numbers & Counting 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Twenty, Twenty-two, Twenty-nine)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v40",
+        "nepal_bhasa_v41",
+        "nepal_bhasa_v42",
+        "nepal_bhasa_v43",
+        "nepal_bhasa_v44"
+      ],
+      "grammar_concepts": [
+        "Numbers & Counting in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u3_l4_e1",
+        "nepal_bhasa_u3_l4_e2",
+        "nepal_bhasa_u3_l4_e3",
+        "nepal_bhasa_u3_l4_e4",
+        "nepal_bhasa_u3_l4_e5",
+        "nepal_bhasa_u3_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u3",
+      "lesson_id": "nepal_bhasa_u3_l5",
+      "order": 5,
+      "lesson_title": "Numbers & Counting 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Forty, Fifty, Sixty)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v45",
+        "nepal_bhasa_v46",
+        "nepal_bhasa_v47",
+        "nepal_bhasa_v48",
+        "nepal_bhasa_v49"
+      ],
+      "grammar_concepts": [
+        "Numbers & Counting in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u3_l5_e1",
+        "nepal_bhasa_u3_l5_e2",
+        "nepal_bhasa_u3_l5_e3",
+        "nepal_bhasa_u3_l5_e4",
+        "nepal_bhasa_u3_l5_e5",
+        "nepal_bhasa_u3_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u4",
+      "lesson_id": "nepal_bhasa_u4_l1",
+      "order": 1,
+      "lesson_title": "Colors & Descriptions 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Blue lotus, Sweet potato, Light)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v50",
+        "nepal_bhasa_v51",
+        "nepal_bhasa_v52",
+        "nepal_bhasa_v53",
+        "nepal_bhasa_v54"
+      ],
+      "grammar_concepts": [
+        "Colors & Descriptions in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u4_l1_e1",
+        "nepal_bhasa_u4_l1_e2",
+        "nepal_bhasa_u4_l1_e3",
+        "nepal_bhasa_u4_l1_e4",
+        "nepal_bhasa_u4_l1_e5",
+        "nepal_bhasa_u4_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u4",
+      "lesson_id": "nepal_bhasa_u4_l2",
+      "order": 2,
+      "lesson_title": "Colors & Descriptions 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Blue, Brown, Green)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v55",
+        "nepal_bhasa_v56",
+        "nepal_bhasa_v57",
+        "nepal_bhasa_v58",
+        "nepal_bhasa_v59"
+      ],
+      "grammar_concepts": [
+        "Colors & Descriptions in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u4_l2_e1",
+        "nepal_bhasa_u4_l2_e2",
+        "nepal_bhasa_u4_l2_e3",
+        "nepal_bhasa_u4_l2_e4",
+        "nepal_bhasa_u4_l2_e5",
+        "nepal_bhasa_u4_l2_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u4",
+      "lesson_id": "nepal_bhasa_u4_l3",
+      "order": 3,
+      "lesson_title": "Colors & Descriptions 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Red, Tight, Loose)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v60",
+        "nepal_bhasa_v61",
+        "nepal_bhasa_v62",
+        "nepal_bhasa_v63",
+        "nepal_bhasa_v64"
+      ],
+      "grammar_concepts": [
+        "Colors & Descriptions in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u4_l3_e1",
+        "nepal_bhasa_u4_l3_e2",
+        "nepal_bhasa_u4_l3_e3",
+        "nepal_bhasa_u4_l3_e4",
+        "nepal_bhasa_u4_l3_e5",
+        "nepal_bhasa_u4_l3_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new",
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u4",
+      "lesson_id": "nepal_bhasa_u4_l4",
+      "order": 4,
+      "lesson_title": "Colors & Descriptions 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Thin (density), Hard, Soft)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v65",
+        "nepal_bhasa_v66",
+        "nepal_bhasa_v67",
+        "nepal_bhasa_v68",
+        "nepal_bhasa_v69"
+      ],
+      "grammar_concepts": [
+        "Colors & Descriptions in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u4_l4_e1",
+        "nepal_bhasa_u4_l4_e2",
+        "nepal_bhasa_u4_l4_e3",
+        "nepal_bhasa_u4_l4_e4",
+        "nepal_bhasa_u4_l4_e5",
+        "nepal_bhasa_u4_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u4",
+      "lesson_id": "nepal_bhasa_u4_l5",
+      "order": 5,
+      "lesson_title": "Colors & Descriptions 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Flexible, Brittle, Slick)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v70",
+        "nepal_bhasa_v71",
+        "nepal_bhasa_v72",
+        "nepal_bhasa_v73",
+        "nepal_bhasa_v74"
+      ],
+      "grammar_concepts": [
+        "Colors & Descriptions in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u4_l5_e1",
+        "nepal_bhasa_u4_l5_e2",
+        "nepal_bhasa_u4_l5_e3",
+        "nepal_bhasa_u4_l5_e4",
+        "nepal_bhasa_u4_l5_e5",
+        "nepal_bhasa_u4_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u5",
+      "lesson_id": "nepal_bhasa_u5_l1",
+      "order": 1,
+      "lesson_title": "Food & Drinks 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Mango, Castor oil plant, (Dolakhae) fish)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v75",
+        "nepal_bhasa_v76",
+        "nepal_bhasa_v77",
+        "nepal_bhasa_v78",
+        "nepal_bhasa_v79"
+      ],
+      "grammar_concepts": [
+        "Food & Drinks in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u5_l1_e1",
+        "nepal_bhasa_u5_l1_e2",
+        "nepal_bhasa_u5_l1_e3",
+        "nepal_bhasa_u5_l1_e4",
+        "nepal_bhasa_u5_l1_e5",
+        "nepal_bhasa_u5_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u5",
+      "lesson_id": "nepal_bhasa_u5_l2",
+      "order": 2,
+      "lesson_title": "Food & Drinks 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Drink, beverage, Milk, Food)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v80",
+        "nepal_bhasa_v81",
+        "nepal_bhasa_v82",
+        "nepal_bhasa_v83",
+        "nepal_bhasa_v84"
+      ],
+      "grammar_concepts": [
+        "Food & Drinks in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u5_l2_e1",
+        "nepal_bhasa_u5_l2_e2",
+        "nepal_bhasa_u5_l2_e3",
+        "nepal_bhasa_u5_l2_e4",
+        "nepal_bhasa_u5_l2_e5",
+        "nepal_bhasa_u5_l2_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u5",
+      "lesson_id": "nepal_bhasa_u5_l3",
+      "order": 3,
+      "lesson_title": "Food & Drinks 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Water, Banana, Apple)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v85",
+        "nepal_bhasa_v86",
+        "nepal_bhasa_v87",
+        "nepal_bhasa_v88",
+        "nepal_bhasa_v89"
+      ],
+      "grammar_concepts": [
+        "Food & Drinks in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u5_l3_e1",
+        "nepal_bhasa_u5_l3_e2",
+        "nepal_bhasa_u5_l3_e3",
+        "nepal_bhasa_u5_l3_e4",
+        "nepal_bhasa_u5_l3_e5",
+        "nepal_bhasa_u5_l3_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new",
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u5",
+      "lesson_id": "nepal_bhasa_u5_l4",
+      "order": 4,
+      "lesson_title": "Food & Drinks 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Sour, Bitter, Sprinkle water of purification)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v90",
+        "nepal_bhasa_v91",
+        "nepal_bhasa_v92",
+        "nepal_bhasa_v93",
+        "nepal_bhasa_v94"
+      ],
+      "grammar_concepts": [
+        "Food & Drinks in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u5_l4_e1",
+        "nepal_bhasa_u5_l4_e2",
+        "nepal_bhasa_u5_l4_e3",
+        "nepal_bhasa_u5_l4_e4",
+        "nepal_bhasa_u5_l4_e5",
+        "nepal_bhasa_u5_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u5",
+      "lesson_id": "nepal_bhasa_u5_l5",
+      "order": 5,
+      "lesson_title": "Food & Drinks 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Eat, Lay egg, Milk a cow)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v95",
+        "nepal_bhasa_v96",
+        "nepal_bhasa_v97",
+        "nepal_bhasa_v98",
+        "nepal_bhasa_v99"
+      ],
+      "grammar_concepts": [
+        "Food & Drinks in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u5_l5_e1",
+        "nepal_bhasa_u5_l5_e2",
+        "nepal_bhasa_u5_l5_e3",
+        "nepal_bhasa_u5_l5_e4",
+        "nepal_bhasa_u5_l5_e5",
+        "nepal_bhasa_u5_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal",
+        "lexibank_liunewari"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u6",
+      "lesson_id": "nepal_bhasa_u6_l1",
+      "order": 1,
+      "lesson_title": "Everyday Objects & Essentials 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Islam, Plastic, Pride, haughtiness)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v100",
+        "nepal_bhasa_v101",
+        "nepal_bhasa_v102",
+        "nepal_bhasa_v103",
+        "nepal_bhasa_v104"
+      ],
+      "grammar_concepts": [
+        "Everyday Objects & Essentials in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u6_l1_e1",
+        "nepal_bhasa_u6_l1_e2",
+        "nepal_bhasa_u6_l1_e3",
+        "nepal_bhasa_u6_l1_e4",
+        "nepal_bhasa_u6_l1_e5",
+        "nepal_bhasa_u6_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u6",
+      "lesson_id": "nepal_bhasa_u6_l2",
+      "order": 2,
+      "lesson_title": "Everyday Objects & Essentials 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Meaningful, expressive, Sickle, (mathematics) infinity)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v105",
+        "nepal_bhasa_v106",
+        "nepal_bhasa_v107",
+        "nepal_bhasa_v108",
+        "nepal_bhasa_v109"
+      ],
+      "grammar_concepts": [
+        "Everyday Objects & Essentials in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u6_l2_e1",
+        "nepal_bhasa_u6_l2_e2",
+        "nepal_bhasa_u6_l2_e3",
+        "nepal_bhasa_u6_l2_e4",
+        "nepal_bhasa_u6_l2_e5",
+        "nepal_bhasa_u6_l2_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u6",
+      "lesson_id": "nepal_bhasa_u6_l3",
+      "order": 3,
+      "lesson_title": "Everyday Objects & Essentials 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Alphabet, Swallow, Eagle)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v110",
+        "nepal_bhasa_v111",
+        "nepal_bhasa_v112",
+        "nepal_bhasa_v113",
+        "nepal_bhasa_v114"
+      ],
+      "grammar_concepts": [
+        "Everyday Objects & Essentials in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u6_l3_e1",
+        "nepal_bhasa_u6_l3_e2",
+        "nepal_bhasa_u6_l3_e3",
+        "nepal_bhasa_u6_l3_e4",
+        "nepal_bhasa_u6_l3_e5",
+        "nepal_bhasa_u6_l3_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u6",
+      "lesson_id": "nepal_bhasa_u6_l4",
+      "order": 4,
+      "lesson_title": "Everyday Objects & Essentials 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words ((physics) plasticity, Gooseberry, Raspberry)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v115",
+        "nepal_bhasa_v116",
+        "nepal_bhasa_v117",
+        "nepal_bhasa_v118",
+        "nepal_bhasa_v119"
+      ],
+      "grammar_concepts": [
+        "Everyday Objects & Essentials in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u6_l4_e1",
+        "nepal_bhasa_u6_l4_e2",
+        "nepal_bhasa_u6_l4_e3",
+        "nepal_bhasa_u6_l4_e4",
+        "nepal_bhasa_u6_l4_e5",
+        "nepal_bhasa_u6_l4_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u6",
+      "lesson_id": "nepal_bhasa_u6_l5",
+      "order": 5,
+      "lesson_title": "Everyday Objects & Essentials 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Malaria, Marriage, Doll)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v120",
+        "nepal_bhasa_v121",
+        "nepal_bhasa_v122",
+        "nepal_bhasa_v123",
+        "nepal_bhasa_v124"
+      ],
+      "grammar_concepts": [
+        "Everyday Objects & Essentials in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u6_l5_e1",
+        "nepal_bhasa_u6_l5_e2",
+        "nepal_bhasa_u6_l5_e3",
+        "nepal_bhasa_u6_l5_e4",
+        "nepal_bhasa_u6_l5_e5",
+        "nepal_bhasa_u6_l5_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u7",
+      "lesson_id": "nepal_bhasa_u7_l1",
+      "order": 1,
+      "lesson_title": "Body & Health 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Health, Neck, Bone)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v125",
+        "nepal_bhasa_v126",
+        "nepal_bhasa_v127",
+        "nepal_bhasa_v128",
+        "nepal_bhasa_v129"
+      ],
+      "grammar_concepts": [
+        "Body & Health in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u7_l1_e1",
+        "nepal_bhasa_u7_l1_e2",
+        "nepal_bhasa_u7_l1_e3",
+        "nepal_bhasa_u7_l1_e4",
+        "nepal_bhasa_u7_l1_e5",
+        "nepal_bhasa_u7_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u7",
+      "lesson_id": "nepal_bhasa_u7_l2",
+      "order": 2,
+      "lesson_title": "Body & Health 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Skin, Leg, Nose)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v130",
+        "nepal_bhasa_v131",
+        "nepal_bhasa_v132",
+        "nepal_bhasa_v133",
+        "nepal_bhasa_v134"
+      ],
+      "grammar_concepts": [
+        "Body & Health in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u7_l2_e1",
+        "nepal_bhasa_u7_l2_e2",
+        "nepal_bhasa_u7_l2_e3",
+        "nepal_bhasa_u7_l2_e4",
+        "nepal_bhasa_u7_l2_e5",
+        "nepal_bhasa_u7_l2_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u7",
+      "lesson_id": "nepal_bhasa_u7_l3",
+      "order": 3,
+      "lesson_title": "Body & Health 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Finger, (Dolakha) sick, ill, Eye)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v135",
+        "nepal_bhasa_v136",
+        "nepal_bhasa_v137",
+        "nepal_bhasa_v138",
+        "nepal_bhasa_v139"
+      ],
+      "grammar_concepts": [
+        "Body & Health in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u7_l3_e1",
+        "nepal_bhasa_u7_l3_e2",
+        "nepal_bhasa_u7_l3_e3",
+        "nepal_bhasa_u7_l3_e4",
+        "nepal_bhasa_u7_l3_e5",
+        "nepal_bhasa_u7_l3_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u7",
+      "lesson_id": "nepal_bhasa_u7_l4",
+      "order": 4,
+      "lesson_title": "Body & Health 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Arm, Blood, The belly)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v140",
+        "nepal_bhasa_v141",
+        "nepal_bhasa_v142",
+        "nepal_bhasa_v143",
+        "nepal_bhasa_v144"
+      ],
+      "grammar_concepts": [
+        "Body & Health in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u7_l4_e1",
+        "nepal_bhasa_u7_l4_e2",
+        "nepal_bhasa_u7_l4_e3",
+        "nepal_bhasa_u7_l4_e4",
+        "nepal_bhasa_u7_l4_e5",
+        "nepal_bhasa_u7_l4_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new",
+        "lexibank_liunewari"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u7",
+      "lesson_id": "nepal_bhasa_u7_l5",
+      "order": 5,
+      "lesson_title": "Body & Health 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (The ear, The eye, The foot)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v145",
+        "nepal_bhasa_v146",
+        "nepal_bhasa_v147",
+        "nepal_bhasa_v148",
+        "nepal_bhasa_v149"
+      ],
+      "grammar_concepts": [
+        "Body & Health in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u7_l5_e1",
+        "nepal_bhasa_u7_l5_e2",
+        "nepal_bhasa_u7_l5_e3",
+        "nepal_bhasa_u7_l5_e4",
+        "nepal_bhasa_u7_l5_e5",
+        "nepal_bhasa_u7_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_liunewari"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u8",
+      "lesson_id": "nepal_bhasa_u8_l1",
+      "order": 1,
+      "lesson_title": "Home, Village & Places 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Wall, Dutch door, Dormer-window)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v150",
+        "nepal_bhasa_v151",
+        "nepal_bhasa_v152",
+        "nepal_bhasa_v153",
+        "nepal_bhasa_v154"
+      ],
+      "grammar_concepts": [
+        "Home, Village & Places in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u8_l1_e1",
+        "nepal_bhasa_u8_l1_e2",
+        "nepal_bhasa_u8_l1_e3",
+        "nepal_bhasa_u8_l1_e4",
+        "nepal_bhasa_u8_l1_e5",
+        "nepal_bhasa_u8_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u8",
+      "lesson_id": "nepal_bhasa_u8_l2",
+      "order": 2,
+      "lesson_title": "Home, Village & Places 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Window, City, town, Money)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v155",
+        "nepal_bhasa_v156",
+        "nepal_bhasa_v157",
+        "nepal_bhasa_v158",
+        "nepal_bhasa_v159"
+      ],
+      "grammar_concepts": [
+        "Home, Village & Places in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u8_l2_e1",
+        "nepal_bhasa_u8_l2_e2",
+        "nepal_bhasa_u8_l2_e3",
+        "nepal_bhasa_u8_l2_e4",
+        "nepal_bhasa_u8_l2_e5",
+        "nepal_bhasa_u8_l2_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u8",
+      "lesson_id": "nepal_bhasa_u8_l3",
+      "order": 3,
+      "lesson_title": "Home, Village & Places 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Shoe, Book, Road)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v160",
+        "nepal_bhasa_v161",
+        "nepal_bhasa_v162",
+        "nepal_bhasa_v163",
+        "nepal_bhasa_v164"
+      ],
+      "grammar_concepts": [
+        "Home, Village & Places in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u8_l3_e1",
+        "nepal_bhasa_u8_l3_e2",
+        "nepal_bhasa_u8_l3_e3",
+        "nepal_bhasa_u8_l3_e4",
+        "nepal_bhasa_u8_l3_e5",
+        "nepal_bhasa_u8_l3_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new",
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u8",
+      "lesson_id": "nepal_bhasa_u8_l4",
+      "order": 4,
+      "lesson_title": "Home, Village & Places 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (House, Granary, Cow shed)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v165",
+        "nepal_bhasa_v166",
+        "nepal_bhasa_v167",
+        "nepal_bhasa_v168",
+        "nepal_bhasa_v169"
+      ],
+      "grammar_concepts": [
+        "Home, Village & Places in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u8_l4_e1",
+        "nepal_bhasa_u8_l4_e2",
+        "nepal_bhasa_u8_l4_e3",
+        "nepal_bhasa_u8_l4_e4",
+        "nepal_bhasa_u8_l4_e5",
+        "nepal_bhasa_u8_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u8",
+      "lesson_id": "nepal_bhasa_u8_l5",
+      "order": 5,
+      "lesson_title": "Home, Village & Places 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Cage, Mud, Lime)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v170",
+        "nepal_bhasa_v171",
+        "nepal_bhasa_v172",
+        "nepal_bhasa_v173",
+        "nepal_bhasa_v174"
+      ],
+      "grammar_concepts": [
+        "Home, Village & Places in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u8_l5_e1",
+        "nepal_bhasa_u8_l5_e2",
+        "nepal_bhasa_u8_l5_e3",
+        "nepal_bhasa_u8_l5_e4",
+        "nepal_bhasa_u8_l5_e5",
+        "nepal_bhasa_u8_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u9",
+      "lesson_id": "nepal_bhasa_u9_l1",
+      "order": 1,
+      "lesson_title": "Nature & Environment 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Bermuda grass, Grass, River)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v175",
+        "nepal_bhasa_v176",
+        "nepal_bhasa_v177",
+        "nepal_bhasa_v178",
+        "nepal_bhasa_v179"
+      ],
+      "grammar_concepts": [
+        "Nature & Environment in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u9_l1_e1",
+        "nepal_bhasa_u9_l1_e2",
+        "nepal_bhasa_u9_l1_e3",
+        "nepal_bhasa_u9_l1_e4",
+        "nepal_bhasa_u9_l1_e5",
+        "nepal_bhasa_u9_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u9",
+      "lesson_id": "nepal_bhasa_u9_l2",
+      "order": 2,
+      "lesson_title": "Nature & Environment 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Jasmine flower, The moon, Palm tree)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v180",
+        "nepal_bhasa_v181",
+        "nepal_bhasa_v182",
+        "nepal_bhasa_v183",
+        "nepal_bhasa_v184"
+      ],
+      "grammar_concepts": [
+        "Nature & Environment in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u9_l2_e1",
+        "nepal_bhasa_u9_l2_e2",
+        "nepal_bhasa_u9_l2_e3",
+        "nepal_bhasa_u9_l2_e4",
+        "nepal_bhasa_u9_l2_e5",
+        "nepal_bhasa_u9_l2_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u9",
+      "lesson_id": "nepal_bhasa_u9_l3",
+      "order": 3,
+      "lesson_title": "Nature & Environment 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Rock, Rain, Silver)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v185",
+        "nepal_bhasa_v186",
+        "nepal_bhasa_v187",
+        "nepal_bhasa_v188",
+        "nepal_bhasa_v189"
+      ],
+      "grammar_concepts": [
+        "Nature & Environment in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u9_l3_e1",
+        "nepal_bhasa_u9_l3_e2",
+        "nepal_bhasa_u9_l3_e3",
+        "nepal_bhasa_u9_l3_e4",
+        "nepal_bhasa_u9_l3_e5",
+        "nepal_bhasa_u9_l3_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u9",
+      "lesson_id": "nepal_bhasa_u9_l4",
+      "order": 4,
+      "lesson_title": "Nature & Environment 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Sky, Match (to strike fire with), Big)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v190",
+        "nepal_bhasa_v191",
+        "nepal_bhasa_v192",
+        "nepal_bhasa_v193",
+        "nepal_bhasa_v194"
+      ],
+      "grammar_concepts": [
+        "Nature & Environment in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u9_l4_e1",
+        "nepal_bhasa_u9_l4_e2",
+        "nepal_bhasa_u9_l4_e3",
+        "nepal_bhasa_u9_l4_e4",
+        "nepal_bhasa_u9_l4_e5",
+        "nepal_bhasa_u9_l4_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new",
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u9",
+      "lesson_id": "nepal_bhasa_u9_l5",
+      "order": 5,
+      "lesson_title": "Nature & Environment 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Tree, Seed, Leaf)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v195",
+        "nepal_bhasa_v196",
+        "nepal_bhasa_v197",
+        "nepal_bhasa_v198",
+        "nepal_bhasa_v199"
+      ],
+      "grammar_concepts": [
+        "Nature & Environment in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u9_l5_e1",
+        "nepal_bhasa_u9_l5_e2",
+        "nepal_bhasa_u9_l5_e3",
+        "nepal_bhasa_u9_l5_e4",
+        "nepal_bhasa_u9_l5_e5",
+        "nepal_bhasa_u9_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u10",
+      "lesson_id": "nepal_bhasa_u10_l1",
+      "order": 1,
+      "lesson_title": "Animals & Birds 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Elephant, Dog, Animal husbandry)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v200",
+        "nepal_bhasa_v201",
+        "nepal_bhasa_v202",
+        "nepal_bhasa_v203",
+        "nepal_bhasa_v204"
+      ],
+      "grammar_concepts": [
+        "Animals & Birds in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u10_l1_e1",
+        "nepal_bhasa_u10_l1_e2",
+        "nepal_bhasa_u10_l1_e3",
+        "nepal_bhasa_u10_l1_e4",
+        "nepal_bhasa_u10_l1_e5",
+        "nepal_bhasa_u10_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u10",
+      "lesson_id": "nepal_bhasa_u10_l2",
+      "order": 2,
+      "lesson_title": "Animals & Birds 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Tiger, Sheep, Cat)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v205",
+        "nepal_bhasa_v206",
+        "nepal_bhasa_v207",
+        "nepal_bhasa_v208",
+        "nepal_bhasa_v209"
+      ],
+      "grammar_concepts": [
+        "Animals & Birds in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u10_l2_e1",
+        "nepal_bhasa_u10_l2_e2",
+        "nepal_bhasa_u10_l2_e3",
+        "nepal_bhasa_u10_l2_e4",
+        "nepal_bhasa_u10_l2_e5",
+        "nepal_bhasa_u10_l2_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u10",
+      "lesson_id": "nepal_bhasa_u10_l3",
+      "order": 3,
+      "lesson_title": "Animals & Birds 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Duck, Animal, Rooster)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v210",
+        "nepal_bhasa_v211",
+        "nepal_bhasa_v212",
+        "nepal_bhasa_v213",
+        "nepal_bhasa_v214"
+      ],
+      "grammar_concepts": [
+        "Animals & Birds in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u10_l3_e1",
+        "nepal_bhasa_u10_l3_e2",
+        "nepal_bhasa_u10_l3_e3",
+        "nepal_bhasa_u10_l3_e4",
+        "nepal_bhasa_u10_l3_e5",
+        "nepal_bhasa_u10_l3_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new",
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u10",
+      "lesson_id": "nepal_bhasa_u10_l4",
+      "order": 4,
+      "lesson_title": "Animals & Birds 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Comb, Pheasant, Sparrow)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v215",
+        "nepal_bhasa_v216",
+        "nepal_bhasa_v217",
+        "nepal_bhasa_v218",
+        "nepal_bhasa_v219"
+      ],
+      "grammar_concepts": [
+        "Animals & Birds in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u10_l4_e1",
+        "nepal_bhasa_u10_l4_e2",
+        "nepal_bhasa_u10_l4_e3",
+        "nepal_bhasa_u10_l4_e4",
+        "nepal_bhasa_u10_l4_e5",
+        "nepal_bhasa_u10_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u10",
+      "lesson_id": "nepal_bhasa_u10_l5",
+      "order": 5,
+      "lesson_title": "Animals & Birds 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Wing, Parrot, Crow)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v220",
+        "nepal_bhasa_v221",
+        "nepal_bhasa_v222",
+        "nepal_bhasa_v223",
+        "nepal_bhasa_v224"
+      ],
+      "grammar_concepts": [
+        "Animals & Birds in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u10_l5_e1",
+        "nepal_bhasa_u10_l5_e2",
+        "nepal_bhasa_u10_l5_e3",
+        "nepal_bhasa_u10_l5_e4",
+        "nepal_bhasa_u10_l5_e5",
+        "nepal_bhasa_u10_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u11",
+      "lesson_id": "nepal_bhasa_u11_l1",
+      "order": 1,
+      "lesson_title": "Time, Days & Seasons 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Night, Hemanta ('pre-winter'), Summer)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v225",
+        "nepal_bhasa_v226",
+        "nepal_bhasa_v227",
+        "nepal_bhasa_v228",
+        "nepal_bhasa_v229"
+      ],
+      "grammar_concepts": [
+        "Time, Days & Seasons in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u11_l1_e1",
+        "nepal_bhasa_u11_l1_e2",
+        "nepal_bhasa_u11_l1_e3",
+        "nepal_bhasa_u11_l1_e4",
+        "nepal_bhasa_u11_l1_e5",
+        "nepal_bhasa_u11_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u11",
+      "lesson_id": "nepal_bhasa_u11_l2",
+      "order": 2,
+      "lesson_title": "Time, Days & Seasons 2",
+      "learning_objectives": [
+        "Recognize and match 4 attested Kathmandu–Patan (Yen–Yala) words (Moon, The year, Morning)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v230",
+        "nepal_bhasa_v231",
+        "nepal_bhasa_v232",
+        "nepal_bhasa_v225"
+      ],
+      "grammar_concepts": [
+        "Time, Days & Seasons in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u11_l2_e1",
+        "nepal_bhasa_u11_l2_e2",
+        "nepal_bhasa_u11_l2_e3",
+        "nepal_bhasa_u11_l2_e4",
+        "nepal_bhasa_u11_l2_e5",
+        "nepal_bhasa_u11_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal",
+        "lexibank_liunewari",
+        "en_wiktionary_new"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u12",
+      "lesson_id": "nepal_bhasa_u12_l1",
+      "order": 1,
+      "lesson_title": "Movement & Travel Verbs 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Bring, Come, Approach)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v233",
+        "nepal_bhasa_v234",
+        "nepal_bhasa_v235",
+        "nepal_bhasa_v236",
+        "nepal_bhasa_v237"
+      ],
+      "grammar_concepts": [
+        "Movement & Travel Verbs in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u12_l1_e1",
+        "nepal_bhasa_u12_l1_e2",
+        "nepal_bhasa_u12_l1_e3",
+        "nepal_bhasa_u12_l1_e4",
+        "nepal_bhasa_u12_l1_e5",
+        "nepal_bhasa_u12_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u12",
+      "lesson_id": "nepal_bhasa_u12_l2",
+      "order": 2,
+      "lesson_title": "Movement & Travel Verbs 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Enter, Go out, Cause to go out)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v238",
+        "nepal_bhasa_v239",
+        "nepal_bhasa_v240",
+        "nepal_bhasa_v241",
+        "nepal_bhasa_v242"
+      ],
+      "grammar_concepts": [
+        "Movement & Travel Verbs in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u12_l2_e1",
+        "nepal_bhasa_u12_l2_e2",
+        "nepal_bhasa_u12_l2_e3",
+        "nepal_bhasa_u12_l2_e4",
+        "nepal_bhasa_u12_l2_e5",
+        "nepal_bhasa_u12_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u12",
+      "lesson_id": "nepal_bhasa_u12_l3",
+      "order": 3,
+      "lesson_title": "Movement & Travel Verbs 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Run away, Take, Push)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v243",
+        "nepal_bhasa_v244",
+        "nepal_bhasa_v245",
+        "nepal_bhasa_v246",
+        "nepal_bhasa_v247"
+      ],
+      "grammar_concepts": [
+        "Movement & Travel Verbs in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u12_l3_e1",
+        "nepal_bhasa_u12_l3_e2",
+        "nepal_bhasa_u12_l3_e3",
+        "nepal_bhasa_u12_l3_e4",
+        "nepal_bhasa_u12_l3_e5",
+        "nepal_bhasa_u12_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u12",
+      "lesson_id": "nepal_bhasa_u12_l4",
+      "order": 4,
+      "lesson_title": "Movement & Travel Verbs 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Descend, Accompany, Escort)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v248",
+        "nepal_bhasa_v249",
+        "nepal_bhasa_v250",
+        "nepal_bhasa_v251",
+        "nepal_bhasa_v252"
+      ],
+      "grammar_concepts": [
+        "Movement & Travel Verbs in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u12_l4_e1",
+        "nepal_bhasa_u12_l4_e2",
+        "nepal_bhasa_u12_l4_e3",
+        "nepal_bhasa_u12_l4_e4",
+        "nepal_bhasa_u12_l4_e5",
+        "nepal_bhasa_u12_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u12",
+      "lesson_id": "nepal_bhasa_u12_l5",
+      "order": 5,
+      "lesson_title": "Movement & Travel Verbs 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Catch, Hold, Draw back)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v253",
+        "nepal_bhasa_v254",
+        "nepal_bhasa_v255",
+        "nepal_bhasa_v256",
+        "nepal_bhasa_v257"
+      ],
+      "grammar_concepts": [
+        "Movement & Travel Verbs in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u12_l5_e1",
+        "nepal_bhasa_u12_l5_e2",
+        "nepal_bhasa_u12_l5_e3",
+        "nepal_bhasa_u12_l5_e4",
+        "nepal_bhasa_u12_l5_e5",
+        "nepal_bhasa_u12_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u13",
+      "lesson_id": "nepal_bhasa_u13_l1",
+      "order": 1,
+      "lesson_title": "Speaking & Communication 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (To write, Tell, Talk)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v258",
+        "nepal_bhasa_v259",
+        "nepal_bhasa_v260",
+        "nepal_bhasa_v261",
+        "nepal_bhasa_v262"
+      ],
+      "grammar_concepts": [
+        "Speaking & Communication in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u13_l1_e1",
+        "nepal_bhasa_u13_l1_e2",
+        "nepal_bhasa_u13_l1_e3",
+        "nepal_bhasa_u13_l1_e4",
+        "nepal_bhasa_u13_l1_e5",
+        "nepal_bhasa_u13_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new",
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u13",
+      "lesson_id": "nepal_bhasa_u13_l2",
+      "order": 2,
+      "lesson_title": "Speaking & Communication 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Stutter, Whisper, Murmur)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v263",
+        "nepal_bhasa_v264",
+        "nepal_bhasa_v265",
+        "nepal_bhasa_v266",
+        "nepal_bhasa_v267"
+      ],
+      "grammar_concepts": [
+        "Speaking & Communication in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u13_l2_e1",
+        "nepal_bhasa_u13_l2_e2",
+        "nepal_bhasa_u13_l2_e3",
+        "nepal_bhasa_u13_l2_e4",
+        "nepal_bhasa_u13_l2_e5",
+        "nepal_bhasa_u13_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u13",
+      "lesson_id": "nepal_bhasa_u13_l3",
+      "order": 3,
+      "lesson_title": "Speaking & Communication 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Shout, Exaggerate, Boast)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v268",
+        "nepal_bhasa_v269",
+        "nepal_bhasa_v270",
+        "nepal_bhasa_v271",
+        "nepal_bhasa_v272"
+      ],
+      "grammar_concepts": [
+        "Speaking & Communication in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u13_l3_e1",
+        "nepal_bhasa_u13_l3_e2",
+        "nepal_bhasa_u13_l3_e3",
+        "nepal_bhasa_u13_l3_e4",
+        "nepal_bhasa_u13_l3_e5",
+        "nepal_bhasa_u13_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u13",
+      "lesson_id": "nepal_bhasa_u13_l4",
+      "order": 4,
+      "lesson_title": "Speaking & Communication 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Answer, Approve, confirm, Obey)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v273",
+        "nepal_bhasa_v274",
+        "nepal_bhasa_v275",
+        "nepal_bhasa_v276",
+        "nepal_bhasa_v277"
+      ],
+      "grammar_concepts": [
+        "Speaking & Communication in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u13_l4_e1",
+        "nepal_bhasa_u13_l4_e2",
+        "nepal_bhasa_u13_l4_e3",
+        "nepal_bhasa_u13_l4_e4",
+        "nepal_bhasa_u13_l4_e5",
+        "nepal_bhasa_u13_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u13",
+      "lesson_id": "nepal_bhasa_u13_l5",
+      "order": 5,
+      "lesson_title": "Speaking & Communication 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Persist, Persuade, Threaten)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v278",
+        "nepal_bhasa_v279",
+        "nepal_bhasa_v280",
+        "nepal_bhasa_v281",
+        "nepal_bhasa_v282"
+      ],
+      "grammar_concepts": [
+        "Speaking & Communication in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u13_l5_e1",
+        "nepal_bhasa_u13_l5_e2",
+        "nepal_bhasa_u13_l5_e3",
+        "nepal_bhasa_u13_l5_e4",
+        "nepal_bhasa_u13_l5_e5",
+        "nepal_bhasa_u13_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u14",
+      "lesson_id": "nepal_bhasa_u14_l1",
+      "order": 1,
+      "lesson_title": "Common Everyday Verbs 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (To fear, To become, To do)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v283",
+        "nepal_bhasa_v284",
+        "nepal_bhasa_v285",
+        "nepal_bhasa_v286",
+        "nepal_bhasa_v287"
+      ],
+      "grammar_concepts": [
+        "Common Everyday Verbs in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u14_l1_e1",
+        "nepal_bhasa_u14_l1_e2",
+        "nepal_bhasa_u14_l1_e3",
+        "nepal_bhasa_u14_l1_e4",
+        "nepal_bhasa_u14_l1_e5",
+        "nepal_bhasa_u14_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_new",
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u14",
+      "lesson_id": "nepal_bhasa_u14_l2",
+      "order": 2,
+      "lesson_title": "Common Everyday Verbs 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Steal, Attack, Insult)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v288",
+        "nepal_bhasa_v289",
+        "nepal_bhasa_v290",
+        "nepal_bhasa_v291",
+        "nepal_bhasa_v292"
+      ],
+      "grammar_concepts": [
+        "Common Everyday Verbs in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u14_l2_e1",
+        "nepal_bhasa_u14_l2_e2",
+        "nepal_bhasa_u14_l2_e3",
+        "nepal_bhasa_u14_l2_e4",
+        "nepal_bhasa_u14_l2_e5",
+        "nepal_bhasa_u14_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u14",
+      "lesson_id": "nepal_bhasa_u14_l3",
+      "order": 3,
+      "lesson_title": "Common Everyday Verbs 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Suspect s.o., Accuse, Interrogate)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v293",
+        "nepal_bhasa_v294",
+        "nepal_bhasa_v295",
+        "nepal_bhasa_v296",
+        "nepal_bhasa_v297"
+      ],
+      "grammar_concepts": [
+        "Common Everyday Verbs in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u14_l3_e1",
+        "nepal_bhasa_u14_l3_e2",
+        "nepal_bhasa_u14_l3_e3",
+        "nepal_bhasa_u14_l3_e4",
+        "nepal_bhasa_u14_l3_e5",
+        "nepal_bhasa_u14_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u14",
+      "lesson_id": "nepal_bhasa_u14_l4",
+      "order": 4,
+      "lesson_title": "Common Everyday Verbs 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Condemn, Fine s.o., Persecute)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v298",
+        "nepal_bhasa_v299",
+        "nepal_bhasa_v300",
+        "nepal_bhasa_v301",
+        "nepal_bhasa_v302"
+      ],
+      "grammar_concepts": [
+        "Common Everyday Verbs in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u14_l4_e1",
+        "nepal_bhasa_u14_l4_e2",
+        "nepal_bhasa_u14_l4_e3",
+        "nepal_bhasa_u14_l4_e4",
+        "nepal_bhasa_u14_l4_e5",
+        "nepal_bhasa_u14_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u14",
+      "lesson_id": "nepal_bhasa_u14_l5",
+      "order": 5,
+      "lesson_title": "Common Everyday Verbs 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Flee, Escape, Avenge)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v303",
+        "nepal_bhasa_v304",
+        "nepal_bhasa_v305",
+        "nepal_bhasa_v306",
+        "nepal_bhasa_v307"
+      ],
+      "grammar_concepts": [
+        "Common Everyday Verbs in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u14_l5_e1",
+        "nepal_bhasa_u14_l5_e2",
+        "nepal_bhasa_u14_l5_e3",
+        "nepal_bhasa_u14_l5_e4",
+        "nepal_bhasa_u14_l5_e5",
+        "nepal_bhasa_u14_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u15",
+      "lesson_id": "nepal_bhasa_u15_l1",
+      "order": 1,
+      "lesson_title": "People & Personal Qualities 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Young, Aged, Experienced)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v308",
+        "nepal_bhasa_v309",
+        "nepal_bhasa_v310",
+        "nepal_bhasa_v311",
+        "nepal_bhasa_v312"
+      ],
+      "grammar_concepts": [
+        "People & Personal Qualities in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u15_l1_e1",
+        "nepal_bhasa_u15_l1_e2",
+        "nepal_bhasa_u15_l1_e3",
+        "nepal_bhasa_u15_l1_e4",
+        "nepal_bhasa_u15_l1_e5",
+        "nepal_bhasa_u15_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u15",
+      "lesson_id": "nepal_bhasa_u15_l2",
+      "order": 2,
+      "lesson_title": "People & Personal Qualities 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Violent, Gentle, Alive)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v313",
+        "nepal_bhasa_v314",
+        "nepal_bhasa_v315",
+        "nepal_bhasa_v316",
+        "nepal_bhasa_v317"
+      ],
+      "grammar_concepts": [
+        "People & Personal Qualities in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u15_l2_e1",
+        "nepal_bhasa_u15_l2_e2",
+        "nepal_bhasa_u15_l2_e3",
+        "nepal_bhasa_u15_l2_e4",
+        "nepal_bhasa_u15_l2_e5",
+        "nepal_bhasa_u15_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u15",
+      "lesson_id": "nepal_bhasa_u15_l3",
+      "order": 3,
+      "lesson_title": "People & Personal Qualities 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Blind, Deaf, Curious)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v318",
+        "nepal_bhasa_v319",
+        "nepal_bhasa_v320",
+        "nepal_bhasa_v321",
+        "nepal_bhasa_v322"
+      ],
+      "grammar_concepts": [
+        "People & Personal Qualities in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u15_l3_e1",
+        "nepal_bhasa_u15_l3_e2",
+        "nepal_bhasa_u15_l3_e3",
+        "nepal_bhasa_u15_l3_e4",
+        "nepal_bhasa_u15_l3_e5",
+        "nepal_bhasa_u15_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u15",
+      "lesson_id": "nepal_bhasa_u15_l4",
+      "order": 4,
+      "lesson_title": "People & Personal Qualities 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Careless, Intelligent, Ignorant)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v323",
+        "nepal_bhasa_v324",
+        "nepal_bhasa_v325",
+        "nepal_bhasa_v326",
+        "nepal_bhasa_v327"
+      ],
+      "grammar_concepts": [
+        "People & Personal Qualities in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u15_l4_e1",
+        "nepal_bhasa_u15_l4_e2",
+        "nepal_bhasa_u15_l4_e3",
+        "nepal_bhasa_u15_l4_e4",
+        "nepal_bhasa_u15_l4_e5",
+        "nepal_bhasa_u15_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u15",
+      "lesson_id": "nepal_bhasa_u15_l5",
+      "order": 5,
+      "lesson_title": "People & Personal Qualities 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Foolish, Insane, Good)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v328",
+        "nepal_bhasa_v329",
+        "nepal_bhasa_v330",
+        "nepal_bhasa_v331",
+        "nepal_bhasa_v332"
+      ],
+      "grammar_concepts": [
+        "People & Personal Qualities in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u15_l5_e1",
+        "nepal_bhasa_u15_l5_e2",
+        "nepal_bhasa_u15_l5_e3",
+        "nepal_bhasa_u15_l5_e4",
+        "nepal_bhasa_u15_l5_e5",
+        "nepal_bhasa_u15_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u16",
+      "lesson_id": "nepal_bhasa_u16_l1",
+      "order": 1,
+      "lesson_title": "Space, Size & Directions 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Far, Near, Broad)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v333",
+        "nepal_bhasa_v334",
+        "nepal_bhasa_v335",
+        "nepal_bhasa_v336",
+        "nepal_bhasa_v337"
+      ],
+      "grammar_concepts": [
+        "Space, Size & Directions in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u16_l1_e1",
+        "nepal_bhasa_u16_l1_e2",
+        "nepal_bhasa_u16_l1_e3",
+        "nepal_bhasa_u16_l1_e4",
+        "nepal_bhasa_u16_l1_e5",
+        "nepal_bhasa_u16_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u16",
+      "lesson_id": "nepal_bhasa_u16_l2",
+      "order": 2,
+      "lesson_title": "Space, Size & Directions 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (High, Low, Deep)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v338",
+        "nepal_bhasa_v339",
+        "nepal_bhasa_v340",
+        "nepal_bhasa_v341",
+        "nepal_bhasa_v342"
+      ],
+      "grammar_concepts": [
+        "Space, Size & Directions in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u16_l2_e1",
+        "nepal_bhasa_u16_l2_e2",
+        "nepal_bhasa_u16_l2_e3",
+        "nepal_bhasa_u16_l2_e4",
+        "nepal_bhasa_u16_l2_e5",
+        "nepal_bhasa_u16_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u16",
+      "lesson_id": "nepal_bhasa_u16_l3",
+      "order": 3,
+      "lesson_title": "Space, Size & Directions 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Covered, Bare, Front)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v343",
+        "nepal_bhasa_v344",
+        "nepal_bhasa_v345",
+        "nepal_bhasa_v346",
+        "nepal_bhasa_v347"
+      ],
+      "grammar_concepts": [
+        "Space, Size & Directions in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u16_l3_e1",
+        "nepal_bhasa_u16_l3_e2",
+        "nepal_bhasa_u16_l3_e3",
+        "nepal_bhasa_u16_l3_e4",
+        "nepal_bhasa_u16_l3_e5",
+        "nepal_bhasa_u16_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u16",
+      "lesson_id": "nepal_bhasa_u16_l4",
+      "order": 4,
+      "lesson_title": "Space, Size & Directions 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Curved, Crooked, Straight)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v348",
+        "nepal_bhasa_v349",
+        "nepal_bhasa_v350",
+        "nepal_bhasa_v351",
+        "nepal_bhasa_v352"
+      ],
+      "grammar_concepts": [
+        "Space, Size & Directions in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u16_l4_e1",
+        "nepal_bhasa_u16_l4_e2",
+        "nepal_bhasa_u16_l4_e3",
+        "nepal_bhasa_u16_l4_e4",
+        "nepal_bhasa_u16_l4_e5",
+        "nepal_bhasa_u16_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u16",
+      "lesson_id": "nepal_bhasa_u16_l5",
+      "order": 5,
+      "lesson_title": "Space, Size & Directions 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Sharp edged, Sharp, pointed, Blunt)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v353",
+        "nepal_bhasa_v354",
+        "nepal_bhasa_v355",
+        "nepal_bhasa_v356",
+        "nepal_bhasa_v357"
+      ],
+      "grammar_concepts": [
+        "Space, Size & Directions in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u16_l5_e1",
+        "nepal_bhasa_u16_l5_e2",
+        "nepal_bhasa_u16_l5_e3",
+        "nepal_bhasa_u16_l5_e4",
+        "nepal_bhasa_u16_l5_e5",
+        "nepal_bhasa_u16_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u17",
+      "lesson_id": "nepal_bhasa_u17_l1",
+      "order": 1,
+      "lesson_title": "Shopping & Exchange 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Buy, Sell, Pay)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v358",
+        "nepal_bhasa_v359",
+        "nepal_bhasa_v360",
+        "nepal_bhasa_v361",
+        "nepal_bhasa_v362"
+      ],
+      "grammar_concepts": [
+        "Shopping & Exchange in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u17_l1_e1",
+        "nepal_bhasa_u17_l1_e2",
+        "nepal_bhasa_u17_l1_e3",
+        "nepal_bhasa_u17_l1_e4",
+        "nepal_bhasa_u17_l1_e5",
+        "nepal_bhasa_u17_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u17",
+      "lesson_id": "nepal_bhasa_u17_l2",
+      "order": 2,
+      "lesson_title": "Shopping & Exchange 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Borrow money, Lend things, Borrow things)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v363",
+        "nepal_bhasa_v364",
+        "nepal_bhasa_v365",
+        "nepal_bhasa_v366",
+        "nepal_bhasa_v367"
+      ],
+      "grammar_concepts": [
+        "Shopping & Exchange in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u17_l2_e1",
+        "nepal_bhasa_u17_l2_e2",
+        "nepal_bhasa_u17_l2_e3",
+        "nepal_bhasa_u17_l2_e4",
+        "nepal_bhasa_u17_l2_e5",
+        "nepal_bhasa_u17_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u17",
+      "lesson_id": "nepal_bhasa_u17_l3",
+      "order": 3,
+      "lesson_title": "Shopping & Exchange 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Trade, Earn, Weigh)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v368",
+        "nepal_bhasa_v369",
+        "nepal_bhasa_v370",
+        "nepal_bhasa_v371",
+        "nepal_bhasa_v372"
+      ],
+      "grammar_concepts": [
+        "Shopping & Exchange in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u17_l3_e1",
+        "nepal_bhasa_u17_l3_e2",
+        "nepal_bhasa_u17_l3_e3",
+        "nepal_bhasa_u17_l3_e4",
+        "nepal_bhasa_u17_l3_e5",
+        "nepal_bhasa_u17_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u17",
+      "lesson_id": "nepal_bhasa_u17_l4",
+      "order": 4,
+      "lesson_title": "Shopping & Exchange 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Bargain, Marry, Give in marriage)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v373",
+        "nepal_bhasa_v374",
+        "nepal_bhasa_v375",
+        "nepal_bhasa_v376",
+        "nepal_bhasa_v377"
+      ],
+      "grammar_concepts": [
+        "Shopping & Exchange in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u17_l4_e1",
+        "nepal_bhasa_u17_l4_e2",
+        "nepal_bhasa_u17_l4_e3",
+        "nepal_bhasa_u17_l4_e4",
+        "nepal_bhasa_u17_l4_e5",
+        "nepal_bhasa_u17_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u17",
+      "lesson_id": "nepal_bhasa_u17_l5",
+      "order": 5,
+      "lesson_title": "Shopping & Exchange 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Be defiled, Fulfill works of purification, Become purified)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v378",
+        "nepal_bhasa_v379",
+        "nepal_bhasa_v380",
+        "nepal_bhasa_v381",
+        "nepal_bhasa_v382"
+      ],
+      "grammar_concepts": [
+        "Shopping & Exchange in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u17_l5_e1",
+        "nepal_bhasa_u17_l5_e2",
+        "nepal_bhasa_u17_l5_e3",
+        "nepal_bhasa_u17_l5_e4",
+        "nepal_bhasa_u17_l5_e5",
+        "nepal_bhasa_u17_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u18",
+      "lesson_id": "nepal_bhasa_u18_l1",
+      "order": 1,
+      "lesson_title": "Emotions & Social Values 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Envy, Pride, Generosity)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v383",
+        "nepal_bhasa_v384",
+        "nepal_bhasa_v385",
+        "nepal_bhasa_v386",
+        "nepal_bhasa_v387"
+      ],
+      "grammar_concepts": [
+        "Emotions & Social Values in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u18_l1_e1",
+        "nepal_bhasa_u18_l1_e2",
+        "nepal_bhasa_u18_l1_e3",
+        "nepal_bhasa_u18_l1_e4",
+        "nepal_bhasa_u18_l1_e5",
+        "nepal_bhasa_u18_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u18",
+      "lesson_id": "nepal_bhasa_u18_l2",
+      "order": 2,
+      "lesson_title": "Emotions & Social Values 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Kindness, Cruelty, Sorrow)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v388",
+        "nepal_bhasa_v389",
+        "nepal_bhasa_v390",
+        "nepal_bhasa_v391",
+        "nepal_bhasa_v392"
+      ],
+      "grammar_concepts": [
+        "Emotions & Social Values in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u18_l2_e1",
+        "nepal_bhasa_u18_l2_e2",
+        "nepal_bhasa_u18_l2_e3",
+        "nepal_bhasa_u18_l2_e4",
+        "nepal_bhasa_u18_l2_e5",
+        "nepal_bhasa_u18_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u18",
+      "lesson_id": "nepal_bhasa_u18_l3",
+      "order": 3,
+      "lesson_title": "Emotions & Social Values 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Dwarf, Left-handed person, Stammerer)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v393",
+        "nepal_bhasa_v394",
+        "nepal_bhasa_v395",
+        "nepal_bhasa_v396",
+        "nepal_bhasa_v397"
+      ],
+      "grammar_concepts": [
+        "Emotions & Social Values in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u18_l3_e1",
+        "nepal_bhasa_u18_l3_e2",
+        "nepal_bhasa_u18_l3_e3",
+        "nepal_bhasa_u18_l3_e4",
+        "nepal_bhasa_u18_l3_e5",
+        "nepal_bhasa_u18_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u18",
+      "lesson_id": "nepal_bhasa_u18_l4",
+      "order": 4,
+      "lesson_title": "Emotions & Social Values 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Wound, Infection, Pain)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v398",
+        "nepal_bhasa_v399",
+        "nepal_bhasa_v400",
+        "nepal_bhasa_v401",
+        "nepal_bhasa_v402"
+      ],
+      "grammar_concepts": [
+        "Emotions & Social Values in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u18_l4_e1",
+        "nepal_bhasa_u18_l4_e2",
+        "nepal_bhasa_u18_l4_e3",
+        "nepal_bhasa_u18_l4_e4",
+        "nepal_bhasa_u18_l4_e5",
+        "nepal_bhasa_u18_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u18",
+      "lesson_id": "nepal_bhasa_u18_l5",
+      "order": 5,
+      "lesson_title": "Emotions & Social Values 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Fever, Cough, Sneeze)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v403",
+        "nepal_bhasa_v404",
+        "nepal_bhasa_v405",
+        "nepal_bhasa_v406",
+        "nepal_bhasa_v407"
+      ],
+      "grammar_concepts": [
+        "Emotions & Social Values in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u18_l5_e1",
+        "nepal_bhasa_u18_l5_e2",
+        "nepal_bhasa_u18_l5_e3",
+        "nepal_bhasa_u18_l5_e4",
+        "nepal_bhasa_u18_l5_e5",
+        "nepal_bhasa_u18_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u19",
+      "lesson_id": "nepal_bhasa_u19_l1",
+      "order": 1,
+      "lesson_title": "Learning & Knowledge 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Read, Write, Learn)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v408",
+        "nepal_bhasa_v409",
+        "nepal_bhasa_v410",
+        "nepal_bhasa_v411",
+        "nepal_bhasa_v412"
+      ],
+      "grammar_concepts": [
+        "Learning & Knowledge in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u19_l1_e1",
+        "nepal_bhasa_u19_l1_e2",
+        "nepal_bhasa_u19_l1_e3",
+        "nepal_bhasa_u19_l1_e4",
+        "nepal_bhasa_u19_l1_e5",
+        "nepal_bhasa_u19_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u19",
+      "lesson_id": "nepal_bhasa_u19_l2",
+      "order": 2,
+      "lesson_title": "Learning & Knowledge 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Review, Recite, Learn by heart)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v413",
+        "nepal_bhasa_v414",
+        "nepal_bhasa_v415",
+        "nepal_bhasa_v416",
+        "nepal_bhasa_v417"
+      ],
+      "grammar_concepts": [
+        "Learning & Knowledge in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u19_l2_e1",
+        "nepal_bhasa_u19_l2_e2",
+        "nepal_bhasa_u19_l2_e3",
+        "nepal_bhasa_u19_l2_e4",
+        "nepal_bhasa_u19_l2_e5",
+        "nepal_bhasa_u19_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u19",
+      "lesson_id": "nepal_bhasa_u19_l3",
+      "order": 3,
+      "lesson_title": "Learning & Knowledge 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Think, Doubt, See)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v418",
+        "nepal_bhasa_v419",
+        "nepal_bhasa_v420",
+        "nepal_bhasa_v421",
+        "nepal_bhasa_v422"
+      ],
+      "grammar_concepts": [
+        "Learning & Knowledge in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u19_l3_e1",
+        "nepal_bhasa_u19_l3_e2",
+        "nepal_bhasa_u19_l3_e3",
+        "nepal_bhasa_u19_l3_e4",
+        "nepal_bhasa_u19_l3_e5",
+        "nepal_bhasa_u19_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u19",
+      "lesson_id": "nepal_bhasa_u19_l4",
+      "order": 4,
+      "lesson_title": "Learning & Knowledge 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Resemble, Describe, Know)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v423",
+        "nepal_bhasa_v424",
+        "nepal_bhasa_v425",
+        "nepal_bhasa_v426",
+        "nepal_bhasa_v427"
+      ],
+      "grammar_concepts": [
+        "Learning & Knowledge in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u19_l4_e1",
+        "nepal_bhasa_u19_l4_e2",
+        "nepal_bhasa_u19_l4_e3",
+        "nepal_bhasa_u19_l4_e4",
+        "nepal_bhasa_u19_l4_e5",
+        "nepal_bhasa_u19_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u19",
+      "lesson_id": "nepal_bhasa_u19_l5",
+      "order": 5,
+      "lesson_title": "Learning & Knowledge 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Multiply, Divide, Compose)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v428",
+        "nepal_bhasa_v429",
+        "nepal_bhasa_v430",
+        "nepal_bhasa_v431",
+        "nepal_bhasa_v432"
+      ],
+      "grammar_concepts": [
+        "Learning & Knowledge in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u19_l5_e1",
+        "nepal_bhasa_u19_l5_e2",
+        "nepal_bhasa_u19_l5_e3",
+        "nepal_bhasa_u19_l5_e4",
+        "nepal_bhasa_u19_l5_e5",
+        "nepal_bhasa_u19_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u20",
+      "lesson_id": "nepal_bhasa_u20_l1",
+      "order": 1,
+      "lesson_title": "Music, Dance & Culture 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Play, Sing, Whistle)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v433",
+        "nepal_bhasa_v434",
+        "nepal_bhasa_v435",
+        "nepal_bhasa_v436",
+        "nepal_bhasa_v437"
+      ],
+      "grammar_concepts": [
+        "Music, Dance & Culture in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u20_l1_e1",
+        "nepal_bhasa_u20_l1_e2",
+        "nepal_bhasa_u20_l1_e3",
+        "nepal_bhasa_u20_l1_e4",
+        "nepal_bhasa_u20_l1_e5",
+        "nepal_bhasa_u20_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u20",
+      "lesson_id": "nepal_bhasa_u20_l2",
+      "order": 2,
+      "lesson_title": "Music, Dance & Culture 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Play instr., Sound, Rattle)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v438",
+        "nepal_bhasa_v439",
+        "nepal_bhasa_v440",
+        "nepal_bhasa_v441",
+        "nepal_bhasa_v442"
+      ],
+      "grammar_concepts": [
+        "Music, Dance & Culture in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u20_l2_e1",
+        "nepal_bhasa_u20_l2_e2",
+        "nepal_bhasa_u20_l2_e3",
+        "nepal_bhasa_u20_l2_e4",
+        "nepal_bhasa_u20_l2_e5",
+        "nepal_bhasa_u20_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u20",
+      "lesson_id": "nepal_bhasa_u20_l3",
+      "order": 3,
+      "lesson_title": "Music, Dance & Culture 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Visit, Welcome, Gossip)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v443",
+        "nepal_bhasa_v444",
+        "nepal_bhasa_v445",
+        "nepal_bhasa_v446",
+        "nepal_bhasa_v447"
+      ],
+      "grammar_concepts": [
+        "Music, Dance & Culture in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u20_l3_e1",
+        "nepal_bhasa_u20_l3_e2",
+        "nepal_bhasa_u20_l3_e3",
+        "nepal_bhasa_u20_l3_e4",
+        "nepal_bhasa_u20_l3_e5",
+        "nepal_bhasa_u20_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u20",
+      "lesson_id": "nepal_bhasa_u20_l4",
+      "order": 4,
+      "lesson_title": "Music, Dance & Culture 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Smoke, Gamble, Get drunk)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v448",
+        "nepal_bhasa_v449",
+        "nepal_bhasa_v450",
+        "nepal_bhasa_v451",
+        "nepal_bhasa_v452"
+      ],
+      "grammar_concepts": [
+        "Music, Dance & Culture in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u20_l4_e1",
+        "nepal_bhasa_u20_l4_e2",
+        "nepal_bhasa_u20_l4_e3",
+        "nepal_bhasa_u20_l4_e4",
+        "nepal_bhasa_u20_l4_e5",
+        "nepal_bhasa_u20_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "nepal_bhasa_u20",
+      "lesson_id": "nepal_bhasa_u20_l5",
+      "order": 5,
+      "lesson_title": "Music, Dance & Culture 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathmandu–Patan (Yen–Yala) words (Walk, Over take, Pass by)"
+      ],
+      "vocabulary_ids": [
+        "nepal_bhasa_v453",
+        "nepal_bhasa_v454",
+        "nepal_bhasa_v455",
+        "nepal_bhasa_v456",
+        "nepal_bhasa_v457"
+      ],
+      "grammar_concepts": [
+        "Music, Dance & Culture in Kathmandu–Patan (Yen–Yala)"
+      ],
+      "exercise_ids": [
+        "nepal_bhasa_u20_l5_e1",
+        "nepal_bhasa_u20_l5_e2",
+        "nepal_bhasa_u20_l5_e3",
+        "nepal_bhasa_u20_l5_e4",
+        "nepal_bhasa_u20_l5_e5",
+        "nepal_bhasa_u20_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_halenepal"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    }
+  ]
+}

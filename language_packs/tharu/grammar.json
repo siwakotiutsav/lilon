@@ -1,0 +1,185 @@
+{
+  "language_id": "tharu",
+  "dialect_id": "tharu_kathoriya",
+  "verification_status": "LINGUIST_REVIEW_REQUIRED",
+  "count": 11,
+  "topics": [
+    {
+      "grammar_id": "tharu_core_g11",
+      "unit_id": "tharu_u1",
+      "language_id": "tharu",
+      "dialect_id": "tharu_kathoriya",
+      "topic": "Pronunciation & Script Status",
+      "explanation": "Entries are sourced from the CLDF ASJP phonetic wordlist (CC-BY-4.0) with IPA shown alongside readable romanization. Standard Devanagari orthography and conversational lessons await Kathoriya Tharu native-speaker review.",
+      "examples": [],
+      "exceptions": "",
+      "source": "lexibank_asjp",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tharu_core_g10",
+      "unit_id": "tharu_u1",
+      "language_id": "tharu",
+      "dialect_id": "tharu_kathoriya",
+      "topic": "Distinct Tharu Varieties (Kathoriya tkt)",
+      "explanation": "Tharu comprises several distinct varieties across Nepal's Terai (Dangaura, Rana, Chitwania, Kochila, and Kathoriya). This beginner vocabulary pack strictly documents Kathoriya Tharu (ISO: tkt, Kailali) without mixing words from other varieties.",
+      "examples": [],
+      "exceptions": "",
+      "source": "lexibank_asjp",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tharu_u1_g1",
+      "unit_id": "tharu_u1",
+      "language_id": "tharu",
+      "dialect_id": "tharu_kathoriya",
+      "topic": "Pronouns & Core Basics in Kathoriya Tharu (Kailali)",
+      "explanation": "Core pronouns (I, you, we, this, that) and essential question words documented in Kathoriya Tharu.",
+      "examples": [
+        {
+          "target": "maĩ",
+          "english": "I"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_asjp",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tharu_u2_g2",
+      "unit_id": "tharu_u2",
+      "language_id": "tharu",
+      "dialect_id": "tharu_kathoriya",
+      "topic": "Numbers & Counting in Kathoriya Tharu (Kailali)",
+      "explanation": "Learn documented numbers and quantity terms in Kathoriya Tharu.",
+      "examples": [
+        {
+          "target": "sab",
+          "english": "All"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_asjp",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tharu_u3_g3",
+      "unit_id": "tharu_u3",
+      "language_id": "tharu",
+      "dialect_id": "tharu_kathoriya",
+      "topic": "Colors & Descriptions in Kathoriya Tharu (Kailali)",
+      "explanation": "Describe people, places, colors, and physical properties with attested Kathoriya Tharu adjectives.",
+      "examples": [
+        {
+          "target": "bhari",
+          "english": "Big"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_asjp",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tharu_u4_g4",
+      "unit_id": "tharu_u4",
+      "language_id": "tharu",
+      "dialect_id": "tharu_kathoriya",
+      "topic": "Food & Drinks in Kathoriya Tharu (Kailali)",
+      "explanation": "Essential hospitality, meal, grain, and drink vocabulary in Kathoriya Tharu.",
+      "examples": [
+        {
+          "target": "machhari",
+          "english": "Fish"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_asjp",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tharu_u5_g5",
+      "unit_id": "tharu_u5",
+      "language_id": "tharu",
+      "dialect_id": "tharu_kathoriya",
+      "topic": "Everyday Objects & Essentials in Kathoriya Tharu (Kailali)",
+      "explanation": "Attested everyday nouns and core terms in Kathoriya Tharu.",
+      "examples": [
+        {
+          "target": "chapka",
+          "english": "Burn"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_asjp",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tharu_u6_g6",
+      "unit_id": "tharu_u6",
+      "language_id": "tharu",
+      "dialect_id": "tharu_kathoriya",
+      "topic": "Body & Health in Kathoriya Tharu (Kailali)",
+      "explanation": "Attested body-part and health vocabulary for Kathoriya Tharu.",
+      "examples": [
+        {
+          "target": "chutka",
+          "english": "Skin"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_asjp",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tharu_u7_g7",
+      "unit_id": "tharu_u7",
+      "language_id": "tharu",
+      "dialect_id": "tharu_kathoriya",
+      "topic": "Nature & Environment in Kathoriya Tharu (Kailali)",
+      "explanation": "Natural landscape, sky, flora, and earth vocabulary attested in Kathoriya Tharu.",
+      "examples": [
+        {
+          "target": "rukkha",
+          "english": "Tree"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_asjp",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tharu_u8_g8",
+      "unit_id": "tharu_u8",
+      "language_id": "tharu",
+      "dialect_id": "tharu_kathoriya",
+      "topic": "Animals & Birds in Kathoriya Tharu (Kailali)",
+      "explanation": "Names of domestic and wild animals documented in Kathoriya Tharu.",
+      "examples": [
+        {
+          "target": "kutta",
+          "english": "Dog"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_asjp",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tharu_u9_g9",
+      "unit_id": "tharu_u9",
+      "language_id": "tharu",
+      "dialect_id": "tharu_kathoriya",
+      "topic": "Common Everyday Verbs in Kathoriya Tharu (Kailali)",
+      "explanation": "Frequently used verbs for daily routines and actions in Kathoriya Tharu.",
+      "examples": [
+        {
+          "target": "katal",
+          "english": "Bite"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_asjp",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    }
+  ]
+}

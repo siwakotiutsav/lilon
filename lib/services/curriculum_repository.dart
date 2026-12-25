@@ -22,6 +22,8 @@ class CurriculumRepository {
 
   String _activeLanguageId = 'es';
   String _packVersion = '2.1.0';
+  String _packDialectId = 'es-MX';
+  String _packDialectName = 'Latin American Spanish (Mexico)';
   String _packAttribution = 'LILON Curated Spanish A1–C1 Course';
   ContentVerificationStatus _verificationStatus =
       ContentVerificationStatus.published;
@@ -35,6 +37,8 @@ class CurriculumRepository {
 
   String get activeLanguageId => _activeLanguageId;
   String get packVersion => _packVersion;
+  String get packDialectId => _packDialectId;
+  String get packDialectName => _packDialectName;
   String get packAttribution => _packAttribution;
   ContentVerificationStatus get verificationStatus => _verificationStatus;
 
@@ -137,18 +141,14 @@ class CurriculumRepository {
         payload['verification'] as Map<String, dynamic>? ?? const {};
 
     _packVersion = (langInfo['version'] as String?) ?? '1.0.0';
+    _packDialectId = (langInfo['dialect_id'] as String?) ?? '';
+    _packDialectName = (langInfo['dialect_name'] as String?) ?? '';
     _packAttribution = (verification['attribution'] as String?) ??
         (verification['reviewer'] as String?) ??
-        'Verified LILON Language Pack';
+        'Source-Checked LILON Language Pack';
 
-    final statusRaw = (verification['status'] as String?) ?? 'verified';
-    _verificationStatus = switch (statusRaw) {
-      'published' => ContentVerificationStatus.published,
-      'verified' => ContentVerificationStatus.verified,
-      'under_review' => ContentVerificationStatus.underReview,
-      'imported' => ContentVerificationStatus.imported,
-      _ => ContentVerificationStatus.unverified,
-    };
+    final statusRaw = (verification['status'] as String?) ?? 'unverified';
+    _verificationStatus = ContentVerificationStatus.fromWire(statusRaw);
 
     final rawSections = payload['sections'] as List<dynamic>? ?? const [];
     final loaded = rawSections

@@ -1,0 +1,372 @@
+{
+  "language_id": "nepal_bhasa",
+  "dialect_id": "new_kathmandu_patan",
+  "verification_status": "LINGUIST_REVIEW_REQUIRED",
+  "count": 22,
+  "topics": [
+    {
+      "grammar_id": "nepal_bhasa_core_g22",
+      "unit_id": "nepal_bhasa_u1",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Scripts & Word Order",
+      "explanation": "Nepal Bhasa is a Sino-Tibetan language with Subject–Object–Verb (SOV) word order, traditionally written in Prachalit/Ranjana scripts and widely written today in Devanagari.",
+      "examples": [],
+      "exceptions": "",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_core_g21",
+      "unit_id": "nepal_bhasa_u1",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Kathmandu–Patan (Yen–Yala) Variety",
+      "explanation": "Nepal Bhasa has distinct regional varieties (Kathmandu–Patan, Bhaktapur/Khwopa, and Dolakha). This course strictly uses Kathmandu Valley Newar sources and excludes Dolakha Newar so varieties are never mixed.",
+      "examples": [],
+      "exceptions": "",
+      "source": "lexibank_liunewari",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u1_g1",
+      "unit_id": "nepal_bhasa_u1",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Pronouns & Core Basics in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Core pronouns (I, you, we, this, that) and essential question words documented in Kathmandu–Patan Nepal Bhasa.",
+      "examples": [
+        {
+          "target": "थ्व",
+          "english": "This"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u2_g2",
+      "unit_id": "nepal_bhasa_u2",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Family & Relationships in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Kinship vocabulary is central to respectful address across Nepal's language communities.",
+      "examples": [
+        {
+          "target": "अजा",
+          "english": "Paternal grandfather"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u3_g3",
+      "unit_id": "nepal_bhasa_u3",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Numbers & Counting in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Learn documented numbers and quantity terms in Kathmandu–Patan Nepal Bhasa.",
+      "examples": [
+        {
+          "target": "ख्वबि",
+          "english": "Tear (from one's eyes)"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u4_g4",
+      "unit_id": "nepal_bhasa_u4",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Colors & Descriptions in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Describe people, places, colors, and physical properties with attested Kathmandu–Patan Nepal Bhasa adjectives.",
+      "examples": [
+        {
+          "target": "आफ्वः",
+          "english": "Blue lotus"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u5_g5",
+      "unit_id": "nepal_bhasa_u5",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Food & Drinks in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Essential hospitality, meal, grain, and drink vocabulary in Kathmandu–Patan Nepal Bhasa.",
+      "examples": [
+        {
+          "target": "अं",
+          "english": "Mango"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u6_g6",
+      "unit_id": "nepal_bhasa_u6",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Everyday Objects & Essentials in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Attested everyday nouns and core terms in Kathmandu–Patan Nepal Bhasa.",
+      "examples": [
+        {
+          "target": "इस्लाम",
+          "english": "Islam"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u7_g7",
+      "unit_id": "nepal_bhasa_u7",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Body & Health in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Attested body-part and health vocabulary for Kathmandu–Patan Nepal Bhasa.",
+      "examples": [
+        {
+          "target": "उसाँय्",
+          "english": "Health"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u8_g8",
+      "unit_id": "nepal_bhasa_u8",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Home, Village & Places in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Vocabulary for homes, villages, roads, and everyday spaces in Kathmandu–Patan Nepal Bhasa.",
+      "examples": [
+        {
+          "target": "अंगः",
+          "english": "Wall"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u9_g9",
+      "unit_id": "nepal_bhasa_u9",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Nature & Environment in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Natural landscape, sky, flora, and earth vocabulary attested in Kathmandu–Patan Nepal Bhasa.",
+      "examples": [
+        {
+          "target": "क्वखः घाँय्",
+          "english": "Bermuda grass"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u10_g10",
+      "unit_id": "nepal_bhasa_u10",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Animals & Birds in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Names of domestic and wild animals documented in Kathmandu–Patan Nepal Bhasa.",
+      "examples": [
+        {
+          "target": "किसि",
+          "english": "Elephant"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u11_g11",
+      "unit_id": "nepal_bhasa_u11",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Time, Days & Seasons in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Core time expressions and temporal reference words in Kathmandu–Patan Nepal Bhasa.",
+      "examples": [
+        {
+          "target": "चा",
+          "english": "Night"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u12_g12",
+      "unit_id": "nepal_bhasa_u12",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Movement & Travel Verbs in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Action verbs describing movement, arrival, departure, and travel in Kathmandu–Patan Nepal Bhasa.",
+      "examples": [
+        {
+          "target": "hala",
+          "english": "Bring"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u13_g13",
+      "unit_id": "nepal_bhasa_u13",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Speaking & Communication in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Verbs and words for conversation, storytelling, and everyday interaction.",
+      "examples": [
+        {
+          "target": "च्वये",
+          "english": "To write"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u14_g14",
+      "unit_id": "nepal_bhasa_u14",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Common Everyday Verbs in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Frequently used verbs for daily routines and actions in Kathmandu–Patan Nepal Bhasa.",
+      "examples": [
+        {
+          "target": "ग्याये",
+          "english": "To fear"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u15_g15",
+      "unit_id": "nepal_bhasa_u15",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "People & Personal Qualities in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Words describing people's age, character, and physical states.",
+      "examples": [
+        {
+          "target": "lyāe-mha",
+          "english": "Young"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u16_g16",
+      "unit_id": "nepal_bhasa_u16",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Space, Size & Directions in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Spatial measurements and directional words documented in Kathmandu–Patan Nepal Bhasa.",
+      "examples": [
+        {
+          "target": "tāpā:",
+          "english": "Far"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u17_g17",
+      "unit_id": "nepal_bhasa_u17",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Shopping & Exchange in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Practical trade, market, and exchange verbs in Kathmandu–Patan Nepal Bhasa.",
+      "examples": [
+        {
+          "target": "nyā-ye",
+          "english": "Buy"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u18_g18",
+      "unit_id": "nepal_bhasa_u18",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Emotions & Social Values in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Vocabulary for emotions, character traits, and community values.",
+      "examples": [
+        {
+          "target": "dāhā",
+          "english": "Envy"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u19_g19",
+      "unit_id": "nepal_bhasa_u19",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Learning & Knowledge in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Vocabulary for study, reading, writing, and intellectual activity.",
+      "examples": [
+        {
+          "target": "bwana",
+          "english": "Read"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "nepal_bhasa_u20_g20",
+      "unit_id": "nepal_bhasa_u20",
+      "language_id": "nepal_bhasa",
+      "dialect_id": "new_kathmandu_patan",
+      "topic": "Music, Dance & Culture in Kathmandu–Patan (Yen–Yala)",
+      "explanation": "Traditional music, singing, dancing, and performance vocabulary.",
+      "examples": [
+        {
+          "target": "mhite",
+          "english": "Play"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "en_wiktionary_new",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    }
+  ]
+}

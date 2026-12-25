@@ -1,0 +1,47 @@
+{
+  "language_id": "nepal_bhasa",
+  "dialect_id": "new_kathmandu_patan",
+  "sources": [
+    {
+      "source_id": "en_wiktionary_new",
+      "name": "English Wiktionary — Category:Newar lemmas",
+      "url": "https://en.wiktionary.org/wiki/Category:Newar_lemmas",
+      "dialect_coverage": "Standard Kathmandu Valley Nepal Bhasa (Devanagari)",
+      "license": "CC-BY-SA-4.0",
+      "human_authored": true,
+      "redistribution_permitted": true,
+      "used_in_pack": true
+    },
+    {
+      "source_id": "lexibank_halenepal",
+      "name": "Hale (1973) Wordlists in Selected Languages of Nepal (CLDF: lexibank/halenepal)",
+      "url": "https://github.com/lexibank/halenepal",
+      "dialect_coverage": "Kathmandu Valley Newar (ISO: new, Glottocode: newa1246)",
+      "license": "CC-BY-4.0",
+      "human_authored": true,
+      "redistribution_permitted": true,
+      "used_in_pack": true
+    },
+    {
+      "source_id": "lexibank_liunewari",
+      "name": "Liu et al. (2023) Comparative Wordlist of Newari Varieties (CLDF: lexibank/liunewari)",
+      "url": "https://github.com/lexibank/liunewari",
+      "dialect_coverage": "KathmanduNewari only (DolakhaNewari strictly excluded)",
+      "license": "CC-BY-4.0",
+      "human_authored": true,
+      "redistribution_permitted": true,
+      "used_in_pack": true
+    },
+    {
+      "source_id": "ku_nwacha_muna",
+      "name": "ILPRL Nwāchā Munā Nepal Bhasa Speech Corpus",
+      "url": "https://github.com/ilprl/nwacha-muna",
+      "dialect_coverage": "Kathmandu Valley & Kavrepalanchok (Devanagari speech)",
+      "license": "Unspecified (no SPDX license file in repo or HF card)",
+      "human_authored": true,
+      "redistribution_permitted": false,
+      "used_in_pack": false,
+      "exclusion_reason": "Audio not bundled because neither GitHub nor Hugging Face specifies a redistribution license."
+    }
+  ]
+}

@@ -6,25 +6,50 @@
 
 LILON (*working brand name pending final trademark clearance*) is a **noncommercial, offline-first multilingual language-learning Android platform** built on our verified Spanish learning engine and expanded to preserve and teach Nepal's indigenous and regional languages.
 
-> **Licensing & Data Transparency:** LILON is developed publicly as a noncommercial hobby and educational initiative. Individual third-party speech models (`sherpa-onnx`: Apache-2.0, OpenAI Whisper weights: MIT) and external linguistic datasets retain their own respective licenses and redistribution terms. LILON never bundles unlicensed corpora or claims unsupported speech accuracy.
+> **Licensing & Scholarly Transparency:** LILON is developed publicly as a noncommercial hobby and educational initiative. Every vocabulary item, lesson, and exercise in LILON's downloadable Nepal language packs is traceable to openly licensed linguistic corpora (`CC-BY-4.0`, `CC-BY-SA-4.0`, `CC-BY-2.0 FR`). Automated validation checks structure, Unicode, distractor safety, and attribution — **it is NOT native-speaker verification**. Courses generated from open linguistic corpora are clearly labeled `LINGUIST_REVIEW_REQUIRED` (*Source-Checked • Awaiting Native Review*) until reviewed by native speakers and linguists.
 
 ---
 
-## Highlights (v3.1.0)
-- **Original Nepal-Inspired App Icon:** Clean, rounded adaptive Android icon combining an open book, Himalayan mountain silhouette, and speech bubble in Himalayan blue, deep crimson red, warm white, and subtle gold (`48px`–`512px` + adaptive foreground/background layers).
-- **Effortless Offline Nepali Beginner Pack (`ne-NP`):** Clearly labeled **Beginner Course Available** (*Beginner Foundations: 2 Units • 4 Lessons*) with a direct one-tap **"Download Nepali"** → **"Start Learning"** flow directly on the language catalog card, validating manifest + SHA-256 offline with zero internet required.
-- **Six Original LILON Mascots:**
-  1. **Bikram** (Adult male guide) — modular verified cultural clothing
-  2. **Sita** (Adult female mentor) — modular verified cultural clothing
-  3. **Ram** (Young boy learner, safely migrated from legacy *Aarav*) — modular verified cultural clothing
-  4. **Maya** (Young girl explorer) — modular verified cultural clothing
-  5. **Kale** (Friendly loyal black Nepal dog with crimson-gold collar) — streaks, combos & celebrations
-  6. **Gopi** (Cheerful green Nepal parrot with coral beak) — pronunciation, speaking & listening guide
-- **Dynamic Multilingual `sherpa-onnx` Whisper Architecture:** Removed hardcoded Spanish locking so `WhisperIsolateEngine` dynamically configures explicit Whisper language codes from the **Speech Capability Registry** (`es`, `en` verified; `ne`, `hi`, `zh` experimental), supports both **Whisper Tiny int8 (~99 MB)** and **Whisper Base int8 (~153 MB)** with download progress, cancellation, SHA-256 verification, and removal, and adds full Unicode Devanagari/CJK/Latin normalization in `SpeechGrader`. All 19 indigenous languages of Nepal remain honestly flagged as unsupported for ASR/TTS until dedicated models or native recordings exist.
-- **Complete Spanish A1–C1 Course Preserved 100% Intact:** All 5 CEFR sections, 27 units, 116 lessons, 928 exercises, zero-typing Word Bank flow, `NEW WORD` hints, offline TTS (`es-MX`/`es-ES`), hands-free Auto-VAD Whisper speaking, SM-2 SRS, flashcards, mid-lesson checkpoints, and independent per-language SQLite v4 progress.
+## Downloadable Language Courses (v3.2.0)
+
+| Language | Variety / Dialect | Units | Lessons | Vocab | Exercises | Pack Size | Verification Status | Speech / Audio |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
+| **Spanish** *(pre-bundled)* | Latin American (`es-MX`) / Spain (`es-ES`) | 27 | 116 | 270+ | 928 | Built-in | `PUBLISHED` | Verified TTS + Whisper ASR |
+| **Nepali** | Standard Nepali (`ne-NP`) | 2 | 4 | 16 | 19 | ~21 KB | `VERIFIED` | Experimental Whisper ASR (`ne`); TTS disabled |
+| **Nepal Bhasa (Newari)** | Kathmandu–Patan (`new_kathmandu_patan`, ISO `new`) | 20 | 93 | 457 | 558 | ~613 KB | `LINGUIST_REVIEW_REQUIRED` | Text-only offline (Audio/ASR disabled) |
+| **Tamang** | Western Tamang — Sahu (`tamang_western`, ISO `tdg`) | 18 | 77 | 373 | 462 | ~502 KB | `LINGUIST_REVIEW_REQUIRED` | Text-only offline (Audio/ASR disabled) |
+| **Maithili** | Standard Mithila/Janakpur (`mai_nepal_standard`, ISO `mai`) | 14 | 39 | 181 | 234 | ~265 KB | `LINGUIST_REVIEW_REQUIRED` | Text-only offline (Audio/ASR disabled) |
+| **Tharu** | Kathoriya Tharu (`tharu_kathoriya`, ISO `tkt`, Kailali) | 9 | 17 | 71 | 102 | ~110 KB | `LINGUIST_REVIEW_REQUIRED` | Text-only offline (Audio/ASR disabled) |
+
+### Structured Language Databases in GitHub (`language_packs/`)
+Source-controlled, reproducible language databases live under:
+- `language_packs/tamang/`
+- `language_packs/maithili/`
+- `language_packs/tharu/`
+- `language_packs/nepal_bhasa/`
+
+Each directory includes `manifest.json`, `vocabulary.json`, `grammar.json`, `lessons.json`, `exercises.json`, `sources.json`, `licenses.json`, and an automated `validation_report.json`. Reproducible build and validation scripts are maintained in `tool/build_language_packs.dart` and `tool/validate_language_packs.dart`.
+
+### Linguistic Sources & Attribution
+- **Austin Hale (1973)**, *Wordlists in Selected Languages of Nepal* via [`lexibank/halenepal`](https://github.com/lexibank/halenepal) (`CC-BY-4.0`) — Western Tamang (`SahuTamang`, `tdg`), Kathmandu Valley Newar (`Newar`, `new`), and aligned `Nepali` glosses.
+- **Liu et al. (2023)**, *Comparative Wordlist of Newari Varieties* via [`lexibank/liunewari`](https://github.com/lexibank/liunewari) (`CC-BY-4.0`) — `KathmanduNewari` only (`DolakhaNewari` strictly excluded to avoid dialect mixing).
+- **English Wiktionary** (`CC-BY-SA-4.0`) — `Category:Newar_lemmas` and `Category:Maithili_lemmas` Devanagari entries.
+- **Grierson (1928)**, *Linguistic Survey of India* CLDF via [`lexibank/lsi`](https://github.com/lexibank/lsi) (`CC-BY-4.0`) — `BIHARIMAITHILI` (`mai`) and aligned Nepali glosses.
+- **Tatoeba** (`CC-BY-2.0 FR`, contributor attribution including `cueyayotl`) — verified Devanagari Maithili greeting & introduction sentences.
+- **ASJP Database v20** CLDF via [`lexibank/asjp`](https://github.com/lexibank/asjp) (`CC-BY-4.0`) — `THARU_KATHARIYA` (`tkt`, Kailali) Swadesh-100 core vocabulary.
+- **Intentionally Excluded Datasets:** Synthetic LLM corpora (`NepTam80k-synthetic-data`, `prajwal-panth/tharu-chat`), evaluation-only benchmarks (`FLORES-200`, `NepTam20k-standard-test`), and corpora lacking an explicit redistribution license (`ilprl/nwacha-muna` audio).
+
+---
+
+## Core Architecture & Features
+- **One Learning Engine, Multiple Language Databases:** Shared Teach-First vocabulary cards, Word Bank, Multiple Choice, Match Pairs, Fill-in-the-Blank, Flashcards, SM-2 SRS, Streaks, Mid-Lesson Checkpoints, and strictly isolated per-language SQLite v4 progress.
+- **Six Original LILON Mascots:** **Bikram**, **Sita**, **Ram**, **Maya** (with verified modular cultural clothing packs for Tamang, Newar, Gurung, Magar, Limbu, Maithili, Dangaura Tharu, and LILON Neutral Attire), plus **Kale** (Dog) and **Gopi** (Parrot).
+- **Retrieval-Grounded Bilingual AI Tutor:** Answers questions in English or Nepali directly from the active installed language pack (with source citations and review badges) and explicitly refuses to guess or fabricate unverified translations.
+- **Dynamic Multilingual `sherpa-onnx` Whisper Architecture:** Verified offline ASR for Spanish/English and experimental Whisper ASR for Nepali/Hindi/Mandarin; gracefully disabled for languages lacking verified models or native audio.
 
 ## Development & Verification
 ```bash
+dart run tool/validate_language_packs.dart
 flutter pub get
 flutter analyze
 flutter test

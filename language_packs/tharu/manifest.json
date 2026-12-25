@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "language_id": "tharu",
+  "language_name": "Tharu",
+  "native_name": "थारू",
+  "iso_code": "tkt",
+  "dialect_id": "tharu_kathoriya",
+  "dialect_name": "Kathoriya Tharu (Kailali)",
+  "region": "Kailali District, Sudurpashchim Province, Nepal",
+  "writing_system": "Phonetic Romanization (IPA-derived from ASJP CLDF); Devanagari pending community review",
+  "transliteration_rules": "Learner-friendly romanization derived directly from CLDF IPA segments (exact IPA preserved in pronunciation field).",
+  "version": "1.0.0",
+  "course_level": "Beginner Core Vocabulary (Kathoriya Tharu, tkt)",
+  "verification_status": "LINGUIST_REVIEW_REQUIRED",
+  "native_speaker_verified": false,
+  "reviewer": null,
+  "bundled_pack_asset": "assets/language_packs/tharu_tkt_beginner_v1.json",
+  "pack_size_bytes": 112785,
+  "pack_sha256": "b39d4b7dfd890933f4ab7852a0dcfce9362d5d642232e99a6dce2478159efcbf",
+  "counts": {
+    "sections": 2,
+    "units": 9,
+    "lessons": 17,
+    "vocabulary": 71,
+    "exercises": 102,
+    "grammar_topics": 11,
+    "native_audio_recordings": 0
+  },
+  "capabilities": {
+    "language_id": "tharu",
+    "dialect": "tharu_kathoriya",
+    "text_lessons": true,
+    "native_audio_available": false,
+    "tts_supported": false,
+    "asr_supported": false,
+    "pronunciation_scoring": false,
+    "model_download_required": false,
+    "verification_status": "unsupported",
+    "notes": "Text, vocabulary, flashcard, and exercise lessons are offline-ready. Verified native audio, offline TTS, and ASR models are not yet available for Kathoriya Tharu (Kailali) and are disabled gracefully."
+  },
+  "ai_metadata": {
+    "supported_explanation_languages": [
+      "en",
+      "ne"
+    ],
+    "retrieval_grounded_only": true,
+    "speech_recognition": false,
+    "tts": false,
+    "pronunciation_assessment": false
+  }
+}

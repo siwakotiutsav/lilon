@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "language_id": "maithili",
+  "language_name": "Maithili",
+  "native_name": "मैथिली",
+  "iso_code": "mai",
+  "dialect_id": "mai_nepal_standard",
+  "dialect_name": "Standard Maithili (Mithila / Janakpur)",
+  "region": "Madhesh Province (Dhanusha, Mahottari, Siraha, Saptari) & Mithila",
+  "writing_system": "Devanagari (Wiktionary & Tatoeba) / Historical Mithilakshar (Tirhuta)",
+  "transliteration_rules": "Standard Devanagari script for Tatoeba & Wiktionary lemmas; Grierson LSI CLDF romanization for historical survey entries.",
+  "version": "1.0.0",
+  "course_level": "Beginner Course (Maithili, mai)",
+  "verification_status": "LINGUIST_REVIEW_REQUIRED",
+  "native_speaker_verified": false,
+  "reviewer": null,
+  "bundled_pack_asset": "assets/language_packs/maithili_mai_beginner_v1.json",
+  "pack_size_bytes": 271227,
+  "pack_sha256": "d412b6aa081abf7d021942c2e10b51a634379ecac2172b5e584bc47e6db21add",
+  "counts": {
+    "sections": 3,
+    "units": 14,
+    "lessons": 39,
+    "vocabulary": 181,
+    "exercises": 234,
+    "grammar_topics": 16,
+    "native_audio_recordings": 0
+  },
+  "capabilities": {
+    "language_id": "maithili",
+    "dialect": "mai_nepal_standard",
+    "text_lessons": true,
+    "native_audio_available": false,
+    "tts_supported": false,
+    "asr_supported": false,
+    "pronunciation_scoring": false,
+    "model_download_required": false,
+    "verification_status": "unsupported",
+    "notes": "Text, vocabulary, flashcard, and exercise lessons are offline-ready. Verified native audio, offline TTS, and ASR models are not yet available for Standard Maithili (Mithila / Janakpur) and are disabled gracefully."
+  },
+  "ai_metadata": {
+    "supported_explanation_languages": [
+      "en",
+      "ne"
+    ],
+    "retrieval_grounded_only": true,
+    "speech_recognition": false,
+    "tts": false,
+    "pronunciation_assessment": false
+  }
+}

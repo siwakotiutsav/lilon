@@ -14,10 +14,47 @@ enum CourseAvailability {
 
 enum ContentVerificationStatus {
   imported,
+  sourceChecked,
+  linguistReviewRequired,
+  nativeSpeakerVerified,
   unverified,
   underReview,
   verified,
-  published,
+  published;
+
+  String get displayLabel => switch (this) {
+        ContentVerificationStatus.imported => 'Imported',
+        ContentVerificationStatus.sourceChecked => 'Source-Checked',
+        ContentVerificationStatus.linguistReviewRequired =>
+          'Source-Checked • Awaiting Native Review',
+        ContentVerificationStatus.nativeSpeakerVerified =>
+          'Native-Speaker Verified',
+        ContentVerificationStatus.unverified => 'Unverified',
+        ContentVerificationStatus.underReview => 'Under Review',
+        ContentVerificationStatus.verified => 'Verified',
+        ContentVerificationStatus.published => 'Published',
+      };
+
+  static ContentVerificationStatus fromWire(String raw) {
+    switch (raw.trim().toUpperCase()) {
+      case 'PUBLISHED':
+        return ContentVerificationStatus.published;
+      case 'NATIVE_SPEAKER_VERIFIED':
+        return ContentVerificationStatus.nativeSpeakerVerified;
+      case 'VERIFIED':
+        return ContentVerificationStatus.verified;
+      case 'SOURCE_CHECKED':
+        return ContentVerificationStatus.sourceChecked;
+      case 'LINGUIST_REVIEW_REQUIRED':
+        return ContentVerificationStatus.linguistReviewRequired;
+      case 'UNDER_REVIEW':
+        return ContentVerificationStatus.underReview;
+      case 'IMPORTED':
+        return ContentVerificationStatus.imported;
+      default:
+        return ContentVerificationStatus.unverified;
+    }
+  }
 }
 
 enum CulturalClothingPack {
@@ -460,14 +497,77 @@ class LilonLanguageCatalog {
           'Standard Kathmandu-register Nepali greetings, politeness, numbers 1–10, and daily essentials in Devanagari with transliteration.',
     ),
     LanguageSourceAttribution(
+      sourceId: 'lexibank_halenepal',
+      name: 'Austin Hale (1973) Wordlists in Selected Languages of Nepal (CLDF: lexibank/halenepal)',
+      url: 'https://github.com/lexibank/halenepal',
+      license: 'CC-BY-4.0',
+      status: ContentVerificationStatus.sourceChecked,
+      suitabilityNotes:
+          'Retrostandardized CLDF wordlists for Western Tamang (Sahu, tdg: 924 forms), Kathmandu Valley Newar (new: 1,034 forms), and Nepali (npi: 1,227 forms). Human-documented, dialect-specific; requires native-speaker pedagogical review.',
+    ),
+    LanguageSourceAttribution(
+      sourceId: 'lexibank_liunewari',
+      name: 'Liu et al. (2023) Comparative Wordlist of Newari Varieties (CLDF: lexibank/liunewari)',
+      url: 'https://github.com/lexibank/liunewari',
+      license: 'CC-BY-4.0',
+      status: ContentVerificationStatus.sourceChecked,
+      suitabilityNotes:
+          'Separately documents Kathmandu Newari (266 forms) and Dolakha Newari (178 forms). Only KathmanduNewari is used in the Kathmandu–Patan pack to preserve dialect purity.',
+    ),
+    LanguageSourceAttribution(
+      sourceId: 'lexibank_lsi',
+      name: 'Grierson (1928) Linguistic Survey of India Retrostandardized CLDF (lexibank/lsi)',
+      url: 'https://github.com/lexibank/lsi',
+      license: 'CC-BY-4.0',
+      status: ContentVerificationStatus.sourceChecked,
+      suitabilityNotes:
+          'Historical comparative CLDF dataset providing attested Maithili (BIHARIMAITHILI: 214 forms) and aligned Nepali glosses; requires modern native-speaker review.',
+    ),
+    LanguageSourceAttribution(
+      sourceId: 'lexibank_asjp',
+      name: 'ASJP Database v20 Retrostandardized CLDF (lexibank/asjp)',
+      url: 'https://github.com/lexibank/asjp',
+      license: 'CC-BY-4.0',
+      status: ContentVerificationStatus.sourceChecked,
+      suitabilityNotes:
+          'Separately documents Tharu varieties including Kathoriya Tharu (tkt: 97 Swadesh rows, Kailali) and Dangaura Tharu (thl: 36 rows). Used strictly for Kathoriya Tharu core vocabulary with IPA segments.',
+    ),
+    LanguageSourceAttribution(
+      sourceId: 'en_wiktionary_new',
+      name: 'English Wiktionary — Category:Newar lemmas',
+      url: 'https://en.wiktionary.org/wiki/Category:Newar_lemmas',
+      license: 'CC-BY-SA-4.0',
+      status: ContentVerificationStatus.sourceChecked,
+      suitabilityNotes:
+          'Community-edited Devanagari Newar lemmas with transliteration and POS metadata; source-checked and awaiting native-speaker review.',
+    ),
+    LanguageSourceAttribution(
+      sourceId: 'en_wiktionary_mai',
+      name: 'English Wiktionary — Category:Maithili lemmas',
+      url: 'https://en.wiktionary.org/wiki/Category:Maithili_lemmas',
+      license: 'CC-BY-SA-4.0',
+      status: ContentVerificationStatus.sourceChecked,
+      suitabilityNotes:
+          'Community-edited Devanagari Maithili lemmas with POS and English glosses; source-checked and awaiting native-speaker review.',
+    ),
+    LanguageSourceAttribution(
+      sourceId: 'tatoeba_mai',
+      name: 'Tatoeba Maithili–English Sentence Corpus',
+      url: 'https://tatoeba.org/en/sentences/search?from=mai&to=eng',
+      license: 'CC-BY-2.0 FR (contributor attribution: cueyayotl)',
+      status: ContentVerificationStatus.sourceChecked,
+      suitabilityNotes:
+          'Verified everyday Devanagari Maithili greeting and introduction sentences with human English translations.',
+    ),
+    LanguageSourceAttribution(
       sourceId: 'ku_neptam',
       name: 'Kathmandu University ILPRL NepTam Parallel Corpus',
       url:
-          'https://github.com/ilprl/NepTam-A-Nepali-Tamang-Parallel-Corpus-and-Baseline-Machine-Translation-Experiments',
-      license: 'No explicit GitHub SPDX license (academic CC-BY-NC paper terms)',
+          'https://huggingface.co/datasets/ilprl-docse/NepTam-A-Nepali-Tamang-Parallel-Corpus',
+      license: 'CC-BY-NC-4.0 (noncommercial research/educational use)',
       status: ContentVerificationStatus.underReview,
       suitabilityNotes:
-          'Nepali–Tamang parallel MT corpus; requires explicit redistribution permission and dialect tagging (Eastern vs Western Tamang) before lesson import.',
+          'NepTam20k-standard-train contains 15,000 human-translated Nepali–Tamang sentences (NepTam80k synthetic & test splits excluded). Kept out of Western Tamang (Sahu) pack until Eastern vs. Western dialect tagging is confirmed.',
     ),
     LanguageSourceAttribution(
       sourceId: 'ku_nwacha_muna',
@@ -600,54 +700,84 @@ class LilonLanguageCatalog {
       ],
     ),
 
-    // 2. TAMANG (Separate Eastern & Western varieties!)
+    // 2. TAMANG (Separate Eastern & Western varieties — Western Tamang Sahu downloadable!)
     LanguageCourseSpec(
       languageId: 'tamang',
-      isoCode: 'taj/tdg',
+      isoCode: 'tdg/taj',
       name: 'Tamang',
       nativeName: 'तामाङ',
-      writingSystem: 'Devanagari / Tamyig',
+      writingSystem: 'Linguistic Romanization (Hale 1973) / Devanagari & Tamyig',
       regionSummary: 'Central & Eastern mid-hills surrounding Kathmandu Valley',
       isNepalLanguage: true,
-      availability: CourseAvailability.inDevelopment,
-      verificationStatus: ContentVerificationStatus.underReview,
-      sourceIds: const ['ku_neptam'],
+      availability: CourseAvailability.beginnerAvailable,
+      supportedLevelLabel:
+          'Beginner–Elementary Vocabulary (Western Tamang • 18 Units • 77 Lessons)',
+      verificationStatus: ContentVerificationStatus.linguistReviewRequired,
+      packVersion: '1.0.0',
+      estimatedPackBytes: 514280,
+      isPrebundled: false,
+      bundledPackAssetPath: 'assets/language_packs/tamang_tdg_beginner_v1.json',
+      sourceIds: const ['lexibank_halenepal', 'ku_neptam'],
       culturalNote:
-          'Eastern Tamang (ISO: taj) and Western Tamang (ISO: tdg) are distinct varieties with lexical and tonal differences and are tracked separately in LILON.',
+          'Eastern Tamang (ISO: taj) and Western Tamang (ISO: tdg) are distinct varieties with lexical and tonal differences and are tracked separately in LILON. This downloadable pack strictly covers Western Tamang (Sahu variety, tdg) from Hale (1973, CC-BY-4.0).',
       dialects: [
+        DialectVariety(
+          dialectId: 'tamang_western',
+          name: 'Western Tamang (Sahu)',
+          nativeName: 'पश्चिमी तामाङ (साहु)',
+          region: 'Rasuwa, Nuwakot, Dhading, Makwanpur',
+          clothingPack: CulturalClothingPack.tamang,
+          capabilities: _unverifiedCaps(
+            'tamang',
+            'tamang_western',
+            textLessons: true,
+            notes:
+                'Source-checked Western Tamang (Sahu, tdg) text & vocabulary pack (373 words, 77 lessons) ready offline. Awaiting native-speaker review. Native audio, TTS, and ASR are not yet available and are disabled gracefully.',
+          ),
+        ),
         DialectVariety(
           dialectId: 'tamang_eastern',
           name: 'Eastern Tamang',
           nativeName: 'पूर्वी तामाङ',
           region: 'Kavrepalanchok, Sindhupalchok, Dolakha, Ramechhap',
           clothingPack: CulturalClothingPack.tamang,
-          capabilities: _unverifiedCaps('tamang', 'tamang_eastern'),
-        ),
-        DialectVariety(
-          dialectId: 'tamang_western',
-          name: 'Western Tamang',
-          nativeName: 'पश्चिमी तामाङ',
-          region: 'Rasuwa, Nuwakot, Dhading, Makwanpur',
-          clothingPack: CulturalClothingPack.tamang,
-          capabilities: _unverifiedCaps('tamang', 'tamang_western'),
+          capabilities: _unverifiedCaps(
+            'tamang',
+            'tamang_eastern',
+            textLessons: false,
+            notes:
+                'Eastern Tamang (taj) is tracked separately from Western Tamang (tdg) and awaits its own verified lexicon.',
+          ),
         ),
       ],
     ),
 
-    // 3. NEPAL BHASA (NEWARI)
+    // 3. NEPAL BHASA (NEWARI — Kathmandu–Patan downloadable!)
     LanguageCourseSpec(
       languageId: 'nepal_bhasa',
       isoCode: 'new',
       name: 'Nepal Bhasa (Newari)',
       nativeName: 'नेपाल भाषा',
-      writingSystem: 'Devanagari / Prachalit / Ranjana',
+      writingSystem: 'Devanagari / Phonetic CLDF (Prachalit & Ranjana traditional)',
       regionSummary: 'Kathmandu Valley (Yen, Yala, Khwopa) & Dolakha',
       isNepalLanguage: true,
-      availability: CourseAvailability.inDevelopment,
-      verificationStatus: ContentVerificationStatus.underReview,
-      sourceIds: const ['ku_nwacha_muna', 'yak_corpus'],
+      availability: CourseAvailability.beginnerAvailable,
+      supportedLevelLabel:
+          'Beginner–Elementary Vocabulary (Kathmandu–Patan • 20 Units • 93 Lessons)',
+      verificationStatus: ContentVerificationStatus.linguistReviewRequired,
+      packVersion: '1.0.0',
+      estimatedPackBytes: 627586,
+      isPrebundled: false,
+      bundledPackAssetPath:
+          'assets/language_packs/nepal_bhasa_new_beginner_v1.json',
+      sourceIds: const [
+        'en_wiktionary_new',
+        'lexibank_halenepal',
+        'lexibank_liunewari',
+        'ku_nwacha_muna',
+      ],
       culturalNote:
-          'Kathmandu-Patan (Yen-Yala), Bhaktapur (Khwopa), and Dolakha Newar are distinct varieties stored separately.',
+          'Kathmandu–Patan (Yen–Yala), Bhaktapur (Khwopa), and Dolakha Newar are distinct varieties stored separately. This downloadable pack uses strictly Kathmandu Valley Newar sources (457 words, 93 lessons) and excludes Dolakha Newar.',
       dialects: [
         DialectVariety(
           dialectId: 'new_kathmandu_patan',
@@ -655,7 +785,13 @@ class LilonLanguageCatalog {
           nativeName: 'येँ–यल नेपाल भाषा',
           region: 'Kathmandu & Lalitpur',
           clothingPack: CulturalClothingPack.newar,
-          capabilities: _unverifiedCaps('nepal_bhasa', 'new_kathmandu_patan'),
+          capabilities: _unverifiedCaps(
+            'nepal_bhasa',
+            'new_kathmandu_patan',
+            textLessons: true,
+            notes:
+                'Source-checked Kathmandu–Patan Newar text & vocabulary pack (457 words, 93 lessons) ready offline. Awaiting native-speaker review. Nwāchā Munā speech corpus lacks an explicit redistribution license so native audio/ASR remain disabled.',
+          ),
         ),
         DialectVariety(
           dialectId: 'new_bhaktapur',
@@ -676,20 +812,32 @@ class LilonLanguageCatalog {
       ],
     ),
 
-    // 4. MAITHILI
+    // 4. MAITHILI (Standard Mithila / Janakpur downloadable!)
     LanguageCourseSpec(
       languageId: 'maithili',
       isoCode: 'mai',
       name: 'Maithili',
       nativeName: 'मैथिली',
-      writingSystem: 'Devanagari / Mithilakshar (Tirhuta)',
+      writingSystem: 'Devanagari / Historical Mithilakshar (Tirhuta)',
       regionSummary: 'Madhesh Province / Eastern Terai (Janakpur, Siraha, Saptari)',
       isNepalLanguage: true,
-      availability: CourseAvailability.inDevelopment,
-      verificationStatus: ContentVerificationStatus.underReview,
-      sourceIds: const ['facebook_flores', 'yak_corpus'],
+      availability: CourseAvailability.beginnerAvailable,
+      supportedLevelLabel:
+          'Beginner Course (Maithili • 14 Units • 39 Lessons)',
+      verificationStatus: ContentVerificationStatus.linguistReviewRequired,
+      packVersion: '1.0.0',
+      estimatedPackBytes: 271227,
+      isPrebundled: false,
+      bundledPackAssetPath:
+          'assets/language_packs/maithili_mai_beginner_v1.json',
+      sourceIds: const [
+        'tatoeba_mai',
+        'en_wiktionary_mai',
+        'lexibank_lsi',
+        'facebook_flores',
+      ],
       culturalNote:
-          'Rich literary and artistic heritage centered around Janakpur and the wider Mithila region.',
+          'Rich literary and artistic heritage centered around Janakpur and the wider Mithila region. Includes verified Devanagari greetings & introductions from Tatoeba plus Wiktionary and LSI Maithili vocabulary (181 entries, 39 lessons).',
       dialects: [
         DialectVariety(
           dialectId: 'mai_nepal_standard',
@@ -697,7 +845,13 @@ class LilonLanguageCatalog {
           nativeName: 'मैथिली (जनकपुर)',
           region: 'Dhanusha, Mahottari, Siraha, Saptari',
           clothingPack: CulturalClothingPack.maithili,
-          capabilities: _unverifiedCaps('maithili', 'mai_nepal_standard'),
+          capabilities: _unverifiedCaps(
+            'maithili',
+            'mai_nepal_standard',
+            textLessons: true,
+            notes:
+                'Source-checked Maithili text, greeting, and vocabulary pack (181 words/phrases, 39 lessons) ready offline. Awaiting native-speaker review. Verified offline TTS/ASR are not yet available and are disabled gracefully.',
+          ),
         ),
       ],
     ),
@@ -750,20 +904,41 @@ class LilonLanguageCatalog {
       ],
     ),
 
-    // 7. THARU (Separate regional varieties — never conflated!)
+    // 7. THARU (Separate regional varieties — Kathoriya Tharu tkt downloadable!)
     LanguageCourseSpec(
       languageId: 'tharu',
-      isoCode: 'thl/thr/the/thq',
+      isoCode: 'tkt/thl/thr/the/thq',
       name: 'Tharu',
       nativeName: 'थारू',
-      writingSystem: 'Devanagari',
+      writingSystem: 'Phonetic Romanization (ASJP CLDF) / Devanagari',
       regionSummary: 'Terai plains across Nepal (distinct regional languages)',
       isNepalLanguage: true,
-      availability: CourseAvailability.inDevelopment,
-      verificationStatus: ContentVerificationStatus.unverified,
+      availability: CourseAvailability.beginnerAvailable,
+      supportedLevelLabel:
+          'Beginner Core Vocabulary (Kathoriya Tharu • 9 Units • 17 Lessons)',
+      verificationStatus: ContentVerificationStatus.linguistReviewRequired,
+      packVersion: '1.0.0',
+      estimatedPackBytes: 112785,
+      isPrebundled: false,
+      bundledPackAssetPath: 'assets/language_packs/tharu_tkt_beginner_v1.json',
+      sourceIds: const ['lexibank_asjp'],
       culturalNote:
-          'Tharu comprises multiple distinct varieties (Dangaura, Rana, Chitwania, Kochila/Eastern) with unique vocabulary and traditional dress.',
+          'Tharu comprises multiple distinct varieties (Kathoriya, Dangaura, Rana, Chitwania, Kochila/Eastern) with unique vocabulary and traditional dress. This first downloadable pack strictly documents Kathoriya Tharu (ISO: tkt, Kailali) using neutral attire until Kathoriya dress is community-verified; Dangaura Tharu attire is preserved separately for Dangaura.',
       dialects: [
+        DialectVariety(
+          dialectId: 'tharu_kathoriya',
+          name: 'Kathoriya Tharu (Kailali)',
+          nativeName: 'कठरिया थारू',
+          region: 'Kailali District, Sudurpashchim Province',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps(
+            'tharu',
+            'tharu_kathoriya',
+            textLessons: true,
+            notes:
+                'Source-checked Kathoriya Tharu (tkt) Swadesh core vocabulary pack (71 words, 17 lessons) from lexibank/asjp (CC-BY-4.0). Awaiting native-speaker review & Devanagari orthography. Speech/audio features disabled gracefully.',
+          ),
+        ),
         DialectVariety(
           dialectId: 'tharu_dangaura',
           name: 'Dangaura Tharu',

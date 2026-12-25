@@ -1,0 +1,338 @@
+{
+  "language_id": "tamang",
+  "dialect_id": "tamang_western",
+  "verification_status": "LINGUIST_REVIEW_REQUIRED",
+  "count": 20,
+  "topics": [
+    {
+      "grammar_id": "tamang_core_g20",
+      "unit_id": "tamang_u1",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "SOV Sentence Structure & Tone",
+      "explanation": "Tamang is a Sino-Tibetan (Tamangic) language with Subject–Object–Verb (SOV) word order and lexical tone distinctions.",
+      "examples": [],
+      "exceptions": "",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tamang_core_g19",
+      "unit_id": "tamang_u1",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "Tamang Varieties Are Distinct (tdg vs taj)",
+      "explanation": "This pack documents Western Tamang (Sahu variety, ISO: tdg) from Austin Hale (1973). Eastern Tamang (taj) differs in vocabulary and tone and is tracked separately in LILON.",
+      "examples": [],
+      "exceptions": "",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tamang_u1_g1",
+      "unit_id": "tamang_u1",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "Pronouns & Core Basics in Western Tamang (Sahu)",
+      "explanation": "Core pronouns (I, you, we, this, that) and essential question words documented in Western Tamang (Sahu).",
+      "examples": [
+        {
+          "target": "ngā",
+          "english": "I"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tamang_u2_g2",
+      "unit_id": "tamang_u2",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "Numbers & Counting in Western Tamang (Sahu)",
+      "explanation": "Learn documented numbers and quantity terms in Western Tamang (Sahu).",
+      "examples": [
+        {
+          "target": "'som",
+          "english": "Three"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tamang_u3_g3",
+      "unit_id": "tamang_u3",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "Colors & Descriptions in Western Tamang (Sahu)",
+      "explanation": "Describe people, places, colors, and physical properties with attested Western Tamang (Sahu) adjectives.",
+      "examples": [
+        {
+          "target": "nyehppā",
+          "english": "Tight"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tamang_u4_g4",
+      "unit_id": "tamang_u4",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "Food & Drinks in Western Tamang (Sahu)",
+      "explanation": "Essential hospitality, meal, grain, and drink vocabulary in Western Tamang (Sahu).",
+      "examples": [
+        {
+          "target": "'ngām◦pā",
+          "english": "Sweet"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tamang_u5_g5",
+      "unit_id": "tamang_u5",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "Everyday Objects & Essentials in Western Tamang (Sahu)",
+      "explanation": "Attested everyday nouns and core terms in Western Tamang (Sahu).",
+      "examples": [
+        {
+          "target": "sehng-pā 'khām-pā",
+          "english": "Can (be able to do something)"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tamang_u6_g6",
+      "unit_id": "tamang_u6",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "Home, Village & Places in Western Tamang (Sahu)",
+      "explanation": "Vocabulary for homes, villages, roads, and everyday spaces in Western Tamang (Sahu).",
+      "examples": [
+        {
+          "target": "plehpā 'kyāhm",
+          "english": "Road"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tamang_u7_g7",
+      "unit_id": "tamang_u7",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "Nature & Environment in Western Tamang (Sahu)",
+      "explanation": "Natural landscape, sky, flora, and earth vocabulary attested in Western Tamang (Sahu).",
+      "examples": [
+        {
+          "target": "cehppā",
+          "english": "Big"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tamang_u8_g8",
+      "unit_id": "tamang_u8",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "Animals & Birds in Western Tamang (Sahu)",
+      "explanation": "Names of domestic and wild animals documented in Western Tamang (Sahu).",
+      "examples": [
+        {
+          "target": "pāhsto",
+          "english": "Animal"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tamang_u9_g9",
+      "unit_id": "tamang_u9",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "Time, Days & Seasons in Western Tamang (Sahu)",
+      "explanation": "Core time expressions and temporal reference words in Western Tamang (Sahu).",
+      "examples": [
+        {
+          "target": "'tih◦nyi",
+          "english": "Sun"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tamang_u10_g10",
+      "unit_id": "tamang_u10",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "Movement & Travel Verbs in Western Tamang (Sahu)",
+      "explanation": "Action verbs describing movement, arrival, departure, and travel in Western Tamang (Sahu).",
+      "examples": [
+        {
+          "target": "pāih-pā",
+          "english": "Bring"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tamang_u11_g11",
+      "unit_id": "tamang_u11",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "Speaking & Communication in Western Tamang (Sahu)",
+      "explanation": "Verbs and words for conversation, storytelling, and everyday interaction.",
+      "examples": [
+        {
+          "target": "syep-pā",
+          "english": "Tell"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tamang_u12_g12",
+      "unit_id": "tamang_u12",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "Common Everyday Verbs in Western Tamang (Sahu)",
+      "explanation": "Frequently used verbs for daily routines and actions in Western Tamang (Sahu).",
+      "examples": [
+        {
+          "target": "'yoh lā-pā",
+          "english": "Rob"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tamang_u13_g13",
+      "unit_id": "tamang_u13",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "People & Personal Qualities in Western Tamang (Sahu)",
+      "explanation": "Words describing people's age, character, and physical states.",
+      "examples": [
+        {
+          "target": "'pyohn",
+          "english": "Young"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tamang_u14_g14",
+      "unit_id": "tamang_u14",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "Space, Size & Directions in Western Tamang (Sahu)",
+      "explanation": "Spatial measurements and directional words documented in Western Tamang (Sahu).",
+      "examples": [
+        {
+          "target": "'thā:reng",
+          "english": "Far"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tamang_u15_g15",
+      "unit_id": "tamang_u15",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "Shopping & Exchange in Western Tamang (Sahu)",
+      "explanation": "Practical trade, market, and exchange verbs in Western Tamang (Sahu).",
+      "examples": [
+        {
+          "target": "'kluh-pā",
+          "english": "Buy"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tamang_u16_g16",
+      "unit_id": "tamang_u16",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "Emotions & Social Values in Western Tamang (Sahu)",
+      "explanation": "Vocabulary for emotions, character traits, and community values.",
+      "examples": [
+        {
+          "target": "'ā-mehmpi mi:h",
+          "english": "Generosity"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tamang_u17_g17",
+      "unit_id": "tamang_u17",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "Learning & Knowledge in Western Tamang (Sahu)",
+      "explanation": "Vocabulary for study, reading, writing, and intellectual activity.",
+      "examples": [
+        {
+          "target": "'khep-pā",
+          "english": "Read"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "grammar_id": "tamang_u18_g18",
+      "unit_id": "tamang_u18",
+      "language_id": "tamang",
+      "dialect_id": "tamang_western",
+      "topic": "Music, Dance & Culture in Western Tamang (Sahu)",
+      "explanation": "Traditional music, singing, dancing, and performance vocabulary.",
+      "examples": [
+        {
+          "target": "'syā-pā",
+          "english": "Dance"
+        }
+      ],
+      "exceptions": "Dialectal and orthographic variations may occur across communities.",
+      "source": "lexibank_halenepal",
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    }
+  ]
+}

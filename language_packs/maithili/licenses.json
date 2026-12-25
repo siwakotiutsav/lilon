@@ -1,0 +1,28 @@
+{
+  "language_id": "maithili",
+  "dialect_id": "mai_nepal_standard",
+  "noncommercial_project": true,
+  "licenses": [
+    {
+      "spdx": "CC-BY-2.0 FR",
+      "name": "Creative Commons Attribution 2.0 France (Tatoeba)",
+      "url": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "applies_to": "Tatoeba Maithili greeting & introduction sentences",
+      "attribution_required": true
+    },
+    {
+      "spdx": "CC-BY-SA-4.0",
+      "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "applies_to": "Devanagari Maithili lemmas extracted from English Wiktionary",
+      "attribution_required": true
+    },
+    {
+      "spdx": "CC-BY-4.0",
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "applies_to": "Maithili & aligned Nepali entries from lexibank/lsi",
+      "attribution_required": true
+    }
+  ]
+}

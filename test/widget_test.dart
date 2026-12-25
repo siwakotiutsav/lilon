@@ -1190,16 +1190,22 @@ void main() {
       final tamang = LilonLanguageCatalog.byId('tamang');
       expect(tamang.dialects.map((d) => d.dialectId),
           containsAll(['tamang_eastern', 'tamang_western']));
-      expect(tamang.availability, CourseAvailability.inDevelopment);
+      expect(tamang.availability, CourseAvailability.beginnerAvailable);
+      expect(tamang.dialectById('tamang_western').capabilities.textLessons, isTrue);
+      expect(tamang.dialectById('tamang_eastern').capabilities.textLessons, isFalse);
       expect(tamang.dialects.first.clothingPack, CulturalClothingPack.tamang);
 
       final tharu = LilonLanguageCatalog.byId('tharu');
-      expect(tharu.dialects.length, greaterThanOrEqualTo(4));
+      expect(tharu.dialects.length, greaterThanOrEqualTo(5));
       expect(
         tharu.dialectById('tharu_dangaura').clothingPack,
         CulturalClothingPack.tharuDangaura,
       );
-      // Non-verified Tharu varieties safely use neutral attire!
+      // Kathoriya & non-verified Tharu varieties safely use neutral attire!
+      expect(
+        tharu.dialectById('tharu_kathoriya').clothingPack,
+        CulturalClothingPack.neutral,
+      );
       expect(
         tharu.dialectById('tharu_rana').clothingPack,
         CulturalClothingPack.neutral,
@@ -1480,7 +1486,13 @@ void main() {
         await tester.pump(const Duration(milliseconds: 150));
 
         expect(find.textContaining('Nepali (नेपाली)'), findsOneWidget);
-        expect(find.text('Beginner course available'), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('catalog_item_ne')),
+            matching: find.text('Beginner course available'),
+          ),
+          findsOneWidget,
+        );
         expect(find.byKey(const ValueKey('card_download_ne')), findsOneWidget);
         expect(find.textContaining('Download Nepali'), findsOneWidget);
 
@@ -1551,6 +1563,231 @@ void main() {
       );
 
       controller.dispose();
+    });
+  });
+
+  group('LILON v3.2.0 Four Downloadable Courses (Tamang, Maithili, Tharu, Nepal Bhasa)', () {
+    const courseFolders = [
+      ('tamang', 'tamang_western', CulturalClothingPack.tamang, 18, 77),
+      ('maithili', 'mai_nepal_standard', CulturalClothingPack.maithili, 14, 39),
+      ('tharu', 'tharu_kathoriya', CulturalClothingPack.neutral, 9, 17),
+      ('nepal_bhasa', 'new_kathmandu_patan', CulturalClothingPack.newar, 20, 93),
+    ];
+
+    test('All 4 GitHub language_packs/ databases & validation reports pass with 0 errors and honest verification states', () {
+      const requiredFiles = [
+        'manifest.json',
+        'vocabulary.json',
+        'grammar.json',
+        'lessons.json',
+        'exercises.json',
+        'sources.json',
+        'licenses.json',
+        'validation_report.json',
+      ];
+      for (final (langId, dialectId, _, expectedUnits, expectedLessons) in courseFolders) {
+        for (final fname in requiredFiles) {
+          final f = File('language_packs/$langId/$fname');
+          expect(f.existsSync(), isTrue, reason: 'Missing language_packs/$langId/$fname');
+        }
+        final manifest = jsonDecode(
+          File('language_packs/$langId/manifest.json').readAsStringSync(),
+        ) as Map<String, dynamic>;
+        expect(manifest['language_id'], langId);
+        expect(manifest['dialect_id'], dialectId);
+        expect(manifest['verification_status'], 'LINGUIST_REVIEW_REQUIRED');
+        expect(manifest['native_speaker_verified'], isFalse);
+        expect(manifest['counts']['units'], expectedUnits);
+        expect(manifest['counts']['lessons'], expectedLessons);
+
+        final report = jsonDecode(
+          File('language_packs/$langId/validation_report.json').readAsStringSync(),
+        ) as Map<String, dynamic>;
+        expect(report['automated_checks_passed'], isTrue);
+        expect(report['automated_validation_is_not_linguistic_verification'], isTrue);
+        expect(report['error_count'], 0);
+      }
+    });
+
+    test('All 4 packs install offline with SHA-256, isolate progress, preserve progress across remove/update, load cultural attire & disable unsupported speech', () async {
+      final tmpDir = await Directory.systemTemp.createTemp('lilon_v32_packs_');
+      try {
+        final db = _InMemoryDatabaseService();
+        final audio = _RecordingAudioService();
+        final packMgr = LanguagePackManager(
+          directoryResolver: () async => tmpDir,
+          assetLoader: (assetPath) async => File(assetPath).readAsString(),
+        );
+        final state = AppState(
+          db: db,
+          curriculum: CurriculumRepository(),
+          audio: audio,
+          packManager: packMgr,
+        );
+
+        for (final (langId, dialectId, expectedAttire, expectedUnits, expectedLessons) in courseFolders) {
+          final spec = LilonLanguageCatalog.byId(langId);
+          expect(spec.availability, CourseAvailability.beginnerAvailable);
+          expect(spec.hasInstallablePack, isTrue);
+
+          // Install pack with SHA-256 verification
+          final installed = await state.installLanguagePack(langId, dialectId: dialectId);
+          expect(installed.sha256.length, 64);
+          expect(state.isPackInstalled(langId), isTrue);
+
+          // Switch to language -> loads units, lessons, vocab, flashcards pool & cultural attire
+          await state.switchLearningLanguage(langId, dialectId: dialectId);
+          expect(state.activeLanguageId, langId);
+          expect(state.activeDialect.dialectId, dialectId);
+          expect(state.activeClothingPack, expectedAttire);
+          expect(state.curriculum.allUnits.length, expectedUnits);
+          expect(state.curriculum.allLessons.length, expectedLessons);
+          expect(state.curriculum.allVocab, isNotEmpty);
+          expect(state.getPracticeVocabPool(count: 8).length, greaterThanOrEqualTo(8));
+
+          // Unsupported speech features gracefully disabled
+          expect(state.isActiveLanguageTtsSupported, isFalse);
+          expect(state.isActiveLanguageAsrSupported, isFalse);
+          expect(audio.ttsEnabled, isFalse);
+
+          // Independent progress starts clean at 0 completed lessons
+          expect(state.totalCompletedLessons, 0);
+
+          // Complete lesson 1 and verify independent progress persists
+          final u1 = state.curriculum.allUnits.first;
+          final l1 = u1.lessons.first;
+          await state.completeLesson(
+            lesson: l1,
+            accuracy: 100.0,
+            earnedXp: 20,
+            unitOverride: u1,
+          );
+          expect(state.isLessonCompleted(l1.id), isTrue);
+          expect(state.enrollmentFor(langId)?.totalXp, 20);
+
+          // AI Tutor answers grounded in installed pack (both English & Nepali explanation modes)
+          final sampleWord = state.curriculum.allVocab.first;
+          final enReply = state.tutor.answerQuestion(
+            query: sampleWord.spanish,
+            course: state.activeCourse,
+            dialect: state.activeDialect,
+            explanationLanguageCode: 'en',
+            verifiedVocab: state.curriculum.allVocab,
+            verifiedUnits: state.curriculum.allUnits,
+          );
+          expect(enReply.groundedInVerifiedResource, isTrue);
+          expect(enReply.citations, isNotEmpty);
+
+          final neReply = state.tutor.answerQuestion(
+            query: sampleWord.spanish,
+            course: state.activeCourse,
+            dialect: state.activeDialect,
+            explanationLanguageCode: 'ne',
+            verifiedVocab: state.curriculum.allVocab,
+            verifiedUnits: state.curriculum.allUnits,
+          );
+          expect(neReply.groundedInVerifiedResource, isTrue);
+          expect(neReply.answer, contains('शब्दकोश'));
+
+          // AI Tutor refuses to invent unknown words
+          final unknownReply = state.tutor.answerQuestion(
+            query: 'xyzzy_quantum_flux_nonexistent',
+            course: state.activeCourse,
+            dialect: state.activeDialect,
+            explanationLanguageCode: 'en',
+            verifiedVocab: state.curriculum.allVocab,
+            verifiedUnits: state.curriculum.allUnits,
+          );
+          expect(unknownReply.groundedInVerifiedResource, isFalse);
+
+          // Pack update (re-install) preserves progress
+          await state.installLanguagePack(langId, dialectId: dialectId);
+          expect(state.isLessonCompleted(l1.id), isTrue);
+
+          // Pack removal preserves progress in SQLite
+          await state.removeLanguagePack(langId);
+          expect(state.isPackInstalled(langId), isFalse);
+          final savedLessons = await db.loadLessonProgress(languageId: langId);
+          expect(savedLessons.containsKey(l1.id), isTrue);
+        }
+      } finally {
+        if (await tmpDir.exists()) {
+          await tmpDir.delete(recursive: true);
+        }
+      }
+    });
+
+    testWidgets('Catalog displays Download buttons for Tamang, Maithili, Tharu & Nepal Bhasa and playable Maithili lesson runs end-to-end', (tester) async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_v32_ui_');
+      try {
+        final db = _InMemoryDatabaseService();
+        final packMgr = LanguagePackManager(
+          directoryResolver: () async => tmpDir,
+          assetLoader: (path) async => File(path).readAsString(),
+        );
+        final appState = AppState(
+          db: db,
+          curriculum: CurriculumRepository(),
+          audio: _RecordingAudioService(),
+          packManager: packMgr,
+        );
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light(),
+            home: LanguageCatalogScreen(appState: appState),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 150));
+
+        // Tamang & Nepal Bhasa appear right near top of Nepal-first catalog with Download buttons
+        expect(find.byKey(const ValueKey('card_download_tamang')), findsOneWidget);
+        expect(find.byKey(const ValueKey('card_download_nepal_bhasa')), findsOneWidget);
+
+        // Install & launch a real Maithili lesson widget!
+        await tester.runAsync(() async {
+          await appState.installLanguagePack('maithili', dialectId: 'mai_nepal_standard');
+          await appState.switchLearningLanguage('maithili', dialectId: 'mai_nepal_standard');
+        });
+
+        final maiUnit = appState.curriculum.allUnits.first;
+        final maiLesson = maiUnit.lessons.first;
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light(),
+            home: LessonScreen(
+              appState: appState,
+              unit: maiUnit,
+              lesson: maiLesson,
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 300));
+
+        // Teach-First phase opens with real Devanagari Maithili vocabulary
+        expect(find.text('GOT IT → NEXT'), findsOneWidget);
+        expect(find.text('Skip to Quiz'), findsOneWidget);
+
+        // Skip to Quiz -> real MCQ displays & evaluates cleanly
+        await tester.tap(find.text('Skip to Quiz'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+
+        final firstEx = maiLesson.exercises.first;
+        expect(firstEx.type, ExerciseType.multipleChoice);
+        final correctOpt = firstEx.options[firstEx.correctIndex];
+        await tester.tap(find.text(correctOpt));
+        await tester.pump();
+        await tester.tap(find.text('CHECK'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 250));
+        expect(find.text('CONTINUE'), findsOneWidget);
+      } finally {
+        if (tmpDir.existsSync()) {
+          tmpDir.deleteSync(recursive: true);
+        }
+      }
     });
   });
 }

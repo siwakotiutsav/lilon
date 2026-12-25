@@ -1,0 +1,27 @@
+{
+  "language_id": "tamang",
+  "dialect_id": "tamang_western",
+  "sources": [
+    {
+      "source_id": "lexibank_halenepal",
+      "name": "Hale (1973) Wordlists in Selected Languages of Nepal (CLDF: lexibank/halenepal)",
+      "url": "https://github.com/lexibank/halenepal",
+      "dialect_coverage": "Western Tamang (Sahu variety, ISO: tdg, Glottocode: west2415)",
+      "license": "CC-BY-4.0",
+      "human_authored": true,
+      "redistribution_permitted": true,
+      "used_in_pack": true
+    },
+    {
+      "source_id": "ku_neptam",
+      "name": "Kathmandu University ILPRL NepTam Parallel Corpus (NepTam20k-standard-train)",
+      "url": "https://huggingface.co/datasets/ilprl-docse/NepTam-A-Nepali-Tamang-Parallel-Corpus",
+      "dialect_coverage": "Unspecified Tamang macro-variety (ISO: tam, Devanagari)",
+      "license": "CC-BY-NC-4.0",
+      "human_authored": true,
+      "redistribution_permitted": true,
+      "used_in_pack": false,
+      "exclusion_reason": "Audited and kept separate to avoid silently mixing Eastern vs. Western Tamang varieties; NepTam80k synthetic & NepTam20k test splits excluded."
+    }
+  ]
+}

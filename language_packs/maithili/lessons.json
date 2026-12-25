@@ -1,0 +1,1226 @@
+{
+  "language_id": "maithili",
+  "dialect_id": "mai_nepal_standard",
+  "verification_status": "LINGUIST_REVIEW_REQUIRED",
+  "unit_count": 14,
+  "lesson_count": 39,
+  "lessons": [
+    {
+      "unit_id": "maithili_u1",
+      "lesson_id": "maithili_u1_l1",
+      "order": 1,
+      "lesson_title": "Greetings & Introductions 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (Yes, Thank you, Congratulations)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v1",
+        "maithili_v2",
+        "maithili_v3",
+        "maithili_v4",
+        "maithili_v5"
+      ],
+      "grammar_concepts": [
+        "Greetings & Introductions in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u1_l1_e1",
+        "maithili_u1_l1_e2",
+        "maithili_u1_l1_e3",
+        "maithili_u1_l1_e4",
+        "maithili_u1_l1_e5",
+        "maithili_u1_l1_e6"
+      ],
+      "source_ids": [
+        "tatoeba_mai"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u1",
+      "lesson_id": "maithili_u1_l2",
+      "order": 2,
+      "lesson_title": "Greetings & Introductions 2",
+      "learning_objectives": [
+        "Recognize and match 4 attested Standard Maithili (Mithila / Janakpur) words (My name is Tom, I'm fine, thank you, No)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v6",
+        "maithili_v7",
+        "maithili_v8",
+        "maithili_v1"
+      ],
+      "grammar_concepts": [
+        "Greetings & Introductions in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u1_l2_e1",
+        "maithili_u1_l2_e2",
+        "maithili_u1_l2_e3",
+        "maithili_u1_l2_e4",
+        "maithili_u1_l2_e5",
+        "maithili_u1_l2_e6"
+      ],
+      "source_ids": [
+        "tatoeba_mai",
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l1",
+      "order": 1,
+      "lesson_title": "Pronouns & Core Basics 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words ((proximal) this one; he; she; it, (distal) that one; he; she; that, (proximal, honorific) this one; he; she; this)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v9",
+        "maithili_v10",
+        "maithili_v11",
+        "maithili_v12",
+        "maithili_v13"
+      ],
+      "grammar_concepts": [
+        "Pronouns & Core Basics in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u2_l1_e1",
+        "maithili_u2_l1_e2",
+        "maithili_u2_l1_e3",
+        "maithili_u2_l1_e4",
+        "maithili_u2_l1_e5",
+        "maithili_u2_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l2",
+      "order": 2,
+      "lesson_title": "Pronouns & Core Basics 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words ((nonhonorific) you, He goat, Who?)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v14",
+        "maithili_v15",
+        "maithili_v16",
+        "maithili_v17",
+        "maithili_v18"
+      ],
+      "grammar_concepts": [
+        "Pronouns & Core Basics in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u2_l2_e1",
+        "maithili_u2_l2_e2",
+        "maithili_u2_l2_e3",
+        "maithili_u2_l2_e4",
+        "maithili_u2_l2_e5",
+        "maithili_u2_l2_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai",
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l3",
+      "order": 3,
+      "lesson_title": "Pronouns & Core Basics 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (I, My, We)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v19",
+        "maithili_v20",
+        "maithili_v21",
+        "maithili_v22",
+        "maithili_v23"
+      ],
+      "grammar_concepts": [
+        "Pronouns & Core Basics in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u2_l3_e1",
+        "maithili_u2_l3_e2",
+        "maithili_u2_l3_e3",
+        "maithili_u2_l3_e4",
+        "maithili_u2_l3_e5",
+        "maithili_u2_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l4",
+      "order": 4,
+      "lesson_title": "Pronouns & Core Basics 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (I am, He is, We are)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v24",
+        "maithili_v25",
+        "maithili_v26",
+        "maithili_v27",
+        "maithili_v28"
+      ],
+      "grammar_concepts": [
+        "Pronouns & Core Basics in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u2_l4_e1",
+        "maithili_u2_l4_e2",
+        "maithili_u2_l4_e3",
+        "maithili_u2_l4_e4",
+        "maithili_u2_l4_e5",
+        "maithili_u2_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u2",
+      "lesson_id": "maithili_u2_l5",
+      "order": 5,
+      "lesson_title": "Pronouns & Core Basics 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (I was, He was, We were)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v29",
+        "maithili_v30",
+        "maithili_v31",
+        "maithili_v32",
+        "maithili_v33"
+      ],
+      "grammar_concepts": [
+        "Pronouns & Core Basics in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u2_l5_e1",
+        "maithili_u2_l5_e2",
+        "maithili_u2_l5_e3",
+        "maithili_u2_l5_e4",
+        "maithili_u2_l5_e5",
+        "maithili_u2_l5_e6"
+      ],
+      "source_ids": [
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l1",
+      "order": 1,
+      "lesson_title": "Family & Relationships 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (Friend, Father, Of a Father)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v34",
+        "maithili_v35",
+        "maithili_v36",
+        "maithili_v37",
+        "maithili_v38"
+      ],
+      "grammar_concepts": [
+        "Family & Relationships in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u3_l1_e1",
+        "maithili_u3_l1_e2",
+        "maithili_u3_l1_e3",
+        "maithili_u3_l1_e4",
+        "maithili_u3_l1_e5",
+        "maithili_u3_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai",
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l2",
+      "order": 2,
+      "lesson_title": "Family & Relationships 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (Mother, Brother, Sister)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v39",
+        "maithili_v40",
+        "maithili_v41",
+        "maithili_v42",
+        "maithili_v43"
+      ],
+      "grammar_concepts": [
+        "Family & Relationships in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u3_l2_e1",
+        "maithili_u3_l2_e2",
+        "maithili_u3_l2_e3",
+        "maithili_u3_l2_e4",
+        "maithili_u3_l2_e5",
+        "maithili_u3_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l3",
+      "order": 3,
+      "lesson_title": "Family & Relationships 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (Child, Son, Daughter)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v44",
+        "maithili_v45",
+        "maithili_v46",
+        "maithili_v47",
+        "maithili_v48"
+      ],
+      "grammar_concepts": [
+        "Family & Relationships in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u3_l3_e1",
+        "maithili_u3_l3_e2",
+        "maithili_u3_l3_e3",
+        "maithili_u3_l3_e4",
+        "maithili_u3_l3_e5",
+        "maithili_u3_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u3",
+      "lesson_id": "maithili_u3_l4",
+      "order": 4,
+      "lesson_title": "Family & Relationships 4",
+      "learning_objectives": [
+        "Recognize and match 4 attested Standard Maithili (Mithila / Janakpur) words (Bad boy, Bad girl, Friend)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v49",
+        "maithili_v50",
+        "maithili_v34",
+        "maithili_v35"
+      ],
+      "grammar_concepts": [
+        "Family & Relationships in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u3_l4_e1",
+        "maithili_u3_l4_e2",
+        "maithili_u3_l4_e3",
+        "maithili_u3_l4_e4",
+        "maithili_u3_l4_e5",
+        "maithili_u3_l4_e6"
+      ],
+      "source_ids": [
+        "lexibank_lsi",
+        "en_wiktionary_mai"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l1",
+      "order": 1,
+      "lesson_title": "Numbers & Counting 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (One, Eight, Four)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v51",
+        "maithili_v52",
+        "maithili_v53",
+        "maithili_v54",
+        "maithili_v55"
+      ],
+      "grammar_concepts": [
+        "Numbers & Counting in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u4_l1_e1",
+        "maithili_u4_l1_e2",
+        "maithili_u4_l1_e3",
+        "maithili_u4_l1_e4",
+        "maithili_u4_l1_e5",
+        "maithili_u4_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l2",
+      "order": 2,
+      "lesson_title": "Numbers & Counting 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (Three, First, foremost, Two)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v56",
+        "maithili_v57",
+        "maithili_v58",
+        "maithili_v59",
+        "maithili_v60"
+      ],
+      "grammar_concepts": [
+        "Numbers & Counting in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u4_l2_e1",
+        "maithili_u4_l2_e2",
+        "maithili_u4_l2_e3",
+        "maithili_u4_l2_e4",
+        "maithili_u4_l2_e5",
+        "maithili_u4_l2_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u4",
+      "lesson_id": "maithili_u4_l3",
+      "order": 3,
+      "lesson_title": "Numbers & Counting 3",
+      "learning_objectives": [
+        "Recognize and match 6 attested Standard Maithili (Mithila / Janakpur) words (Five, Ten, Two Fathers)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v61",
+        "maithili_v62",
+        "maithili_v63",
+        "maithili_v64",
+        "maithili_v65",
+        "maithili_v66"
+      ],
+      "grammar_concepts": [
+        "Numbers & Counting in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u4_l3_e1",
+        "maithili_u4_l3_e2",
+        "maithili_u4_l3_e3",
+        "maithili_u4_l3_e4",
+        "maithili_u4_l3_e5",
+        "maithili_u4_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u5",
+      "lesson_id": "maithili_u5_l1",
+      "order": 1,
+      "lesson_title": "Colors & Descriptions 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (Drizzle, light rain, To walk fast, stride, Sweet)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v67",
+        "maithili_v68",
+        "maithili_v69",
+        "maithili_v70",
+        "maithili_v71"
+      ],
+      "grammar_concepts": [
+        "Colors & Descriptions in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u5_l1_e1",
+        "maithili_u5_l1_e2",
+        "maithili_u5_l1_e3",
+        "maithili_u5_l1_e4",
+        "maithili_u5_l1_e5",
+        "maithili_u5_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai",
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u6",
+      "lesson_id": "maithili_u6_l1",
+      "order": 1,
+      "lesson_title": "Food & Drinks 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (Egg, To eat, subsist on, Salt)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v72",
+        "maithili_v73",
+        "maithili_v74",
+        "maithili_v75",
+        "maithili_v76"
+      ],
+      "grammar_concepts": [
+        "Food & Drinks in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u6_l1_e1",
+        "maithili_u6_l1_e2",
+        "maithili_u6_l1_e3",
+        "maithili_u6_l1_e4",
+        "maithili_u6_l1_e5",
+        "maithili_u6_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u6",
+      "lesson_id": "maithili_u6_l2",
+      "order": 2,
+      "lesson_title": "Food & Drinks 2",
+      "learning_objectives": [
+        "Recognize and match 4 attested Standard Maithili (Mithila / Janakpur) words (Rice gruel, Eat, Water)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v77",
+        "maithili_v78",
+        "maithili_v79",
+        "maithili_v72"
+      ],
+      "grammar_concepts": [
+        "Food & Drinks in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u6_l2_e1",
+        "maithili_u6_l2_e2",
+        "maithili_u6_l2_e3",
+        "maithili_u6_l2_e4",
+        "maithili_u6_l2_e5",
+        "maithili_u6_l2_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai",
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l1",
+      "order": 1,
+      "lesson_title": "Everyday Objects & Essentials 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (Letter, character (of an alphabet), Islam, Steel)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v80",
+        "maithili_v81",
+        "maithili_v82",
+        "maithili_v83",
+        "maithili_v84"
+      ],
+      "grammar_concepts": [
+        "Everyday Objects & Essentials in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u7_l1_e1",
+        "maithili_u7_l1_e2",
+        "maithili_u7_l1_e3",
+        "maithili_u7_l1_e4",
+        "maithili_u7_l1_e5",
+        "maithili_u7_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l2",
+      "order": 2,
+      "lesson_title": "Everyday Objects & Essentials 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (Carrot, Movie, Wheat)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v85",
+        "maithili_v86",
+        "maithili_v87",
+        "maithili_v88",
+        "maithili_v89"
+      ],
+      "grammar_concepts": [
+        "Everyday Objects & Essentials in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u7_l2_e1",
+        "maithili_u7_l2_e2",
+        "maithili_u7_l2_e3",
+        "maithili_u7_l2_e4",
+        "maithili_u7_l2_e5",
+        "maithili_u7_l2_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l3",
+      "order": 3,
+      "lesson_title": "Everyday Objects & Essentials 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (Fox, Letter (message), Stain, spot)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v90",
+        "maithili_v91",
+        "maithili_v92",
+        "maithili_v93",
+        "maithili_v94"
+      ],
+      "grammar_concepts": [
+        "Everyday Objects & Essentials in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u7_l3_e1",
+        "maithili_u7_l3_e2",
+        "maithili_u7_l3_e3",
+        "maithili_u7_l3_e4",
+        "maithili_u7_l3_e5",
+        "maithili_u7_l3_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l4",
+      "order": 4,
+      "lesson_title": "Everyday Objects & Essentials 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words ((from ...) to, Geography, Dream)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v95",
+        "maithili_v96",
+        "maithili_v97",
+        "maithili_v98",
+        "maithili_v99"
+      ],
+      "grammar_concepts": [
+        "Everyday Objects & Essentials in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u7_l4_e1",
+        "maithili_u7_l4_e2",
+        "maithili_u7_l4_e3",
+        "maithili_u7_l4_e4",
+        "maithili_u7_l4_e5",
+        "maithili_u7_l4_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u7",
+      "lesson_id": "maithili_u7_l5",
+      "order": 5,
+      "lesson_title": "Everyday Objects & Essentials 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (Demon, monster, Sixteen, Sixty)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v100",
+        "maithili_v101",
+        "maithili_v102",
+        "maithili_v103",
+        "maithili_v104"
+      ],
+      "grammar_concepts": [
+        "Everyday Objects & Essentials in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u7_l5_e1",
+        "maithili_u7_l5_e2",
+        "maithili_u7_l5_e3",
+        "maithili_u7_l5_e4",
+        "maithili_u7_l5_e5",
+        "maithili_u7_l5_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai",
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l1",
+      "order": 1,
+      "lesson_title": "Body & Health 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (Hand, Foot, Nose)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v105",
+        "maithili_v106",
+        "maithili_v107",
+        "maithili_v108",
+        "maithili_v109"
+      ],
+      "grammar_concepts": [
+        "Body & Health in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u8_l1_e1",
+        "maithili_u8_l1_e2",
+        "maithili_u8_l1_e3",
+        "maithili_u8_l1_e4",
+        "maithili_u8_l1_e5",
+        "maithili_u8_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l2",
+      "order": 2,
+      "lesson_title": "Body & Health 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (Tooth, Ear, Hair)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v110",
+        "maithili_v111",
+        "maithili_v112",
+        "maithili_v113",
+        "maithili_v114"
+      ],
+      "grammar_concepts": [
+        "Body & Health in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u8_l2_e1",
+        "maithili_u8_l2_e2",
+        "maithili_u8_l2_e3",
+        "maithili_u8_l2_e4",
+        "maithili_u8_l2_e5",
+        "maithili_u8_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u8",
+      "lesson_id": "maithili_u8_l3",
+      "order": 3,
+      "lesson_title": "Body & Health 3",
+      "learning_objectives": [
+        "Recognize and match 4 attested Standard Maithili (Mithila / Janakpur) words (Belly, Back, Hand)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v115",
+        "maithili_v116",
+        "maithili_v105",
+        "maithili_v106"
+      ],
+      "grammar_concepts": [
+        "Body & Health in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u8_l3_e1",
+        "maithili_u8_l3_e2",
+        "maithili_u8_l3_e3",
+        "maithili_u8_l3_e4",
+        "maithili_u8_l3_e5",
+        "maithili_u8_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u9",
+      "lesson_id": "maithili_u9_l1",
+      "order": 1,
+      "lesson_title": "Home, Village & Places 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (Book, Chair, Up)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v117",
+        "maithili_v118",
+        "maithili_v119",
+        "maithili_v120",
+        "maithili_v121"
+      ],
+      "grammar_concepts": [
+        "Home, Village & Places in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u9_l1_e1",
+        "maithili_u9_l1_e2",
+        "maithili_u9_l1_e3",
+        "maithili_u9_l1_e4",
+        "maithili_u9_l1_e5",
+        "maithili_u9_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai",
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u9",
+      "lesson_id": "maithili_u9_l2",
+      "order": 2,
+      "lesson_title": "Home, Village & Places 2",
+      "learning_objectives": [
+        "Recognize and match 4 attested Standard Maithili (Mithila / Janakpur) words (Far, House, Book)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v122",
+        "maithili_v123",
+        "maithili_v117",
+        "maithili_v118"
+      ],
+      "grammar_concepts": [
+        "Home, Village & Places in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u9_l2_e1",
+        "maithili_u9_l2_e2",
+        "maithili_u9_l2_e3",
+        "maithili_u9_l2_e4",
+        "maithili_u9_l2_e5",
+        "maithili_u9_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_lsi",
+        "en_wiktionary_mai"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u10",
+      "lesson_id": "maithili_u10_l1",
+      "order": 1,
+      "lesson_title": "Nature & Environment 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (Silver, Tree, Leaf)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v124",
+        "maithili_v125",
+        "maithili_v126",
+        "maithili_v127",
+        "maithili_v128"
+      ],
+      "grammar_concepts": [
+        "Nature & Environment in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u10_l1_e1",
+        "maithili_u10_l1_e2",
+        "maithili_u10_l1_e3",
+        "maithili_u10_l1_e4",
+        "maithili_u10_l1_e5",
+        "maithili_u10_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai",
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u10",
+      "lesson_id": "maithili_u10_l2",
+      "order": 2,
+      "lesson_title": "Nature & Environment 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (Gold, Sun, Moon)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v129",
+        "maithili_v130",
+        "maithili_v131",
+        "maithili_v132",
+        "maithili_v133"
+      ],
+      "grammar_concepts": [
+        "Nature & Environment in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u10_l2_e1",
+        "maithili_u10_l2_e2",
+        "maithili_u10_l2_e3",
+        "maithili_u10_l2_e4",
+        "maithili_u10_l2_e5",
+        "maithili_u10_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u11",
+      "lesson_id": "maithili_u11_l1",
+      "order": 1,
+      "lesson_title": "Animals & Birds 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (To fly, Cow, Cow urine)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v134",
+        "maithili_v135",
+        "maithili_v136",
+        "maithili_v137",
+        "maithili_v138"
+      ],
+      "grammar_concepts": [
+        "Animals & Birds in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u11_l1_e1",
+        "maithili_u11_l1_e2",
+        "maithili_u11_l1_e3",
+        "maithili_u11_l1_e4",
+        "maithili_u11_l1_e5",
+        "maithili_u11_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai",
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u11",
+      "lesson_id": "maithili_u11_l2",
+      "order": 2,
+      "lesson_title": "Animals & Birds 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (Female goat, Horse, Cat)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v139",
+        "maithili_v140",
+        "maithili_v141",
+        "maithili_v142",
+        "maithili_v143"
+      ],
+      "grammar_concepts": [
+        "Animals & Birds in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u11_l2_e1",
+        "maithili_u11_l2_e2",
+        "maithili_u11_l2_e3",
+        "maithili_u11_l2_e4",
+        "maithili_u11_l2_e5",
+        "maithili_u11_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u12",
+      "lesson_id": "maithili_u12_l1",
+      "order": 1,
+      "lesson_title": "Movement & Travel Verbs 1",
+      "learning_objectives": [
+        "Recognize and match 6 attested Standard Maithili (Mithila / Janakpur) words (To come, To go, leave, depart, To run)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v144",
+        "maithili_v145",
+        "maithili_v146",
+        "maithili_v147",
+        "maithili_v148",
+        "maithili_v149"
+      ],
+      "grammar_concepts": [
+        "Movement & Travel Verbs in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u12_l1_e1",
+        "maithili_u12_l1_e2",
+        "maithili_u12_l1_e3",
+        "maithili_u12_l1_e4",
+        "maithili_u12_l1_e5",
+        "maithili_u12_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai",
+        "lexibank_lsi"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u13",
+      "lesson_id": "maithili_u13_l1",
+      "order": 1,
+      "lesson_title": "Speaking & Communication 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (To say, to speak, To know, To see, to observe)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v150",
+        "maithili_v151",
+        "maithili_v152",
+        "maithili_v153",
+        "maithili_v154"
+      ],
+      "grammar_concepts": [
+        "Speaking & Communication in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u13_l1_e1",
+        "maithili_u13_l1_e2",
+        "maithili_u13_l1_e3",
+        "maithili_u13_l1_e4",
+        "maithili_u13_l1_e5",
+        "maithili_u13_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u13",
+      "lesson_id": "maithili_u13_l2",
+      "order": 2,
+      "lesson_title": "Speaking & Communication 2",
+      "learning_objectives": [
+        "Recognize and match 4 attested Standard Maithili (Mithila / Janakpur) words (To listen, To learn, To say, to speak)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v155",
+        "maithili_v156",
+        "maithili_v150",
+        "maithili_v151"
+      ],
+      "grammar_concepts": [
+        "Speaking & Communication in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u13_l2_e1",
+        "maithili_u13_l2_e2",
+        "maithili_u13_l2_e3",
+        "maithili_u13_l2_e4",
+        "maithili_u13_l2_e5",
+        "maithili_u13_l2_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l1",
+      "order": 1,
+      "lesson_title": "Common Everyday Verbs 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (To cut, slice, To do (to perform or execute, to commit), To want, desire)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v157",
+        "maithili_v158",
+        "maithili_v159",
+        "maithili_v160",
+        "maithili_v161"
+      ],
+      "grammar_concepts": [
+        "Common Everyday Verbs in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u14_l1_e1",
+        "maithili_u14_l1_e2",
+        "maithili_u14_l1_e3",
+        "maithili_u14_l1_e4",
+        "maithili_u14_l1_e5",
+        "maithili_u14_l1_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l2",
+      "order": 2,
+      "lesson_title": "Common Everyday Verbs 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (To proclaim, declare, To promise, To be outwitted or surpassed)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v162",
+        "maithili_v163",
+        "maithili_v164",
+        "maithili_v165",
+        "maithili_v166"
+      ],
+      "grammar_concepts": [
+        "Common Everyday Verbs in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u14_l2_e1",
+        "maithili_u14_l2_e2",
+        "maithili_u14_l2_e3",
+        "maithili_u14_l2_e4",
+        "maithili_u14_l2_e5",
+        "maithili_u14_l2_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l3",
+      "order": 3,
+      "lesson_title": "Common Everyday Verbs 3",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (To grope, To budge, move aside, stir, To stand against)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v167",
+        "maithili_v168",
+        "maithili_v169",
+        "maithili_v170",
+        "maithili_v171"
+      ],
+      "grammar_concepts": [
+        "Common Everyday Verbs in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u14_l3_e1",
+        "maithili_u14_l3_e2",
+        "maithili_u14_l3_e3",
+        "maithili_u14_l3_e4",
+        "maithili_u14_l3_e5",
+        "maithili_u14_l3_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l4",
+      "order": 4,
+      "lesson_title": "Common Everyday Verbs 4",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (To demolish, dismantle, To recognise, identify, To become tired, exhausted)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v172",
+        "maithili_v173",
+        "maithili_v174",
+        "maithili_v175",
+        "maithili_v176"
+      ],
+      "grammar_concepts": [
+        "Common Everyday Verbs in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u14_l4_e1",
+        "maithili_u14_l4_e2",
+        "maithili_u14_l4_e3",
+        "maithili_u14_l4_e4",
+        "maithili_u14_l4_e5",
+        "maithili_u14_l4_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "maithili_u14",
+      "lesson_id": "maithili_u14_l5",
+      "order": 5,
+      "lesson_title": "Common Everyday Verbs 5",
+      "learning_objectives": [
+        "Recognize and match 5 attested Standard Maithili (Mithila / Janakpur) words (To sell, To get, receive, To recognise)"
+      ],
+      "vocabulary_ids": [
+        "maithili_v177",
+        "maithili_v178",
+        "maithili_v179",
+        "maithili_v180",
+        "maithili_v181"
+      ],
+      "grammar_concepts": [
+        "Common Everyday Verbs in Standard Maithili (Mithila / Janakpur)"
+      ],
+      "exercise_ids": [
+        "maithili_u14_l5_e1",
+        "maithili_u14_l5_e2",
+        "maithili_u14_l5_e3",
+        "maithili_u14_l5_e4",
+        "maithili_u14_l5_e5",
+        "maithili_u14_l5_e6"
+      ],
+      "source_ids": [
+        "en_wiktionary_mai"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    }
+  ]
+}

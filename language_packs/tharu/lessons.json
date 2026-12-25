@@ -1,0 +1,528 @@
+{
+  "language_id": "tharu",
+  "dialect_id": "tharu_kathoriya",
+  "verification_status": "LINGUIST_REVIEW_REQUIRED",
+  "unit_count": 9,
+  "lesson_count": 17,
+  "lessons": [
+    {
+      "unit_id": "tharu_u1",
+      "lesson_id": "tharu_u1_l1",
+      "order": 1,
+      "lesson_title": "Pronouns & Core Basics 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathoriya Tharu (Kailali) words (I, You, We)"
+      ],
+      "vocabulary_ids": [
+        "tharu_v1",
+        "tharu_v2",
+        "tharu_v3",
+        "tharu_v4",
+        "tharu_v5"
+      ],
+      "grammar_concepts": [
+        "Pronouns & Core Basics in Kathoriya Tharu (Kailali)"
+      ],
+      "exercise_ids": [
+        "tharu_u1_l1_e1",
+        "tharu_u1_l1_e2",
+        "tharu_u1_l1_e3",
+        "tharu_u1_l1_e4",
+        "tharu_u1_l1_e5",
+        "tharu_u1_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_asjp"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tharu_u1",
+      "lesson_id": "tharu_u1_l2",
+      "order": 2,
+      "lesson_title": "Pronouns & Core Basics 2",
+      "learning_objectives": [
+        "Recognize and match 4 attested Kathoriya Tharu (Kailali) words (Who, What, Name)"
+      ],
+      "vocabulary_ids": [
+        "tharu_v6",
+        "tharu_v7",
+        "tharu_v8",
+        "tharu_v1"
+      ],
+      "grammar_concepts": [
+        "Pronouns & Core Basics in Kathoriya Tharu (Kailali)"
+      ],
+      "exercise_ids": [
+        "tharu_u1_l2_e1",
+        "tharu_u1_l2_e2",
+        "tharu_u1_l2_e3",
+        "tharu_u1_l2_e4",
+        "tharu_u1_l2_e5",
+        "tharu_u1_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_asjp"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tharu_u2",
+      "lesson_id": "tharu_u2_l1",
+      "order": 1,
+      "lesson_title": "Numbers & Counting 1",
+      "learning_objectives": [
+        "Recognize and match 4 attested Kathoriya Tharu (Kailali) words (All, Many, One)"
+      ],
+      "vocabulary_ids": [
+        "tharu_v9",
+        "tharu_v10",
+        "tharu_v11",
+        "tharu_v12"
+      ],
+      "grammar_concepts": [
+        "Numbers & Counting in Kathoriya Tharu (Kailali)"
+      ],
+      "exercise_ids": [
+        "tharu_u2_l1_e1",
+        "tharu_u2_l1_e2",
+        "tharu_u2_l1_e3",
+        "tharu_u2_l1_e4",
+        "tharu_u2_l1_e5",
+        "tharu_u2_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_asjp"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tharu_u3",
+      "lesson_id": "tharu_u3_l1",
+      "order": 1,
+      "lesson_title": "Colors & Descriptions 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathoriya Tharu (Kailali) words (Big, Long, Small)"
+      ],
+      "vocabulary_ids": [
+        "tharu_v13",
+        "tharu_v14",
+        "tharu_v15",
+        "tharu_v16",
+        "tharu_v17"
+      ],
+      "grammar_concepts": [
+        "Colors & Descriptions in Kathoriya Tharu (Kailali)"
+      ],
+      "exercise_ids": [
+        "tharu_u3_l1_e1",
+        "tharu_u3_l1_e2",
+        "tharu_u3_l1_e3",
+        "tharu_u3_l1_e4",
+        "tharu_u3_l1_e5",
+        "tharu_u3_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_asjp"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tharu_u3",
+      "lesson_id": "tharu_u3_l2",
+      "order": 2,
+      "lesson_title": "Colors & Descriptions 2",
+      "learning_objectives": [
+        "Recognize and match 4 attested Kathoriya Tharu (Kailali) words (Black, New, Good)"
+      ],
+      "vocabulary_ids": [
+        "tharu_v18",
+        "tharu_v19",
+        "tharu_v20",
+        "tharu_v13"
+      ],
+      "grammar_concepts": [
+        "Colors & Descriptions in Kathoriya Tharu (Kailali)"
+      ],
+      "exercise_ids": [
+        "tharu_u3_l2_e1",
+        "tharu_u3_l2_e2",
+        "tharu_u3_l2_e3",
+        "tharu_u3_l2_e4",
+        "tharu_u3_l2_e5",
+        "tharu_u3_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_asjp"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tharu_u4",
+      "lesson_id": "tharu_u4_l1",
+      "order": 1,
+      "lesson_title": "Food & Drinks 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathoriya Tharu (Kailali) words (Fish, Egg, Drink)"
+      ],
+      "vocabulary_ids": [
+        "tharu_v21",
+        "tharu_v22",
+        "tharu_v23",
+        "tharu_v24",
+        "tharu_v25"
+      ],
+      "grammar_concepts": [
+        "Food & Drinks in Kathoriya Tharu (Kailali)"
+      ],
+      "exercise_ids": [
+        "tharu_u4_l1_e1",
+        "tharu_u4_l1_e2",
+        "tharu_u4_l1_e3",
+        "tharu_u4_l1_e4",
+        "tharu_u4_l1_e5",
+        "tharu_u4_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_asjp"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tharu_u5",
+      "lesson_id": "tharu_u5_l1",
+      "order": 1,
+      "lesson_title": "Everyday Objects & Essentials 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathoriya Tharu (Kailali) words (Burn, Dry, Woman)"
+      ],
+      "vocabulary_ids": [
+        "tharu_v26",
+        "tharu_v27",
+        "tharu_v28",
+        "tharu_v29",
+        "tharu_v30"
+      ],
+      "grammar_concepts": [
+        "Everyday Objects & Essentials in Kathoriya Tharu (Kailali)"
+      ],
+      "exercise_ids": [
+        "tharu_u5_l1_e1",
+        "tharu_u5_l1_e2",
+        "tharu_u5_l1_e3",
+        "tharu_u5_l1_e4",
+        "tharu_u5_l1_e5",
+        "tharu_u5_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_asjp"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tharu_u5",
+      "lesson_id": "tharu_u5_l2",
+      "order": 2,
+      "lesson_title": "Everyday Objects & Essentials 2",
+      "learning_objectives": [
+        "Recognize and match 4 attested Kathoriya Tharu (Kailali) words (Walk, Come, Path)"
+      ],
+      "vocabulary_ids": [
+        "tharu_v31",
+        "tharu_v32",
+        "tharu_v33",
+        "tharu_v34"
+      ],
+      "grammar_concepts": [
+        "Everyday Objects & Essentials in Kathoriya Tharu (Kailali)"
+      ],
+      "exercise_ids": [
+        "tharu_u5_l2_e1",
+        "tharu_u5_l2_e2",
+        "tharu_u5_l2_e3",
+        "tharu_u5_l2_e4",
+        "tharu_u5_l2_e5",
+        "tharu_u5_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_asjp"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tharu_u6",
+      "lesson_id": "tharu_u6_l1",
+      "order": 1,
+      "lesson_title": "Body & Health 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathoriya Tharu (Kailali) words (Skin, Blood, Bone)"
+      ],
+      "vocabulary_ids": [
+        "tharu_v35",
+        "tharu_v36",
+        "tharu_v37",
+        "tharu_v38",
+        "tharu_v39"
+      ],
+      "grammar_concepts": [
+        "Body & Health in Kathoriya Tharu (Kailali)"
+      ],
+      "exercise_ids": [
+        "tharu_u6_l1_e1",
+        "tharu_u6_l1_e2",
+        "tharu_u6_l1_e3",
+        "tharu_u6_l1_e4",
+        "tharu_u6_l1_e5",
+        "tharu_u6_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_asjp"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tharu_u6",
+      "lesson_id": "tharu_u6_l2",
+      "order": 2,
+      "lesson_title": "Body & Health 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathoriya Tharu (Kailali) words (Ear, Eye, Nose)"
+      ],
+      "vocabulary_ids": [
+        "tharu_v40",
+        "tharu_v41",
+        "tharu_v42",
+        "tharu_v43",
+        "tharu_v44"
+      ],
+      "grammar_concepts": [
+        "Body & Health in Kathoriya Tharu (Kailali)"
+      ],
+      "exercise_ids": [
+        "tharu_u6_l2_e1",
+        "tharu_u6_l2_e2",
+        "tharu_u6_l2_e3",
+        "tharu_u6_l2_e4",
+        "tharu_u6_l2_e5",
+        "tharu_u6_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_asjp"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tharu_u6",
+      "lesson_id": "tharu_u6_l3",
+      "order": 3,
+      "lesson_title": "Body & Health 3",
+      "learning_objectives": [
+        "Recognize and match 4 attested Kathoriya Tharu (Kailali) words (Tongue, Hand, Belly)"
+      ],
+      "vocabulary_ids": [
+        "tharu_v45",
+        "tharu_v46",
+        "tharu_v47",
+        "tharu_v48"
+      ],
+      "grammar_concepts": [
+        "Body & Health in Kathoriya Tharu (Kailali)"
+      ],
+      "exercise_ids": [
+        "tharu_u6_l3_e1",
+        "tharu_u6_l3_e2",
+        "tharu_u6_l3_e3",
+        "tharu_u6_l3_e4",
+        "tharu_u6_l3_e5",
+        "tharu_u6_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_asjp"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tharu_u7",
+      "lesson_id": "tharu_u7_l1",
+      "order": 1,
+      "lesson_title": "Nature & Environment 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathoriya Tharu (Kailali) words (Tree, Leaf, Root)"
+      ],
+      "vocabulary_ids": [
+        "tharu_v49",
+        "tharu_v50",
+        "tharu_v51",
+        "tharu_v52",
+        "tharu_v53"
+      ],
+      "grammar_concepts": [
+        "Nature & Environment in Kathoriya Tharu (Kailali)"
+      ],
+      "exercise_ids": [
+        "tharu_u7_l1_e1",
+        "tharu_u7_l1_e2",
+        "tharu_u7_l1_e3",
+        "tharu_u7_l1_e4",
+        "tharu_u7_l1_e5",
+        "tharu_u7_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_asjp"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tharu_u7",
+      "lesson_id": "tharu_u7_l2",
+      "order": 2,
+      "lesson_title": "Nature & Environment 2",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathoriya Tharu (Kailali) words (Star, Rain, Stone)"
+      ],
+      "vocabulary_ids": [
+        "tharu_v54",
+        "tharu_v55",
+        "tharu_v56",
+        "tharu_v57",
+        "tharu_v58"
+      ],
+      "grammar_concepts": [
+        "Nature & Environment in Kathoriya Tharu (Kailali)"
+      ],
+      "exercise_ids": [
+        "tharu_u7_l2_e1",
+        "tharu_u7_l2_e2",
+        "tharu_u7_l2_e3",
+        "tharu_u7_l2_e4",
+        "tharu_u7_l2_e5",
+        "tharu_u7_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_asjp"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tharu_u7",
+      "lesson_id": "tharu_u7_l3",
+      "order": 3,
+      "lesson_title": "Nature & Environment 3",
+      "learning_objectives": [
+        "Recognize and match 4 attested Kathoriya Tharu (Kailali) words (Fire, Ash, Tree)"
+      ],
+      "vocabulary_ids": [
+        "tharu_v59",
+        "tharu_v60",
+        "tharu_v49",
+        "tharu_v50"
+      ],
+      "grammar_concepts": [
+        "Nature & Environment in Kathoriya Tharu (Kailali)"
+      ],
+      "exercise_ids": [
+        "tharu_u7_l3_e1",
+        "tharu_u7_l3_e2",
+        "tharu_u7_l3_e3",
+        "tharu_u7_l3_e4",
+        "tharu_u7_l3_e5",
+        "tharu_u7_l3_e6"
+      ],
+      "source_ids": [
+        "lexibank_asjp"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tharu_u8",
+      "lesson_id": "tharu_u8_l1",
+      "order": 1,
+      "lesson_title": "Animals & Birds 1",
+      "learning_objectives": [
+        "Recognize and match 4 attested Kathoriya Tharu (Kailali) words (Dog, Horn, Tail)"
+      ],
+      "vocabulary_ids": [
+        "tharu_v61",
+        "tharu_v62",
+        "tharu_v63",
+        "tharu_v64"
+      ],
+      "grammar_concepts": [
+        "Animals & Birds in Kathoriya Tharu (Kailali)"
+      ],
+      "exercise_ids": [
+        "tharu_u8_l1_e1",
+        "tharu_u8_l1_e2",
+        "tharu_u8_l1_e3",
+        "tharu_u8_l1_e4",
+        "tharu_u8_l1_e5",
+        "tharu_u8_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_asjp"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tharu_u9",
+      "lesson_id": "tharu_u9_l1",
+      "order": 1,
+      "lesson_title": "Common Everyday Verbs 1",
+      "learning_objectives": [
+        "Recognize and match 5 attested Kathoriya Tharu (Kailali) words (Bite, Sleep, Die)"
+      ],
+      "vocabulary_ids": [
+        "tharu_v65",
+        "tharu_v66",
+        "tharu_v67",
+        "tharu_v68",
+        "tharu_v69"
+      ],
+      "grammar_concepts": [
+        "Common Everyday Verbs in Kathoriya Tharu (Kailali)"
+      ],
+      "exercise_ids": [
+        "tharu_u9_l1_e1",
+        "tharu_u9_l1_e2",
+        "tharu_u9_l1_e3",
+        "tharu_u9_l1_e4",
+        "tharu_u9_l1_e5",
+        "tharu_u9_l1_e6"
+      ],
+      "source_ids": [
+        "lexibank_asjp"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    },
+    {
+      "unit_id": "tharu_u9",
+      "lesson_id": "tharu_u9_l2",
+      "order": 2,
+      "lesson_title": "Common Everyday Verbs 2",
+      "learning_objectives": [
+        "Recognize and match 4 attested Kathoriya Tharu (Kailali) words (Sit, Give, Bite)"
+      ],
+      "vocabulary_ids": [
+        "tharu_v70",
+        "tharu_v71",
+        "tharu_v65",
+        "tharu_v66"
+      ],
+      "grammar_concepts": [
+        "Common Everyday Verbs in Kathoriya Tharu (Kailali)"
+      ],
+      "exercise_ids": [
+        "tharu_u9_l2_e1",
+        "tharu_u9_l2_e2",
+        "tharu_u9_l2_e3",
+        "tharu_u9_l2_e4",
+        "tharu_u9_l2_e5",
+        "tharu_u9_l2_e6"
+      ],
+      "source_ids": [
+        "lexibank_asjp"
+      ],
+      "verification_status": "LINGUIST_REVIEW_REQUIRED"
+    }
+  ]
+}

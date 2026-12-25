@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "language_id": "tamang",
+  "language_name": "Tamang",
+  "native_name": "तामाङ",
+  "iso_code": "tdg",
+  "dialect_id": "tamang_western",
+  "dialect_name": "Western Tamang (Sahu)",
+  "region": "Rasuwa, Nuwakot, Dhading, Makwanpur (Sahu wordlist)",
+  "writing_system": "Linguistic Romanization (Hale 1973 CLDF) / Devanagari & Tamyig",
+  "transliteration_rules": "Phonemic romanization with tone/aspiration markers from Austin Hale (1973) retrostandardized CLDF (lexibank/halenepal).",
+  "version": "1.0.0",
+  "course_level": "Beginner–Elementary Vocabulary (Western Tamang, tdg)",
+  "verification_status": "LINGUIST_REVIEW_REQUIRED",
+  "native_speaker_verified": false,
+  "reviewer": null,
+  "bundled_pack_asset": "assets/language_packs/tamang_tdg_beginner_v1.json",
+  "pack_size_bytes": 514280,
+  "pack_sha256": "bef6d4d64983d4a8fbdab4f2c83a8e4f5dc42ceab0e260feb54d16599baf71b4",
+  "counts": {
+    "sections": 3,
+    "units": 18,
+    "lessons": 77,
+    "vocabulary": 373,
+    "exercises": 462,
+    "grammar_topics": 20,
+    "native_audio_recordings": 0
+  },
+  "capabilities": {
+    "language_id": "tamang",
+    "dialect": "tamang_western",
+    "text_lessons": true,
+    "native_audio_available": false,
+    "tts_supported": false,
+    "asr_supported": false,
+    "pronunciation_scoring": false,
+    "model_download_required": false,
+    "verification_status": "unsupported",
+    "notes": "Text, vocabulary, flashcard, and exercise lessons are offline-ready. Verified native audio, offline TTS, and ASR models are not yet available for Western Tamang (Sahu) and are disabled gracefully."
+  },
+  "ai_metadata": {
+    "supported_explanation_languages": [
+      "en",
+      "ne"
+    ],
+    "retrieval_grounded_only": true,
+    "speech_recognition": false,
+    "tts": false,
+    "pronunciation_assessment": false
+  }
+}

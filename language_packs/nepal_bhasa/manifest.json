@@ -1,0 +1,51 @@
+{
+  "schema_version": 2,
+  "language_id": "nepal_bhasa",
+  "language_name": "Nepal Bhasa (Newari)",
+  "native_name": "नेपाल भाषा",
+  "iso_code": "new",
+  "dialect_id": "new_kathmandu_patan",
+  "dialect_name": "Kathmandu–Patan (Yen–Yala)",
+  "region": "Kathmandu & Lalitpur (Kathmandu Valley)",
+  "writing_system": "Devanagari (Wiktionary) & Phonetic CLDF (Hale 1973 / Liu 2023)",
+  "transliteration_rules": "Devanagari lemmas with Wiktionary transliteration where attested; phonemic romanization for Hale (1973) and Liu et al. (2023) entries.",
+  "version": "1.0.0",
+  "course_level": "Beginner–Elementary Vocabulary (Kathmandu–Patan Newar)",
+  "verification_status": "LINGUIST_REVIEW_REQUIRED",
+  "native_speaker_verified": false,
+  "reviewer": null,
+  "bundled_pack_asset": "assets/language_packs/nepal_bhasa_new_beginner_v1.json",
+  "pack_size_bytes": 627586,
+  "pack_sha256": "5c0ab2a53fbef7e9b16929caf610ae4bcd4917b9a10f782b99d445e970a264e0",
+  "counts": {
+    "sections": 4,
+    "units": 20,
+    "lessons": 93,
+    "vocabulary": 457,
+    "exercises": 558,
+    "grammar_topics": 22,
+    "native_audio_recordings": 0
+  },
+  "capabilities": {
+    "language_id": "nepal_bhasa",
+    "dialect": "new_kathmandu_patan",
+    "text_lessons": true,
+    "native_audio_available": false,
+    "tts_supported": false,
+    "asr_supported": false,
+    "pronunciation_scoring": false,
+    "model_download_required": false,
+    "verification_status": "unsupported",
+    "notes": "Text, vocabulary, flashcard, and exercise lessons are offline-ready. Verified native audio, offline TTS, and ASR models are not yet available for Kathmandu–Patan (Yen–Yala) and are disabled gracefully."
+  },
+  "ai_metadata": {
+    "supported_explanation_languages": [
+      "en",
+      "ne"
+    ],
+    "retrieval_grounded_only": true,
+    "speech_recognition": false,
+    "tts": false,
+    "pronunciation_assessment": false
+  }
+}

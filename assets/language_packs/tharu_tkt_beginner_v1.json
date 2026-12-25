@@ -1,0 +1,3222 @@
+{
+  "schema_version": 2,
+  "language_info": {
+    "language_id": "tharu",
+    "name": "Tharu",
+    "native_name": "थारू",
+    "iso_code": "tkt",
+    "dialect_id": "tharu_kathoriya",
+    "dialect_name": "Kathoriya Tharu (Kailali)",
+    "region": "Kailali District, Sudurpashchim Province, Nepal",
+    "writing_system": "Phonetic Romanization (IPA-derived from ASJP CLDF); Devanagari pending community review",
+    "transliteration_rules": "Learner-friendly romanization derived directly from CLDF IPA segments (exact IPA preserved in pronunciation field).",
+    "version": "1.0.0",
+    "course_level": "Beginner Core Vocabulary (Kathoriya Tharu, tkt)"
+  },
+  "verification": {
+    "status": "LINGUIST_REVIEW_REQUIRED",
+    "reviewer": null,
+    "native_speaker_verified": false,
+    "license": "CC-BY-4.0",
+    "sources": [
+      "lexibank_asjp",
+      "hf_tharu_chat_excluded"
+    ],
+    "attribution": "ASJP Database v20 (Wichmann et al., CLDF lexibank/asjp, CC-BY-4.0), THARU_KATHARIYA (ISO: tkt, Glottocode: kath1250, source 10436). Strictly Kathoriya Tharu — not mixed with Dangaura, Rana, Chitwania, or Kochila varieties."
+  },
+  "capabilities": {
+    "language_id": "tharu",
+    "dialect": "tharu_kathoriya",
+    "text_lessons": true,
+    "native_audio_available": false,
+    "tts_supported": false,
+    "asr_supported": false,
+    "pronunciation_scoring": false,
+    "model_download_required": false,
+    "verification_status": "unsupported",
+    "notes": "Text, vocabulary, flashcard, and exercise lessons are offline-ready. Verified native audio, offline TTS, and ASR models are not yet available for Kathoriya Tharu (Kailali) and are disabled gracefully."
+  },
+  "sections": [
+    {
+      "id": "tharu_sec_1",
+      "code": "S1",
+      "title": "Section 1: Kathoriya Tharu (Kailali) Foundations",
+      "subtitle": "Units 1–6 • Source-checked Kathoriya Tharu (Kailali) vocabulary",
+      "color": "#10B981",
+      "units": [
+        {
+          "id": "tharu_u1",
+          "order": 1,
+          "title": "Pronouns & Core Basics",
+          "description": "Personal pronouns, demonstratives, and question words",
+          "color": "#0EA5E9",
+          "icon": "badge",
+          "guidebook": {
+            "overview": "Core pronouns (I, you, we, this, that) and essential question words documented in Kathoriya Tharu.",
+            "grammar_rules": [
+              {
+                "title": "Pronouns & Core Basics in Kathoriya Tharu (Kailali)",
+                "explanation": "Core pronouns (I, you, we, this, that) and essential question words documented in Kathoriya Tharu.",
+                "example_es": "maĩ",
+                "example_en": "I"
+              }
+            ],
+            "conjugation_tables": [],
+            "key_phrases": [
+              {
+                "es": "maĩ",
+                "en": "I",
+                "note": "Nepali: ma • Source: lexibank_asjp"
+              },
+              {
+                "es": "taĩ",
+                "en": "You",
+                "note": "Nepali: ta̩ • Source: lexibank_asjp"
+              },
+              {
+                "es": "hamre",
+                "en": "We",
+                "note": "Source: lexibank_asjp"
+              },
+              {
+                "es": "io",
+                "en": "This",
+                "note": "Source: lexibank_asjp"
+              }
+            ],
+            "tips": [
+              "All entries in this unit are documented specifically for Kathoriya Tharu (Kailali) (tkt) and await native-speaker community review."
+            ]
+          },
+          "vocabulary": [
+            {
+              "id": "tharu_v1",
+              "es": "maĩ",
+              "en": "I",
+              "ne": "ma",
+              "phonetic": "məĩ",
+              "pos": "pronoun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v2",
+              "es": "taĩ",
+              "en": "You",
+              "ne": "ta̩",
+              "phonetic": "təĩ",
+              "pos": "pronoun",
+              "example_es": "",
+              "example_en": "\"informal\"; \"formal\" tum",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v3",
+              "es": "hamre",
+              "en": "We",
+              "ne": "",
+              "phonetic": "həmre",
+              "pos": "pronoun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v4",
+              "es": "io",
+              "en": "This",
+              "ne": "",
+              "phonetic": "io",
+              "pos": "pronoun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v5",
+              "es": "u",
+              "en": "That",
+              "ne": "tio",
+              "phonetic": "u",
+              "pos": "pronoun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v6",
+              "es": "kon",
+              "en": "Who",
+              "ne": "ko",
+              "phonetic": "kon",
+              "pos": "pronoun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v7",
+              "es": "ka",
+              "en": "What",
+              "ne": "ke",
+              "phonetic": "kɐ",
+              "pos": "pronoun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v8",
+              "es": "nam",
+              "en": "Name",
+              "ne": "io",
+              "phonetic": "nɐm",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            }
+          ],
+          "lessons": [
+            {
+              "id": "tharu_u1_l1",
+              "order": 1,
+              "title": "Pronouns & Core Basics 1",
+              "subtitle": "I, You, We",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "tharu_u1_l1_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v1",
+                  "prompt": "maĩ (məĩ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "I",
+                    "Who",
+                    "You",
+                    "What"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "maĩ means \"I\" in Kathoriya Tharu (Kailali) • Nepali: ma. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u1_l1_e2",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v2",
+                  "prompt": "taĩ (təĩ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "I",
+                    "You",
+                    "Who",
+                    "What"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "taĩ means \"You\" in Kathoriya Tharu (Kailali) • Nepali: ta̩. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u1_l1_e3",
+                  "type": "match_pairs",
+                  "vocab_id": "tharu_v1",
+                  "prompt": "Match the Kathoriya Tharu (Kailali) words with their meanings",
+                  "pairs": [
+                    {
+                      "es": "maĩ",
+                      "en": "I"
+                    },
+                    {
+                      "es": "taĩ",
+                      "en": "You"
+                    },
+                    {
+                      "es": "hamre",
+                      "en": "We"
+                    },
+                    {
+                      "es": "io",
+                      "en": "This"
+                    }
+                  ],
+                  "explanation": "Matched 4 attested Kathoriya Tharu (Kailali) words from Pronouns & Core Basics."
+                },
+                {
+                  "id": "tharu_u1_l1_e4",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v3",
+                  "prompt": "Choose the Kathoriya Tharu (Kailali) word for \"We\"",
+                  "prompt_lang": "en",
+                  "options": [
+                    "hamre",
+                    "taĩ",
+                    "u",
+                    "ka"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "\"We\" is \"hamre\" (həmre) in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u1_l1_e5",
+                  "type": "fill_blank",
+                  "vocab_id": "tharu_v4",
+                  "before": "Kathoriya Tharu (Kailali): ",
+                  "after": "",
+                  "translation": "This",
+                  "answer": "io",
+                  "options": [
+                    "hamre",
+                    "kon",
+                    "u",
+                    "io"
+                  ],
+                  "explanation": "io means \"This\" in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u1_l1_e6",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v5",
+                  "prompt": "u",
+                  "prompt_lang": "es",
+                  "options": [
+                    "That",
+                    "This",
+                    "I",
+                    "What"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "u means \"That\" (Source: lexibank_asjp)."
+                }
+              ]
+            },
+            {
+              "id": "tharu_u1_l2",
+              "order": 2,
+              "title": "Pronouns & Core Basics 2",
+              "subtitle": "Who, What, Name",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "tharu_u1_l2_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v6",
+                  "prompt": "kon",
+                  "prompt_lang": "es",
+                  "options": [
+                    "What",
+                    "That",
+                    "Who",
+                    "We"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "kon means \"Who\" in Kathoriya Tharu (Kailali) • Nepali: ko. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u1_l2_e2",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v7",
+                  "prompt": "ka (kɐ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "This",
+                    "We",
+                    "What",
+                    "Who"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "ka means \"What\" in Kathoriya Tharu (Kailali) • Nepali: ke. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u1_l2_e3",
+                  "type": "match_pairs",
+                  "vocab_id": "tharu_v6",
+                  "prompt": "Match the Kathoriya Tharu (Kailali) words with their meanings",
+                  "pairs": [
+                    {
+                      "es": "kon",
+                      "en": "Who"
+                    },
+                    {
+                      "es": "ka",
+                      "en": "What"
+                    },
+                    {
+                      "es": "nam",
+                      "en": "Name"
+                    },
+                    {
+                      "es": "maĩ",
+                      "en": "I"
+                    }
+                  ],
+                  "explanation": "Matched 4 attested Kathoriya Tharu (Kailali) words from Pronouns & Core Basics."
+                },
+                {
+                  "id": "tharu_u1_l2_e4",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v8",
+                  "prompt": "Choose the Kathoriya Tharu (Kailali) word for \"Name\" (Nepali: io)",
+                  "prompt_lang": "en",
+                  "options": [
+                    "kon",
+                    "hamre",
+                    "nam",
+                    "io"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "\"Name\" is \"nam\" (nɐm) in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u1_l2_e5",
+                  "type": "fill_blank",
+                  "vocab_id": "tharu_v1",
+                  "before": "Kathoriya Tharu (Kailali): ",
+                  "after": "",
+                  "translation": "I • नेपाली: ma",
+                  "answer": "maĩ",
+                  "options": [
+                    "hamre",
+                    "maĩ",
+                    "u",
+                    "taĩ"
+                  ],
+                  "explanation": "maĩ means \"I\" in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u1_l2_e6",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v1",
+                  "prompt": "maĩ (məĩ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "I",
+                    "We",
+                    "This",
+                    "What"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "maĩ means \"I\" (Source: lexibank_asjp)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tharu_u2",
+          "order": 2,
+          "title": "Numbers & Counting",
+          "description": "Cardinal numbers and everyday quantities",
+          "color": "#F59E0B",
+          "icon": "schedule",
+          "guidebook": {
+            "overview": "Learn documented numbers and quantity terms in Kathoriya Tharu.",
+            "grammar_rules": [
+              {
+                "title": "Numbers & Counting in Kathoriya Tharu (Kailali)",
+                "explanation": "Learn documented numbers and quantity terms in Kathoriya Tharu.",
+                "example_es": "sab",
+                "example_en": "All"
+              }
+            ],
+            "conjugation_tables": [],
+            "key_phrases": [
+              {
+                "es": "sab",
+                "en": "All",
+                "note": "Nepali: harek • Source: lexibank_asjp"
+              },
+              {
+                "es": "dher",
+                "en": "Many",
+                "note": "Nepali: dherai • Source: lexibank_asjp"
+              },
+              {
+                "es": "ek",
+                "en": "One",
+                "note": "Nepali: ek • Source: lexibank_asjp"
+              },
+              {
+                "es": "dui",
+                "en": "Two",
+                "note": "Nepali: dui • Source: lexibank_asjp"
+              }
+            ],
+            "tips": [
+              "All entries in this unit are documented specifically for Kathoriya Tharu (Kailali) (tkt) and await native-speaker community review."
+            ]
+          },
+          "vocabulary": [
+            {
+              "id": "tharu_v9",
+              "es": "sab",
+              "en": "All",
+              "ne": "harek",
+              "phonetic": "səb",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v10",
+              "es": "dher",
+              "en": "Many",
+              "ne": "dherai",
+              "phonetic": "dʰer",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v11",
+              "es": "ek",
+              "en": "One",
+              "ne": "ek",
+              "phonetic": "ek",
+              "pos": "number",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v12",
+              "es": "dui",
+              "en": "Two",
+              "ne": "dui",
+              "phonetic": "dui",
+              "pos": "number",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            }
+          ],
+          "lessons": [
+            {
+              "id": "tharu_u2_l1",
+              "order": 1,
+              "title": "Numbers & Counting 1",
+              "subtitle": "All, Many, One",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "tharu_u2_l1_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v9",
+                  "prompt": "sab (səb)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Many",
+                    "Two",
+                    "All",
+                    "One"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "sab means \"All\" in Kathoriya Tharu (Kailali) • Nepali: harek. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u2_l1_e2",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v10",
+                  "prompt": "dher (dʰer)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Many",
+                    "Two",
+                    "One",
+                    "All"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "dher means \"Many\" in Kathoriya Tharu (Kailali) • Nepali: dherai. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u2_l1_e3",
+                  "type": "match_pairs",
+                  "vocab_id": "tharu_v9",
+                  "prompt": "Match the Kathoriya Tharu (Kailali) words with their meanings",
+                  "pairs": [
+                    {
+                      "es": "sab",
+                      "en": "All"
+                    },
+                    {
+                      "es": "dher",
+                      "en": "Many"
+                    },
+                    {
+                      "es": "ek",
+                      "en": "One"
+                    },
+                    {
+                      "es": "dui",
+                      "en": "Two"
+                    }
+                  ],
+                  "explanation": "Matched 4 attested Kathoriya Tharu (Kailali) words from Numbers & Counting."
+                },
+                {
+                  "id": "tharu_u2_l1_e4",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v11",
+                  "prompt": "Choose the Kathoriya Tharu (Kailali) word for \"One\" (Nepali: ek)",
+                  "prompt_lang": "en",
+                  "options": [
+                    "dui",
+                    "dher",
+                    "sab",
+                    "ek"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "\"One\" is \"ek\" in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u2_l1_e5",
+                  "type": "fill_blank",
+                  "vocab_id": "tharu_v12",
+                  "before": "Kathoriya Tharu (Kailali): ",
+                  "after": "",
+                  "translation": "Two • नेपाली: dui",
+                  "answer": "dui",
+                  "options": [
+                    "dui",
+                    "dher",
+                    "ek",
+                    "sab"
+                  ],
+                  "explanation": "dui means \"Two\" in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u2_l1_e6",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v12",
+                  "prompt": "dui",
+                  "prompt_lang": "es",
+                  "options": [
+                    "One",
+                    "All",
+                    "Two",
+                    "Many"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "dui means \"Two\" (Source: lexibank_asjp)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tharu_u3",
+          "order": 3,
+          "title": "Colors & Descriptions",
+          "description": "Colors, sizes, textures, and everyday adjectives",
+          "color": "#8B5CF6",
+          "icon": "wb_sunny",
+          "guidebook": {
+            "overview": "Describe people, places, colors, and physical properties with attested Kathoriya Tharu adjectives.",
+            "grammar_rules": [
+              {
+                "title": "Colors & Descriptions in Kathoriya Tharu (Kailali)",
+                "explanation": "Describe people, places, colors, and physical properties with attested Kathoriya Tharu adjectives.",
+                "example_es": "bhari",
+                "example_en": "Big"
+              }
+            ],
+            "conjugation_tables": [],
+            "key_phrases": [
+              {
+                "es": "bhari",
+                "en": "Big",
+                "note": "Nepali: Thulo • Source: lexibank_asjp"
+              },
+              {
+                "es": "lamma",
+                "en": "Long",
+                "note": "Nepali: lāmo • Source: lexibank_asjp"
+              },
+              {
+                "es": "chhhot",
+                "en": "Small",
+                "note": "Nepali: sāno • Source: lexibank_asjp"
+              },
+              {
+                "es": "lal",
+                "en": "Red",
+                "note": "Nepali: rāto • Source: lexibank_asjp"
+              }
+            ],
+            "tips": [
+              "All entries in this unit are documented specifically for Kathoriya Tharu (Kailali) (tkt) and await native-speaker community review."
+            ]
+          },
+          "vocabulary": [
+            {
+              "id": "tharu_v13",
+              "es": "bhari",
+              "en": "Big",
+              "ne": "Thulo",
+              "phonetic": "bʰɐri",
+              "pos": "adjective",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v14",
+              "es": "lamma",
+              "en": "Long",
+              "ne": "lāmo",
+              "phonetic": "ləmmɐ",
+              "pos": "adjective",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v15",
+              "es": "chhhot",
+              "en": "Small",
+              "ne": "sāno",
+              "phonetic": "cʰot",
+              "pos": "adjective",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v16",
+              "es": "lal",
+              "en": "Red",
+              "ne": "rāto",
+              "phonetic": "lɐl",
+              "pos": "adjective",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v17",
+              "es": "set",
+              "en": "White",
+              "ne": "seto",
+              "phonetic": "set",
+              "pos": "adjective",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v18",
+              "es": "karia",
+              "en": "Black",
+              "ne": "kālo",
+              "phonetic": "kəriɐ",
+              "pos": "adjective",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v19",
+              "es": "nama",
+              "en": "New",
+              "ne": "naiā̩",
+              "phonetic": "nəmɐ",
+              "pos": "adjective",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v20",
+              "es": "barhia",
+              "en": "Good",
+              "ne": "asal",
+              "phonetic": "bərhiɐ",
+              "pos": "adjective",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            }
+          ],
+          "lessons": [
+            {
+              "id": "tharu_u3_l1",
+              "order": 1,
+              "title": "Colors & Descriptions 1",
+              "subtitle": "Big, Long, Small",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "tharu_u3_l1_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v13",
+                  "prompt": "bhari (bʰɐri)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Small",
+                    "Good",
+                    "Red",
+                    "Big"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "bhari means \"Big\" in Kathoriya Tharu (Kailali) • Nepali: Thulo. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u3_l1_e2",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v14",
+                  "prompt": "lamma (ləmmɐ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Big",
+                    "Long",
+                    "White",
+                    "Black"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "lamma means \"Long\" in Kathoriya Tharu (Kailali) • Nepali: lāmo. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u3_l1_e3",
+                  "type": "match_pairs",
+                  "vocab_id": "tharu_v13",
+                  "prompt": "Match the Kathoriya Tharu (Kailali) words with their meanings",
+                  "pairs": [
+                    {
+                      "es": "bhari",
+                      "en": "Big"
+                    },
+                    {
+                      "es": "lamma",
+                      "en": "Long"
+                    },
+                    {
+                      "es": "chhhot",
+                      "en": "Small"
+                    },
+                    {
+                      "es": "lal",
+                      "en": "Red"
+                    }
+                  ],
+                  "explanation": "Matched 4 attested Kathoriya Tharu (Kailali) words from Colors & Descriptions."
+                },
+                {
+                  "id": "tharu_u3_l1_e4",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v15",
+                  "prompt": "Choose the Kathoriya Tharu (Kailali) word for \"Small\" (Nepali: sāno)",
+                  "prompt_lang": "en",
+                  "options": [
+                    "bhari",
+                    "lamma",
+                    "set",
+                    "chhhot"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "\"Small\" is \"chhhot\" (cʰot) in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u3_l1_e5",
+                  "type": "fill_blank",
+                  "vocab_id": "tharu_v16",
+                  "before": "Kathoriya Tharu (Kailali): ",
+                  "after": "",
+                  "translation": "Red • नेपाली: rāto",
+                  "answer": "lal",
+                  "options": [
+                    "set",
+                    "lal",
+                    "chhhot",
+                    "nama"
+                  ],
+                  "explanation": "lal means \"Red\" in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u3_l1_e6",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v17",
+                  "prompt": "set",
+                  "prompt_lang": "es",
+                  "options": [
+                    "New",
+                    "Good",
+                    "Small",
+                    "White"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "set means \"White\" (Source: lexibank_asjp)."
+                }
+              ]
+            },
+            {
+              "id": "tharu_u3_l2",
+              "order": 2,
+              "title": "Colors & Descriptions 2",
+              "subtitle": "Black, New, Good",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "tharu_u3_l2_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v18",
+                  "prompt": "karia (kəriɐ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Big",
+                    "Black",
+                    "Long",
+                    "Small"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "karia means \"Black\" in Kathoriya Tharu (Kailali) • Nepali: kālo. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u3_l2_e2",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v19",
+                  "prompt": "nama (nəmɐ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Small",
+                    "Big",
+                    "Long",
+                    "New"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "nama means \"New\" in Kathoriya Tharu (Kailali) • Nepali: naiā̩. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u3_l2_e3",
+                  "type": "match_pairs",
+                  "vocab_id": "tharu_v18",
+                  "prompt": "Match the Kathoriya Tharu (Kailali) words with their meanings",
+                  "pairs": [
+                    {
+                      "es": "karia",
+                      "en": "Black"
+                    },
+                    {
+                      "es": "nama",
+                      "en": "New"
+                    },
+                    {
+                      "es": "barhia",
+                      "en": "Good"
+                    },
+                    {
+                      "es": "bhari",
+                      "en": "Big"
+                    }
+                  ],
+                  "explanation": "Matched 4 attested Kathoriya Tharu (Kailali) words from Colors & Descriptions."
+                },
+                {
+                  "id": "tharu_u3_l2_e4",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v20",
+                  "prompt": "Choose the Kathoriya Tharu (Kailali) word for \"Good\" (Nepali: asal)",
+                  "prompt_lang": "en",
+                  "options": [
+                    "chhhot",
+                    "set",
+                    "barhia",
+                    "lamma"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "\"Good\" is \"barhia\" (bərhiɐ) in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u3_l2_e5",
+                  "type": "fill_blank",
+                  "vocab_id": "tharu_v13",
+                  "before": "Kathoriya Tharu (Kailali): ",
+                  "after": "",
+                  "translation": "Big • नेपाली: Thulo",
+                  "answer": "bhari",
+                  "options": [
+                    "set",
+                    "nama",
+                    "barhia",
+                    "bhari"
+                  ],
+                  "explanation": "bhari means \"Big\" in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u3_l2_e6",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v13",
+                  "prompt": "bhari (bʰɐri)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "White",
+                    "Big",
+                    "Small",
+                    "New"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "bhari means \"Big\" (Source: lexibank_asjp)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tharu_u4",
+          "order": 4,
+          "title": "Food & Drinks",
+          "description": "Water, staple foods, ingredients, and cooking words",
+          "color": "#EF4444",
+          "icon": "restaurant",
+          "guidebook": {
+            "overview": "Essential hospitality, meal, grain, and drink vocabulary in Kathoriya Tharu.",
+            "grammar_rules": [
+              {
+                "title": "Food & Drinks in Kathoriya Tharu (Kailali)",
+                "explanation": "Essential hospitality, meal, grain, and drink vocabulary in Kathoriya Tharu.",
+                "example_es": "machhari",
+                "example_en": "Fish"
+              }
+            ],
+            "conjugation_tables": [],
+            "key_phrases": [
+              {
+                "es": "machhari",
+                "en": "Fish",
+                "note": "Nepali: māchā • Source: lexibank_asjp"
+              },
+              {
+                "es": "anda",
+                "en": "Egg",
+                "note": "Source: lexibank_asjp"
+              },
+              {
+                "es": "pial",
+                "en": "Drink",
+                "note": "Nepali: piunu • Source: lexibank_asjp"
+              },
+              {
+                "es": "khaina",
+                "en": "Eat",
+                "note": "Nepali: khānu • Source: lexibank_asjp"
+              }
+            ],
+            "tips": [
+              "All entries in this unit are documented specifically for Kathoriya Tharu (Kailali) (tkt) and await native-speaker community review."
+            ]
+          },
+          "vocabulary": [
+            {
+              "id": "tharu_v21",
+              "es": "machhari",
+              "en": "Fish",
+              "ne": "māchā",
+              "phonetic": "məchəri",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v22",
+              "es": "anda",
+              "en": "Egg",
+              "ne": "",
+              "phonetic": "əndɐ",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v23",
+              "es": "pial",
+              "en": "Drink",
+              "ne": "piunu",
+              "phonetic": "piəl",
+              "pos": "verb",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v24",
+              "es": "khaina",
+              "en": "Eat",
+              "ne": "khānu",
+              "phonetic": "kʰəinɐ",
+              "pos": "verb",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v25",
+              "es": "pani",
+              "en": "Water",
+              "ne": "pāni",
+              "phonetic": "pɐni",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            }
+          ],
+          "lessons": [
+            {
+              "id": "tharu_u4_l1",
+              "order": 1,
+              "title": "Food & Drinks 1",
+              "subtitle": "Fish, Egg, Drink",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "tharu_u4_l1_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v21",
+                  "prompt": "machhari (məchəri)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Water",
+                    "Egg",
+                    "Fish",
+                    "Drink"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "machhari means \"Fish\" in Kathoriya Tharu (Kailali) • Nepali: māchā. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u4_l1_e2",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v22",
+                  "prompt": "anda (əndɐ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Water",
+                    "Drink",
+                    "Fish",
+                    "Egg"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "anda means \"Egg\" in Kathoriya Tharu (Kailali). (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u4_l1_e3",
+                  "type": "match_pairs",
+                  "vocab_id": "tharu_v21",
+                  "prompt": "Match the Kathoriya Tharu (Kailali) words with their meanings",
+                  "pairs": [
+                    {
+                      "es": "machhari",
+                      "en": "Fish"
+                    },
+                    {
+                      "es": "anda",
+                      "en": "Egg"
+                    },
+                    {
+                      "es": "pial",
+                      "en": "Drink"
+                    },
+                    {
+                      "es": "khaina",
+                      "en": "Eat"
+                    }
+                  ],
+                  "explanation": "Matched 4 attested Kathoriya Tharu (Kailali) words from Food & Drinks."
+                },
+                {
+                  "id": "tharu_u4_l1_e4",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v23",
+                  "prompt": "Choose the Kathoriya Tharu (Kailali) word for \"Drink\" (Nepali: piunu)",
+                  "prompt_lang": "en",
+                  "options": [
+                    "machhari",
+                    "anda",
+                    "khaina",
+                    "pial"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "\"Drink\" is \"pial\" (piəl) in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u4_l1_e5",
+                  "type": "fill_blank",
+                  "vocab_id": "tharu_v24",
+                  "before": "Kathoriya Tharu (Kailali): ",
+                  "after": "",
+                  "translation": "Eat • नेपाली: khānu",
+                  "answer": "khaina",
+                  "options": [
+                    "pial",
+                    "anda",
+                    "machhari",
+                    "khaina"
+                  ],
+                  "explanation": "khaina means \"Eat\" in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u4_l1_e6",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v25",
+                  "prompt": "pani (pɐni)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Water",
+                    "Fish",
+                    "Eat",
+                    "Egg"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "pani means \"Water\" (Source: lexibank_asjp)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tharu_u5",
+          "order": 5,
+          "title": "Everyday Objects & Essentials",
+          "description": "Common nouns, tools, and daily essentials",
+          "color": "#0D9488",
+          "icon": "star",
+          "guidebook": {
+            "overview": "Attested everyday nouns and core terms in Kathoriya Tharu.",
+            "grammar_rules": [
+              {
+                "title": "Everyday Objects & Essentials in Kathoriya Tharu (Kailali)",
+                "explanation": "Attested everyday nouns and core terms in Kathoriya Tharu.",
+                "example_es": "chapka",
+                "example_en": "Burn"
+              }
+            ],
+            "conjugation_tables": [],
+            "key_phrases": [
+              {
+                "es": "chapka",
+                "en": "Burn",
+                "note": "Nepali: balnu • Source: lexibank_asjp"
+              },
+              {
+                "es": "sukhal",
+                "en": "Dry",
+                "note": "Nepali: sukeko • Source: lexibank_asjp"
+              },
+              {
+                "es": "menarua",
+                "en": "Woman",
+                "note": "Nepali: swāsni mānche • Source: lexibank_asjp"
+              },
+              {
+                "es": "manai",
+                "en": "Man",
+                "note": "Nepali: logne mānche • Source: lexibank_asjp"
+              }
+            ],
+            "tips": [
+              "All entries in this unit are documented specifically for Kathoriya Tharu (Kailali) (tkt) and await native-speaker community review."
+            ]
+          },
+          "vocabulary": [
+            {
+              "id": "tharu_v26",
+              "es": "chapka",
+              "en": "Burn",
+              "ne": "balnu",
+              "phonetic": "cəpkɐ",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v27",
+              "es": "sukhal",
+              "en": "Dry",
+              "ne": "sukeko",
+              "phonetic": "sukʰəl",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v28",
+              "es": "menarua",
+              "en": "Woman",
+              "ne": "swāsni mānche",
+              "phonetic": "menəruɐ",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v29",
+              "es": "manai",
+              "en": "Man",
+              "ne": "logne mānche",
+              "phonetic": "mənəi",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v30",
+              "es": "sunal",
+              "en": "Hear",
+              "ne": "sunnu",
+              "phonetic": "sunəl",
+              "pos": "verb",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v31",
+              "es": "negal",
+              "en": "Walk",
+              "ne": "hiDnu",
+              "phonetic": "negəl",
+              "pos": "verb",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v32",
+              "es": "ail",
+              "en": "Come",
+              "ne": "āunu",
+              "phonetic": "ɐil",
+              "pos": "verb",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v33",
+              "es": "dagara",
+              "en": "Path",
+              "ne": "bāTo",
+              "phonetic": "dəgərɐ",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v34",
+              "es": "rat",
+              "en": "Night",
+              "ne": "rāt",
+              "phonetic": "rɐt",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            }
+          ],
+          "lessons": [
+            {
+              "id": "tharu_u5_l1",
+              "order": 1,
+              "title": "Everyday Objects & Essentials 1",
+              "subtitle": "Burn, Dry, Woman",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "tharu_u5_l1_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v26",
+                  "prompt": "chapka (cəpkɐ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Burn",
+                    "Night",
+                    "Man",
+                    "Dry"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "chapka means \"Burn\" in Kathoriya Tharu (Kailali) • Nepali: balnu. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u5_l1_e2",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v27",
+                  "prompt": "sukhal (sukʰəl)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Night",
+                    "Path",
+                    "Dry",
+                    "Man"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "sukhal means \"Dry\" in Kathoriya Tharu (Kailali) • Nepali: sukeko. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u5_l1_e3",
+                  "type": "match_pairs",
+                  "vocab_id": "tharu_v26",
+                  "prompt": "Match the Kathoriya Tharu (Kailali) words with their meanings",
+                  "pairs": [
+                    {
+                      "es": "chapka",
+                      "en": "Burn"
+                    },
+                    {
+                      "es": "sukhal",
+                      "en": "Dry"
+                    },
+                    {
+                      "es": "menarua",
+                      "en": "Woman"
+                    },
+                    {
+                      "es": "manai",
+                      "en": "Man"
+                    }
+                  ],
+                  "explanation": "Matched 4 attested Kathoriya Tharu (Kailali) words from Everyday Objects & Essentials."
+                },
+                {
+                  "id": "tharu_u5_l1_e4",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v28",
+                  "prompt": "Choose the Kathoriya Tharu (Kailali) word for \"Woman\" (Nepali: swāsni mānche)",
+                  "prompt_lang": "en",
+                  "options": [
+                    "menarua",
+                    "sukhal",
+                    "chapka",
+                    "manai"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "\"Woman\" is \"menarua\" (menəruɐ) in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u5_l1_e5",
+                  "type": "fill_blank",
+                  "vocab_id": "tharu_v29",
+                  "before": "Kathoriya Tharu (Kailali): ",
+                  "after": "",
+                  "translation": "Man • नेपाली: logne mānche",
+                  "answer": "manai",
+                  "options": [
+                    "sukhal",
+                    "menarua",
+                    "manai",
+                    "rat"
+                  ],
+                  "explanation": "manai means \"Man\" in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u5_l1_e6",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v30",
+                  "prompt": "sunal (sunəl)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Come",
+                    "Hear",
+                    "Night",
+                    "Walk"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "sunal means \"Hear\" (Source: lexibank_asjp)."
+                }
+              ]
+            },
+            {
+              "id": "tharu_u5_l2",
+              "order": 2,
+              "title": "Everyday Objects & Essentials 2",
+              "subtitle": "Walk, Come, Path",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "tharu_u5_l2_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v31",
+                  "prompt": "negal (negəl)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Hear",
+                    "Come",
+                    "Walk",
+                    "Dry"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "negal means \"Walk\" in Kathoriya Tharu (Kailali) • Nepali: hiDnu. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u5_l2_e2",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v32",
+                  "prompt": "ail (ɐil)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Walk",
+                    "Burn",
+                    "Hear",
+                    "Come"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "ail means \"Come\" in Kathoriya Tharu (Kailali) • Nepali: āunu. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u5_l2_e3",
+                  "type": "match_pairs",
+                  "vocab_id": "tharu_v31",
+                  "prompt": "Match the Kathoriya Tharu (Kailali) words with their meanings",
+                  "pairs": [
+                    {
+                      "es": "negal",
+                      "en": "Walk"
+                    },
+                    {
+                      "es": "ail",
+                      "en": "Come"
+                    },
+                    {
+                      "es": "dagara",
+                      "en": "Path"
+                    },
+                    {
+                      "es": "rat",
+                      "en": "Night"
+                    }
+                  ],
+                  "explanation": "Matched 4 attested Kathoriya Tharu (Kailali) words from Everyday Objects & Essentials."
+                },
+                {
+                  "id": "tharu_u5_l2_e4",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v33",
+                  "prompt": "Choose the Kathoriya Tharu (Kailali) word for \"Path\" (Nepali: bāTo)",
+                  "prompt_lang": "en",
+                  "options": [
+                    "chapka",
+                    "sukhal",
+                    "menarua",
+                    "dagara"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "\"Path\" is \"dagara\" (dəgərɐ) in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u5_l2_e5",
+                  "type": "fill_blank",
+                  "vocab_id": "tharu_v34",
+                  "before": "Kathoriya Tharu (Kailali): ",
+                  "after": "",
+                  "translation": "Night • नेपाली: rāt",
+                  "answer": "rat",
+                  "options": [
+                    "menarua",
+                    "chapka",
+                    "manai",
+                    "rat"
+                  ],
+                  "explanation": "rat means \"Night\" in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u5_l2_e6",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v34",
+                  "prompt": "rat (rɐt)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Burn",
+                    "Woman",
+                    "Man",
+                    "Night"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "rat means \"Night\" (Source: lexibank_asjp)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tharu_u6",
+          "order": 6,
+          "title": "Body & Health",
+          "description": "Parts of the body and physical wellbeing",
+          "color": "#14B8A6",
+          "icon": "medical_services",
+          "guidebook": {
+            "overview": "Attested body-part and health vocabulary for Kathoriya Tharu.",
+            "grammar_rules": [
+              {
+                "title": "Body & Health in Kathoriya Tharu (Kailali)",
+                "explanation": "Attested body-part and health vocabulary for Kathoriya Tharu.",
+                "example_es": "chutka",
+                "example_en": "Skin"
+              }
+            ],
+            "conjugation_tables": [],
+            "key_phrases": [
+              {
+                "es": "chutka",
+                "en": "Skin",
+                "note": "Source: lexibank_asjp"
+              },
+              {
+                "es": "rakat",
+                "en": "Blood",
+                "note": "Source: lexibank_asjp"
+              },
+              {
+                "es": "hadda",
+                "en": "Bone",
+                "note": "Source: lexibank_asjp"
+              },
+              {
+                "es": "bar",
+                "en": "Hair",
+                "note": "Source: lexibank_asjp"
+              }
+            ],
+            "tips": [
+              "All entries in this unit are documented specifically for Kathoriya Tharu (Kailali) (tkt) and await native-speaker community review."
+            ]
+          },
+          "vocabulary": [
+            {
+              "id": "tharu_v35",
+              "es": "chutka",
+              "en": "Skin",
+              "ne": "",
+              "phonetic": "cutkɐ",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v36",
+              "es": "rakat",
+              "en": "Blood",
+              "ne": "",
+              "phonetic": "rəkət",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v37",
+              "es": "hadda",
+              "en": "Bone",
+              "ne": "",
+              "phonetic": "həddɐ",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v38",
+              "es": "bar",
+              "en": "Hair",
+              "ne": "",
+              "phonetic": "bɐr",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v39",
+              "es": "muria",
+              "en": "Head",
+              "ne": "",
+              "phonetic": "muriɐ",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v40",
+              "es": "kan",
+              "en": "Ear",
+              "ne": "",
+              "phonetic": "kɐn",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v41",
+              "es": "ãkhi",
+              "en": "Eye",
+              "ne": "",
+              "phonetic": "ɐ̃kʰi",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v42",
+              "es": "nak",
+              "en": "Nose",
+              "ne": "",
+              "phonetic": "nɐk",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v43",
+              "es": "mũh",
+              "en": "Mouth",
+              "ne": "",
+              "phonetic": "mũh",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v44",
+              "es": "dãt",
+              "en": "Tooth",
+              "ne": "",
+              "phonetic": "dɐ̃t",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "\"teeth\"",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v45",
+              "es": "yibh",
+              "en": "Tongue",
+              "ne": "",
+              "phonetic": "jibʰ",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v46",
+              "es": "hath",
+              "en": "Hand",
+              "ne": "",
+              "phonetic": "hɐtʰ",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "\"arm/hand\"",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v47",
+              "es": "pet",
+              "en": "Belly",
+              "ne": "",
+              "phonetic": "pet",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v48",
+              "es": "motu",
+              "en": "Heart",
+              "ne": "",
+              "phonetic": "motu",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            }
+          ],
+          "lessons": [
+            {
+              "id": "tharu_u6_l1",
+              "order": 1,
+              "title": "Body & Health 1",
+              "subtitle": "Skin, Blood, Bone",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "tharu_u6_l1_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v35",
+                  "prompt": "chutka (cutkɐ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Eye",
+                    "Hair",
+                    "Bone",
+                    "Skin"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "chutka means \"Skin\" in Kathoriya Tharu (Kailali). (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u6_l1_e2",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v36",
+                  "prompt": "rakat (rəkət)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Skin",
+                    "Mouth",
+                    "Eye",
+                    "Blood"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "rakat means \"Blood\" in Kathoriya Tharu (Kailali). (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u6_l1_e3",
+                  "type": "match_pairs",
+                  "vocab_id": "tharu_v35",
+                  "prompt": "Match the Kathoriya Tharu (Kailali) words with their meanings",
+                  "pairs": [
+                    {
+                      "es": "chutka",
+                      "en": "Skin"
+                    },
+                    {
+                      "es": "rakat",
+                      "en": "Blood"
+                    },
+                    {
+                      "es": "hadda",
+                      "en": "Bone"
+                    },
+                    {
+                      "es": "bar",
+                      "en": "Hair"
+                    }
+                  ],
+                  "explanation": "Matched 4 attested Kathoriya Tharu (Kailali) words from Body & Health."
+                },
+                {
+                  "id": "tharu_u6_l1_e4",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v37",
+                  "prompt": "Choose the Kathoriya Tharu (Kailali) word for \"Bone\"",
+                  "prompt_lang": "en",
+                  "options": [
+                    "ãkhi",
+                    "mũh",
+                    "chutka",
+                    "hadda"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "\"Bone\" is \"hadda\" (həddɐ) in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u6_l1_e5",
+                  "type": "fill_blank",
+                  "vocab_id": "tharu_v38",
+                  "before": "Kathoriya Tharu (Kailali): ",
+                  "after": "",
+                  "translation": "Hair",
+                  "answer": "bar",
+                  "options": [
+                    "chutka",
+                    "ãkhi",
+                    "hadda",
+                    "bar"
+                  ],
+                  "explanation": "bar means \"Hair\" in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u6_l1_e6",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v39",
+                  "prompt": "muria (muriɐ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Belly",
+                    "Bone",
+                    "Blood",
+                    "Head"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "muria means \"Head\" (Source: lexibank_asjp)."
+                }
+              ]
+            },
+            {
+              "id": "tharu_u6_l2",
+              "order": 2,
+              "title": "Body & Health 2",
+              "subtitle": "Ear, Eye, Nose",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "tharu_u6_l2_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v40",
+                  "prompt": "kan (kɐn)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Tongue",
+                    "Bone",
+                    "Eye",
+                    "Ear"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "kan means \"Ear\" in Kathoriya Tharu (Kailali). (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u6_l2_e2",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v41",
+                  "prompt": "ãkhi (ɐ̃kʰi)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Heart",
+                    "Hand",
+                    "Mouth",
+                    "Eye"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "ãkhi means \"Eye\" in Kathoriya Tharu (Kailali). (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u6_l2_e3",
+                  "type": "match_pairs",
+                  "vocab_id": "tharu_v40",
+                  "prompt": "Match the Kathoriya Tharu (Kailali) words with their meanings",
+                  "pairs": [
+                    {
+                      "es": "kan",
+                      "en": "Ear"
+                    },
+                    {
+                      "es": "ãkhi",
+                      "en": "Eye"
+                    },
+                    {
+                      "es": "nak",
+                      "en": "Nose"
+                    },
+                    {
+                      "es": "mũh",
+                      "en": "Mouth"
+                    }
+                  ],
+                  "explanation": "Matched 4 attested Kathoriya Tharu (Kailali) words from Body & Health."
+                },
+                {
+                  "id": "tharu_u6_l2_e4",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v42",
+                  "prompt": "Choose the Kathoriya Tharu (Kailali) word for \"Nose\"",
+                  "prompt_lang": "en",
+                  "options": [
+                    "hadda",
+                    "rakat",
+                    "yibh",
+                    "nak"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "\"Nose\" is \"nak\" (nɐk) in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u6_l2_e5",
+                  "type": "fill_blank",
+                  "vocab_id": "tharu_v43",
+                  "before": "Kathoriya Tharu (Kailali): ",
+                  "after": "",
+                  "translation": "Mouth",
+                  "answer": "mũh",
+                  "options": [
+                    "muria",
+                    "pet",
+                    "chutka",
+                    "mũh"
+                  ],
+                  "explanation": "mũh means \"Mouth\" in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u6_l2_e6",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v44",
+                  "prompt": "dãt (dɐ̃t)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Head",
+                    "Bone",
+                    "Hair",
+                    "Tooth"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "dãt means \"Tooth\" (Source: lexibank_asjp)."
+                }
+              ]
+            },
+            {
+              "id": "tharu_u6_l3",
+              "order": 3,
+              "title": "Body & Health 3",
+              "subtitle": "Tongue, Hand, Belly",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "tharu_u6_l3_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v45",
+                  "prompt": "yibh (jibʰ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Head",
+                    "Belly",
+                    "Hair",
+                    "Tongue"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "yibh means \"Tongue\" in Kathoriya Tharu (Kailali). (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u6_l3_e2",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v46",
+                  "prompt": "hath (hɐtʰ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Tongue",
+                    "Bone",
+                    "Skin",
+                    "Hand"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "hath means \"Hand\" in Kathoriya Tharu (Kailali). (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u6_l3_e3",
+                  "type": "match_pairs",
+                  "vocab_id": "tharu_v45",
+                  "prompt": "Match the Kathoriya Tharu (Kailali) words with their meanings",
+                  "pairs": [
+                    {
+                      "es": "yibh",
+                      "en": "Tongue"
+                    },
+                    {
+                      "es": "hath",
+                      "en": "Hand"
+                    },
+                    {
+                      "es": "pet",
+                      "en": "Belly"
+                    },
+                    {
+                      "es": "motu",
+                      "en": "Heart"
+                    }
+                  ],
+                  "explanation": "Matched 4 attested Kathoriya Tharu (Kailali) words from Body & Health."
+                },
+                {
+                  "id": "tharu_u6_l3_e4",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v47",
+                  "prompt": "Choose the Kathoriya Tharu (Kailali) word for \"Belly\"",
+                  "prompt_lang": "en",
+                  "options": [
+                    "ãkhi",
+                    "chutka",
+                    "nak",
+                    "pet"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "\"Belly\" is \"pet\" in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u6_l3_e5",
+                  "type": "fill_blank",
+                  "vocab_id": "tharu_v48",
+                  "before": "Kathoriya Tharu (Kailali): ",
+                  "after": "",
+                  "translation": "Heart",
+                  "answer": "motu",
+                  "options": [
+                    "ãkhi",
+                    "hadda",
+                    "muria",
+                    "motu"
+                  ],
+                  "explanation": "motu means \"Heart\" in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u6_l3_e6",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v48",
+                  "prompt": "motu",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Belly",
+                    "Head",
+                    "Bone",
+                    "Heart"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "motu means \"Heart\" (Source: lexibank_asjp)."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tharu_sec_2",
+      "code": "S2",
+      "title": "Section 2: Expanding Kathoriya Tharu (Kailali)",
+      "subtitle": "Units 7–9 • Source-checked Kathoriya Tharu (Kailali) vocabulary",
+      "color": "#0EA5E9",
+      "units": [
+        {
+          "id": "tharu_u7",
+          "order": 7,
+          "title": "Nature & Environment",
+          "description": "Sun, moon, water, trees, hills, and weather",
+          "color": "#0284C7",
+          "icon": "cloud",
+          "guidebook": {
+            "overview": "Natural landscape, sky, flora, and earth vocabulary attested in Kathoriya Tharu.",
+            "grammar_rules": [
+              {
+                "title": "Nature & Environment in Kathoriya Tharu (Kailali)",
+                "explanation": "Natural landscape, sky, flora, and earth vocabulary attested in Kathoriya Tharu.",
+                "example_es": "rukkha",
+                "example_en": "Tree"
+              }
+            ],
+            "conjugation_tables": [],
+            "key_phrases": [
+              {
+                "es": "rukkha",
+                "en": "Tree",
+                "note": "Nepali: rukh • Source: lexibank_asjp"
+              },
+              {
+                "es": "patta",
+                "en": "Leaf",
+                "note": "Nepali: pāt • Source: lexibank_asjp"
+              },
+              {
+                "es": "yar",
+                "en": "Root",
+                "note": "Nepali: jaro • Source: lexibank_asjp"
+              },
+              {
+                "es": "gham",
+                "en": "Sun",
+                "note": "Nepali: surje ghām • Source: lexibank_asjp"
+              }
+            ],
+            "tips": [
+              "All entries in this unit are documented specifically for Kathoriya Tharu (Kailali) (tkt) and await native-speaker community review."
+            ]
+          },
+          "vocabulary": [
+            {
+              "id": "tharu_v49",
+              "es": "rukkha",
+              "en": "Tree",
+              "ne": "rukh",
+              "phonetic": "rukkʰɐ",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v50",
+              "es": "patta",
+              "en": "Leaf",
+              "ne": "pāt",
+              "phonetic": "pəttɐ",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v51",
+              "es": "yar",
+              "en": "Root",
+              "ne": "jaro",
+              "phonetic": "jər",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v52",
+              "es": "gham",
+              "en": "Sun",
+              "ne": "surje ghām",
+              "phonetic": "gʰɐm",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v53",
+              "es": "yonha",
+              "en": "Moon",
+              "ne": "candramā",
+              "phonetic": "jonʰɐ",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v54",
+              "es": "tara",
+              "en": "Star",
+              "ne": "tārā",
+              "phonetic": "tɐrɐ",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v55",
+              "es": "barkha",
+              "en": "Rain",
+              "ne": "",
+              "phonetic": "bərkʰɐ",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v56",
+              "es": "pathara",
+              "en": "Stone",
+              "ne": "Dhungā",
+              "phonetic": "pətʰərɐ",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v57",
+              "es": "baru",
+              "en": "Sand",
+              "ne": "bāluwā",
+              "phonetic": "bɐru",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v58",
+              "es": "badri",
+              "en": "Cloud",
+              "ne": "bādal",
+              "phonetic": "bədri",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v59",
+              "es": "dhuwã",
+              "en": "Fire",
+              "ne": "āgo",
+              "phonetic": "dʰuwɐ̃",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v60",
+              "es": "bhuwa",
+              "en": "Ash",
+              "ne": "kharāni",
+              "phonetic": "bʰuwɐ",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            }
+          ],
+          "lessons": [
+            {
+              "id": "tharu_u7_l1",
+              "order": 1,
+              "title": "Nature & Environment 1",
+              "subtitle": "Tree, Leaf, Root",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "tharu_u7_l1_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v49",
+                  "prompt": "rukkha (rukkʰɐ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Root",
+                    "Tree",
+                    "Sand",
+                    "Star"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "rukkha means \"Tree\" in Kathoriya Tharu (Kailali) • Nepali: rukh. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u7_l1_e2",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v50",
+                  "prompt": "patta (pəttɐ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Root",
+                    "Sun",
+                    "Tree",
+                    "Leaf"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "patta means \"Leaf\" in Kathoriya Tharu (Kailali) • Nepali: pāt. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u7_l1_e3",
+                  "type": "match_pairs",
+                  "vocab_id": "tharu_v49",
+                  "prompt": "Match the Kathoriya Tharu (Kailali) words with their meanings",
+                  "pairs": [
+                    {
+                      "es": "rukkha",
+                      "en": "Tree"
+                    },
+                    {
+                      "es": "patta",
+                      "en": "Leaf"
+                    },
+                    {
+                      "es": "yar",
+                      "en": "Root"
+                    },
+                    {
+                      "es": "gham",
+                      "en": "Sun"
+                    }
+                  ],
+                  "explanation": "Matched 4 attested Kathoriya Tharu (Kailali) words from Nature & Environment."
+                },
+                {
+                  "id": "tharu_u7_l1_e4",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v51",
+                  "prompt": "Choose the Kathoriya Tharu (Kailali) word for \"Root\" (Nepali: jaro)",
+                  "prompt_lang": "en",
+                  "options": [
+                    "barkha",
+                    "yar",
+                    "badri",
+                    "yonha"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "\"Root\" is \"yar\" (jər) in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u7_l1_e5",
+                  "type": "fill_blank",
+                  "vocab_id": "tharu_v52",
+                  "before": "Kathoriya Tharu (Kailali): ",
+                  "after": "",
+                  "translation": "Sun • नेपाली: surje ghām",
+                  "answer": "gham",
+                  "options": [
+                    "yonha",
+                    "pathara",
+                    "baru",
+                    "gham"
+                  ],
+                  "explanation": "gham means \"Sun\" in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u7_l1_e6",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v53",
+                  "prompt": "yonha (jonʰɐ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Leaf",
+                    "Moon",
+                    "Star",
+                    "Fire"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "yonha means \"Moon\" (Source: lexibank_asjp)."
+                }
+              ]
+            },
+            {
+              "id": "tharu_u7_l2",
+              "order": 2,
+              "title": "Nature & Environment 2",
+              "subtitle": "Star, Rain, Stone",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "tharu_u7_l2_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v54",
+                  "prompt": "tara (tɐrɐ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Tree",
+                    "Sand",
+                    "Root",
+                    "Star"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "tara means \"Star\" in Kathoriya Tharu (Kailali) • Nepali: tārā. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u7_l2_e2",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v55",
+                  "prompt": "barkha (bərkʰɐ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Tree",
+                    "Rain",
+                    "Root",
+                    "Leaf"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "barkha means \"Rain\" in Kathoriya Tharu (Kailali). (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u7_l2_e3",
+                  "type": "match_pairs",
+                  "vocab_id": "tharu_v54",
+                  "prompt": "Match the Kathoriya Tharu (Kailali) words with their meanings",
+                  "pairs": [
+                    {
+                      "es": "tara",
+                      "en": "Star"
+                    },
+                    {
+                      "es": "barkha",
+                      "en": "Rain"
+                    },
+                    {
+                      "es": "pathara",
+                      "en": "Stone"
+                    },
+                    {
+                      "es": "baru",
+                      "en": "Sand"
+                    }
+                  ],
+                  "explanation": "Matched 4 attested Kathoriya Tharu (Kailali) words from Nature & Environment."
+                },
+                {
+                  "id": "tharu_u7_l2_e4",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v56",
+                  "prompt": "Choose the Kathoriya Tharu (Kailali) word for \"Stone\" (Nepali: Dhungā)",
+                  "prompt_lang": "en",
+                  "options": [
+                    "yar",
+                    "barkha",
+                    "rukkha",
+                    "pathara"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "\"Stone\" is \"pathara\" (pətʰərɐ) in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u7_l2_e5",
+                  "type": "fill_blank",
+                  "vocab_id": "tharu_v57",
+                  "before": "Kathoriya Tharu (Kailali): ",
+                  "after": "",
+                  "translation": "Sand • नेपाली: bāluwā",
+                  "answer": "baru",
+                  "options": [
+                    "patta",
+                    "baru",
+                    "rukkha",
+                    "yar"
+                  ],
+                  "explanation": "baru means \"Sand\" in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u7_l2_e6",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v58",
+                  "prompt": "badri (bədri)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Sand",
+                    "Moon",
+                    "Rain",
+                    "Cloud"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "badri means \"Cloud\" (Source: lexibank_asjp)."
+                }
+              ]
+            },
+            {
+              "id": "tharu_u7_l3",
+              "order": 3,
+              "title": "Nature & Environment 3",
+              "subtitle": "Fire, Ash, Tree",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "tharu_u7_l3_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v59",
+                  "prompt": "dhuwã (dʰuwɐ̃)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Root",
+                    "Fire",
+                    "Sand",
+                    "Rain"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "dhuwã means \"Fire\" in Kathoriya Tharu (Kailali) • Nepali: āgo. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u7_l3_e2",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v60",
+                  "prompt": "bhuwa (bʰuwɐ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Tree",
+                    "Rain",
+                    "Root",
+                    "Ash"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "bhuwa means \"Ash\" in Kathoriya Tharu (Kailali) • Nepali: kharāni. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u7_l3_e3",
+                  "type": "match_pairs",
+                  "vocab_id": "tharu_v59",
+                  "prompt": "Match the Kathoriya Tharu (Kailali) words with their meanings",
+                  "pairs": [
+                    {
+                      "es": "dhuwã",
+                      "en": "Fire"
+                    },
+                    {
+                      "es": "bhuwa",
+                      "en": "Ash"
+                    },
+                    {
+                      "es": "rukkha",
+                      "en": "Tree"
+                    },
+                    {
+                      "es": "patta",
+                      "en": "Leaf"
+                    }
+                  ],
+                  "explanation": "Matched 4 attested Kathoriya Tharu (Kailali) words from Nature & Environment."
+                },
+                {
+                  "id": "tharu_u7_l3_e4",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v49",
+                  "prompt": "Choose the Kathoriya Tharu (Kailali) word for \"Tree\" (Nepali: rukh)",
+                  "prompt_lang": "en",
+                  "options": [
+                    "baru",
+                    "patta",
+                    "rukkha",
+                    "dhuwã"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "\"Tree\" is \"rukkha\" (rukkʰɐ) in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u7_l3_e5",
+                  "type": "fill_blank",
+                  "vocab_id": "tharu_v50",
+                  "before": "Kathoriya Tharu (Kailali): ",
+                  "after": "",
+                  "translation": "Leaf • नेपाली: pāt",
+                  "answer": "patta",
+                  "options": [
+                    "yonha",
+                    "dhuwã",
+                    "gham",
+                    "patta"
+                  ],
+                  "explanation": "patta means \"Leaf\" in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u7_l3_e6",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v50",
+                  "prompt": "patta (pəttɐ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Root",
+                    "Leaf",
+                    "Tree",
+                    "Moon"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "patta means \"Leaf\" (Source: lexibank_asjp)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tharu_u8",
+          "order": 8,
+          "title": "Animals & Birds",
+          "description": "Domestic animals, wildlife, and birds",
+          "color": "#16A34A",
+          "icon": "explore",
+          "guidebook": {
+            "overview": "Names of domestic and wild animals documented in Kathoriya Tharu.",
+            "grammar_rules": [
+              {
+                "title": "Animals & Birds in Kathoriya Tharu (Kailali)",
+                "explanation": "Names of domestic and wild animals documented in Kathoriya Tharu.",
+                "example_es": "kutta",
+                "example_en": "Dog"
+              }
+            ],
+            "conjugation_tables": [],
+            "key_phrases": [
+              {
+                "es": "kutta",
+                "en": "Dog",
+                "note": "Nepali: kukur • Source: lexibank_asjp"
+              },
+              {
+                "es": "shingh",
+                "en": "Horn",
+                "note": "Source: lexibank_asjp"
+              },
+              {
+                "es": "pũchhhi",
+                "en": "Tail",
+                "note": "Source: lexibank_asjp"
+              },
+              {
+                "es": "ural",
+                "en": "Fly",
+                "note": "Nepali: uDnu • Source: lexibank_asjp"
+              }
+            ],
+            "tips": [
+              "All entries in this unit are documented specifically for Kathoriya Tharu (Kailali) (tkt) and await native-speaker community review."
+            ]
+          },
+          "vocabulary": [
+            {
+              "id": "tharu_v61",
+              "es": "kutta",
+              "en": "Dog",
+              "ne": "kukur",
+              "phonetic": "kuttɐ",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v62",
+              "es": "shingh",
+              "en": "Horn",
+              "ne": "",
+              "phonetic": "ʃiŋʰ",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "\"horns\"",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v63",
+              "es": "pũchhhi",
+              "en": "Tail",
+              "ne": "",
+              "phonetic": "pũcʰi",
+              "pos": "noun",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v64",
+              "es": "ural",
+              "en": "Fly",
+              "ne": "uDnu",
+              "phonetic": "urəl",
+              "pos": "verb",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            }
+          ],
+          "lessons": [
+            {
+              "id": "tharu_u8_l1",
+              "order": 1,
+              "title": "Animals & Birds 1",
+              "subtitle": "Dog, Horn, Tail",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "tharu_u8_l1_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v61",
+                  "prompt": "kutta (kuttɐ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Horn",
+                    "Fly",
+                    "Dog",
+                    "Tail"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "kutta means \"Dog\" in Kathoriya Tharu (Kailali) • Nepali: kukur. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u8_l1_e2",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v62",
+                  "prompt": "shingh (ʃiŋʰ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Fly",
+                    "Horn",
+                    "Dog",
+                    "Tail"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "shingh means \"Horn\" in Kathoriya Tharu (Kailali). (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u8_l1_e3",
+                  "type": "match_pairs",
+                  "vocab_id": "tharu_v61",
+                  "prompt": "Match the Kathoriya Tharu (Kailali) words with their meanings",
+                  "pairs": [
+                    {
+                      "es": "kutta",
+                      "en": "Dog"
+                    },
+                    {
+                      "es": "shingh",
+                      "en": "Horn"
+                    },
+                    {
+                      "es": "pũchhhi",
+                      "en": "Tail"
+                    },
+                    {
+                      "es": "ural",
+                      "en": "Fly"
+                    }
+                  ],
+                  "explanation": "Matched 4 attested Kathoriya Tharu (Kailali) words from Animals & Birds."
+                },
+                {
+                  "id": "tharu_u8_l1_e4",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v63",
+                  "prompt": "Choose the Kathoriya Tharu (Kailali) word for \"Tail\"",
+                  "prompt_lang": "en",
+                  "options": [
+                    "shingh",
+                    "ural",
+                    "pũchhhi",
+                    "kutta"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "\"Tail\" is \"pũchhhi\" (pũcʰi) in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u8_l1_e5",
+                  "type": "fill_blank",
+                  "vocab_id": "tharu_v64",
+                  "before": "Kathoriya Tharu (Kailali): ",
+                  "after": "",
+                  "translation": "Fly • नेपाली: uDnu",
+                  "answer": "ural",
+                  "options": [
+                    "kutta",
+                    "shingh",
+                    "pũchhhi",
+                    "ural"
+                  ],
+                  "explanation": "ural means \"Fly\" in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u8_l1_e6",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v64",
+                  "prompt": "ural (urəl)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Dog",
+                    "Tail",
+                    "Fly",
+                    "Horn"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "ural means \"Fly\" (Source: lexibank_asjp)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tharu_u9",
+          "order": 9,
+          "title": "Common Everyday Verbs",
+          "description": "Core daily actions and practical verbs",
+          "color": "#2563EB",
+          "icon": "sports_soccer",
+          "guidebook": {
+            "overview": "Frequently used verbs for daily routines and actions in Kathoriya Tharu.",
+            "grammar_rules": [
+              {
+                "title": "Common Everyday Verbs in Kathoriya Tharu (Kailali)",
+                "explanation": "Frequently used verbs for daily routines and actions in Kathoriya Tharu.",
+                "example_es": "katal",
+                "example_en": "Bite"
+              }
+            ],
+            "conjugation_tables": [],
+            "key_phrases": [
+              {
+                "es": "katal",
+                "en": "Bite",
+                "note": "Nepali: Toknu • Source: lexibank_asjp"
+              },
+              {
+                "es": "sutna",
+                "en": "Sleep",
+                "note": "Nepali: sutnu • Source: lexibank_asjp"
+              },
+              {
+                "es": "maral",
+                "en": "Die",
+                "note": "Nepali: marnu • Source: lexibank_asjp"
+              },
+              {
+                "es": "mal dalal",
+                "en": "Kill",
+                "note": "Nepali: mārnu • Source: lexibank_asjp"
+              }
+            ],
+            "tips": [
+              "All entries in this unit are documented specifically for Kathoriya Tharu (Kailali) (tkt) and await native-speaker community review."
+            ]
+          },
+          "vocabulary": [
+            {
+              "id": "tharu_v65",
+              "es": "katal",
+              "en": "Bite",
+              "ne": "Toknu",
+              "phonetic": "kɐtəl",
+              "pos": "verb",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v66",
+              "es": "sutna",
+              "en": "Sleep",
+              "ne": "sutnu",
+              "phonetic": "sutnɐ",
+              "pos": "verb",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v67",
+              "es": "maral",
+              "en": "Die",
+              "ne": "marnu",
+              "phonetic": "mərəl",
+              "pos": "verb",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v68",
+              "es": "mal dalal",
+              "en": "Kill",
+              "ne": "mārnu",
+              "phonetic": "mɐldɐləl",
+              "pos": "verb",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v69",
+              "es": "letal",
+              "en": "Lie",
+              "ne": "palTanu",
+              "phonetic": "letəl",
+              "pos": "verb",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v70",
+              "es": "bathal",
+              "en": "Sit",
+              "ne": "basnu",
+              "phonetic": "bətʰəl",
+              "pos": "verb",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            },
+            {
+              "id": "tharu_v71",
+              "es": "denai",
+              "en": "Give",
+              "ne": "dinu",
+              "phonetic": "denəi",
+              "pos": "verb",
+              "example_es": "",
+              "example_en": "",
+              "source": "lexibank_asjp",
+              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+            }
+          ],
+          "lessons": [
+            {
+              "id": "tharu_u9_l1",
+              "order": 1,
+              "title": "Common Everyday Verbs 1",
+              "subtitle": "Bite, Sleep, Die",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "tharu_u9_l1_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v65",
+                  "prompt": "katal (kɐtəl)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Bite",
+                    "Kill",
+                    "Die",
+                    "Give"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "katal means \"Bite\" in Kathoriya Tharu (Kailali) • Nepali: Toknu. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u9_l1_e2",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v66",
+                  "prompt": "sutna (sutnɐ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Lie",
+                    "Die",
+                    "Kill",
+                    "Sleep"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "sutna means \"Sleep\" in Kathoriya Tharu (Kailali) • Nepali: sutnu. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u9_l1_e3",
+                  "type": "match_pairs",
+                  "vocab_id": "tharu_v65",
+                  "prompt": "Match the Kathoriya Tharu (Kailali) words with their meanings",
+                  "pairs": [
+                    {
+                      "es": "katal",
+                      "en": "Bite"
+                    },
+                    {
+                      "es": "sutna",
+                      "en": "Sleep"
+                    },
+                    {
+                      "es": "maral",
+                      "en": "Die"
+                    },
+                    {
+                      "es": "mal dalal",
+                      "en": "Kill"
+                    }
+                  ],
+                  "explanation": "Matched 4 attested Kathoriya Tharu (Kailali) words from Common Everyday Verbs."
+                },
+                {
+                  "id": "tharu_u9_l1_e4",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v67",
+                  "prompt": "Choose the Kathoriya Tharu (Kailali) word for \"Die\" (Nepali: marnu)",
+                  "prompt_lang": "en",
+                  "options": [
+                    "katal",
+                    "denai",
+                    "maral",
+                    "mal dalal"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "\"Die\" is \"maral\" (mərəl) in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u9_l1_e5",
+                  "type": "word_bank",
+                  "vocab_id": "tharu_v68",
+                  "prompt": "Kill",
+                  "prompt_lang": "en",
+                  "answer": "mal dalal",
+                  "word_bank": [
+                    "mal",
+                    "dalal",
+                    "sutna",
+                    "denai",
+                    "katal"
+                  ],
+                  "explanation": "mal dalal = \"Kill\" (Source: lexibank_asjp)."
+                },
+                {
+                  "id": "tharu_u9_l1_e6",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v69",
+                  "prompt": "letal (letəl)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Kill",
+                    "Die",
+                    "Bite",
+                    "Lie"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "letal means \"Lie\" (Source: lexibank_asjp)."
+                }
+              ]
+            },
+            {
+              "id": "tharu_u9_l2",
+              "order": 2,
+              "title": "Common Everyday Verbs 2",
+              "subtitle": "Sit, Give, Bite",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "tharu_u9_l2_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v70",
+                  "prompt": "bathal (bətʰəl)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Sit",
+                    "Kill",
+                    "Die",
+                    "Give"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "bathal means \"Sit\" in Kathoriya Tharu (Kailali) • Nepali: basnu. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u9_l2_e2",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v71",
+                  "prompt": "denai (denəi)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Die",
+                    "Bite",
+                    "Give",
+                    "Lie"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "denai means \"Give\" in Kathoriya Tharu (Kailali) • Nepali: dinu. (Source: lexibank_asjp)"
+                },
+                {
+                  "id": "tharu_u9_l2_e3",
+                  "type": "match_pairs",
+                  "vocab_id": "tharu_v70",
+                  "prompt": "Match the Kathoriya Tharu (Kailali) words with their meanings",
+                  "pairs": [
+                    {
+                      "es": "bathal",
+                      "en": "Sit"
+                    },
+                    {
+                      "es": "denai",
+                      "en": "Give"
+                    },
+                    {
+                      "es": "katal",
+                      "en": "Bite"
+                    },
+                    {
+                      "es": "sutna",
+                      "en": "Sleep"
+                    }
+                  ],
+                  "explanation": "Matched 4 attested Kathoriya Tharu (Kailali) words from Common Everyday Verbs."
+                },
+                {
+                  "id": "tharu_u9_l2_e4",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v65",
+                  "prompt": "Choose the Kathoriya Tharu (Kailali) word for \"Bite\" (Nepali: Toknu)",
+                  "prompt_lang": "en",
+                  "options": [
+                    "mal dalal",
+                    "letal",
+                    "katal",
+                    "maral"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "\"Bite\" is \"katal\" (kɐtəl) in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u9_l2_e5",
+                  "type": "fill_blank",
+                  "vocab_id": "tharu_v66",
+                  "before": "Kathoriya Tharu (Kailali): ",
+                  "after": "",
+                  "translation": "Sleep • नेपाली: sutnu",
+                  "answer": "sutna",
+                  "options": [
+                    "denai",
+                    "maral",
+                    "bathal",
+                    "sutna"
+                  ],
+                  "explanation": "sutna means \"Sleep\" in Kathoriya Tharu (Kailali)."
+                },
+                {
+                  "id": "tharu_u9_l2_e6",
+                  "type": "multiple_choice",
+                  "vocab_id": "tharu_v66",
+                  "prompt": "sutna (sutnɐ)",
+                  "prompt_lang": "es",
+                  "options": [
+                    "Sleep",
+                    "Sit",
+                    "Lie",
+                    "Kill"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "sutna means \"Sleep\" (Source: lexibank_asjp)."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
