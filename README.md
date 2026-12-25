@@ -1,20 +1,20 @@
-# SpanishLingo Offline 🇪🇸🦜 (v2.1.0)
+# LILON — Learn Indigenous Languages of Nepal 🇳🇵
 
-A **100% offline-first, speaking-first Spanish learning Android app** built with Flutter, inspired by Duolingo's playful UI, expressive character cast, tactile 3D animations, and gamification — with **zero restrictions** (no hearts/lives, no ads, no paywalls, all A1–C1 units unlocked, and zero free-text typing required in active lessons).
+**"Speak Your Roots."**
 
-## What's New in v2.1.0 — Offline Multilingual Whisper + Auto-VAD + Live Word Highlighting
-- **On-Demand Multilingual Whisper (`sherpa_onnx`, int8, Spanish-Locked):** Replaced Android's unreliable `speech_to_text` with an optional, on-demand quantized `int8` multilingual Whisper `tiny` engine (`language: 'es'`, `task: 'transcribe'`) running on a **persistent background Isolate** so UI animations never drop frames. Download (~99 MB) anytime from **Profile → Speaking Engine** or right inside a speaking card with a live progress bar and cryptographic **SHA-256 integrity check**—keeping the base APK lightweight.
-- **Hands-Free Auto-VAD & Silence Detection (No Stop Button):** Automatically arms the microphone on speaking exercises with a live pulsing mic orb, keeps a 320ms pre-speech buffer so initial syllables are never clipped, and **auto-stops after ~1.2 seconds of silence** when you finish speaking.
-- **Duolingo-Style Live Word Highlighting & Fuzzy ~80% Auto-Advance:** Normalizes accents, punctuation, and casing (`¿Cómo estás?` → `como estas`), turns each matched Spanish word **emerald green in real time** as Whisper decodes, forgives minor learner phonetic/accent slips, and **auto-advances** with haptic feedback, chime, and the sliding **Correct!** banner the moment you reach **80%+** word match.
-- **Graceful Fallback:** If you haven't downloaded the Whisper voice pack yet, every speaking card offers a one-tap `"Download Offline Spanish Voice"` button, an offline self-check fallback, and `"Can't speak now"` skip.
+LILON (*working brand name pending final trademark clearance*) is a noncommercial, **100% offline-first multilingual language-learning Android platform** built by extending our verified Spanish learning engine into a modular architecture focused primarily on Nepal's indigenous and regional languages.
 
-## Core v2.0.0 Features Preserved
-- **100% Zero-Typing, Speaking-First Lessons:** Tactile 3D Word Bank tiles with spring animations & smart distractors, Multiple Choice, Listening Word Bank, Fill-in-the-Blank, Match Pairs, Verb Conjugation, and Hands-Free Speaking Drills.
-- **Duolingo-Style "NEW WORD" Hints & Tap-to-Reveal Tooltips:** SQLite `seen_words` tracking, dotted-underline `NEW WORD` badge, and zero-penalty inline meaning + phonetic + offline TTS popovers.
-- **5-Character Expressive Vector Cast + Profile Avatar Picker:** **Tuki** (Toucan), **Sol** (Owl), **Lucho** (Llama), **Zorro** (Fox), and **Luna** (Cat) cycling through lessons with reactive moods and persistent Profile Avatar selection.
-- **Floating "Continue" CTA, Mid-Lesson Checkpoints & Mistake Review Loop:** Resume any unfinished lesson at the exact Learn Words card or Quiz step, watch the progress bar shine on streaks, and review missed questions at the end of each lesson.
-- **Zero-Token Public Releases Updater:** Strictly manual **Profile → App Updates** checks `https://api.github.com/repos/siwakotiutsav/spanish-lingo-releases/releases/latest` anonymously with graceful offline, timeout, and rate-limit handling.
-- **Full Offline A1–C1 Curriculum & JSON Backup:** 5 CEFR sections, 27 units, 116 lessons, 928 exercises, 270 curated vocabulary items, 27 guidebooks, SM-2 spaced repetition, Daily Streak Freeze protection, and backward-compatible `.json` Export/Import backup.
+---
+
+## Core Architecture & Features (v3.0.0)
+- **One Learning Engine, Multiple Modular Language Packs:** Preserves the complete, working learning engine (2-phase Learn Words → Quiz flow, tactile 3D Word Bank tiles, Multiple Choice, Match Pairs, Fill-in-the-Blank, Verb Conjugation, Flashcards, SM-2 SRS, Streaks & Streak Freezes, Mid-Lesson Checkpoints, `NEW WORD` tap-to-reveal hints, and animations) while loading language content lazily from modular, versioned, SHA-256-verified packs.
+- **Full Spanish A1–C1 Course Preserved 100% Intact:** All 5 CEFR sections, 27 units, 116 lessons, 928 exercises, offline TTS (`es-MX` / `es-ES`), and hands-free Spanish-locked multilingual Whisper (`sherpa_onnx`, int8) with Auto-VAD (~1.2s silence stop) & live green word highlighting remain untouched and fully functional.
+- **Verified Beginner Nepali Pack (`ne-NP`) + Nepal-First Language Catalog:** Includes a modular installable **Beginner Nepali Foundations** pack (`v1.0.0`, Devanagari + phonetic transliteration) and catalogs 20 candidate languages of Nepal with distinct dialects/varieties tracked separately (e.g., Eastern vs Western Tamang; Dangaura, Rana, Chitwania & Kochila Tharu; Magar Dhut, Kham & Kaike; Western & Eastern Gurung; Bantawa as one distinct Rai language) and honest availability statuses (*Available*, *Beginner course available*, *In development*, *Community contributions needed*).
+- **Independent Multi-Language Progress (SQLite Schema v4):** Learn multiple languages with a recommended Primary Language; XP, completed lessons, SRS mastery, seen words, and mid-lesson checkpoints are isolated per `language_id`. Deleting a language pack frees storage without ever deleting learning progress.
+- **Built-In Multilingual Interface:** English (`en`) and नेपाली (`ne`) built-in, plus configurable Spanish (`es`), Hindi (`hi`), and Mandarin Chinese (`zh`), separated cleanly from known & learning languages.
+- **Four Modular LILON Human Mascots + Verified Cultural Clothing Packs:** Meet **Bikram** (Adult Male), **Sita** (Adult Female), **Aarav** (Young Boy), and **Maya** (Young Girl) with separated cultural attire layers (*Newar Haku Patasi / Bhadgaunle topi*, *Tamang Syama / Bhangra*, *Gurung Ghalek / Bhangra*, *Magar Ghalek / Bhangra*, *Limbu Mekhli / Dhaka topi*, *Maithili Sari / Paag*, *Dangaura Tharu Choliya & Lehenga*) and neutral LILON attire whenever a variety does not yet have verified dress references.
+- **Retrieval-Grounded Offline AI Language Tutor:** Answers strictly from verified vocabulary, grammar rules, conjugation tables, and capability records in the installed pack—never fabricates translations or unverified linguistic facts.
+- **Verified Speech Capability Registry:** Independently tracks `text_lessons`, `native_audio`, `tts_verified`, `asr_verified`, and `pronunciation_scoring_verified` per language/dialect and gracefully disables unsupported speech features.
 
 ## Development & Verification
 ```bash

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'screens/home_shell.dart';
+import 'screens/onboarding_screen.dart';
 import 'services/audio_service.dart';
 import 'services/curriculum_repository.dart';
 import 'services/database_service.dart';
@@ -10,17 +11,20 @@ import 'widgets/mascot_avatar.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const SpanishLingoApp());
+  runApp(const LilonApp());
 }
 
-class SpanishLingoApp extends StatefulWidget {
-  const SpanishLingoApp({super.key});
+/// Kept as an alias so any external entrypoints or tests remain compatible.
+typedef SpanishLingoApp = LilonApp;
+
+class LilonApp extends StatefulWidget {
+  const LilonApp({super.key});
 
   @override
-  State<SpanishLingoApp> createState() => _SpanishLingoAppState();
+  State<LilonApp> createState() => _LilonAppState();
 }
 
-class _SpanishLingoAppState extends State<SpanishLingoApp> {
+class _LilonAppState extends State<LilonApp> {
   late final AppState _appState;
 
   @override
@@ -46,7 +50,7 @@ class _SpanishLingoAppState extends State<SpanishLingoApp> {
       listenable: _appState,
       builder: (context, _) {
         return MaterialApp(
-          title: 'SpanishLingo Offline',
+          title: 'LILON — Learn Indigenous Languages of Nepal',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light(),
           darkTheme: AppTheme.dark(),
@@ -70,7 +74,7 @@ class _SpanishLingoAppState extends State<SpanishLingoApp> {
                 const MascotAvatar(mood: MascotMood.encouraging, size: 100),
                 const SizedBox(height: 16),
                 const Text(
-                  'Could not load offline curriculum',
+                  'Could not load LILON offline resources',
                   style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
                 ),
                 const SizedBox(height: 8),
@@ -88,22 +92,43 @@ class _SpanishLingoAppState extends State<SpanishLingoApp> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              MascotAvatar(mood: MascotMood.happy, size: 118),
+              MascotAvatar(
+                character: CharacterType.adultFemale,
+                mood: MascotMood.happy,
+                size: 118,
+              ),
               SizedBox(height: 18),
               Text(
-                'SpanishLingo',
+                'LILON',
                 style: TextStyle(
                   fontWeight: FontWeight.w900,
-                  fontSize: 26,
+                  fontSize: 30,
+                  letterSpacing: 1.4,
                   color: AppColors.emerald,
                 ),
               ),
-              SizedBox(height: 8),
-              Text('Loading A1–C1 offline curriculum...'),
+              SizedBox(height: 4),
+              Text(
+                'Learn Indigenous Languages of Nepal',
+                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
+              ),
+              SizedBox(height: 4),
+              Text(
+                '"Speak Your Roots."',
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 13,
+                  color: AppColors.sky,
+                ),
+              ),
             ],
           ),
         ),
       );
+    }
+
+    if (!_appState.profile.onboardingCompleted) {
+      return OnboardingScreen(appState: _appState);
     }
 
     return HomeShell(appState: _appState);

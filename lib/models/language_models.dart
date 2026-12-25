@@ -1,0 +1,1268 @@
+/// Core multilingual architecture models for LILON (Learn Indigenous Languages
+/// of Nepal), cleanly separating:
+/// 1. Interface language (UI labels & explanations)
+/// 2. Known language (what the learner understands)
+/// 3. Learning language + dialect/variety (what the learner is studying)
+library;
+
+enum CourseAvailability {
+  available,
+  beginnerAvailable,
+  inDevelopment,
+  communityNeeded,
+}
+
+enum ContentVerificationStatus {
+  imported,
+  unverified,
+  underReview,
+  verified,
+  published,
+}
+
+enum CulturalClothingPack {
+  neutral(
+    id: 'neutral',
+    displayName: 'LILON Neutral Attire',
+    verifiedReference:
+        'Standard LILON educational attire used whenever a language variety does not yet have community-verified traditional dress.',
+  ),
+  tamang(
+    id: 'tamang',
+    displayName: 'Tamang-Inspired Attire',
+    verifiedReference:
+        'Inspired by Tamang traditional dress (Bhangra cross-wrap & cap; Cholo, Phariya/Syama striped apron & Hangpa shawl) worn during Sonam Lhosar and community gatherings.',
+  ),
+  newar(
+    id: 'newar',
+    displayName: 'Newar-Inspired Attire',
+    verifiedReference:
+        'Inspired by Kathmandu Valley Newar traditional dress (Haku Patasi black sari with crimson border & Chaubandi Cholo; Tapalan tunic, vest & Bhadgaunle topi).',
+  ),
+  gurung(
+    id: 'gurung',
+    displayName: 'Gurung (Tamu)-Inspired Attire',
+    verifiedReference:
+        'Inspired by Tamu (Gurung) traditional attire (Ghalek diagonal patterned shawl over Chaubandi Cholo & Phariya; Bhangra cross-wrap, Bhoto & Kachhad).',
+  ),
+  magar(
+    id: 'magar',
+    displayName: 'Magar-Inspired Attire',
+    verifiedReference:
+        'Inspired by Magar traditional hill attire (Ghalek, Gunyo Cholo & Patuka sash; Bhangra, Bhoto & Kachhad). Regional Magar varieties (Dhut, Kham, Kaike) have distinct dress traditions.',
+  ),
+  limbu(
+    id: 'limbu',
+    displayName: 'Limbu (Yakthung)-Inspired Attire',
+    verifiedReference:
+        'Inspired by Kirat-Yakthung Limbu traditional dress (Dhaka-trimmed Mekhli tunic & Phai waist sash; Taga tunic & Dhaka topi) worn during Chasok Tangnam.',
+  ),
+  maithili(
+    id: 'maithili',
+    displayName: 'Mithila-Inspired Attire',
+    verifiedReference:
+        'Inspired by Mithila traditional attire (border-accented Maithili sari; Kurta & ceremonial Paag headgear symbolizing honor and scholarship).',
+  ),
+  tharuDangaura(
+    id: 'tharu_dangaura',
+    displayName: 'Dangaura Tharu-Inspired Attire',
+    verifiedReference:
+        'Inspired specifically by Dangaura Tharu traditional dress (embroidered Choliya & Lehenga; white Dhoti/Kurta). Other Tharu communities (Rana, Chitwan, Eastern) have distinct dress and use neutral attire until verified.',
+  );
+
+  final String id;
+  final String displayName;
+  final String verifiedReference;
+
+  const CulturalClothingPack({
+    required this.id,
+    required this.displayName,
+    required this.verifiedReference,
+  });
+
+  static CulturalClothingPack fromId(String id) {
+    for (final pack in values) {
+      if (pack.id == id) return pack;
+    }
+    return CulturalClothingPack.neutral;
+  }
+}
+
+class InterfaceLanguage {
+  final String code;
+  final String name;
+  final String nativeName;
+  final bool builtIn;
+
+  const InterfaceLanguage({
+    required this.code,
+    required this.name,
+    required this.nativeName,
+    this.builtIn = false,
+  });
+}
+
+/// Verified per-language & per-dialect speech capability registry.
+/// Features marked false MUST be gracefully disabled in the UI.
+class SpeechCapabilities {
+  final String language;
+  final String dialect;
+  final bool textLessons;
+  final bool nativeAudio;
+  final bool ttsVerified;
+  final bool asrVerified;
+  final bool pronunciationScoringVerified;
+  final String? ttsLocale;
+  final String? asrLanguageCode;
+  final String notes;
+
+  const SpeechCapabilities({
+    required this.language,
+    required this.dialect,
+    required this.textLessons,
+    required this.nativeAudio,
+    required this.ttsVerified,
+    required this.asrVerified,
+    required this.pronunciationScoringVerified,
+    this.ttsLocale,
+    this.asrLanguageCode,
+    this.notes = '',
+  });
+
+  Map<String, dynamic> toJson() => {
+        'language': language,
+        'dialect': dialect,
+        'text_lessons': textLessons,
+        'native_audio': nativeAudio,
+        'tts_verified': ttsVerified,
+        'asr_verified': asrVerified,
+        'pronunciation_scoring_verified': pronunciationScoringVerified,
+        'tts_locale': ttsLocale,
+        'asr_language_code': asrLanguageCode,
+        'notes': notes,
+      };
+
+  factory SpeechCapabilities.fromJson(Map<String, dynamic> json) {
+    return SpeechCapabilities(
+      language: (json['language'] as String?) ?? '',
+      dialect: (json['dialect'] as String?) ?? '',
+      textLessons: (json['text_lessons'] as bool?) ?? false,
+      nativeAudio: (json['native_audio'] as bool?) ?? false,
+      ttsVerified: (json['tts_verified'] as bool?) ?? false,
+      asrVerified: (json['asr_verified'] as bool?) ?? false,
+      pronunciationScoringVerified:
+          (json['pronunciation_scoring_verified'] as bool?) ?? false,
+      ttsLocale: json['tts_locale'] as String?,
+      asrLanguageCode: json['asr_language_code'] as String?,
+      notes: (json['notes'] as String?) ?? '',
+    );
+  }
+}
+
+/// Distinct dialect or regional variety stored separately from the parent
+/// language identifier so distinct varieties are never conflated.
+class DialectVariety {
+  final String dialectId;
+  final String name;
+  final String nativeName;
+  final String region;
+  final CulturalClothingPack clothingPack;
+  final SpeechCapabilities capabilities;
+
+  const DialectVariety({
+    required this.dialectId,
+    required this.name,
+    required this.nativeName,
+    required this.region,
+    required this.clothingPack,
+    required this.capabilities,
+  });
+}
+
+class LanguageSourceAttribution {
+  final String sourceId;
+  final String name;
+  final String url;
+  final String license;
+  final ContentVerificationStatus status;
+  final String suitabilityNotes;
+
+  const LanguageSourceAttribution({
+    required this.sourceId,
+    required this.name,
+    required this.url,
+    required this.license,
+    required this.status,
+    required this.suitabilityNotes,
+  });
+}
+
+class LanguageCourseSpec {
+  final String languageId;
+  final String isoCode;
+  final String name;
+  final String nativeName;
+  final String writingSystem;
+  final String regionSummary;
+  final bool isNepalLanguage;
+  final CourseAvailability availability;
+  final ContentVerificationStatus verificationStatus;
+  final String packVersion;
+  final int estimatedPackBytes;
+  final bool isPrebundled;
+  final String? bundledPackAssetPath;
+  final List<DialectVariety> dialects;
+  final List<String> sourceIds;
+  final String culturalNote;
+
+  const LanguageCourseSpec({
+    required this.languageId,
+    required this.isoCode,
+    required this.name,
+    required this.nativeName,
+    required this.writingSystem,
+    required this.regionSummary,
+    required this.isNepalLanguage,
+    required this.availability,
+    required this.verificationStatus,
+    this.packVersion = '0.0.0',
+    this.estimatedPackBytes = 0,
+    this.isPrebundled = false,
+    this.bundledPackAssetPath,
+    required this.dialects,
+    this.sourceIds = const [],
+    this.culturalNote = '',
+  });
+
+  bool get hasInstallablePack =>
+      isPrebundled ||
+      bundledPackAssetPath != null ||
+      availability == CourseAvailability.available ||
+      availability == CourseAvailability.beginnerAvailable;
+
+  DialectVariety dialectById(String? dialectId) {
+    if (dialectId != null) {
+      for (final d in dialects) {
+        if (d.dialectId == dialectId) return d;
+      }
+    }
+    return dialects.first;
+  }
+
+  String get sizeLabel {
+    if (estimatedPackBytes <= 0) return 'TBD';
+    if (estimatedPackBytes < 1024 * 1024) {
+      return '${(estimatedPackBytes / 1024).toStringAsFixed(0)} KB';
+    }
+    return '${(estimatedPackBytes / (1024 * 1024)).toStringAsFixed(1)} MB';
+  }
+}
+
+class InstalledLanguagePack {
+  final String languageId;
+  final String dialectId;
+  final String version;
+  final int sizeBytes;
+  final String sha256;
+  final int installedAt;
+  final String localPath;
+
+  const InstalledLanguagePack({
+    required this.languageId,
+    required this.dialectId,
+    required this.version,
+    required this.sizeBytes,
+    required this.sha256,
+    required this.installedAt,
+    required this.localPath,
+  });
+
+  Map<String, dynamic> toMap() => {
+        'language_id': languageId,
+        'dialect_id': dialectId,
+        'version': version,
+        'size_bytes': sizeBytes,
+        'sha256': sha256,
+        'installed_at': installedAt,
+        'local_path': localPath,
+      };
+
+  factory InstalledLanguagePack.fromMap(Map<String, dynamic> map) {
+    return InstalledLanguagePack(
+      languageId: (map['language_id'] as String?) ?? '',
+      dialectId: (map['dialect_id'] as String?) ?? '',
+      version: (map['version'] as String?) ?? '1.0.0',
+      sizeBytes: (map['size_bytes'] as int?) ?? 0,
+      sha256: (map['sha256'] as String?) ?? '',
+      installedAt: (map['installed_at'] as int?) ?? 0,
+      localPath: (map['local_path'] as String?) ?? '',
+    );
+  }
+}
+
+/// Independent per-language enrollment and progress statistics so multiple
+/// learning languages NEVER mix progress, XP, accuracy, or course position.
+class EnrolledLanguage {
+  final String languageId;
+  final String dialectId;
+  final bool isPrimary;
+  final int enrolledAt;
+  final int lastSectionIndex;
+  final String? lastUnitId;
+  final int totalXp;
+  final int totalAnswered;
+  final int totalCorrect;
+
+  const EnrolledLanguage({
+    required this.languageId,
+    required this.dialectId,
+    this.isPrimary = false,
+    required this.enrolledAt,
+    this.lastSectionIndex = 0,
+    this.lastUnitId,
+    this.totalXp = 0,
+    this.totalAnswered = 0,
+    this.totalCorrect = 0,
+  });
+
+  double get accuracyPercent =>
+      totalAnswered == 0 ? 100.0 : (totalCorrect / totalAnswered) * 100.0;
+
+  EnrolledLanguage copyWith({
+    String? dialectId,
+    bool? isPrimary,
+    int? lastSectionIndex,
+    String? lastUnitId,
+    int? totalXp,
+    int? totalAnswered,
+    int? totalCorrect,
+  }) {
+    return EnrolledLanguage(
+      languageId: languageId,
+      dialectId: dialectId ?? this.dialectId,
+      isPrimary: isPrimary ?? this.isPrimary,
+      enrolledAt: enrolledAt,
+      lastSectionIndex: lastSectionIndex ?? this.lastSectionIndex,
+      lastUnitId: lastUnitId ?? this.lastUnitId,
+      totalXp: totalXp ?? this.totalXp,
+      totalAnswered: totalAnswered ?? this.totalAnswered,
+      totalCorrect: totalCorrect ?? this.totalCorrect,
+    );
+  }
+
+  Map<String, dynamic> toMap() => {
+        'language_id': languageId,
+        'dialect_id': dialectId,
+        'is_primary': isPrimary ? 1 : 0,
+        'enrolled_at': enrolledAt,
+        'last_section_index': lastSectionIndex,
+        'last_unit_id': lastUnitId,
+        'total_xp': totalXp,
+        'total_answered': totalAnswered,
+        'total_correct': totalCorrect,
+      };
+
+  factory EnrolledLanguage.fromMap(Map<String, dynamic> map) {
+    return EnrolledLanguage(
+      languageId: (map['language_id'] as String?) ?? 'es',
+      dialectId: (map['dialect_id'] as String?) ?? '',
+      isPrimary: ((map['is_primary'] as int?) ?? 0) == 1,
+      enrolledAt: (map['enrolled_at'] as int?) ?? 0,
+      lastSectionIndex: (map['last_section_index'] as int?) ?? 0,
+      lastUnitId: map['last_unit_id'] as String?,
+      totalXp: (map['total_xp'] as int?) ?? 0,
+      totalAnswered: (map['total_answered'] as int?) ?? 0,
+      totalCorrect: (map['total_correct'] as int?) ?? 0,
+    );
+  }
+}
+
+/// Authoritative LILON language catalog, capability registry, and audited
+/// linguistic source list. Only verified courses expose live lessons; all
+/// incomplete languages honestly declare their development status.
+class LilonLanguageCatalog {
+  static const List<InterfaceLanguage> interfaceLanguages = [
+    InterfaceLanguage(
+      code: 'en',
+      name: 'English',
+      nativeName: 'English',
+      builtIn: true,
+    ),
+    InterfaceLanguage(
+      code: 'ne',
+      name: 'Nepali',
+      nativeName: 'नेपाली',
+      builtIn: true,
+    ),
+    InterfaceLanguage(
+      code: 'es',
+      name: 'Spanish',
+      nativeName: 'Español',
+      builtIn: false,
+    ),
+    InterfaceLanguage(
+      code: 'zh',
+      name: 'Mandarin Chinese',
+      nativeName: '中文 (普通话)',
+      builtIn: false,
+    ),
+    InterfaceLanguage(
+      code: 'hi',
+      name: 'Hindi',
+      nativeName: 'हिन्दी',
+      builtIn: false,
+    ),
+  ];
+
+  /// Audited external linguistic research datasets with honest license &
+  /// suitability evaluations (never blindly imported).
+  static const List<LanguageSourceAttribution> linguisticSources = [
+    LanguageSourceAttribution(
+      sourceId: 'lilon_es_curriculum',
+      name: 'LILON Curated Spanish A1–C1 Course',
+      url: 'https://github.com/siwakotiutsav/lilon',
+      license: 'Project Original (Noncommercial)',
+      status: ContentVerificationStatus.published,
+      suitabilityNotes:
+          '27 units, 116 lessons, 928 exercises verified and pre-bundled offline.',
+    ),
+    LanguageSourceAttribution(
+      sourceId: 'lilon_ne_beginner',
+      name: 'LILON Verified Beginner Nepali Foundations',
+      url: 'https://github.com/siwakotiutsav/lilon',
+      license: 'Project Original (Noncommercial)',
+      status: ContentVerificationStatus.verified,
+      suitabilityNotes:
+          'Standard Kathmandu-register Nepali greetings, politeness, numbers 1–10, and daily essentials in Devanagari with transliteration.',
+    ),
+    LanguageSourceAttribution(
+      sourceId: 'ku_neptam',
+      name: 'Kathmandu University ILPRL NepTam Parallel Corpus',
+      url:
+          'https://github.com/ilprl/NepTam-A-Nepali-Tamang-Parallel-Corpus-and-Baseline-Machine-Translation-Experiments',
+      license: 'No explicit GitHub SPDX license (academic CC-BY-NC paper terms)',
+      status: ContentVerificationStatus.underReview,
+      suitabilityNotes:
+          'Nepali–Tamang parallel MT corpus; requires explicit redistribution permission and dialect tagging (Eastern vs Western Tamang) before lesson import.',
+    ),
+    LanguageSourceAttribution(
+      sourceId: 'ku_nwacha_muna',
+      name: 'ILPRL Nwāchā Munā Nepal Bhasa Speech Corpus',
+      url: 'https://github.com/ilprl/nwacha-muna',
+      license: 'No explicit GitHub SPDX license (academic open-research release)',
+      status: ContentVerificationStatus.underReview,
+      suitabilityNotes:
+          'Devanagari Nepal Bhasa speech corpus for ASR research; verify redistribution terms and native-speaker consent before bundling audio.',
+    ),
+    LanguageSourceAttribution(
+      sourceId: 'facebook_flores',
+      name: 'Meta FLORES-200 Multilingual Evaluation Benchmark',
+      url: 'https://huggingface.co/datasets/facebook/flores',
+      license: 'CC-BY-SA-4.0',
+      status: ContentVerificationStatus.underReview,
+      suitabilityNotes:
+          'Evaluation-only translation benchmark (includes Nepali, Maithili, Sanskrit). Must NOT be used to train models or treated as a complete pedagogical course.',
+    ),
+    LanguageSourceAttribution(
+      sourceId: 'yak_corpus',
+      name: 'Yak Corpus (South Asian Regional Text Collection)',
+      url: 'https://huggingface.co/datasets/freaktopus/yak-corpus',
+      license: 'Gated / Custom Terms of Use',
+      status: ContentVerificationStatus.underReview,
+      suitabilityNotes:
+          'Requires manual Hugging Face access approval and per-source license compliance before any derivative use.',
+    ),
+    LanguageSourceAttribution(
+      sourceId: 'universal_dependencies',
+      name: 'Universal Dependencies',
+      url: 'https://universaldependencies.org/',
+      license: 'Varies by treebank (typically CC-BY-SA-4.0)',
+      status: ContentVerificationStatus.underReview,
+      suitabilityNotes:
+          'Syntactic treebanks useful for verifying grammatical structures (e.g. Sanskrit, Hindi, Spanish); verify individual treebank license.',
+    ),
+    LanguageSourceAttribution(
+      sourceId: 'opus_corpora',
+      name: 'OPUS Open Parallel Corpora',
+      url: 'https://opus.nlpl.eu/',
+      license: 'Varies per sub-corpus',
+      status: ContentVerificationStatus.underReview,
+      suitabilityNotes:
+          'Parallel corpora collection; requires per-dataset license verification and native speaker pedagogical filtering.',
+    ),
+    LanguageSourceAttribution(
+      sourceId: 'tatoeba',
+      name: 'Tatoeba Example Sentence Corpus',
+      url: 'https://tatoeba.org/',
+      license: 'CC-BY-2.0 FR (with contributor attribution)',
+      status: ContentVerificationStatus.underReview,
+      suitabilityNotes:
+          'Community example sentences; requires attribution and native-speaker quality review before publishing as course material.',
+    ),
+    LanguageSourceAttribution(
+      sourceId: 'mozilla_common_voice',
+      name: 'Mozilla Common Voice',
+      url: 'https://commonvoice.mozilla.org/',
+      license: 'CC0-1.0 (Public Domain)',
+      status: ContentVerificationStatus.underReview,
+      suitabilityNotes:
+          'Crowdsourced speech recordings (e.g. Nepali, Spanish); verify per-language clip count and audio quality before enabling native audio.',
+    ),
+  ];
+
+  static SpeechCapabilities _unverifiedCaps(
+    String lang,
+    String dialect, {
+    bool textLessons = false,
+    String notes = 'Speech models and native audio have not been verified yet.',
+  }) {
+    return SpeechCapabilities(
+      language: lang,
+      dialect: dialect,
+      textLessons: textLessons,
+      nativeAudio: false,
+      ttsVerified: false,
+      asrVerified: false,
+      pronunciationScoringVerified: false,
+      notes: notes,
+    );
+  }
+
+  /// Complete LILON catalog prioritizing Nepal's 20 candidate languages,
+  /// preserving the full Spanish A1–C1 course, and listing English/Hindi/Mandarin.
+  static final List<LanguageCourseSpec> courses = [
+    // 1. NEPALI (Verified Beginner Pack — modular installable language pack)
+    LanguageCourseSpec(
+      languageId: 'ne',
+      isoCode: 'ne',
+      name: 'Nepali',
+      nativeName: 'नेपाली',
+      writingSystem: 'Devanagari (देवनागरी)',
+      regionSummary: 'National lingua franca across Nepal',
+      isNepalLanguage: true,
+      availability: CourseAvailability.beginnerAvailable,
+      verificationStatus: ContentVerificationStatus.verified,
+      packVersion: '1.0.0',
+      estimatedPackBytes: 24576,
+      isPrebundled: false,
+      bundledPackAssetPath: 'assets/language_packs/ne_np_beginner_v1.json',
+      sourceIds: const ['lilon_ne_beginner', 'mozilla_common_voice'],
+      culturalNote:
+          'Nepali serves as a bridge language across Nepal and uses the Devanagari script. LILON includes a verified Beginner Foundations pack with transliteration.',
+      dialects: [
+        DialectVariety(
+          dialectId: 'ne-NP',
+          name: 'Standard Nepali (Kathmandu)',
+          nativeName: 'मानक नेपाली',
+          region: 'Kathmandu Valley & national standard',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps(
+            'ne',
+            'ne-NP',
+            textLessons: true,
+            notes:
+                'Verified text lessons & phonetic transliteration ready. Offline TTS & Whisper ASR are disabled until validated across Android devices.',
+          ),
+        ),
+      ],
+    ),
+
+    // 2. TAMANG (Separate Eastern & Western varieties!)
+    LanguageCourseSpec(
+      languageId: 'tamang',
+      isoCode: 'taj/tdg',
+      name: 'Tamang',
+      nativeName: 'तामाङ',
+      writingSystem: 'Devanagari / Tamyig',
+      regionSummary: 'Central & Eastern mid-hills surrounding Kathmandu Valley',
+      isNepalLanguage: true,
+      availability: CourseAvailability.inDevelopment,
+      verificationStatus: ContentVerificationStatus.underReview,
+      sourceIds: const ['ku_neptam'],
+      culturalNote:
+          'Eastern Tamang (ISO: taj) and Western Tamang (ISO: tdg) are distinct varieties with lexical and tonal differences and are tracked separately in LILON.',
+      dialects: [
+        DialectVariety(
+          dialectId: 'tamang_eastern',
+          name: 'Eastern Tamang',
+          nativeName: 'पूर्वी तामाङ',
+          region: 'Kavrepalanchok, Sindhupalchok, Dolakha, Ramechhap',
+          clothingPack: CulturalClothingPack.tamang,
+          capabilities: _unverifiedCaps('tamang', 'tamang_eastern'),
+        ),
+        DialectVariety(
+          dialectId: 'tamang_western',
+          name: 'Western Tamang',
+          nativeName: 'पश्चिमी तामाङ',
+          region: 'Rasuwa, Nuwakot, Dhading, Makwanpur',
+          clothingPack: CulturalClothingPack.tamang,
+          capabilities: _unverifiedCaps('tamang', 'tamang_western'),
+        ),
+      ],
+    ),
+
+    // 3. NEPAL BHASA (NEWARI)
+    LanguageCourseSpec(
+      languageId: 'nepal_bhasa',
+      isoCode: 'new',
+      name: 'Nepal Bhasa (Newari)',
+      nativeName: 'नेपाल भाषा',
+      writingSystem: 'Devanagari / Prachalit / Ranjana',
+      regionSummary: 'Kathmandu Valley (Yen, Yala, Khwopa) & Dolakha',
+      isNepalLanguage: true,
+      availability: CourseAvailability.inDevelopment,
+      verificationStatus: ContentVerificationStatus.underReview,
+      sourceIds: const ['ku_nwacha_muna', 'yak_corpus'],
+      culturalNote:
+          'Kathmandu-Patan (Yen-Yala), Bhaktapur (Khwopa), and Dolakha Newar are distinct varieties stored separately.',
+      dialects: [
+        DialectVariety(
+          dialectId: 'new_kathmandu_patan',
+          name: 'Kathmandu–Patan (Yen–Yala)',
+          nativeName: 'येँ–यल नेपाल भाषा',
+          region: 'Kathmandu & Lalitpur',
+          clothingPack: CulturalClothingPack.newar,
+          capabilities: _unverifiedCaps('nepal_bhasa', 'new_kathmandu_patan'),
+        ),
+        DialectVariety(
+          dialectId: 'new_bhaktapur',
+          name: 'Bhaktapur (Khwopa)',
+          nativeName: 'ख्वप नेपाल भाषा',
+          region: 'Bhaktapur',
+          clothingPack: CulturalClothingPack.newar,
+          capabilities: _unverifiedCaps('nepal_bhasa', 'new_bhaktapur'),
+        ),
+        DialectVariety(
+          dialectId: 'new_dolakha',
+          name: 'Dolakha Newar',
+          nativeName: 'दोलखा नेपाल भाषा',
+          region: 'Dolakha',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('nepal_bhasa', 'new_dolakha'),
+        ),
+      ],
+    ),
+
+    // 4. MAITHILI
+    LanguageCourseSpec(
+      languageId: 'maithili',
+      isoCode: 'mai',
+      name: 'Maithili',
+      nativeName: 'मैथिली',
+      writingSystem: 'Devanagari / Mithilakshar (Tirhuta)',
+      regionSummary: 'Madhesh Province / Eastern Terai (Janakpur, Siraha, Saptari)',
+      isNepalLanguage: true,
+      availability: CourseAvailability.inDevelopment,
+      verificationStatus: ContentVerificationStatus.underReview,
+      sourceIds: const ['facebook_flores', 'yak_corpus'],
+      culturalNote:
+          'Rich literary and artistic heritage centered around Janakpur and the wider Mithila region.',
+      dialects: [
+        DialectVariety(
+          dialectId: 'mai_nepal_standard',
+          name: 'Nepal Maithili (Janakpur)',
+          nativeName: 'मैथिली (जनकपुर)',
+          region: 'Dhanusha, Mahottari, Siraha, Saptari',
+          clothingPack: CulturalClothingPack.maithili,
+          capabilities: _unverifiedCaps('maithili', 'mai_nepal_standard'),
+        ),
+      ],
+    ),
+
+    // 5. BHOJPURI
+    LanguageCourseSpec(
+      languageId: 'bhojpuri',
+      isoCode: 'bho',
+      name: 'Bhojpuri',
+      nativeName: 'भोजपुरी',
+      writingSystem: 'Devanagari',
+      regionSummary: 'Central-Western Terai (Parsa, Bara, Rautahat, Rupandehi)',
+      isNepalLanguage: true,
+      availability: CourseAvailability.inDevelopment,
+      verificationStatus: ContentVerificationStatus.unverified,
+      sourceIds: const ['yak_corpus'],
+      dialects: [
+        DialectVariety(
+          dialectId: 'bho_nepal',
+          name: 'Nepal Bhojpuri',
+          nativeName: 'भोजपुरी (नेपाल)',
+          region: 'Parsa, Bara, Rautahat, Nawalparasi',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('bhojpuri', 'bho_nepal'),
+        ),
+      ],
+    ),
+
+    // 6. AWADHI
+    LanguageCourseSpec(
+      languageId: 'awadhi',
+      isoCode: 'awa',
+      name: 'Awadhi',
+      nativeName: 'अवधी',
+      writingSystem: 'Devanagari',
+      regionSummary: 'Western Terai (Banke, Kapilvastu, Bardiya)',
+      isNepalLanguage: true,
+      availability: CourseAvailability.inDevelopment,
+      verificationStatus: ContentVerificationStatus.unverified,
+      sourceIds: const ['yak_corpus'],
+      dialects: [
+        DialectVariety(
+          dialectId: 'awa_nepal',
+          name: 'Nepal Awadhi',
+          nativeName: 'अवधी (नेपाल)',
+          region: 'Kapilvastu, Banke, Rupandehi',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('awadhi', 'awa_nepal'),
+        ),
+      ],
+    ),
+
+    // 7. THARU (Separate regional varieties — never conflated!)
+    LanguageCourseSpec(
+      languageId: 'tharu',
+      isoCode: 'thl/thr/the/thq',
+      name: 'Tharu',
+      nativeName: 'थारू',
+      writingSystem: 'Devanagari',
+      regionSummary: 'Terai plains across Nepal (distinct regional languages)',
+      isNepalLanguage: true,
+      availability: CourseAvailability.inDevelopment,
+      verificationStatus: ContentVerificationStatus.unverified,
+      culturalNote:
+          'Tharu comprises multiple distinct varieties (Dangaura, Rana, Chitwania, Kochila/Eastern) with unique vocabulary and traditional dress.',
+      dialects: [
+        DialectVariety(
+          dialectId: 'tharu_dangaura',
+          name: 'Dangaura Tharu',
+          nativeName: 'डंगौरा थारू',
+          region: 'Dang, Banke, Bardiya, Kailali',
+          clothingPack: CulturalClothingPack.tharuDangaura,
+          capabilities: _unverifiedCaps('tharu', 'tharu_dangaura'),
+        ),
+        DialectVariety(
+          dialectId: 'tharu_rana',
+          name: 'Rana Tharu',
+          nativeName: 'राना थारू',
+          region: 'Kailali & Kanchanpur',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('tharu', 'tharu_rana'),
+        ),
+        DialectVariety(
+          dialectId: 'tharu_chitwan',
+          name: 'Chitwania Tharu',
+          nativeName: 'चितवनिया थारू',
+          region: 'Chitwan & Nawalparasi',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('tharu', 'tharu_chitwan'),
+        ),
+        DialectVariety(
+          dialectId: 'tharu_eastern',
+          name: 'Kochila (Eastern) Tharu',
+          nativeName: 'कोचिला थारू',
+          region: 'Saptari, Sunsari, Morang, Udayapur',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('tharu', 'tharu_eastern'),
+        ),
+      ],
+    ),
+
+    // 8. LIMBU (YAKTHUNG)
+    LanguageCourseSpec(
+      languageId: 'limbu',
+      isoCode: 'lif',
+      name: 'Limbu (Yakthung)',
+      nativeName: 'याक्थुङ पान (लिम्बू)',
+      writingSystem: 'Sirijonga (ᤕᤠᤰᤌᤢᤅ) / Devanagari',
+      regionSummary: 'Eastern Nepal (Limbuwan: Taplejung, Panchthar, Ilam, Terhathum)',
+      isNepalLanguage: true,
+      availability: CourseAvailability.inDevelopment,
+      verificationStatus: ContentVerificationStatus.underReview,
+      sourceIds: const ['yak_corpus'],
+      dialects: [
+        DialectVariety(
+          dialectId: 'limbu_panthare',
+          name: 'Panthare Limbu',
+          nativeName: 'पान्थरे लिम्बू',
+          region: 'Panchthar & Ilam',
+          clothingPack: CulturalClothingPack.limbu,
+          capabilities: _unverifiedCaps('limbu', 'limbu_panthare'),
+        ),
+        DialectVariety(
+          dialectId: 'limbu_phedappe',
+          name: 'Phedappe Limbu',
+          nativeName: 'फेदापे लिम्बू',
+          region: 'Terhathum',
+          clothingPack: CulturalClothingPack.limbu,
+          capabilities: _unverifiedCaps('limbu', 'limbu_phedappe'),
+        ),
+      ],
+    ),
+
+    // 9. GURUNG (TAMU)
+    LanguageCourseSpec(
+      languageId: 'gurung',
+      isoCode: 'gvr',
+      name: 'Gurung (Tamu Kyi)',
+      nativeName: 'तमु क्यी (गुरुङ)',
+      writingSystem: 'Devanagari / Khema',
+      regionSummary: 'Gandaki Province (Kaski, Lamjung, Syangja, Manang, Gorkha)',
+      isNepalLanguage: true,
+      availability: CourseAvailability.inDevelopment,
+      verificationStatus: ContentVerificationStatus.unverified,
+      dialects: [
+        DialectVariety(
+          dialectId: 'gurung_western',
+          name: 'Western Gurung',
+          nativeName: 'पश्चिमी तमु क्यी',
+          region: 'Kaski, Parbat, Syangja',
+          clothingPack: CulturalClothingPack.gurung,
+          capabilities: _unverifiedCaps('gurung', 'gurung_western'),
+        ),
+        DialectVariety(
+          dialectId: 'gurung_eastern',
+          name: 'Eastern Gurung',
+          nativeName: 'पूर्वी तमु क्यी',
+          region: 'Lamjung, Gorkha, Tanahun',
+          clothingPack: CulturalClothingPack.gurung,
+          capabilities: _unverifiedCaps('gurung', 'gurung_eastern'),
+        ),
+      ],
+    ),
+
+    // 10. MAGAR (Separate Dhut, Kham, Kaike!)
+    LanguageCourseSpec(
+      languageId: 'magar',
+      isoCode: 'mgp/mrd/kjl',
+      name: 'Magar',
+      nativeName: 'मगर',
+      writingSystem: 'Devanagari / Akkha',
+      regionSummary: 'Western & Mid-Western Hills (Palpa, Tanahun, Rolpa, Rukum)',
+      isNepalLanguage: true,
+      availability: CourseAvailability.inDevelopment,
+      verificationStatus: ContentVerificationStatus.unverified,
+      culturalNote:
+          'Magar Dhut (Eastern/Western), Magar Kham, and Kaike are distinct languages stored separately.',
+      dialects: [
+        DialectVariety(
+          dialectId: 'magar_dhut_eastern',
+          name: 'Eastern Magar (Dhut)',
+          nativeName: 'पूर्वी मगर ढुट',
+          region: 'Tanahun, Nawalparasi, Palpa',
+          clothingPack: CulturalClothingPack.magar,
+          capabilities: _unverifiedCaps('magar', 'magar_dhut_eastern'),
+        ),
+        DialectVariety(
+          dialectId: 'magar_kham',
+          name: 'Magar Kham (Parbate)',
+          nativeName: 'मगर खाम',
+          region: 'Rolpa, Rukum, Baglung',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('magar', 'magar_kham'),
+        ),
+        DialectVariety(
+          dialectId: 'magar_kaike',
+          name: 'Magar Kaike',
+          nativeName: 'मगर काइके',
+          region: 'Dolpa',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('magar', 'magar_kaike'),
+        ),
+      ],
+    ),
+
+    // 11. SHERPA
+    LanguageCourseSpec(
+      languageId: 'sherpa',
+      isoCode: 'xsr',
+      name: 'Sherpa',
+      nativeName: 'शेर्पा (ཤར་པ)',
+      writingSystem: 'Tibetan / Devanagari',
+      regionSummary: 'Solukhumbu, Dolakha, Taplejung & Himalayan highlands',
+      isNepalLanguage: true,
+      availability: CourseAvailability.inDevelopment,
+      verificationStatus: ContentVerificationStatus.unverified,
+      dialects: [
+        DialectVariety(
+          dialectId: 'sherpa_solukhumbu',
+          name: 'Solukhumbu Sherpa',
+          nativeName: 'सोलुखुम्बु शेर्पा',
+          region: 'Khumbu & Solu',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('sherpa', 'sherpa_solukhumbu'),
+        ),
+      ],
+    ),
+
+    // 12. DOTELI
+    LanguageCourseSpec(
+      languageId: 'doteli',
+      isoCode: 'dty',
+      name: 'Doteli',
+      nativeName: 'डोटेली',
+      writingSystem: 'Devanagari',
+      regionSummary: 'Sudurpashchim Province (Far-Western Nepal)',
+      isNepalLanguage: true,
+      availability: CourseAvailability.inDevelopment,
+      verificationStatus: ContentVerificationStatus.unverified,
+      sourceIds: const ['yak_corpus'],
+      dialects: [
+        DialectVariety(
+          dialectId: 'doteli_standard',
+          name: 'Doteli',
+          nativeName: 'डोटेली',
+          region: 'Doti, Dadeldhura, Baitadi, Kailali',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('doteli', 'doteli_standard'),
+        ),
+      ],
+    ),
+
+    // 13. SANTALI
+    LanguageCourseSpec(
+      languageId: 'santali',
+      isoCode: 'sat',
+      name: 'Santali',
+      nativeName: 'ᱥᱟᱱᱛᱟᱲᱤ (सन्ताली)',
+      writingSystem: 'Ol Chiki / Devanagari',
+      regionSummary: 'Jhapa & Morang (Eastern Terai)',
+      isNepalLanguage: true,
+      availability: CourseAvailability.communityNeeded,
+      verificationStatus: ContentVerificationStatus.unverified,
+      sourceIds: const ['yak_corpus'],
+      dialects: [
+        DialectVariety(
+          dialectId: 'santali_nepal',
+          name: 'Nepal Santali',
+          nativeName: 'सन्ताली',
+          region: 'Jhapa & Morang',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('santali', 'santali_nepal'),
+        ),
+      ],
+    ),
+
+    // 14. RAJBANSHI
+    LanguageCourseSpec(
+      languageId: 'rajbanshi',
+      isoCode: 'rjs',
+      name: 'Rajbanshi',
+      nativeName: 'राजवंशी',
+      writingSystem: 'Devanagari',
+      regionSummary: 'Jhapa, Morang & Sunsari (Eastern Terai)',
+      isNepalLanguage: true,
+      availability: CourseAvailability.communityNeeded,
+      verificationStatus: ContentVerificationStatus.unverified,
+      dialects: [
+        DialectVariety(
+          dialectId: 'rajbanshi_nepal',
+          name: 'Nepal Rajbanshi',
+          nativeName: 'राजवंशी',
+          region: 'Jhapa & Morang',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('rajbanshi', 'rajbanshi_nepal'),
+        ),
+      ],
+    ),
+
+    // 15. BANTAWA (Distinct Kirati / Rai language)
+    LanguageCourseSpec(
+      languageId: 'bantawa',
+      isoCode: 'bap',
+      name: 'Bantawa (Rai)',
+      nativeName: 'बान्तावा राई',
+      writingSystem: 'Devanagari / Kirat Rai',
+      regionSummary: 'Bhojpur, Khotang, Dhankuta & Ilam (Eastern Hills)',
+      isNepalLanguage: true,
+      availability: CourseAvailability.communityNeeded,
+      verificationStatus: ContentVerificationStatus.unverified,
+      culturalNote:
+          'Bantawa is one of 25+ distinct Kirati (Rai) languages; other Rai languages (Chamling, Kulung, Thulung, etc.) will be cataloged separately rather than merged.',
+      dialects: [
+        DialectVariety(
+          dialectId: 'bantawa_bhojpur',
+          name: 'Bhojpur Bantawa',
+          nativeName: 'भोजपुर बान्तावा',
+          region: 'Bhojpur & Khotang',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('bantawa', 'bantawa_bhojpur'),
+        ),
+      ],
+    ),
+
+    // 16. SUNUWAR (KOINTS)
+    LanguageCourseSpec(
+      languageId: 'sunuwar',
+      isoCode: 'suz',
+      name: 'Sunuwar (Koints)',
+      nativeName: 'सुनुवार (कोइँच)',
+      writingSystem: 'Devanagari / Koints',
+      regionSummary: 'Okhaldhunga, Ramechhap & Sindhuli',
+      isNepalLanguage: true,
+      availability: CourseAvailability.communityNeeded,
+      verificationStatus: ContentVerificationStatus.unverified,
+      dialects: [
+        DialectVariety(
+          dialectId: 'sunuwar_koints',
+          name: 'Sunuwar (Koints)',
+          nativeName: 'कोइँच',
+          region: 'Okhaldhunga & Ramechhap',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('sunuwar', 'sunuwar_koints'),
+        ),
+      ],
+    ),
+
+    // 17. CHEPANG
+    LanguageCourseSpec(
+      languageId: 'chepang',
+      isoCode: 'cdm',
+      name: 'Chepang',
+      nativeName: 'चेपाङ',
+      writingSystem: 'Devanagari',
+      regionSummary: 'Makwanpur, Chitwan, Dhading & Gorkha',
+      isNepalLanguage: true,
+      availability: CourseAvailability.communityNeeded,
+      verificationStatus: ContentVerificationStatus.unverified,
+      dialects: [
+        DialectVariety(
+          dialectId: 'chepang_central',
+          name: 'Central Chepang',
+          nativeName: 'चेपाङ',
+          region: 'Makwanpur & Chitwan',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('chepang', 'chepang_central'),
+        ),
+      ],
+    ),
+
+    // 18. DHIMAL
+    LanguageCourseSpec(
+      languageId: 'dhimal',
+      isoCode: 'dhi',
+      name: 'Dhimal',
+      nativeName: 'धिमाल',
+      writingSystem: 'Devanagari',
+      regionSummary: 'Morang & Jhapa (Eastern Terai)',
+      isNepalLanguage: true,
+      availability: CourseAvailability.communityNeeded,
+      verificationStatus: ContentVerificationStatus.unverified,
+      dialects: [
+        DialectVariety(
+          dialectId: 'dhimal_eastern',
+          name: 'Eastern Dhimal',
+          nativeName: 'पूर्वी धिमाल',
+          region: 'Jhapa',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('dhimal', 'dhimal_eastern'),
+        ),
+        DialectVariety(
+          dialectId: 'dhimal_western',
+          name: 'Western Dhimal',
+          nativeName: 'पश्चिमी धिमाल',
+          region: 'Morang',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('dhimal', 'dhimal_western'),
+        ),
+      ],
+    ),
+
+    // 19. THAKALI
+    LanguageCourseSpec(
+      languageId: 'thakali',
+      isoCode: 'ths',
+      name: 'Thakali',
+      nativeName: 'थकाली',
+      writingSystem: 'Devanagari',
+      regionSummary: 'Mustang (Thak Khola) & Myagdi',
+      isNepalLanguage: true,
+      availability: CourseAvailability.communityNeeded,
+      verificationStatus: ContentVerificationStatus.unverified,
+      dialects: [
+        DialectVariety(
+          dialectId: 'thakali_thakkhola',
+          name: 'Thak Khola Thakali',
+          nativeName: 'थाक खोला थकाली',
+          region: 'Mustang',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('thakali', 'thakali_thakkhola'),
+        ),
+      ],
+    ),
+
+    // 20. SANSKRIT
+    LanguageCourseSpec(
+      languageId: 'sanskrit',
+      isoCode: 'sa',
+      name: 'Sanskrit',
+      nativeName: 'संस्कृतम्',
+      writingSystem: 'Devanagari (देवनागरी)',
+      regionSummary: 'Classical & liturgical heritage across Nepal & South Asia',
+      isNepalLanguage: true,
+      availability: CourseAvailability.inDevelopment,
+      verificationStatus: ContentVerificationStatus.underReview,
+      sourceIds: const ['facebook_flores', 'universal_dependencies', 'yak_corpus'],
+      dialects: [
+        DialectVariety(
+          dialectId: 'sa_classical',
+          name: 'Classical Sanskrit',
+          nativeName: 'लौकिक संस्कृतम्',
+          region: 'Pan-Himalayan & South Asian classical register',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('sanskrit', 'sa_classical'),
+        ),
+      ],
+    ),
+
+    // 21. SPANISH (PRESERVED COMPLETE A1–C1 COURSE!)
+    LanguageCourseSpec(
+      languageId: 'es',
+      isoCode: 'es',
+      name: 'Spanish',
+      nativeName: 'Español',
+      writingSystem: 'Latin',
+      regionSummary: 'Latin America & Spain (Complete A1–C1 Course)',
+      isNepalLanguage: false,
+      availability: CourseAvailability.available,
+      verificationStatus: ContentVerificationStatus.published,
+      packVersion: '2.1.0',
+      estimatedPackBytes: 940000,
+      isPrebundled: true,
+      sourceIds: const ['lilon_es_curriculum'],
+      culturalNote:
+          'Complete A1–C1 course (27 units, 116 lessons, 928 exercises) preserved with offline TTS and Spanish-locked Whisper hands-free speaking.',
+      dialects: const [
+        DialectVariety(
+          dialectId: 'es-MX',
+          name: 'Latin American Spanish',
+          nativeName: 'Español (México / LatAm)',
+          region: 'Latin America',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: SpeechCapabilities(
+            language: 'es',
+            dialect: 'es-MX',
+            textLessons: true,
+            nativeAudio: false,
+            ttsVerified: true,
+            asrVerified: true,
+            pronunciationScoringVerified: false,
+            ttsLocale: 'es-MX',
+            asrLanguageCode: 'es',
+            notes:
+                'Offline Android TTS (es-MX) and optional on-demand multilingual Whisper ASR (es) verified. Word-level fuzzy matching used (not phoneme scoring).',
+          ),
+        ),
+        DialectVariety(
+          dialectId: 'es-ES',
+          name: 'Castilian Spanish',
+          nativeName: 'Español (España)',
+          region: 'Spain',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: SpeechCapabilities(
+            language: 'es',
+            dialect: 'es-ES',
+            textLessons: true,
+            nativeAudio: false,
+            ttsVerified: true,
+            asrVerified: true,
+            pronunciationScoringVerified: false,
+            ttsLocale: 'es-ES',
+            asrLanguageCode: 'es',
+            notes:
+                'Offline Android TTS (es-ES) and optional on-demand multilingual Whisper ASR (es) verified.',
+          ),
+        ),
+      ],
+    ),
+
+    // 22. ENGLISH (Future verified course)
+    LanguageCourseSpec(
+      languageId: 'en',
+      isoCode: 'en',
+      name: 'English',
+      nativeName: 'English',
+      writingSystem: 'Latin',
+      regionSummary: 'Global language (course pack in development)',
+      isNepalLanguage: false,
+      availability: CourseAvailability.inDevelopment,
+      verificationStatus: ContentVerificationStatus.underReview,
+      dialects: [
+        DialectVariety(
+          dialectId: 'en-US',
+          name: 'International English',
+          nativeName: 'English',
+          region: 'Global',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('en', 'en-US'),
+        ),
+      ],
+    ),
+
+    // 23. HINDI (Future verified course)
+    LanguageCourseSpec(
+      languageId: 'hi',
+      isoCode: 'hi',
+      name: 'Hindi',
+      nativeName: 'हिन्दी',
+      writingSystem: 'Devanagari (देवनागरी)',
+      regionSummary: 'South Asia (course pack in development)',
+      isNepalLanguage: false,
+      availability: CourseAvailability.inDevelopment,
+      verificationStatus: ContentVerificationStatus.underReview,
+      sourceIds: const ['universal_dependencies'],
+      dialects: [
+        DialectVariety(
+          dialectId: 'hi-IN',
+          name: 'Standard Hindi',
+          nativeName: 'मानक हिन्दी',
+          region: 'South Asia',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('hi', 'hi-IN'),
+        ),
+      ],
+    ),
+
+    // 24. MANDARIN CHINESE (Future verified course)
+    LanguageCourseSpec(
+      languageId: 'zh',
+      isoCode: 'zh',
+      name: 'Mandarin Chinese',
+      nativeName: '中文 (普通话)',
+      writingSystem: 'Simplified Hanzi / Pinyin',
+      regionSummary: 'East Asia (course pack in development)',
+      isNepalLanguage: false,
+      availability: CourseAvailability.inDevelopment,
+      verificationStatus: ContentVerificationStatus.underReview,
+      dialects: [
+        DialectVariety(
+          dialectId: 'zh-CN',
+          name: 'Standard Mandarin',
+          nativeName: '普通话',
+          region: 'Standard Mandarin',
+          clothingPack: CulturalClothingPack.neutral,
+          capabilities: _unverifiedCaps('zh', 'zh-CN'),
+        ),
+      ],
+    ),
+  ];
+
+  static LanguageCourseSpec byId(String languageId) {
+    for (final c in courses) {
+      if (c.languageId == languageId) return c;
+    }
+    return courses.firstWhere((c) => c.languageId == 'es');
+  }
+
+  static LanguageCourseSpec? maybeById(String languageId) {
+    for (final c in courses) {
+      if (c.languageId == languageId) return c;
+    }
+    return null;
+  }
+
+  static LanguageSourceAttribution? sourceById(String sourceId) {
+    for (final s in linguisticSources) {
+      if (s.sourceId == sourceId) return s;
+    }
+    return null;
+  }
+}

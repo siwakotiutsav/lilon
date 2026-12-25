@@ -9,12 +9,16 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:spanish_lingo_offline/models/curriculum_models.dart';
+import 'package:spanish_lingo_offline/models/language_models.dart';
 import 'package:spanish_lingo_offline/models/user_progress_models.dart';
 import 'package:spanish_lingo_offline/screens/lesson_screen.dart';
+import 'package:spanish_lingo_offline/screens/onboarding_screen.dart';
 import 'package:spanish_lingo_offline/screens/profile_screen.dart';
+import 'package:spanish_lingo_offline/services/ai_tutor_service.dart';
 import 'package:spanish_lingo_offline/services/audio_service.dart';
 import 'package:spanish_lingo_offline/services/curriculum_repository.dart';
 import 'package:spanish_lingo_offline/services/database_service.dart';
+import 'package:spanish_lingo_offline/services/language_pack_manager.dart';
 import 'package:spanish_lingo_offline/services/speaking_session_controller.dart';
 import 'package:spanish_lingo_offline/services/update_service.dart';
 import 'package:spanish_lingo_offline/services/whisper_isolate_engine.dart';
@@ -147,12 +151,14 @@ class _RecordingAudioService extends AudioService {
 }
 
 class _InMemoryDatabaseService extends DatabaseService {
-  UserProfile _profile = const UserProfile();
+  UserProfile _profile = const UserProfile(onboardingCompleted: true);
   ActiveLessonSession? _session;
   final Map<String, DailyActivity> _activities = {};
   final Map<String, LessonProgress> _lessons = {};
   final Map<String, SrsRecord> _srs = {};
   final Map<String, SeenWord> _seen = {};
+  final Map<String, EnrolledLanguage> _enrolled = {};
+  final Map<String, InstalledLanguagePack> _installedPacks = {};
 
   @override
   Future<UserProfile> loadProfile() async => _profile;
@@ -161,7 +167,33 @@ class _InMemoryDatabaseService extends DatabaseService {
   Future<void> saveProfile(UserProfile profile) async => _profile = profile;
 
   @override
-  Future<ActiveLessonSession?> loadActiveLessonSession() async => _session;
+  Future<Map<String, EnrolledLanguage>> loadEnrolledLanguages() async =>
+      Map.of(_enrolled);
+
+  @override
+  Future<void> saveEnrolledLanguage(EnrolledLanguage enrolled) async =>
+      _enrolled[enrolled.languageId] = enrolled;
+
+  @override
+  Future<Map<String, InstalledLanguagePack>> loadInstalledLanguagePacks() async =>
+      Map.of(_installedPacks);
+
+  @override
+  Future<void> saveInstalledLanguagePack(InstalledLanguagePack pack) async =>
+      _installedPacks[pack.languageId] = pack;
+
+  @override
+  Future<void> deleteInstalledLanguagePack(String languageId) async =>
+      _installedPacks.remove(languageId);
+
+  @override
+  Future<ActiveLessonSession?> loadActiveLessonSession({
+    String? languageId,
+  }) async {
+    if (_session == null) return null;
+    if (languageId != null && _session!.languageId != languageId) return null;
+    return _session;
+  }
 
   @override
   Future<void> saveActiveLessonSession(ActiveLessonSession session) async =>
@@ -171,12 +203,17 @@ class _InMemoryDatabaseService extends DatabaseService {
   Future<void> clearActiveLessonSession() async => _session = null;
 
   @override
-  Future<Map<String, SeenWord>> loadSeenWords() async => Map.of(_seen);
+  Future<Map<String, SeenWord>> loadSeenWords({String? languageId}) async {
+    if (languageId == null) return Map.of(_seen);
+    return Map.fromEntries(
+      _seen.entries.where((e) => e.value.languageId == languageId),
+    );
+  }
 
   @override
   Future<void> saveSeenWordsBatch(List<SeenWord> words) async {
     for (final w in words) {
-      _seen.putIfAbsent(w.wordKey, () => w);
+      _seen.putIfAbsent('${w.languageId}:${w.wordKey}', () => w);
     }
   }
 
@@ -189,15 +226,26 @@ class _InMemoryDatabaseService extends DatabaseService {
       _activities[activity.date] = activity;
 
   @override
-  Future<Map<String, LessonProgress>> loadLessonProgress() async =>
-      Map.of(_lessons);
+  Future<Map<String, LessonProgress>> loadLessonProgress({
+    String? languageId,
+  }) async {
+    if (languageId == null) return Map.of(_lessons);
+    return Map.fromEntries(
+      _lessons.entries.where((e) => e.value.languageId == languageId),
+    );
+  }
 
   @override
   Future<void> saveLessonProgress(LessonProgress progress) async =>
       _lessons[progress.lessonId] = progress;
 
   @override
-  Future<Map<String, SrsRecord>> loadSrsRecords() async => Map.of(_srs);
+  Future<Map<String, SrsRecord>> loadSrsRecords({String? languageId}) async {
+    if (languageId == null) return Map.of(_srs);
+    return Map.fromEntries(
+      _srs.entries.where((e) => e.value.languageId == languageId),
+    );
+  }
 
   @override
   Future<void> saveSrsRecord(SrsRecord record) async =>
@@ -340,14 +388,14 @@ void main() {
       );
 
       expect(state.isWordSeen('hola'), isTrue);
-      final persisted = await db.loadSeenWords();
-      expect(persisted.containsKey('hola'), isTrue);
+      final persisted = await db.loadSeenWords(languageId: 'es');
+      expect(persisted.values.any((w) => w.wordKey == 'hola'), isTrue);
     });
 
-    test('v1.x profile map & schema v3 defaults preserve existing progress cleanly',
+    test('v1.x profile map & schema v4 defaults preserve existing Spanish progress cleanly',
         () {
-      expect(DatabaseService.schemaVersion, 3);
-      // Simulate a v1.x row without avatar_id, hint_nudge_dismissed, or streak_freezes
+      expect(DatabaseService.schemaVersion, 4);
+      // Simulate a v1.x row without avatar_id, hint_nudge_dismissed, or LILON fields
       final migrated = UserProfile.fromMap({
         'id': 1,
         'total_xp': 420,
@@ -364,9 +412,15 @@ void main() {
 
       expect(migrated.totalXp, 420);
       expect(migrated.currentStreak, 9);
-      expect(migrated.avatarId, 'toucan');
+      expect(migrated.avatarId, 'adult_female');
+      expect(migrated.activeLanguageId, 'es');
+      expect(migrated.activeDialectId, 'es-ES');
+      expect(migrated.interfaceLanguage, 'en');
       expect(migrated.hintNudgeDismissed, isFalse);
       expect(migrated.streakFreezes, 2);
+      // Legacy v2 avatar IDs map cleanly without error
+      expect(CharacterType.fromId('toucan'), CharacterType.adultFemale);
+      expect(CharacterType.fromId('fox'), CharacterType.boy);
     });
 
     test('Daily Streak Freeze protects 1 missed day automatically', () {
@@ -668,20 +722,21 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
 
       await tester.scrollUntilVisible(
-        find.byKey(const ValueKey('avatar_pick_fox')),
+        find.byKey(const ValueKey('avatar_pick_boy')),
         250,
         scrollable: find.byType(Scrollable).first,
       );
       await tester.pump();
-      await tester.tap(find.byKey(const ValueKey('avatar_pick_fox')));
+      await tester.tap(find.byKey(const ValueKey('avatar_pick_boy')));
       await tester.pump();
 
-      expect(appState.profile.avatarId, 'fox');
+      expect(appState.profile.avatarId, 'boy');
       final persisted = await db.loadProfile();
-      expect(persisted.avatarId, 'fox');
+      expect(persisted.avatarId, 'boy');
     });
 
-    testWidgets('All 5 cast characters and 5 moods render without error',
+    testWidgets(
+        'All 4 LILON human companions, 8 verified cultural clothing packs & all moods render cleanly',
         (tester) async {
       await tester.pumpWidget(
         MaterialApp(
@@ -694,12 +749,50 @@ void main() {
                 children: [
                   const Wrap(
                     spacing: 8,
+                    runSpacing: 8,
                     children: [
-                      MascotAvatar(character: CharacterType.toucan, mood: MascotMood.neutral, size: 54),
-                      MascotAvatar(character: CharacterType.owl, mood: MascotMood.happy, size: 54),
-                      MascotAvatar(character: CharacterType.llama, mood: MascotMood.thinking, size: 54),
-                      MascotAvatar(character: CharacterType.fox, mood: MascotMood.encouraging, size: 54),
-                      MascotAvatar(character: CharacterType.cat, mood: MascotMood.celebrating, size: 54),
+                      MascotAvatar(
+                        character: CharacterType.adultMale,
+                        clothingPack: CulturalClothingPack.tamang,
+                        mood: MascotMood.neutral,
+                        size: 54,
+                      ),
+                      MascotAvatar(
+                        character: CharacterType.adultFemale,
+                        clothingPack: CulturalClothingPack.newar,
+                        mood: MascotMood.happy,
+                        size: 54,
+                      ),
+                      MascotAvatar(
+                        character: CharacterType.boy,
+                        clothingPack: CulturalClothingPack.gurung,
+                        mood: MascotMood.listening,
+                        size: 54,
+                      ),
+                      MascotAvatar(
+                        character: CharacterType.girl,
+                        clothingPack: CulturalClothingPack.limbu,
+                        mood: MascotMood.celebrating,
+                        size: 54,
+                      ),
+                      MascotAvatar(
+                        character: CharacterType.adultMale,
+                        clothingPack: CulturalClothingPack.maithili,
+                        mood: MascotMood.speaking,
+                        size: 54,
+                      ),
+                      MascotAvatar(
+                        character: CharacterType.adultFemale,
+                        clothingPack: CulturalClothingPack.magar,
+                        mood: MascotMood.thinking,
+                        size: 54,
+                      ),
+                      MascotAvatar(
+                        character: CharacterType.adultFemale,
+                        clothingPack: CulturalClothingPack.tharuDangaura,
+                        mood: MascotMood.encouraging,
+                        size: 54,
+                      ),
                     ],
                   ),
                   TactileButton(
@@ -712,7 +805,7 @@ void main() {
           ),
         ),
       );
-      expect(find.byType(MascotAvatar), findsNWidgets(5));
+      expect(find.byType(MascotAvatar), findsNWidgets(7));
     });
 
     test(
@@ -1044,6 +1137,225 @@ void main() {
           await tmpDir.delete(recursive: true);
         }
       }
+    });
+  });
+
+  group('LILON v3.0.0 Multilingual Platform, Packs, Isolation & AI Tutor', () {
+    test(
+        'LILON catalog covers all 20 Nepal languages + Spanish, keeps dialects separate & honors capability registry',
+        () {
+      final nepalLangs =
+          LilonLanguageCatalog.courses.where((c) => c.isNepalLanguage).toList();
+      expect(nepalLangs.length, 20);
+
+      // Spanish preserved as fully Available with verified TTS & ASR
+      final es = LilonLanguageCatalog.byId('es');
+      expect(es.availability, CourseAvailability.available);
+      expect(es.dialectById('es-MX').capabilities.ttsVerified, isTrue);
+      expect(es.dialectById('es-MX').capabilities.asrVerified, isTrue);
+      expect(
+        es.dialectById('es-MX').capabilities.pronunciationScoringVerified,
+        isFalse,
+      );
+
+      // Nepali has verified Beginner Pack, textLessons=true, unverified speech disabled
+      final ne = LilonLanguageCatalog.byId('ne');
+      expect(ne.availability, CourseAvailability.beginnerAvailable);
+      expect(ne.dialectById('ne-NP').capabilities.textLessons, isTrue);
+      expect(ne.dialectById('ne-NP').capabilities.ttsVerified, isFalse);
+      expect(ne.dialectById('ne-NP').capabilities.asrVerified, isFalse);
+
+      // Distinct varieties stored separately & never conflated
+      final tamang = LilonLanguageCatalog.byId('tamang');
+      expect(tamang.dialects.map((d) => d.dialectId),
+          containsAll(['tamang_eastern', 'tamang_western']));
+      expect(tamang.availability, CourseAvailability.inDevelopment);
+      expect(tamang.dialects.first.clothingPack, CulturalClothingPack.tamang);
+
+      final tharu = LilonLanguageCatalog.byId('tharu');
+      expect(tharu.dialects.length, greaterThanOrEqualTo(4));
+      expect(
+        tharu.dialectById('tharu_dangaura').clothingPack,
+        CulturalClothingPack.tharuDangaura,
+      );
+      // Non-verified Tharu varieties safely use neutral attire!
+      expect(
+        tharu.dialectById('tharu_rana').clothingPack,
+        CulturalClothingPack.neutral,
+      );
+
+      // Verified Beginner Nepali JSON pack parses cleanly
+      final neJson = jsonDecode(
+        File('assets/language_packs/ne_np_beginner_v1.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final repo = CurriculumRepository();
+      repo.loadFromPackJson(languageId: 'ne', payload: neJson);
+      expect(repo.allUnits.length, 2);
+      expect(repo.allLessons.length, 4);
+      expect(repo.allVocab.length, 16);
+    });
+
+    test(
+        'Modular pack installs with SHA-256, isolates progress per language, enforces speech caps & preserves progress on pack removal',
+        () async {
+      final tmpDir = await Directory.systemTemp.createTemp('lilon_packs_test_');
+      try {
+        final db = _InMemoryDatabaseService();
+        final audio = _RecordingAudioService();
+        final packMgr = LanguagePackManager(
+          directoryResolver: () async => tmpDir,
+          assetLoader: (assetPath) async => File(assetPath).readAsString(),
+        );
+        final repo = CurriculumRepository();
+        final state = AppState(
+          db: db,
+          curriculum: repo,
+          audio: audio,
+          packManager: packMgr,
+        );
+
+        // Load Spanish unit 1 and complete lesson 1
+        final esRaw =
+            File('assets/curriculum/section_a1.json').readAsStringSync();
+        final esSec =
+            CefrSection.fromJson(jsonDecode(esRaw) as Map<String, dynamic>);
+        await state.completeLesson(
+          lesson: esSec.units.first.lessons.first,
+          accuracy: 95.0,
+          earnedXp: 25,
+          unitOverride: esSec.units.first,
+        );
+        expect(state.isLessonCompleted(esSec.units.first.lessons.first.id),
+            isTrue);
+        expect(audio.ttsEnabled, isTrue);
+
+        // Install Beginner Nepali modular pack & switch to Nepali
+        final installedNe = await state.installLanguagePack('ne');
+        expect(installedNe.sha256.length, 64);
+        expect(state.isPackInstalled('ne'), isTrue);
+
+        await state.switchLearningLanguage('ne', dialectId: 'ne-NP');
+        expect(state.activeLanguageId, 'ne');
+        expect(state.curriculum.activeLanguageId, 'ne');
+        expect(state.curriculum.allLessons.length, 4);
+        // Unsupported speech disabled automatically for Nepali!
+        expect(state.isActiveLanguageTtsSupported, isFalse);
+        expect(state.isActiveLanguageAsrSupported, isFalse);
+        expect(audio.ttsEnabled, isFalse);
+        // Spanish progress does NOT leak into Nepali!
+        expect(state.totalCompletedLessons, 0);
+
+        // Complete a Nepali lesson
+        final neUnit = state.curriculum.allUnits.first;
+        final neLesson = neUnit.lessons.first;
+        await state.completeLesson(
+          lesson: neLesson,
+          accuracy: 100.0,
+          earnedXp: 20,
+          unitOverride: neUnit,
+        );
+        expect(state.isLessonCompleted(neLesson.id), isTrue);
+        expect(state.enrollmentFor('ne')?.totalXp, 20);
+
+        // Remove Nepali pack -> files removed & switches back to Spanish,
+        // WITHOUT deleting Nepali progress!
+        await state.removeLanguagePack('ne');
+        expect(state.isPackInstalled('ne'), isFalse);
+        expect(state.activeLanguageId, 'es');
+        expect(audio.ttsEnabled, isTrue);
+
+        final savedNeLessons = await db.loadLessonProgress(languageId: 'ne');
+        expect(savedNeLessons.containsKey(neLesson.id), isTrue);
+        final savedEsLessons = await db.loadLessonProgress(languageId: 'es');
+        expect(
+          savedEsLessons.containsKey(esSec.units.first.lessons.first.id),
+          isTrue,
+        );
+      } finally {
+        if (await tmpDir.exists()) {
+          await tmpDir.delete(recursive: true);
+        }
+      }
+    });
+
+    test(
+        'Retrieval-grounded AI Tutor cites verified entries and refuses to fabricate unknown facts',
+        () {
+      final tutor = AiTutorService();
+      final neJson = jsonDecode(
+        File('assets/language_packs/ne_np_beginner_v1.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final repo = CurriculumRepository()
+        ..loadFromPackJson(languageId: 'ne', payload: neJson);
+
+      final neCourse = LilonLanguageCatalog.byId('ne');
+      final neDialect = neCourse.dialectById('ne-NP');
+
+      // 1. Grounded lookup in verified Nepali vocab
+      final hit = tutor.answerQuestion(
+        query: 'What does नमस्ते mean?',
+        course: neCourse,
+        dialect: neDialect,
+        explanationLanguageCode: 'en',
+        verifiedVocab: repo.allVocab,
+        verifiedUnits: repo.allUnits,
+      );
+      expect(hit.groundedInVerifiedResource, isTrue);
+      expect(hit.answer, contains('Hello'));
+      expect(hit.citations, isNotEmpty);
+
+      // 2. Unverified language (Eastern Tamang) -> explicitly refuses to guess!
+      final tamang = LilonLanguageCatalog.byId('tamang');
+      final unknown = tutor.answerQuestion(
+        query: 'Translate "quantum astrophysics" into Eastern Tamang',
+        course: tamang,
+        dialect: tamang.dialectById('tamang_eastern'),
+        explanationLanguageCode: 'en',
+        verifiedVocab: const [],
+        verifiedUnits: const [],
+      );
+      expect(unknown.groundedInVerifiedResource, isFalse);
+      expect(unknown.answer.toLowerCase(), contains('not guess'));
+    });
+
+    testWidgets(
+        'LILON Onboarding asks known language then learning language with Nepali UI support',
+        (tester) async {
+      final db = _InMemoryDatabaseService();
+      final appState = AppState(
+        db: db,
+        curriculum: CurriculumRepository(),
+        audio: _RecordingAudioService(),
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light(),
+          home: OnboardingScreen(appState: appState),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(find.text('LILON'), findsOneWidget);
+      expect(find.text('What language do you understand?'), findsOneWidget);
+
+      // Switch interface language to Nepali live on Step 1
+      await tester.tap(find.byKey(const ValueKey('onboard_ui_ne')));
+      await tester.pump();
+      expect(find.text('तपाईं कुन भाषा बुझ्नुहुन्छ?'), findsOneWidget);
+
+      // Switch back to English and advance to Step 2
+      await tester.tap(find.byKey(const ValueKey('onboard_ui_en')));
+      await tester.pump();
+      await tester.tap(find.text('CONTINUE'));
+      await tester.pump();
+
+      expect(
+        find.text('What language would you like to learn?'),
+        findsOneWidget,
+      );
+      expect(find.byKey(const ValueKey('onboard_learn_tamang')), findsOneWidget);
+      expect(find.byKey(const ValueKey('onboard_learn_ne')), findsOneWidget);
     });
   });
 }

@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "language_info": {
+    "language_id": "ne",
+    "name": "Nepali",
+    "native_name": "नेपाली",
+    "dialect_id": "ne-NP",
+    "dialect_name": "Standard Nepali (Kathmandu)",
+    "writing_system": "Devanagari",
+    "version": "1.0.0"
+  },
+  "verification": {
+    "status": "verified",
+    "reviewer": "LILON Editorial & Standard Nepali Reference",
+    "license": "Project Original (Noncommercial)",
+    "sources": ["lilon_ne_beginner"],
+    "attribution": "LILON Verified Beginner Nepali Foundations Pack (Standard Kathmandu-register Nepali)"
+  },
+  "capabilities": {
+    "language": "ne",
+    "dialect": "ne-NP",
+    "text_lessons": true,
+    "native_audio": false,
+    "tts_verified": false,
+    "asr_verified": false,
+    "pronunciation_scoring_verified": false,
+    "notes": "Verified text lessons with Devanagari script and phonetic romanization. Native speaker audio and verified speech models are planned."
+  },
+  "sections": [
+    {
+      "id": "ne_sec_a1",
+      "code": "A1",
+      "title": "Section 1: Nepali Foundations",
+      "subtitle": "Greetings, respect levels, numbers, and everyday essentials",
+      "color": "#10B981",
+      "units": [
+        {
+          "id": "ne_u1",
+          "order": 1,
+          "title": "Greetings & Politeness",
+          "description": "Respectful everyday greetings and introductions in Nepali",
+          "color": "#10B981",
+          "icon": "waving_hand",
+          "guidebook": {
+            "overview": "Nepali greetings express warmth and respect. Namaste (नमस्ते) is used at any time of day with palms pressed together.",
+            "grammar_rules": [
+              {
+                "title": "Respect Levels (तपाईं vs तिमी)",
+                "explanation": "Use तपाईं (tapāī̃) for elders, strangers, and polite conversation. Use तिमी (timī) with close friends or younger people.",
+                "example_es": "तपाईंलाई कस्तो छ? — मलाई सन्चै छ।",
+                "example_en": "How are you? (polite) — I am well."
+              },
+              {
+                "title": "Subject–Object–Verb (SOV) Order",
+                "explanation": "Unlike English (SVO), Nepali places the verb at the end of the sentence.",
+                "example_es": "मेरो नाम माया हो।",
+                "example_en": "My name is Maya (lit. My name Maya is)."
+              }
+            ],
+            "conjugation_tables": [
+              {
+                "verb": "हुनु (hunu)",
+                "meaning": "to be (identity)",
+                "tense": "Present",
+                "rows": [
+                  {"pronoun": "म (ma — I)", "form": "हुँ (hũ)"},
+                  {"pronoun": "तिमी (timī — you, informal)", "form": "हौ (hau)"},
+                  {"pronoun": "तपाईं (tapāī̃ — you, polite)", "form": "हुनुहुन्छ (hunuhuncha)"},
+                  {"pronoun": "यो / ऊ (this / he, she)", "form": "हो (ho)"}
+                ]
+              }
+            ],
+            "key_phrases": [
+              {"es": "नमस्ते", "en": "Hello / Respectful greeting", "note": "Used at any time of day"},
+              {"es": "धेरै धन्यवाद", "en": "Thank you very much", "note": "Polite gratitude"}
+            ],
+            "tips": [
+              "Adding जी (jī) after a name or title shows warm respect.",
+              "हजुर (hajur) is a polite way to say 'yes' or 'pardon me?'."
+            ]
+          },
+          "vocabulary": [
+            {
+              "id": "ne_v1",
+              "es": "नमस्ते",
+              "en": "Hello / Respectful greeting",
+              "phonetic": "na-mas-te",
+              "pos": "greeting",
+              "example_es": "नमस्ते, तपाईंलाई कस्तो छ?",
+              "example_en": "Hello, how are you? (polite)"
+            },
+            {
+              "id": "ne_v2",
+              "es": "धन्यवाद",
+              "en": "Thank you",
+              "phonetic": "dhan-ya-baad",
+              "pos": "expression",
+              "example_es": "धेरै धन्यवाद।",
+              "example_en": "Thank you very much."
+            },
+            {
+              "id": "ne_v3",
+              "es": "सन्चै छ",
+              "en": "I am fine / well",
+              "phonetic": "san-chai cha",
+              "pos": "phrase",
+              "example_es": "मलाई सन्चै छ।",
+              "example_en": "I am well."
+            },
+            {
+              "id": "ne_v4",
+              "es": "माफ गर्नुहोस्",
+              "en": "Excuse me / Sorry (polite)",
+              "phonetic": "maaf gar-nu-hos",
+              "pos": "expression",
+              "example_es": "माफ गर्नुहोस्, यो के हो?",
+              "example_en": "Excuse me, what is this?"
+            },
+            {
+              "id": "ne_v5",
+              "es": "हो",
+              "en": "Yes / It is",
+              "phonetic": "ho",
+              "pos": "verb",
+              "example_es": "हो, मेरो घर यहाँ छ।",
+              "example_en": "Yes, my home is here."
+            },
+            {
+              "id": "ne_v6",
+              "es": "होइन",
+              "en": "No / It is not",
+              "phonetic": "ho-i-na",
+              "pos": "verb",
+              "example_es": "होइन, धन्यवाद।",
+              "example_en": "No, thank you."
+            },
+            {
+              "id": "ne_v7",
+              "es": "मेरो नाम",
+              "en": "My name",
+              "phonetic": "me-ro naam",
+              "pos": "phrase",
+              "example_es": "मेरो नाम विक्रम हो।",
+              "example_en": "My name is Bikram."
+            },
+            {
+              "id": "ne_v8",
+              "es": "फेरि भेटौंला",
+              "en": "See you again",
+              "phonetic": "phe-ri bhe-taun-la",
+              "pos": "greeting",
+              "example_es": "नमस्ते, फेरि भेटौंला!",
+              "example_en": "Goodbye, see you again!"
+            }
+          ],
+          "lessons": [
+            {
+              "id": "ne_u1_l1",
+              "order": 1,
+              "title": "Warm Greetings",
+              "subtitle": "Namaste, thank you, and checking in",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "ne_u1_l1_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "ne_v1",
+                  "prompt": "नमस्ते (na-mas-te)",
+                  "options": ["Hello / Respectful greeting", "Goodbye forever", "Water", "House"],
+                  "correct_index": 0,
+                  "explanation": "नमस्ते (namaste) is the universal respectful Nepali greeting."
+                },
+                {
+                  "id": "ne_u1_l1_e2",
+                  "type": "multiple_choice",
+                  "vocab_id": "ne_v2",
+                  "prompt": "धन्यवाद (dhan-ya-baad)",
+                  "options": ["Excuse me", "Thank you", "My name", "No"],
+                  "correct_index": 1,
+                  "explanation": "धन्यवाद (dhanyabād) means 'Thank you'."
+                },
+                {
+                  "id": "ne_u1_l1_e3",
+                  "type": "word_bank",
+                  "vocab_id": "ne_v3",
+                  "prompt": "I am well.",
+                  "prompt_lang": "en",
+                  "answer": "मलाई सन्चै छ",
+                  "word_bank": ["मलाई", "सन्चै", "छ", "होइन", "धन्यवाद"],
+                  "explanation": "मलाई सन्चै छ (malāī sanchai cha) is the standard polite reply meaning 'I am well'."
+                },
+                {
+                  "id": "ne_u1_l1_e4",
+                  "type": "match_pairs",
+                  "vocab_id": "ne_v1",
+                  "prompt": "Match the Nepali greetings and expressions",
+                  "pairs": [
+                    {"es": "नमस्ते", "en": "Hello"},
+                    {"es": "धन्यवाद", "en": "Thank you"},
+                    {"es": "हो", "en": "Yes"},
+                    {"es": "होइन", "en": "No"}
+                  ],
+                  "explanation": "Great match of core Nepali expressions!"
+                },
+                {
+                  "id": "ne_u1_l1_e5",
+                  "type": "fill_blank",
+                  "vocab_id": "ne_v2",
+                  "sentence_before": "धेरै ",
+                  "sentence_after": "।",
+                  "translation": "Thank you very much.",
+                  "answer": "धन्यवाद",
+                  "options": ["धन्यवाद", "होइन", "नाम", "घर"],
+                  "explanation": "धेरै धन्यवाद (dherai dhanyabād) means 'Thank you very much'."
+                }
+              ]
+            },
+            {
+              "id": "ne_u1_l2",
+              "order": 2,
+              "title": "Polite Introductions",
+              "subtitle": "Share your name and say see you again",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "ne_u1_l2_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "ne_v4",
+                  "prompt": "माफ गर्नुहोस् (maaf gar-nu-hos)",
+                  "options": ["Excuse me / Sorry", "Good morning", "See you again", "Yes"],
+                  "correct_index": 0,
+                  "explanation": "माफ गर्नुहोस् is the polite way to say 'Excuse me' or 'I am sorry'."
+                },
+                {
+                  "id": "ne_u1_l2_e2",
+                  "type": "word_bank",
+                  "vocab_id": "ne_v7",
+                  "prompt": "My name is Maya.",
+                  "prompt_lang": "en",
+                  "answer": "मेरो नाम माया हो",
+                  "word_bank": ["मेरो", "नाम", "माया", "हो", "होइन", "सन्चै"],
+                  "explanation": "Nepali puts the verb हो (is) at the end: मेरो नाम माया हो."
+                },
+                {
+                  "id": "ne_u1_l2_e3",
+                  "type": "multiple_choice",
+                  "vocab_id": "ne_v8",
+                  "prompt": "फेरि भेटौंला (phe-ri bhe-taun-la)",
+                  "options": ["Thank you", "See you again", "Water", "How are you?"],
+                  "correct_index": 1,
+                  "explanation": "फेरि भेटौंला literally means 'We shall meet again'."
+                },
+                {
+                  "id": "ne_u1_l2_e4",
+                  "type": "fill_blank",
+                  "vocab_id": "ne_v7",
+                  "sentence_before": "मेरो ",
+                  "sentence_after": " विक्रम हो।",
+                  "translation": "My name is Bikram.",
+                  "answer": "नाम",
+                  "options": ["नाम", "होइन", "धन्यवाद", "फेरि"],
+                  "explanation": "नाम (nām) means 'name'."
+                },
+                {
+                  "id": "ne_u1_l2_e5",
+                  "type": "match_pairs",
+                  "vocab_id": "ne_v4",
+                  "prompt": "Match these polite phrases",
+                  "pairs": [
+                    {"es": "माफ गर्नुहोस्", "en": "Excuse me"},
+                    {"es": "मेरो नाम", "en": "My name"},
+                    {"es": "सन्चै छ", "en": "I am well"},
+                    {"es": "फेरि भेटौंला", "en": "See you again"}
+                  ],
+                  "explanation": "You have mastered polite Nepali introductions!"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ne_u2",
+          "order": 2,
+          "title": "Numbers & Daily Essentials",
+          "description": "Count 1–3 and name water, food, tea, and home",
+          "color": "#0EA5E9",
+          "icon": "restaurant",
+          "guidebook": {
+            "overview": "Learn everyday Nepali words for hospitality — water (पानी), tea (चिया), food (खाना), and counting.",
+            "grammar_rules": [
+              {
+                "title": "Hospitality & Food (खाना खानुभयो?)",
+                "explanation": "Asking 'खाना खानुभयो?' (Have you eaten a meal?) is a classic warm Nepali greeting.",
+                "example_es": "तातो चिया मिठो छ।",
+                "example_en": "Hot tea is delicious."
+              }
+            ],
+            "conjugation_tables": [
+              {
+                "verb": "चाहिनु (chāhinu)",
+                "meaning": "to need / want",
+                "tense": "Polite Request",
+                "rows": [
+                  {"pronoun": "मलाई पानी (I … water)", "form": "चाहिन्छ (chāhincha)"},
+                  {"pronoun": "मलाई चिया (I … tea)", "form": "चाहिन्छ (chāhincha)"}
+                ]
+              }
+            ],
+            "key_phrases": [
+              {"es": "खाना मिठो छ", "en": "The food is delicious", "note": "Warm compliment to a host"}
+            ],
+            "tips": [
+              "In Devanagari numerals: १ (1), २ (2), ३ (3), ४ (4), ५ (5)."
+            ]
+          },
+          "vocabulary": [
+            {
+              "id": "ne_v9",
+              "es": "पानी",
+              "en": "Water",
+              "phonetic": "paa-nee",
+              "pos": "noun",
+              "example_es": "मलाई पानी चाहिन्छ।",
+              "example_en": "I need water."
+            },
+            {
+              "id": "ne_v10",
+              "es": "चिया",
+              "en": "Tea",
+              "phonetic": "chi-yaa",
+              "pos": "noun",
+              "example_es": "चिया मिठो छ।",
+              "example_en": "The tea is delicious."
+            },
+            {
+              "id": "ne_v11",
+              "es": "खाना",
+              "en": "Food / Meal",
+              "phonetic": "khaa-naa",
+              "pos": "noun",
+              "example_es": "खाना मिठो छ।",
+              "example_en": "The food is delicious."
+            },
+            {
+              "id": "ne_v12",
+              "es": "घर",
+              "en": "Home / House",
+              "phonetic": "ghar",
+              "pos": "noun",
+              "example_es": "मेरो घर नेपालमा छ।",
+              "example_en": "My home is in Nepal."
+            },
+            {
+              "id": "ne_v13",
+              "es": "एक",
+              "en": "One (१)",
+              "phonetic": "ek",
+              "pos": "number",
+              "example_es": "एक कप चिया।",
+              "example_en": "One cup of tea."
+            },
+            {
+              "id": "ne_v14",
+              "es": "दुई",
+              "en": "Two (२)",
+              "phonetic": "du-ee",
+              "pos": "number",
+              "example_es": "दुई गिलास पानी।",
+              "example_en": "Two glasses of water."
+            },
+            {
+              "id": "ne_v15",
+              "es": "तीन",
+              "en": "Three (३)",
+              "phonetic": "teen",
+              "pos": "number",
+              "example_es": "तीन साथी।",
+              "example_en": "Three friends."
+            },
+            {
+              "id": "ne_v16",
+              "es": "मिठो",
+              "en": "Delicious / Sweet",
+              "phonetic": "mi-tho",
+              "pos": "adjective",
+              "example_es": "यो खाना धेरै मिठो छ।",
+              "example_en": "This food is very delicious."
+            }
+          ],
+          "lessons": [
+            {
+              "id": "ne_u2_l1",
+              "order": 1,
+              "title": "Water, Tea & Food",
+              "subtitle": "Everyday hospitality essentials",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "ne_u2_l1_e1",
+                  "type": "multiple_choice",
+                  "vocab_id": "ne_v9",
+                  "prompt": "पानी (paa-nee)",
+                  "options": ["Tea", "Water", "House", "Three"],
+                  "correct_index": 1,
+                  "explanation": "पानी (pānī) means 'water'."
+                },
+                {
+                  "id": "ne_u2_l1_e2",
+                  "type": "multiple_choice",
+                  "vocab_id": "ne_v10",
+                  "prompt": "चिया (chi-yaa)",
+                  "options": ["Tea", "Food", "Name", "Hello"],
+                  "correct_index": 0,
+                  "explanation": "चिया (chiyā) means 'tea'."
+                },
+                {
+                  "id": "ne_u2_l1_e3",
+                  "type": "word_bank",
+                  "vocab_id": "ne_v16",
+                  "prompt": "The food is delicious.",
+                  "prompt_lang": "en",
+                  "answer": "खाना मिठो छ",
+                  "word_bank": ["खाना", "मिठो", "छ", "पानी", "एक"],
+                  "explanation": "खाना मिठो छ (khānā miṭho cha) means 'The food is delicious'."
+                },
+                {
+                  "id": "ne_u2_l1_e4",
+                  "type": "match_pairs",
+                  "vocab_id": "ne_v9",
+                  "prompt": "Match the everyday Nepali words",
+                  "pairs": [
+                    {"es": "पानी", "en": "Water"},
+                    {"es": "चिया", "en": "Tea"},
+                    {"es": "खाना", "en": "Food"},
+                    {"es": "घर", "en": "Home"}
+                  ],
+                  "explanation": "Excellent!"
+                },
+                {
+                  "id": "ne_u2_l1_e5",
+                  "type": "fill_blank",
+                  "vocab_id": "ne_v16",
+                  "sentence_before": "चिया ",
+                  "sentence_after": " छ।",
+                  "translation": "The tea is delicious.",
+                  "answer": "मिठो",
+                  "options": ["मिठो", "घर", "दुई", "होइन"],
+                  "explanation": "मिठो (miṭho) means 'delicious' or 'sweet'."
+                }
+              ]
+            },
+            {
+              "id": "ne_u2_l2",
+              "order": 2,
+              "title": "Numbers 1–3 & Home",
+              "subtitle": "Count and talk about your home",
+              "xp": 20,
+              "exercises": [
+                {
+                  "id": "ne_u2_l2_e1",
+                  "type": "match_pairs",
+                  "vocab_id": "ne_v13",
+                  "prompt": "Match the Nepali numbers",
+                  "pairs": [
+                    {"es": "एक", "en": "One (१)"},
+                    {"es": "दुई", "en": "Two (२)"},
+                    {"es": "तीन", "en": "Three (३)"},
+                    {"es": "घर", "en": "Home"}
+                  ],
+                  "explanation": "एक (1), दुई (2), तीन (3)!"
+                },
+                {
+                  "id": "ne_u2_l2_e2",
+                  "type": "word_bank",
+                  "vocab_id": "ne_v13",
+                  "prompt": "One cup of tea.",
+                  "prompt_lang": "en",
+                  "answer": "एक कप चिया",
+                  "word_bank": ["एक", "कप", "चिया", "तीन", "घर"],
+                  "explanation": "एक कप चिया (ek kap chiyā) means 'One cup of tea'."
+                },
+                {
+                  "id": "ne_u2_l2_e3",
+                  "type": "fill_blank",
+                  "vocab_id": "ne_v12",
+                  "sentence_before": "मेरो ",
+                  "sentence_after": " नेपालमा छ।",
+                  "translation": "My home is in Nepal.",
+                  "answer": "घर",
+                  "options": ["घर", "पानी", "एक", "मिठो"],
+                  "explanation": "घर (ghar) means 'home' or 'house'."
+                },
+                {
+                  "id": "ne_u2_l2_e4",
+                  "type": "multiple_choice",
+                  "vocab_id": "ne_v15",
+                  "prompt": "तीन (teen)",
+                  "options": ["One", "Two", "Three", "Water"],
+                  "correct_index": 2,
+                  "explanation": "तीन (tīn) means 'three'."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

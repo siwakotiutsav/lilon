@@ -2,81 +2,116 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-/// Cast of 5 custom-drawn vector Spanish learning characters.
+import '../models/language_models.dart';
+
+/// Four recurring original fictional human companions of LILON
+/// (Learn Indigenous Languages of Nepal):
+/// 1. Adult male (Bikram)
+/// 2. Adult female (Sita)
+/// 3. Young boy (Aarav)
+/// 4. Young girl (Maya)
+///
+/// Base facial identity stays consistent across the entire app while modular
+/// cultural clothing adapts cleanly to the active learning language/dialect.
 enum CharacterType {
-  toucan(
-    id: 'toucan',
-    name: 'Tuki',
-    tagline: 'Cheerful Toucan',
+  adultMale(
+    id: 'adult_male',
+    name: 'Bikram',
+    tagline: 'Warm Guide',
+    isFemale: false,
+    isChild: false,
+    accentColor: Color(0xFF0EA5E9),
+  ),
+  adultFemale(
+    id: 'adult_female',
+    name: 'Sita',
+    tagline: 'Kind Mentor',
+    isFemale: true,
+    isChild: false,
     accentColor: Color(0xFF10B981),
   ),
-  owl(
-    id: 'owl',
-    name: 'Sol',
-    tagline: 'Energetic Owl',
-    accentColor: Color(0xFF2563EB),
+  boy(
+    id: 'boy',
+    name: 'Aarav',
+    tagline: 'Curious Learner',
+    isFemale: false,
+    isChild: true,
+    accentColor: Color(0xFFF59E0B),
   ),
-  llama(
-    id: 'llama',
-    name: 'Lucho',
-    tagline: 'Chill Llama',
-    accentColor: Color(0xFFD97706),
-  ),
-  fox(
-    id: 'fox',
-    name: 'Zorro',
-    tagline: 'Curious Fox',
-    accentColor: Color(0xFFF97316),
-  ),
-  cat(
-    id: 'cat',
-    name: 'Luna',
-    tagline: 'Dramatic Cat',
+  girl(
+    id: 'girl',
+    name: 'Maya',
+    tagline: 'Bright Explorer',
+    isFemale: true,
+    isChild: true,
     accentColor: Color(0xFF8B5CF6),
   );
 
   final String id;
   final String name;
   final String tagline;
+  final bool isFemale;
+  final bool isChild;
   final Color accentColor;
 
   const CharacterType({
     required this.id,
     required this.name,
     required this.tagline,
+    required this.isFemale,
+    required this.isChild,
     required this.accentColor,
   });
 
+  /// Maps both LILON IDs and legacy v2.x avatar IDs cleanly so existing
+  /// user profiles never break on upgrade.
   static CharacterType fromId(String id) {
     for (final c in values) {
       if (c.id == id) return c;
     }
-    return CharacterType.toucan;
+    switch (id) {
+      case 'toucan':
+        return CharacterType.adultFemale;
+      case 'owl':
+        return CharacterType.adultMale;
+      case 'llama':
+      case 'fox':
+        return CharacterType.boy;
+      case 'cat':
+        return CharacterType.girl;
+      default:
+        return CharacterType.adultFemale;
+    }
   }
 }
 
-/// 5 expressive reactive moods (+ idle alias for neutral) tied to lesson events.
+/// Expressive animation states tied naturally to lesson & speaking events.
 enum MascotMood {
   neutral,
   idle,
   happy,
   thinking,
+  speaking,
+  listening,
   encouraging,
   celebrating,
 }
 
-/// Animated, reusable vector character avatar supporting 5 distinct characters
-/// (Tuki the Toucan, Sol the Owl, Lucho the Llama, Zorro the Fox, Luna the Cat)
-/// and reactive expressions (`neutral`, `happy`, `thinking`, `encouraging`, `celebrating`).
+/// Reusable, lightweight animated vector LILON mascot widget combining:
+/// 1. Consistent base character identity (Bikram, Sita, Aarav, or Maya)
+/// 2. Modular verified cultural clothing layer ([clothingPack])
+/// 3. Smooth reactive expressions ([mood])
 class MascotAvatar extends StatefulWidget {
   final CharacterType character;
   final MascotMood mood;
+  final CulturalClothingPack clothingPack;
   final double size;
 
   const MascotAvatar({
     super.key,
-    this.character = CharacterType.toucan,
+    this.character = CharacterType.adultFemale,
     this.mood = MascotMood.neutral,
+    this.clothingPack = CulturalClothingPack.neutral,
     this.size = 84,
   });
 
@@ -84,12 +119,14 @@ class MascotAvatar extends StatefulWidget {
     Key? key,
     required String avatarId,
     MascotMood mood = MascotMood.neutral,
+    CulturalClothingPack clothingPack = CulturalClothingPack.neutral,
     double size = 84,
   }) {
     return MascotAvatar(
       key: key,
       character: CharacterType.fromId(avatarId),
       mood: mood,
+      clothingPack: clothingPack,
       size: size,
     );
   }
@@ -124,15 +161,18 @@ class _MascotAvatarState extends State<MascotAvatar>
     switch (mood) {
       case MascotMood.neutral:
       case MascotMood.idle:
-        return const Duration(milliseconds: 1900);
+        return const Duration(milliseconds: 2100);
       case MascotMood.thinking:
-        return const Duration(milliseconds: 1500);
+      case MascotMood.listening:
+        return const Duration(milliseconds: 1450);
+      case MascotMood.speaking:
+        return const Duration(milliseconds: 620);
       case MascotMood.happy:
-        return const Duration(milliseconds: 780);
+        return const Duration(milliseconds: 760);
       case MascotMood.encouraging:
-        return const Duration(milliseconds: 1600);
+        return const Duration(milliseconds: 1650);
       case MascotMood.celebrating:
-        return const Duration(milliseconds: 660);
+        return const Duration(milliseconds: 640);
     }
   }
 
@@ -158,26 +198,38 @@ class _MascotAvatarState extends State<MascotAvatar>
         switch (widget.mood) {
           case MascotMood.neutral:
           case MascotMood.idle:
-            dy = -wave * 2.5;
-            scaleY = 1.0 + wave * 0.025;
-            scaleX = 1.0 - wave * 0.015;
+            dy = -2.2 * wave;
+            scaleX = 1.0 + 0.012 * wave;
+            scaleY = 1.0 - 0.008 * wave;
             break;
           case MascotMood.thinking:
-            dy = -wave * 2.0;
-            tilt = 0.08 + wave * 0.04;
+            dy = -1.5 * wave;
+            tilt = -0.06 + 0.03 * wave;
+            break;
+          case MascotMood.listening:
+            dy = -1.8 * wave;
+            tilt = 0.05 * wave;
+            scaleX = 1.0 + 0.02 * wave;
+            break;
+          case MascotMood.speaking:
+            dy = -2.8 * wave;
+            scaleY = 1.0 + 0.025 * wave;
             break;
           case MascotMood.happy:
-            dy = -wave * 7.5;
-            scaleY = 1.0 + wave * 0.04;
+            dy = -6.5 * wave;
+            scaleY = 1.0 + 0.04 * wave;
+            scaleX = 1.0 - 0.02 * wave;
+            tilt = 0.03 * math.sin(t * math.pi * 2);
             break;
           case MascotMood.encouraging:
-            dy = -wave * 1.5;
-            tilt = -0.11 - wave * 0.04;
+            dy = -1.2 * wave;
+            tilt = -0.055 + 0.025 * wave;
             break;
           case MascotMood.celebrating:
-            dy = -wave * 10.5;
-            tilt = math.sin(t * math.pi * 2) * 0.07;
-            scaleY = 1.0 + wave * 0.05;
+            dy = -8.5 * wave;
+            scaleY = 1.0 + 0.05 * wave;
+            scaleX = 1.0 - 0.025 * wave;
+            tilt = 0.05 * math.sin(t * math.pi * 2);
             break;
         }
 
@@ -192,10 +244,11 @@ class _MascotAvatarState extends State<MascotAvatar>
                 width: widget.size,
                 height: widget.size,
                 child: CustomPaint(
-                  painter: _CharacterCastPainter(
+                  painter: _LilonHumanMascotPainter(
                     character: widget.character,
                     mood: widget.mood,
-                    phase: t,
+                    clothingPack: widget.clothingPack,
+                    animValue: t,
                   ),
                 ),
               ),
@@ -207,792 +260,789 @@ class _MascotAvatarState extends State<MascotAvatar>
   }
 }
 
-class _CharacterCastPainter extends CustomPainter {
+class _LilonHumanMascotPainter extends CustomPainter {
   final CharacterType character;
   final MascotMood mood;
-  final double phase;
+  final CulturalClothingPack clothingPack;
+  final double animValue;
 
-  const _CharacterCastPainter({
+  const _LilonHumanMascotPainter({
     required this.character,
     required this.mood,
-    required this.phase,
+    required this.clothingPack,
+    required this.animValue,
   });
-
-  static const Color sunYellow = Color(0xFFFBBF24);
-  static const Color warmAmber = Color(0xFFF59E0B);
-  static const Color coralRed = Color(0xFFEF4444);
-  static const Color coralSoft = Color(0xFFFCA5A5);
-  static const Color inkDark = Color(0xFF1E293B);
-
-  bool get _isNeutral => mood == MascotMood.neutral || mood == MascotMood.idle;
-  bool get _isJoyful => mood == MascotMood.happy || mood == MascotMood.celebrating;
 
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-    final wave = math.sin(phase * math.pi);
+    final cx = w * 0.5;
 
-    // Subtle ground shadow
-    final shadowScale = (1.0 - wave * 0.14).clamp(0.75, 1.0);
-    final shadowPaint = Paint()
-      ..isAntiAlias = true
-      ..color = inkDark.withValues(alpha: 0.10);
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(w * 0.50, h * 0.94),
-        width: w * 0.48 * shadowScale,
-        height: h * 0.08 * shadowScale,
-      ),
-      shadowPaint,
+    // 1. Soft circular badge backdrop (subtle warm Himalayan tint)
+    final bgColor = character.accentColor.withValues(alpha: 0.13);
+    canvas.drawCircle(
+      Offset(cx, h * 0.52),
+      w * 0.45,
+      Paint()..color = bgColor,
     );
 
+    // Clip gracefully inside circular portrait medallion for crisp edges
+    final clipPath = Path()
+      ..addOval(Rect.fromCircle(center: Offset(cx, h * 0.52), radius: w * 0.46));
+    canvas.save();
+    canvas.clipPath(clipPath);
+
+    // 2. Back Hair layer (for adult female & girl)
+    _paintBackHair(canvas, w, h, cx);
+
+    // 3. Modular Cultural Clothing Torso & Shoulders layer
+    _paintCulturalClothingBody(canvas, w, h, cx);
+
+    // 4. Neck & Base Character Head / Facial Identity
+    _paintHeadAndFace(canvas, w, h, cx);
+
+    // 5. Front Hair layer
+    _paintFrontHair(canvas, w, h, cx);
+
+    // 6. Modular Cultural Headwear / Accessories layer (only verified items)
+    _paintCulturalHeadwear(canvas, w, h, cx);
+
+    canvas.restore();
+
+    // Subtle crisp portrait ring
+    canvas.drawCircle(
+      Offset(cx, h * 0.52),
+      w * 0.455,
+      Paint()
+        ..color = character.accentColor.withValues(alpha: 0.42)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * 0.025,
+    );
+
+    // 7. Mood-reactive floating accents (sparkles / listening waves / thought dots)
+    _paintMoodAccents(canvas, w, h);
+  }
+
+  Color get _skinTone {
     switch (character) {
-      case CharacterType.toucan:
-        _paintToucan(canvas, w, h, wave);
+      case CharacterType.adultMale:
+        return const Color(0xFFD99B6C);
+      case CharacterType.adultFemale:
+        return const Color(0xFFE5AE80);
+      case CharacterType.boy:
+        return const Color(0xFFE0A373);
+      case CharacterType.girl:
+        return const Color(0xFFEAB88E);
+    }
+  }
+
+  Color get _hairColor {
+    switch (character) {
+      case CharacterType.adultMale:
+        return const Color(0xFF1F2430);
+      case CharacterType.adultFemale:
+        return const Color(0xFF1C1B24);
+      case CharacterType.boy:
+        return const Color(0xFF282220);
+      case CharacterType.girl:
+        return const Color(0xFF231D1B);
+    }
+  }
+
+  void _paintBackHair(Canvas canvas, double w, double h, double cx) {
+    final hairPaint = Paint()..color = _hairColor;
+    if (character == CharacterType.adultFemale) {
+      // Soft shoulder-length dark hair with traditional low bun behind
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(cx, h * 0.48),
+          width: w * 0.54,
+          height: h * 0.46,
+        ),
+        hairPaint,
+      );
+      canvas.drawCircle(Offset(cx + w * 0.21, h * 0.50), w * 0.11, hairPaint);
+    } else if (character == CharacterType.girl) {
+      // Twin neat braids/pigtails with colorful ties
+      canvas.drawCircle(Offset(cx - w * 0.24, h * 0.50), w * 0.095, hairPaint);
+      canvas.drawCircle(Offset(cx + w * 0.24, h * 0.50), w * 0.095, hairPaint);
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(cx - w * 0.26, h * 0.62),
+          width: w * 0.10,
+          height: h * 0.20,
+        ),
+        hairPaint,
+      );
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: Offset(cx + w * 0.26, h * 0.62),
+          width: w * 0.10,
+          height: h * 0.20,
+        ),
+        hairPaint,
+      );
+      final tiePaint = Paint()..color = const Color(0xFFEF4444);
+      canvas.drawCircle(Offset(cx - w * 0.24, h * 0.54), w * 0.028, tiePaint);
+      canvas.drawCircle(Offset(cx + w * 0.24, h * 0.54), w * 0.028, tiePaint);
+    }
+  }
+
+  void _paintCulturalClothingBody(
+    Canvas canvas,
+    double w,
+    double h,
+    double cx,
+  ) {
+    final shoulderW = character.isChild ? w * 0.62 : w * 0.72;
+    final bodyRect = Rect.fromCenter(
+      center: Offset(cx, h * 0.89),
+      width: shoulderW,
+      height: h * 0.44,
+    );
+
+    final isFem = character.isFemale;
+
+    // Base tunic/blouse/shirt color per verified clothing pack
+    Color baseGarment;
+    Color accentGarment;
+    switch (clothingPack) {
+      case CulturalClothingPack.neutral:
+        baseGarment = character.accentColor;
+        accentGarment = Colors.white.withValues(alpha: 0.85);
         break;
-      case CharacterType.owl:
-        _paintOwl(canvas, w, h, wave);
+      case CulturalClothingPack.newar:
+        // Haku Patasi (black with crimson kaacha border) & red Cholo; Tapalan dark vest
+        baseGarment = isFem ? const Color(0xFFB91C1C) : const Color(0xFFF3F4F6);
+        accentGarment = const Color(0xFF18181B);
         break;
-      case CharacterType.llama:
-        _paintLlama(canvas, w, h, wave);
+      case CulturalClothingPack.tamang:
+        // Cholo + Syama striped apron / Hangpa shawl; Bhangra cross-wrap
+        baseGarment = isFem ? const Color(0xFFBE185D) : const Color(0xFF1E293B);
+        accentGarment = const Color(0xFFF59E0B);
         break;
-      case CharacterType.fox:
-        _paintFox(canvas, w, h, wave);
+      case CulturalClothingPack.gurung:
+        // Chaubandi Cholo + diagonal Ghalek shawl; Bhangra cross-wrap over Bhoto
+        baseGarment = isFem ? const Color(0xFF991B1B) : const Color(0xFFF8FAFC);
+        accentGarment = const Color(0xFFD97706);
         break;
-      case CharacterType.cat:
-        _paintCat(canvas, w, h, wave);
+      case CulturalClothingPack.magar:
+        // Gunyo Cholo + Ghalek + Patuka; Bhangra over dark vest & Bhoto
+        baseGarment = isFem ? const Color(0xFFDC2626) : const Color(0xFF334155);
+        accentGarment = const Color(0xFF047857);
+        break;
+      case CulturalClothingPack.limbu:
+        // Dhaka-trimmed Mekhli & Phai sash; Taga tunic
+        baseGarment = isFem ? const Color(0xFF1E3A8A) : const Color(0xFF1F2937);
+        accentGarment = const Color(0xFFDC2626);
+        break;
+      case CulturalClothingPack.maithili:
+        // Maithili sari with crimson-gold border; ivory Kurta
+        baseGarment = isFem ? const Color(0xFFF59E0B) : const Color(0xFFFEF3C7);
+        accentGarment = const Color(0xFFB91C1C);
+        break;
+      case CulturalClothingPack.tharuDangaura:
+        // Embroidered Choliya & Lehenga; white Kurta/Dhoti
+        baseGarment = isFem ? const Color(0xFF1D4ED8) : const Color(0xFFF8FAFC);
+        accentGarment = const Color(0xFFEF4444);
         break;
     }
 
-    _paintMoodAccents(canvas, w, h, wave);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(bodyRect, Radius.circular(w * 0.24)),
+      Paint()..color = baseGarment,
+    );
+
+    // Draw authentic garment details per verified clothing pack
+    switch (clothingPack) {
+      case CulturalClothingPack.neutral:
+        // Clean collar trim
+        canvas.drawArc(
+          Rect.fromCenter(
+            center: Offset(cx, h * 0.69),
+            width: w * 0.24,
+            height: h * 0.14,
+          ),
+          0.1,
+          math.pi - 0.2,
+          false,
+          Paint()
+            ..color = accentGarment
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = w * 0.032
+            ..strokeCap = StrokeCap.round,
+        );
+        break;
+
+      case CulturalClothingPack.newar:
+        if (isFem) {
+          // Iconic Haku Patasi black wrap with crimson kaacha border draped across shoulder
+          final sash = Path()
+            ..moveTo(cx - w * 0.26, h * 0.72)
+            ..lineTo(cx + w * 0.28, h * 0.96)
+            ..lineTo(cx + w * 0.16, h * 1.02)
+            ..lineTo(cx - w * 0.32, h * 0.80)
+            ..close();
+          canvas.drawPath(sash, Paint()..color = const Color(0xFF18181B));
+          canvas.drawLine(
+            Offset(cx - w * 0.26, h * 0.73),
+            Offset(cx + w * 0.26, h * 0.96),
+            Paint()
+              ..color = const Color(0xFFDC2626)
+              ..strokeWidth = w * 0.034,
+          );
+        } else {
+          // Traditional dark waistcoat over white Tapalan tunic
+          canvas.drawRect(
+            Rect.fromLTWH(cx - w * 0.24, h * 0.70, w * 0.17, h * 0.30),
+            Paint()..color = const Color(0xFF1F2937),
+          );
+          canvas.drawRect(
+            Rect.fromLTWH(cx + w * 0.07, h * 0.70, w * 0.17, h * 0.30),
+            Paint()..color = const Color(0xFF1F2937),
+          );
+        }
+        break;
+
+      case CulturalClothingPack.tamang:
+        if (isFem) {
+          // Horizontal colorful Syama / Pangden stripes + silver coin medallion
+          const stripeColors = [
+            Color(0xFFEF4444),
+            Color(0xFFF59E0B),
+            Color(0xFF10B981),
+            Color(0xFF2563EB),
+          ];
+          for (int i = 0; i < stripeColors.length; i++) {
+            canvas.drawRect(
+              Rect.fromLTWH(
+                cx - w * 0.18,
+                h * (0.78 + i * 0.045),
+                w * 0.36,
+                h * 0.032,
+              ),
+              Paint()..color = stripeColors[i],
+            );
+          }
+          // Traditional necklace accent
+          canvas.drawCircle(
+            Offset(cx, h * 0.74),
+            w * 0.035,
+            Paint()..color = const Color(0xFFFCD34D),
+          );
+        } else {
+          // Traditional Bhangra cream cross-body wrap
+          final bhangraPaint = Paint()
+            ..color = const Color(0xFFF5F5F4)
+            ..strokeWidth = w * 0.11
+            ..strokeCap = StrokeCap.round;
+          canvas.drawLine(
+            Offset(cx - w * 0.22, h * 0.73),
+            Offset(cx + w * 0.20, h * 0.98),
+            bhangraPaint,
+          );
+          canvas.drawLine(
+            Offset(cx + w * 0.22, h * 0.73),
+            Offset(cx - w * 0.20, h * 0.98),
+            bhangraPaint,
+          );
+        }
+        break;
+
+      case CulturalClothingPack.gurung:
+      case CulturalClothingPack.magar:
+        if (isFem) {
+          // Signature Ghalek diagonal shawl across one shoulder with gold trim
+          final ghalek = Path()
+            ..moveTo(cx - w * 0.26, h * 0.71)
+            ..lineTo(cx + w * 0.28, h * 0.94)
+            ..lineTo(cx + w * 0.16, h * 1.03)
+            ..lineTo(cx - w * 0.32, h * 0.84)
+            ..close();
+          canvas.drawPath(
+            ghalek,
+            Paint()
+              ..color = clothingPack == CulturalClothingPack.gurung
+                  ? const Color(0xFF1E293B)
+                  : const Color(0xFF065F46),
+          );
+          canvas.drawLine(
+            Offset(cx - w * 0.26, h * 0.72),
+            Offset(cx + w * 0.27, h * 0.95),
+            Paint()
+              ..color = const Color(0xFFFBBF24)
+              ..strokeWidth = w * 0.028,
+          );
+        } else {
+          // Traditional Gurung/Magar white Bhangra cross-chest wrap
+          final bhangra = Paint()
+            ..color = const Color(0xFFE7E5E4)
+            ..strokeWidth = w * 0.105
+            ..strokeCap = StrokeCap.round;
+          canvas.drawLine(
+            Offset(cx - w * 0.21, h * 0.73),
+            Offset(cx + w * 0.18, h * 0.98),
+            bhangra,
+          );
+          canvas.drawLine(
+            Offset(cx + w * 0.21, h * 0.73),
+            Offset(cx - w * 0.18, h * 0.98),
+            bhangra,
+          );
+        }
+        break;
+
+      case CulturalClothingPack.limbu:
+        // Geometric Dhaka woven panel & crimson Phai sash
+        canvas.drawRect(
+          Rect.fromLTWH(cx - w * 0.14, h * 0.71, w * 0.28, h * 0.26),
+          Paint()..color = const Color(0xFFDC2626),
+        );
+        // Subtle diamond Dhaka motif
+        final diamond = Path()
+          ..moveTo(cx, h * 0.75)
+          ..lineTo(cx + w * 0.07, h * 0.81)
+          ..lineTo(cx, h * 0.87)
+          ..lineTo(cx - w * 0.07, h * 0.81)
+          ..close();
+        canvas.drawPath(diamond, Paint()..color = const Color(0xFFFBBF24));
+        break;
+
+      case CulturalClothingPack.maithili:
+        if (isFem) {
+          // Maithili sari pallu with crimson & gold border
+          final pallu = Path()
+            ..moveTo(cx - w * 0.24, h * 0.72)
+            ..lineTo(cx + w * 0.28, h * 0.95)
+            ..lineTo(cx + w * 0.18, h * 1.02)
+            ..lineTo(cx - w * 0.30, h * 0.82)
+            ..close();
+          canvas.drawPath(pallu, Paint()..color = const Color(0xFFB91C1C));
+          canvas.drawLine(
+            Offset(cx - w * 0.24, h * 0.73),
+            Offset(cx + w * 0.26, h * 0.95),
+            Paint()
+              ..color = const Color(0xFFFDE047)
+              ..strokeWidth = w * 0.025,
+          );
+        } else {
+          // Kurta placket trim + saffron shawl accent
+          canvas.drawLine(
+            Offset(cx, h * 0.71),
+            Offset(cx, h * 0.92),
+            Paint()
+              ..color = const Color(0xFFB91C1C)
+              ..strokeWidth = w * 0.032,
+          );
+        }
+        break;
+
+      case CulturalClothingPack.tharuDangaura:
+        if (isFem) {
+          // Embroidered Choliya geometric trim
+          canvas.drawArc(
+            Rect.fromCenter(
+              center: Offset(cx, h * 0.72),
+              width: w * 0.30,
+              height: h * 0.16,
+            ),
+            0.1,
+            math.pi - 0.2,
+            false,
+            Paint()
+              ..color = const Color(0xFFFBBF24)
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = w * 0.032,
+          );
+          canvas.drawCircle(
+            Offset(cx, h * 0.82),
+            w * 0.026,
+            Paint()..color = const Color(0xFFEF4444),
+          );
+        } else {
+          canvas.drawLine(
+            Offset(cx - w * 0.10, h * 0.72),
+            Offset(cx + w * 0.10, h * 0.72),
+            Paint()
+              ..color = const Color(0xFFEF4444)
+              ..strokeWidth = w * 0.03,
+          );
+        }
+        break;
+    }
   }
 
-  // =========================================================================
-  // 1. TUKI — Cheerful Emerald Spanish Toucan
-  // =========================================================================
-  void _paintToucan(Canvas canvas, double w, double h, double wave) {
-    const emeraldMain = Color(0xFF10B981);
-    const emeraldDeep = Color(0xFF047857);
-    const emeraldLight = Color(0xFF34D399);
-    final paint = Paint()..isAntiAlias = true;
+  void _paintHeadAndFace(Canvas canvas, double w, double h, double cx) {
+    final skinPaint = Paint()..color = _skinTone;
+    final shadowSkin = Paint()
+      ..color = Color.lerp(_skinTone, const Color(0xFF6B3E26), 0.18)!;
 
-    // Tail
-    paint.color = emeraldDeep;
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.25, h * 0.68)
-        ..quadraticBezierTo(w * 0.06, h * 0.78, w * 0.14, h * 0.87)
-        ..quadraticBezierTo(w * 0.24, h * 0.85, w * 0.34, h * 0.77)
-        ..close(),
-      paint,
-    );
-
-    // Feet
-    paint.color = warmAmber;
+    // Neck
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.33, h * 0.82, w * 0.12, h * 0.09),
-        Radius.circular(w * 0.045),
+        Rect.fromCenter(
+          center: Offset(cx, h * 0.67),
+          width: w * 0.16,
+          height: h * 0.15,
+        ),
+        Radius.circular(w * 0.06),
       ),
-      paint,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.52, h * 0.82, w * 0.12, h * 0.09),
-        Radius.circular(w * 0.045),
-      ),
-      paint,
+      shadowSkin,
     );
 
-    // Crest feathers
-    paint.color = emeraldDeep;
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.34, h * 0.22)
-        ..quadraticBezierTo(w * 0.26, h * 0.07, w * 0.41, h * 0.14)
-        ..close(),
-      paint,
-    );
-    paint.color = sunYellow;
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.41, h * 0.19)
-        ..quadraticBezierTo(w * 0.44, h * 0.05, w * 0.53, h * 0.15)
-        ..close(),
-      paint,
-    );
+    // Ears
+    final headR = character.isChild ? w * 0.235 : w * 0.225;
+    final headCy = character.isChild ? h * 0.45 : h * 0.44;
+    canvas.drawCircle(Offset(cx - headR, headCy + h * 0.02), w * 0.048, skinPaint);
+    canvas.drawCircle(Offset(cx + headR, headCy + h * 0.02), w * 0.048, skinPaint);
 
-    // Plump body
-    paint.color = emeraldMain;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.18, h * 0.17, w * 0.58, h * 0.69),
-        Radius.circular(w * 0.29),
-      ),
-      paint,
-    );
-
-    // Head highlight
-    paint.color = emeraldLight.withValues(alpha: 0.45);
+    // Head oval
     canvas.drawOval(
-      Rect.fromLTWH(w * 0.26, h * 0.21, w * 0.24, h * 0.10),
-      paint,
-    );
-
-    // Sunny yellow bib
-    paint.color = sunYellow;
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.32, h * 0.43)
-        ..quadraticBezierTo(w * 0.56, h * 0.40, w * 0.72, h * 0.50)
-        ..quadraticBezierTo(w * 0.75, h * 0.76, w * 0.50, h * 0.79)
-        ..quadraticBezierTo(w * 0.27, h * 0.76, w * 0.32, h * 0.43)
-        ..close(),
-      paint,
-    );
-
-    // Coral bandana trim
-    paint.color = coralRed;
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.31, h * 0.69)
-        ..quadraticBezierTo(w * 0.51, h * 0.75, w * 0.70, h * 0.68)
-        ..quadraticBezierTo(w * 0.68, h * 0.75, w * 0.50, h * 0.78)
-        ..quadraticBezierTo(w * 0.34, h * 0.76, w * 0.31, h * 0.69)
-        ..close(),
-      paint,
-    );
-
-    // Wing
-    final wingAngle = mood == MascotMood.celebrating
-        ? -0.78 - wave * 0.35
-        : (mood == MascotMood.happy ? -0.52 - wave * 0.22 : -0.14 - wave * 0.05);
-    canvas.save();
-    canvas.translate(w * 0.22, h * 0.55);
-    canvas.rotate(wingAngle);
-    paint.color = emeraldDeep;
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(0, h * 0.08), width: w * 0.18, height: h * 0.30),
-      paint,
-    );
-    canvas.restore();
-
-    // Gradient Toucan Beak
-    final beakRect = Rect.fromLTWH(w * 0.55, h * 0.32, w * 0.39, h * 0.25);
-    paint.shader = const LinearGradient(
-      colors: [sunYellow, warmAmber, coralRed],
-      stops: [0.0, 0.55, 1.0],
-    ).createShader(beakRect);
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.57, h * 0.33)
-        ..quadraticBezierTo(w * 0.87, h * 0.30, w * 0.93, h * 0.49)
-        ..quadraticBezierTo(w * 0.88, h * 0.56, w * 0.57, h * 0.54)
-        ..close(),
-      paint,
-    );
-    paint.shader = null;
-
-    paint.color = Colors.white.withValues(alpha: 0.42);
-    canvas.drawOval(Rect.fromLTWH(w * 0.65, h * 0.355, w * 0.15, h * 0.045), paint);
-
-    // Cheek + expressive eye
-    paint.color = coralSoft.withValues(alpha: 0.65);
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(w * 0.39, h * 0.49), width: w * 0.11, height: h * 0.065),
-      paint,
-    );
-    _drawSingleEye(canvas, Offset(w * 0.48, h * 0.38), w * 0.135, emeraldDeep);
-  }
-
-  // =========================================================================
-  // 2. SOL — Energetic Sapphire & Gold Owl
-  // =========================================================================
-  void _paintOwl(Canvas canvas, double w, double h, double wave) {
-    const blueMain = Color(0xFF2563EB);
-    const blueDeep = Color(0xFF1D4ED8);
-    const skyBelly = Color(0xFFBAE6FD);
-    final paint = Paint()..isAntiAlias = true;
-
-    // Ear tufts
-    paint.color = blueDeep;
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.22, h * 0.30)
-        ..lineTo(w * 0.15, h * 0.10)
-        ..lineTo(w * 0.36, h * 0.20)
-        ..close(),
-      paint,
-    );
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.78, h * 0.30)
-        ..lineTo(w * 0.85, h * 0.10)
-        ..lineTo(w * 0.64, h * 0.20)
-        ..close(),
-      paint,
-    );
-
-    // Flapping wings
-    final lift = _isJoyful ? -h * 0.09 * wave : 0.0;
-    paint.color = blueDeep;
-    canvas.save();
-    canvas.translate(w * 0.15, h * 0.56 + lift);
-    canvas.rotate(_isJoyful ? -0.45 : -0.15);
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset.zero, width: w * 0.20, height: h * 0.32),
-      paint,
-    );
-    canvas.restore();
-
-    canvas.save();
-    canvas.translate(w * 0.85, h * 0.56 + lift);
-    canvas.rotate(_isJoyful ? 0.45 : 0.15);
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset.zero, width: w * 0.20, height: h * 0.32),
-      paint,
-    );
-    canvas.restore();
-
-    // Feet
-    paint.color = warmAmber;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.32, h * 0.83, w * 0.13, h * 0.09),
-        Radius.circular(w * 0.045),
+      Rect.fromCenter(
+        center: Offset(cx, headCy),
+        width: headR * 2.02,
+        height: headR * 2.15,
       ),
-      paint,
+      skinPaint,
     );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.55, h * 0.83, w * 0.13, h * 0.09),
-        Radius.circular(w * 0.045),
+
+    // Soft blush cheeks
+    final cheekPaint = Paint()
+      ..color = const Color(0xFFF87171).withValues(alpha: 0.25);
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(cx - w * 0.125, headCy + h * 0.065),
+        width: w * 0.085,
+        height: h * 0.045,
       ),
-      paint,
+      cheekPaint,
     );
-
-    // Plump owl body
-    paint.color = blueMain;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.17, h * 0.16, w * 0.66, h * 0.72),
-        Radius.circular(w * 0.33),
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(cx + w * 0.125, headCy + h * 0.065),
+        width: w * 0.085,
+        height: h * 0.045,
       ),
-      paint,
+      cheekPaint,
     );
 
-    // Soft sky belly with feather chevrons
-    paint.color = skyBelly;
-    canvas.drawOval(Rect.fromLTWH(w * 0.28, h * 0.55, w * 0.44, h * 0.29), paint);
+    // Subtle red tika for adult female when wearing traditional Nepal packs
+    if (character == CharacterType.adultFemale &&
+        clothingPack != CulturalClothingPack.neutral) {
+      canvas.drawCircle(
+        Offset(cx, headCy - h * 0.075),
+        w * 0.020,
+        Paint()..color = const Color(0xFFDC2626),
+      );
+    }
 
-    // Cute dual eyes + golden scholarly glasses bridge
-    _drawSingleEye(canvas, Offset(w * 0.37, h * 0.39), w * 0.135, blueDeep);
-    _drawSingleEye(canvas, Offset(w * 0.63, h * 0.39), w * 0.135, blueDeep);
-
-    final glassPaint = Paint()
-      ..color = sunYellow
+    // Eyes & Eyebrows
+    final eyeY = headCy + h * 0.005;
+    final eyeDx = w * 0.088;
+    final eyePaint = Paint()..color = const Color(0xFF1F2937);
+    final browPaint = Paint()
+      ..color = _hairColor
       ..style = PaintingStyle.stroke
-      ..strokeWidth = w * 0.028
-      ..isAntiAlias = true;
-    canvas.drawCircle(Offset(w * 0.37, h * 0.39), w * 0.14, glassPaint);
-    canvas.drawCircle(Offset(w * 0.63, h * 0.39), w * 0.14, glassPaint);
-    canvas.drawLine(Offset(w * 0.50, h * 0.39), Offset(w * 0.50, h * 0.39), glassPaint);
-
-    // Golden beak
-    paint.color = sunYellow;
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.44, h * 0.47)
-        ..lineTo(w * 0.56, h * 0.47)
-        ..lineTo(w * 0.50, h * 0.57)
-        ..close(),
-      paint,
-    );
-  }
-
-  // =========================================================================
-  // 3. LUCHO — Chill Andes Llama with Poncho
-  // =========================================================================
-  void _paintLlama(Canvas canvas, double w, double h, double wave) {
-    const caramel = Color(0xFFF59E0B);
-    const cream = Color(0xFFFEF3C7);
-    const woolDark = Color(0xFFB45309);
-    const ponchoTeal = Color(0xFF0D9488);
-    final paint = Paint()..isAntiAlias = true;
-
-    // Tall cute llama ears
-    paint.color = caramel;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.27, h * 0.07, w * 0.14, h * 0.28),
-        Radius.circular(w * 0.07),
-      ),
-      paint,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.59, h * 0.07, w * 0.14, h * 0.28),
-        Radius.circular(w * 0.07),
-      ),
-      paint,
-    );
-    paint.color = coralSoft;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.31, h * 0.12, w * 0.06, h * 0.16),
-        Radius.circular(w * 0.03),
-      ),
-      paint,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.63, h * 0.12, w * 0.06, h * 0.16),
-        Radius.circular(w * 0.03),
-      ),
-      paint,
-    );
-
-    // Fluffy neck & head
-    paint.color = cream;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.23, h * 0.22, w * 0.54, h * 0.64),
-        Radius.circular(w * 0.26),
-      ),
-      paint,
-    );
-
-    // Woolly caramel forehead fluff
-    paint.color = caramel;
-    canvas.drawCircle(Offset(w * 0.42, h * 0.24), w * 0.10, paint);
-    canvas.drawCircle(Offset(w * 0.52, h * 0.22), w * 0.11, paint);
-    canvas.drawCircle(Offset(w * 0.60, h * 0.25), w * 0.08, paint);
-
-    // Colorful Andes poncho
-    paint.color = ponchoTeal;
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.20, h * 0.67)
-        ..quadraticBezierTo(w * 0.50, h * 0.61, w * 0.80, h * 0.67)
-        ..lineTo(w * 0.83, h * 0.86)
-        ..quadraticBezierTo(w * 0.50, h * 0.92, w * 0.17, h * 0.86)
-        ..close(),
-      paint,
-    );
-    paint.color = coralRed;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.22, h * 0.74, w * 0.56, h * 0.06),
-        Radius.circular(w * 0.03),
-      ),
-      paint,
-    );
-
-    // Rosy cheeks + cute snout
-    paint.color = coralSoft.withValues(alpha: 0.6);
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(w * 0.30, h * 0.51), width: w * 0.10, height: h * 0.06),
-      paint,
-    );
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(w * 0.70, h * 0.51), width: w * 0.10, height: h * 0.06),
-      paint,
-    );
-
-    // Snout oval
-    paint.color = const Color(0xFFFDE68A);
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(w * 0.50, h * 0.53), width: w * 0.24, height: h * 0.16),
-      paint,
-    );
-    // Cute Y-smile & nose
-    paint.color = woolDark;
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(w * 0.50, h * 0.50), width: w * 0.08, height: h * 0.05),
-      paint,
-    );
-    _drawCuteSmile(canvas, Offset(w * 0.50, h * 0.55), w * 0.075, woolDark);
-
-    // Expressive eyes
-    _drawSingleEye(canvas, Offset(w * 0.38, h * 0.41), w * 0.095, woolDark);
-    _drawSingleEye(canvas, Offset(w * 0.62, h * 0.41), w * 0.095, woolDark);
-  }
-
-  // =========================================================================
-  // 4. ZORRO — Curious Terracotta Fox
-  // =========================================================================
-  void _paintFox(Canvas canvas, double w, double h, double wave) {
-    const foxOrange = Color(0xFFF97316);
-    const foxDeep = Color(0xFFC2410C);
-    const cream = Color(0xFFFFF7ED);
-    final paint = Paint()..isAntiAlias = true;
-
-    // Fluffy waving tail
-    canvas.save();
-    canvas.translate(w * 0.78, h * 0.76);
-    canvas.rotate(0.25 + wave * 0.14);
-    paint.color = foxOrange;
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(0, -h * 0.08), width: w * 0.22, height: h * 0.34),
-      paint,
-    );
-    paint.color = cream;
-    canvas.drawCircle(Offset(0, -h * 0.21), w * 0.07, paint);
-    canvas.restore();
-
-    // Big pointed fox ears
-    paint.color = foxOrange;
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.20, h * 0.38)
-        ..lineTo(w * 0.16, h * 0.10)
-        ..lineTo(w * 0.42, h * 0.24)
-        ..close(),
-      paint,
-    );
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.80, h * 0.38)
-        ..lineTo(w * 0.84, h * 0.10)
-        ..lineTo(w * 0.58, h * 0.24)
-        ..close(),
-      paint,
-    );
-    // Inner dark ear tips
-    paint.color = inkDark;
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.22, h * 0.28)
-        ..lineTo(w * 0.19, h * 0.14)
-        ..lineTo(w * 0.33, h * 0.22)
-        ..close(),
-      paint,
-    );
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.78, h * 0.28)
-        ..lineTo(w * 0.81, h * 0.14)
-        ..lineTo(w * 0.67, h * 0.22)
-        ..close(),
-      paint,
-    );
-
-    // Body
-    paint.color = foxOrange;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.24, h * 0.56, w * 0.52, h * 0.32),
-        Radius.circular(w * 0.20),
-      ),
-      paint,
-    );
-    paint.color = cream;
-    canvas.drawOval(Rect.fromLTWH(w * 0.36, h * 0.62, w * 0.28, h * 0.24), paint);
-
-    // Rounded fox head
-    paint.color = foxOrange;
-    canvas.drawOval(Rect.fromLTWH(w * 0.16, h * 0.20, w * 0.68, h * 0.48), paint);
-
-    // Signature cream cheek mask
-    paint.color = cream;
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.17, h * 0.48)
-        ..quadraticBezierTo(w * 0.34, h * 0.44, w * 0.50, h * 0.56)
-        ..quadraticBezierTo(w * 0.66, h * 0.44, w * 0.83, h * 0.48)
-        ..quadraticBezierTo(w * 0.76, h * 0.68, w * 0.50, h * 0.69)
-        ..quadraticBezierTo(w * 0.24, h * 0.68, w * 0.17, h * 0.48)
-        ..close(),
-      paint,
-    );
-
-    // Nose & smile
-    paint.color = inkDark;
-    canvas.drawOval(
-      Rect.fromCenter(center: Offset(w * 0.50, h * 0.56), width: w * 0.11, height: h * 0.075),
-      paint,
-    );
-    _drawCuteSmile(canvas, Offset(w * 0.50, h * 0.61), w * 0.08, foxDeep);
-
-    // Expressive eyes
-    _drawSingleEye(canvas, Offset(w * 0.36, h * 0.41), w * 0.095, foxDeep);
-    _drawSingleEye(canvas, Offset(w * 0.64, h * 0.41), w * 0.095, foxDeep);
-  }
-
-  // =========================================================================
-  // 5. LUNA — Dramatic Violet Tuxedo Cat
-  // =========================================================================
-  void _paintCat(Canvas canvas, double w, double h, double wave) {
-    const violetMain = Color(0xFF7C3AED);
-    const violetDeep = Color(0xFF5B21B6);
-    const lavender = Color(0xFFEDE9FE);
-    final paint = Paint()..isAntiAlias = true;
-
-    // Swishing curved tail
-    final tailPaint = Paint()
-      ..color = violetDeep
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w * 0.085
-      ..strokeCap = StrokeCap.round
-      ..isAntiAlias = true;
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.72, h * 0.80)
-        ..quadraticBezierTo(w * 0.92, h * (0.76 - wave * 0.08), w * 0.85, h * 0.54),
-      tailPaint,
-    );
-
-    // Pointed cat ears
-    paint.color = violetMain;
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.22, h * 0.36)
-        ..lineTo(w * 0.20, h * 0.11)
-        ..lineTo(w * 0.42, h * 0.24)
-        ..close(),
-      paint,
-    );
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.78, h * 0.36)
-        ..lineTo(w * 0.80, h * 0.11)
-        ..lineTo(w * 0.58, h * 0.24)
-        ..close(),
-      paint,
-    );
-    paint.color = coralSoft;
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.25, h * 0.31)
-        ..lineTo(w * 0.24, h * 0.17)
-        ..lineTo(w * 0.36, h * 0.25)
-        ..close(),
-      paint,
-    );
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.75, h * 0.31)
-        ..lineTo(w * 0.76, h * 0.17)
-        ..lineTo(w * 0.64, h * 0.25)
-        ..close(),
-      paint,
-    );
-
-    // Plump cat body + tuxedo chest
-    paint.color = violetMain;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.22, h * 0.52, w * 0.56, h * 0.36),
-        Radius.circular(w * 0.24),
-      ),
-      paint,
-    );
-    paint.color = lavender;
-    canvas.drawOval(Rect.fromLTWH(w * 0.36, h * 0.59, w * 0.28, h * 0.25), paint);
-
-    // Golden collar & bell charm
-    paint.color = coralRed;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * 0.30, h * 0.58, w * 0.40, h * 0.055),
-        Radius.circular(w * 0.03),
-      ),
-      paint,
-    );
-    paint.color = sunYellow;
-    canvas.drawCircle(Offset(w * 0.50, h * 0.64), w * 0.045, paint);
-
-    // Head
-    paint.color = violetMain;
-    canvas.drawOval(Rect.fromLTWH(w * 0.18, h * 0.20, w * 0.64, h * 0.45), paint);
-
-    // Whiskers
-    final whiskerPaint = Paint()
-      ..color = lavender.withValues(alpha: 0.85)
-      ..strokeWidth = w * 0.022
+      ..strokeWidth = w * 0.024
       ..strokeCap = StrokeCap.round;
-    canvas.drawLine(Offset(w * 0.12, h * 0.45), Offset(w * 0.27, h * 0.47), whiskerPaint);
-    canvas.drawLine(Offset(w * 0.12, h * 0.52), Offset(w * 0.27, h * 0.51), whiskerPaint);
-    canvas.drawLine(Offset(w * 0.88, h * 0.45), Offset(w * 0.73, h * 0.47), whiskerPaint);
-    canvas.drawLine(Offset(w * 0.88, h * 0.52), Offset(w * 0.73, h * 0.51), whiskerPaint);
 
-    // Cute pink nose & cat mouth
-    paint.color = coralSoft;
-    canvas.drawPath(
-      Path()
-        ..moveTo(w * 0.46, h * 0.48)
-        ..lineTo(w * 0.54, h * 0.48)
-        ..lineTo(w * 0.50, h * 0.53)
-        ..close(),
-      paint,
-    );
-    _drawCuteSmile(canvas, Offset(w * 0.50, h * 0.55), w * 0.075, lavender);
-
-    // Expressive eyes
-    _drawSingleEye(canvas, Offset(w * 0.37, h * 0.40), w * 0.10, violetDeep);
-    _drawSingleEye(canvas, Offset(w * 0.63, h * 0.40), w * 0.10, violetDeep);
-  }
-
-  void _drawSingleEye(
-    Canvas canvas,
-    Offset center,
-    double radius,
-    Color browColor,
-  ) {
-    final paint = Paint()..isAntiAlias = true;
-    paint.color = Colors.white;
-    canvas.drawCircle(center, radius, paint);
-
-    final isBlinking = _isNeutral && phase > 0.92;
-    if (_isJoyful) {
+    if (mood == MascotMood.happy || mood == MascotMood.celebrating) {
+      // Joyful curved laughing eyes
       final arcPaint = Paint()
-        ..color = inkDark
+        ..color = const Color(0xFF1F2937)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = radius * 0.34
-        ..strokeCap = StrokeCap.round
-        ..isAntiAlias = true;
+        ..strokeWidth = w * 0.028
+        ..strokeCap = StrokeCap.round;
       canvas.drawArc(
-        Rect.fromCircle(center: center.translate(0, radius * 0.16), radius: radius * 0.56),
+        Rect.fromCenter(
+          center: Offset(cx - eyeDx, eyeY + h * 0.01),
+          width: w * 0.085,
+          height: h * 0.06,
+        ),
         math.pi * 1.12,
         math.pi * 0.76,
         false,
         arcPaint,
       );
-    } else if (isBlinking) {
-      final blinkPaint = Paint()
-        ..color = inkDark
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = radius * 0.30
-        ..strokeCap = StrokeCap.round;
-      canvas.drawLine(
-        center.translate(-radius * 0.5, 0),
-        center.translate(radius * 0.5, 0),
-        blinkPaint,
+      canvas.drawArc(
+        Rect.fromCenter(
+          center: Offset(cx + eyeDx, eyeY + h * 0.01),
+          width: w * 0.085,
+          height: h * 0.06,
+        ),
+        math.pi * 1.12,
+        math.pi * 0.76,
+        false,
+        arcPaint,
       );
     } else {
-      final pupilShift = mood == MascotMood.thinking
-          ? Offset(radius * 0.22, -radius * 0.22)
-          : (mood == MascotMood.encouraging
-              ? Offset(radius * 0.08, -radius * 0.05)
-              : Offset(radius * 0.10, 0));
-      paint.color = inkDark;
-      canvas.drawCircle(center + pupilShift, radius * 0.58, paint);
-
-      paint.color = Colors.white;
+      final pupilOffsetX = mood == MascotMood.thinking ? w * 0.012 : 0.0;
+      canvas.drawCircle(Offset(cx - eyeDx, eyeY), w * 0.036, eyePaint);
+      canvas.drawCircle(Offset(cx + eyeDx, eyeY), w * 0.036, eyePaint);
+      // Warm eye highlights
+      final shine = Paint()..color = Colors.white;
       canvas.drawCircle(
-        center + pupilShift + Offset(-radius * 0.20, -radius * 0.20),
-        radius * 0.22,
-        paint,
+        Offset(cx - eyeDx - w * 0.01 + pupilOffsetX, eyeY - h * 0.01),
+        w * 0.013,
+        shine,
       );
       canvas.drawCircle(
-        center + pupilShift + Offset(radius * 0.20, radius * 0.18),
-        radius * 0.10,
-        paint,
+        Offset(cx + eyeDx - w * 0.01 + pupilOffsetX, eyeY - h * 0.01),
+        w * 0.013,
+        shine,
       );
-
-      if (mood == MascotMood.encouraging) {
-        final brow = Paint()
-          ..color = browColor
-          ..strokeWidth = radius * 0.26
-          ..strokeCap = StrokeCap.round;
-        canvas.drawLine(
-          center.translate(-radius * 0.85, -radius * 1.05),
-          center.translate(radius * 0.45, -radius * 1.25),
-          brow,
-        );
-      }
     }
-  }
 
-  void _drawCuteSmile(Canvas canvas, Offset center, double halfWidth, Color color) {
-    final p = Paint()
-      ..color = color
+    // Eyebrows
+    final browY = eyeY - h * 0.055;
+    final leftLift = mood == MascotMood.thinking ? -h * 0.014 : 0.0;
+    canvas.drawLine(
+      Offset(cx - eyeDx - w * 0.038, browY + leftLift),
+      Offset(cx - eyeDx + w * 0.035, browY),
+      browPaint,
+    );
+    canvas.drawLine(
+      Offset(cx + eyeDx - w * 0.035, browY),
+      Offset(cx + eyeDx + w * 0.038, browY),
+      browPaint,
+    );
+
+    // Subtle friendly moustache for Bikram (Adult Male) so silhouettes are distinct
+    if (character == CharacterType.adultMale) {
+      final stachePaint = Paint()
+        ..color = _hairColor
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * 0.025
+        ..strokeCap = StrokeCap.round;
+      canvas.drawArc(
+        Rect.fromCenter(
+          center: Offset(cx, headCy + h * 0.095),
+          width: w * 0.14,
+          height: h * 0.04,
+        ),
+        math.pi * 1.15,
+        math.pi * 0.70,
+        false,
+        stachePaint,
+      );
+    }
+
+    // Mouth per mood
+    final mouthY = headCy + h * 0.108;
+    final mouthPaint = Paint()
+      ..color = const Color(0xFF7C2D12)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = halfWidth * 0.32
-      ..strokeCap = StrokeCap.round
-      ..isAntiAlias = true;
-    final bend = _isJoyful ? halfWidth * 0.65 : halfWidth * 0.35;
-    canvas.drawPath(
-      Path()
-        ..moveTo(center.dx - halfWidth, center.dy)
-        ..quadraticBezierTo(center.dx, center.dy + bend, center.dx + halfWidth, center.dy),
-      p,
-    );
-  }
+      ..strokeWidth = w * 0.026
+      ..strokeCap = StrokeCap.round;
 
-  void _paintMoodAccents(Canvas canvas, double w, double h, double wave) {
-    final paint = Paint()..isAntiAlias = true;
-
-    if (mood == MascotMood.thinking) {
-      // Floating thought dots
-      paint.color = const Color(0xFF38BDF8);
-      canvas.drawCircle(Offset(w * 0.82, h * (0.24 - wave * 0.04)), w * 0.032, paint);
-      canvas.drawCircle(Offset(w * 0.88, h * (0.15 - wave * 0.05)), w * 0.048, paint);
-    }
-
-    if (_isJoyful) {
-      _drawSparkle(canvas, Offset(w * 0.13, h * (0.19 - wave * 0.05)), w * 0.065, sunYellow);
-      _drawSparkle(canvas, Offset(w * 0.86, h * (0.18 - wave * 0.04)), w * 0.055, coralRed);
-    }
-
-    if (mood == MascotMood.celebrating) {
-      // Golden celebration crown
-      paint.color = sunYellow;
-      canvas.drawPath(
-        Path()
-          ..moveTo(w * 0.35, h * 0.17)
-          ..lineTo(w * 0.38, h * 0.04)
-          ..lineTo(w * 0.45, h * 0.11)
-          ..lineTo(w * 0.50, h * 0.01)
-          ..lineTo(w * 0.55, h * 0.11)
-          ..lineTo(w * 0.62, h * 0.05)
-          ..lineTo(w * 0.64, h * 0.17)
-          ..close(),
-        paint,
-      );
-      _drawSparkle(
-        canvas,
-        Offset(w * 0.80, h * 0.74),
-        w * 0.05,
-        const Color(0xFF34D399),
-      );
-    }
-
-    if (mood == MascotMood.encouraging) {
-      final c = Offset(w * 0.83, h * 0.21 - wave * 2);
-      final r = w * 0.048;
-      paint.color = coralRed.withValues(alpha: 0.92);
-      canvas.drawPath(
-        Path()
-          ..moveTo(c.dx, c.dy + r * 1.1)
-          ..cubicTo(c.dx - r * 1.8, c.dy - r * 0.2, c.dx - r * 0.9, c.dy - r * 1.5, c.dx, c.dy - r * 0.4)
-          ..cubicTo(c.dx + r * 0.9, c.dy - r * 1.5, c.dx + r * 1.8, c.dy - r * 0.2, c.dx, c.dy + r * 1.1)
-          ..close(),
-        paint,
-      );
+    switch (mood) {
+      case MascotMood.happy:
+      case MascotMood.celebrating:
+        final smile = Path()
+          ..moveTo(cx - w * 0.07, mouthY - h * 0.005)
+          ..quadraticBezierTo(cx, mouthY + h * 0.07, cx + w * 0.07, mouthY - h * 0.005)
+          ..close();
+        canvas.drawPath(smile, Paint()..color = const Color(0xFF991B1B));
+        break;
+      case MascotMood.speaking:
+        final openH = h * (0.025 + 0.025 * math.sin(animValue * math.pi));
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: Offset(cx, mouthY + h * 0.01),
+            width: w * 0.07,
+            height: openH,
+          ),
+          Paint()..color = const Color(0xFF991B1B),
+        );
+        break;
+      case MascotMood.thinking:
+        canvas.drawLine(
+          Offset(cx - w * 0.04, mouthY + h * 0.01),
+          Offset(cx + w * 0.04, mouthY),
+          mouthPaint,
+        );
+        break;
+      case MascotMood.encouraging:
+        canvas.drawArc(
+          Rect.fromCenter(
+            center: Offset(cx, mouthY - h * 0.005),
+            width: w * 0.10,
+            height: h * 0.045,
+          ),
+          0.18,
+          math.pi - 0.36,
+          false,
+          mouthPaint,
+        );
+        break;
+      case MascotMood.neutral:
+      case MascotMood.idle:
+      case MascotMood.listening:
+        canvas.drawArc(
+          Rect.fromCenter(
+            center: Offset(cx, mouthY - h * 0.01),
+            width: w * 0.115,
+            height: h * 0.055,
+          ),
+          0.12,
+          math.pi - 0.24,
+          false,
+          mouthPaint,
+        );
+        break;
     }
   }
 
-  void _drawSparkle(Canvas canvas, Offset center, double radius, Color color) {
-    final p = Paint()
-      ..color = color
-      ..isAntiAlias = true;
-    canvas.drawPath(
-      Path()
-        ..moveTo(center.dx, center.dy - radius)
-        ..quadraticBezierTo(center.dx, center.dy, center.dx + radius, center.dy)
-        ..quadraticBezierTo(center.dx, center.dy, center.dx, center.dy + radius)
-        ..quadraticBezierTo(center.dx, center.dy, center.dx - radius, center.dy)
-        ..quadraticBezierTo(center.dx, center.dy, center.dx, center.dy - radius)
-        ..close(),
-      p,
-    );
+  void _paintFrontHair(Canvas canvas, double w, double h, double cx) {
+    final hairPaint = Paint()..color = _hairColor;
+    final headCy = character.isChild ? h * 0.45 : h * 0.44;
+
+    if (character == CharacterType.adultMale || character == CharacterType.boy) {
+      final cap = Path()
+        ..moveTo(cx - w * 0.23, headCy - h * 0.03)
+        ..quadraticBezierTo(cx - w * 0.22, headCy - h * 0.26, cx, headCy - h * 0.25)
+        ..quadraticBezierTo(cx + w * 0.23, headCy - h * 0.25, cx + w * 0.23, headCy - h * 0.03)
+        ..quadraticBezierTo(cx + w * 0.08, headCy - h * 0.14, cx - w * 0.08, headCy - h * 0.11)
+        ..quadraticBezierTo(cx - w * 0.17, headCy - h * 0.10, cx - w * 0.23, headCy - h * 0.03)
+        ..close();
+      canvas.drawPath(cap, hairPaint);
+    } else {
+      // Neat parted fringe for Sita & Maya
+      final leftPart = Path()
+        ..moveTo(cx - w * 0.24, headCy - h * 0.01)
+        ..quadraticBezierTo(cx - w * 0.23, headCy - h * 0.25, cx + w * 0.02, headCy - h * 0.24)
+        ..quadraticBezierTo(cx - w * 0.08, headCy - h * 0.10, cx - w * 0.24, headCy - h * 0.01)
+        ..close();
+      final rightPart = Path()
+        ..moveTo(cx + w * 0.24, headCy - h * 0.01)
+        ..quadraticBezierTo(cx + w * 0.23, headCy - h * 0.25, cx - w * 0.02, headCy - h * 0.24)
+        ..quadraticBezierTo(cx + w * 0.08, headCy - h * 0.10, cx + w * 0.24, headCy - h * 0.01)
+        ..close();
+      canvas.drawPath(leftPart, hairPaint);
+      canvas.drawPath(rightPart, hairPaint);
+    }
+  }
+
+  void _paintCulturalHeadwear(Canvas canvas, double w, double h, double cx) {
+    final isFem = character.isFemale;
+    final topY = character.isChild ? h * 0.23 : h * 0.22;
+
+    if (!isFem && clothingPack == CulturalClothingPack.newar) {
+      // Bhadgaunle black topi
+      final topi = Path()
+        ..moveTo(cx - w * 0.19, topY + h * 0.06)
+        ..lineTo(cx - w * 0.15, topY - h * 0.06)
+        ..lineTo(cx + w * 0.12, topY - h * 0.08)
+        ..lineTo(cx + w * 0.19, topY + h * 0.06)
+        ..close();
+      canvas.drawPath(topi, Paint()..color = const Color(0xFF18181B));
+    } else if (!isFem &&
+        (clothingPack == CulturalClothingPack.limbu ||
+            clothingPack == CulturalClothingPack.tamang ||
+            clothingPack == CulturalClothingPack.gurung ||
+            clothingPack == CulturalClothingPack.magar)) {
+      // Woven Dhaka / hill topi
+      final topi = Path()
+        ..moveTo(cx - w * 0.19, topY + h * 0.06)
+        ..lineTo(cx - w * 0.15, topY - h * 0.06)
+        ..lineTo(cx + w * 0.12, topY - h * 0.08)
+        ..lineTo(cx + w * 0.19, topY + h * 0.06)
+        ..close();
+      canvas.drawPath(
+        topi,
+        Paint()
+          ..color = clothingPack == CulturalClothingPack.limbu
+              ? const Color(0xFFB91C1C)
+              : const Color(0xFF334155),
+      );
+      canvas.drawLine(
+        Offset(cx - w * 0.14, topY + h * 0.01),
+        Offset(cx + w * 0.14, topY + h * 0.01),
+        Paint()
+          ..color = const Color(0xFFFBBF24)
+          ..strokeWidth = w * 0.025,
+      );
+    } else if (!isFem && clothingPack == CulturalClothingPack.maithili) {
+      // Iconic ceremonial Mithila Paag headgear
+      final paag = Path()
+        ..moveTo(cx - w * 0.21, topY + h * 0.06)
+        ..quadraticBezierTo(cx - w * 0.18, topY - h * 0.10, cx, topY - h * 0.06)
+        ..quadraticBezierTo(cx + w * 0.18, topY - h * 0.12, cx + w * 0.21, topY + h * 0.06)
+        ..close();
+      canvas.drawPath(paag, Paint()..color = const Color(0xFFDC2626));
+      canvas.drawLine(
+        Offset(cx - w * 0.18, topY + h * 0.03),
+        Offset(cx + w * 0.18, topY + h * 0.03),
+        Paint()
+          ..color = const Color(0xFFFDE047)
+          ..strokeWidth = w * 0.028,
+      );
+    } else if (isFem && clothingPack == CulturalClothingPack.limbu) {
+      // Golden Samyangfung sun-motif crest
+      canvas.drawCircle(
+        Offset(cx, topY + h * 0.04),
+        w * 0.048,
+        Paint()..color = const Color(0xFFF59E0B),
+      );
+    }
+  }
+
+  void _paintMoodAccents(Canvas canvas, double w, double h) {
+    if (mood == MascotMood.happy || mood == MascotMood.celebrating) {
+      final spark = Paint()..color = const Color(0xFFFBBF24);
+      _drawStar(canvas, Offset(w * 0.16, h * 0.20), w * 0.055, spark);
+      _drawStar(canvas, Offset(w * 0.84, h * 0.18), w * 0.048, spark);
+    } else if (mood == MascotMood.thinking) {
+      final dotPaint = Paint()
+        ..color = character.accentColor.withValues(alpha: 0.85);
+      canvas.drawCircle(Offset(w * 0.82, h * 0.28), w * 0.026, dotPaint);
+      canvas.drawCircle(Offset(w * 0.89, h * 0.19), w * 0.040, dotPaint);
+    } else if (mood == MascotMood.listening || mood == MascotMood.speaking) {
+      final wavePaint = Paint()
+        ..color = character.accentColor.withValues(alpha: 0.7)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * 0.022
+        ..strokeCap = StrokeCap.round;
+      final r = w * (0.06 + 0.03 * animValue);
+      canvas.drawArc(
+        Rect.fromCircle(center: Offset(w * 0.84, h * 0.44), radius: r),
+        -0.7,
+        1.4,
+        false,
+        wavePaint,
+      );
+    }
+  }
+
+  void _drawStar(Canvas canvas, Offset center, double r, Paint paint) {
+    final path = Path();
+    for (int i = 0; i < 4; i++) {
+      final angle = i * math.pi / 2;
+      final outer = Offset(
+        center.dx + math.cos(angle) * r,
+        center.dy + math.sin(angle) * r,
+      );
+      final innerAngle = angle + math.pi / 4;
+      final inner = Offset(
+        center.dx + math.cos(innerAngle) * r * 0.35,
+        center.dy + math.sin(innerAngle) * r * 0.35,
+      );
+      if (i == 0) {
+        path.moveTo(outer.dx, outer.dy);
+      } else {
+        path.lineTo(outer.dx, outer.dy);
+      }
+      path.lineTo(inner.dx, inner.dy);
+    }
+    path.close();
+    canvas.drawPath(path, paint);
   }
 
   @override
-  bool shouldRepaint(covariant _CharacterCastPainter oldDelegate) =>
+  bool shouldRepaint(covariant _LilonHumanMascotPainter oldDelegate) =>
       oldDelegate.character != character ||
       oldDelegate.mood != mood ||
-      oldDelegate.phase != phase;
+      oldDelegate.clothingPack != clothingPack ||
+      oldDelegate.animValue != animValue;
 }

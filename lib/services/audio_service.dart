@@ -19,6 +19,7 @@ class AudioService {
 
   String _locale = 'es-MX';
   bool _ttsInitialized = false;
+  bool ttsEnabled = true;
 
   AudioService({
     WhisperModelManager? whisperModels,
@@ -93,6 +94,7 @@ class AudioService {
   /// On Android flutter_tts, speechRate 0.50 corresponds to 1.0x normal speed,
   /// and 0.325 corresponds to ~0.65x slow turtle speed.
   Future<void> speak(String text, {bool slow = false}) async {
+    if (!ttsEnabled) return;
     final cleaned = text.trim();
     if (cleaned.isEmpty) return;
     if (!_ttsInitialized) {

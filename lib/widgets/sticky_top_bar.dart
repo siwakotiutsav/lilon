@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../screens/language_catalog_screen.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 
@@ -33,30 +34,49 @@ class StickyTopBar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          // Spanish flag pill
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(
-              color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(
-                color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-                width: 1.5,
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Text('🇪🇸', style: TextStyle(fontSize: 16)),
-                const SizedBox(width: 4),
-                Text(
-                  profile.ttsLocale == 'es-ES' ? 'ES' : 'MX',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 11,
+          // Interactive LILON Active Language Switcher Pill
+          GestureDetector(
+            key: const ValueKey('top_bar_language_switcher'),
+            onTap: () {
+              appState.hapticLight();
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => LanguageCatalogScreen(appState: appState),
+                ),
+              );
+            },
+            child: Tooltip(
+              message:
+                  'Switch learning language (${appState.activeCourse.name} • ${appState.activeDialect.name})',
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+                decoration: BoxDecoration(
+                  color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+                  borderRadius: BorderRadius.circular(11),
+                  border: Border.all(
+                    color: AppColors.emerald.withValues(alpha: 0.65),
+                    width: 1.6,
                   ),
                 ),
-              ],
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      appState.activeCourse.isNepalLanguage ? '🇳🇵' : '🌐',
+                      style: const TextStyle(fontSize: 14),
+                    ),
+                    const SizedBox(width: 5),
+                    Text(
+                      appState.activeCourse.isoCode.split('/').first.toUpperCase(),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w900,
+                        fontSize: 11.5,
+                      ),
+                    ),
+                    const Icon(Icons.keyboard_arrow_down_rounded, size: 16),
+                  ],
+                ),
+              ),
             ),
           ),
           const Spacer(),

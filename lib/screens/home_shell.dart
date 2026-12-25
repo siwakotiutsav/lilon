@@ -66,10 +66,10 @@ class _HomeShellState extends State<HomeShell> {
             setState(() => _tabIndex = idx);
           },
           destinations: [
-            const NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home_rounded, color: AppColors.emerald),
-              label: 'Learn',
+            NavigationDestination(
+              icon: const Icon(Icons.home_outlined),
+              selectedIcon: const Icon(Icons.home_rounded, color: AppColors.emerald),
+              label: widget.appState.strings.t('tab_learn'),
             ),
             NavigationDestination(
               icon: Badge(
@@ -81,31 +81,31 @@ class _HomeShellState extends State<HomeShell> {
                 Icons.fitness_center_rounded,
                 color: AppColors.sky,
               ),
-              label: 'Practice',
+              label: widget.appState.strings.t('tab_practice'),
             ),
-            const NavigationDestination(
-              icon: Icon(Icons.record_voice_over_outlined),
-              selectedIcon: Icon(
+            NavigationDestination(
+              icon: const Icon(Icons.record_voice_over_outlined),
+              selectedIcon: const Icon(
                 Icons.record_voice_over_rounded,
                 color: AppColors.teal,
               ),
-              label: 'Sounds',
+              label: widget.appState.strings.t('tab_sounds'),
             ),
-            const NavigationDestination(
-              icon: Icon(Icons.menu_book_outlined),
-              selectedIcon: Icon(
+            NavigationDestination(
+              icon: const Icon(Icons.menu_book_outlined),
+              selectedIcon: const Icon(
                 Icons.menu_book_rounded,
                 color: AppColors.purple,
               ),
-              label: 'Vocab',
+              label: widget.appState.strings.t('tab_vocab'),
             ),
-            const NavigationDestination(
-              icon: Icon(Icons.person_outline_rounded),
-              selectedIcon: Icon(
+            NavigationDestination(
+              icon: const Icon(Icons.person_outline_rounded),
+              selectedIcon: const Icon(
                 Icons.person_rounded,
                 color: AppColors.streakOrange,
               ),
-              label: 'Profile',
+              label: widget.appState.strings.t('tab_profile'),
             ),
           ],
         ),

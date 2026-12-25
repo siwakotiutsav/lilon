@@ -856,6 +856,7 @@ class _LearnScreenState extends State<LearnScreen> {
                                 child: MascotAvatar(
                                   character: CharacterType
                                       .values[uIdx % CharacterType.values.length],
+                                  clothingPack: appState.activeClothingPack,
                                   mood: MascotMood.neutral,
                                   size: 68,
                                 ),
@@ -932,6 +933,7 @@ class _LearnScreenState extends State<LearnScreen> {
                                 child: MascotAvatar(
                                   character: CharacterType.values[
                                       (uIdx + 2) % CharacterType.values.length],
+                                  clothingPack: appState.activeClothingPack,
                                   mood: MascotMood.happy,
                                   size: 68,
                                 ),

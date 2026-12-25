@@ -67,12 +67,12 @@ jobs:
           if gh release view latest >/dev/null 2>&1; then
             gh release upload latest build/app/outputs/flutter-apk/app-release.apk --clobber
             gh release edit latest \
-              --title "SpanishLingo Offline (${{ steps.version.outputs.tag }})" \
-              --notes "100% offline-first Spanish learning Android app (A1–C1 curriculum, mid-lesson checkpointing, Learn-Words-First flow, SM-2 SRS, offline TTS). Built from commit \`${{ github.sha }}\`."
+              --title "LILON (${{ steps.version.outputs.tag }})" \
+              --notes "LILON — Learn Indigenous Languages of Nepal (\"Speak Your Roots.\"). Offline-first multilingual learning platform preserving the complete Spanish A1–C1 course & Whisper speaking engine. Built from commit \`${{ github.sha }}\`."
           else
             gh release create latest build/app/outputs/flutter-apk/app-release.apk \
-              --title "SpanishLingo Offline (${{ steps.version.outputs.tag }})" \
-              --notes "100% offline-first Spanish learning Android app (A1–C1 curriculum, mid-lesson checkpointing, Learn-Words-First flow, SM-2 SRS, offline TTS). Built from commit \`${{ github.sha }}\`."
+              --title "LILON (${{ steps.version.outputs.tag }})" \
+              --notes "LILON — Learn Indigenous Languages of Nepal (\"Speak Your Roots.\"). Offline-first multilingual learning platform preserving the complete Spanish A1–C1 course & Whisper speaking engine. Built from commit \`${{ github.sha }}\`."
           fi
 
       - name: Check if RELEASE_REPO_TOKEN secret is configured
@@ -94,13 +94,15 @@ jobs:
           repository: siwakotiutsav/spanish-lingo-releases
           token: ${{ secrets.RELEASE_REPO_TOKEN }}
           tag_name: ${{ steps.version.outputs.tag }}
-          name: "SpanishLingo Offline ${{ steps.version.outputs.tag }}"
+          name: "LILON ${{ steps.version.outputs.tag }}"
           body: |
-            ## SpanishLingo Offline ${{ steps.version.outputs.tag }}
-            - On-demand offline multilingual Whisper (`sherpa_onnx` int8, strictly Spanish-locked `es`) running on a persistent background Isolate with SHA-256 integrity check
-            - Hands-free Auto-VAD silence detection (~1.2s auto-stop, zero manual Stop button) with live green word-by-word highlighting & fuzzy ~80% auto-advance
-            - Zero-typing Word Bank lessons, `NEW WORD` tap-to-reveal hints (`seen_words`), 5-character expressive vector cast (Tuki, Sol, Lucho, Zorro, Luna), and persistent Profile Avatar Picker
-            - Floating Continue CTA, mid-lesson checkpoint auto-resume, mistake review loop, Daily Streak Freeze, and zero-token public updater
+            ## LILON — Learn Indigenous Languages of Nepal (${{ steps.version.outputs.tag }})
+            *"Speak Your Roots."*
+            - Rebranded to **LILON** while preserving 100% of existing Spanish A1–C1 lessons, progress, offline TTS, and hands-free Spanish Whisper (`sherpa_onnx`) + Auto-VAD + live word highlighting
+            - Multilingual architecture separating interface languages (English & Nepali built-in; ES/HI/ZH configurable), known languages, and learning languages + distinct dialects
+            - Modular downloadable language packs with SHA-256 verification (including Verified Beginner Nepali `ne-NP`), safe pack removal preserving progress, and independent per-language SQLite tracking
+            - 4 recurring original LILON human companions (*Bikram, Sita, Aarav, Maya*) with modular verified cultural clothing packs (Tamang, Newar, Gurung, Magar, Limbu, Maithili, Dangaura Tharu) + neutral fallback
+            - Retrieval-grounded offline AI Language Tutor & per-dialect Speech Capability Registry
             - Built from private commit `${{ github.sha }}` (binary APK only — no source code)
           files: build/app/outputs/flutter-apk/app-release.apk
           make_latest: true

@@ -1,8 +1,8 @@
 name: spanish_lingo_offline
-description: "100% offline-first Spanish language learning Android app with Duolingo-style UI, SRS, TTS, and full A1-C1 curriculum."
+description: "LILON (Learn Indigenous Languages of Nepal) — Speak Your Roots. Offline-first multilingual language learning platform built on the verified Spanish engine."
 publish_to: 'none'
 
-version: 2.1.0+5
+version: 3.0.0+6
 
 environment:
   sdk: '>=3.5.0 <4.0.0'
@@ -33,3 +33,17 @@ flutter:
   uses-material-design: true
   assets:
     - assets/curriculum/
+    - assets/language_packs/
+    - assets/mascots/
+    - assets/mascots/base/adult_male/
+    - assets/mascots/base/adult_female/
+    - assets/mascots/base/boy/
+    - assets/mascots/base/girl/
+    - assets/mascots/clothing/neutral/
+    - assets/mascots/clothing/tamang/
+    - assets/mascots/clothing/newar/
+    - assets/mascots/clothing/gurung/
+    - assets/mascots/clothing/magar/
+    - assets/mascots/clothing/tharu_dangaura/
+    - assets/mascots/clothing/limbu/
+    - assets/mascots/clothing/maithili/

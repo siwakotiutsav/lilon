@@ -975,8 +975,9 @@ class _LessonScreenState extends State<LessonScreen>
                 children: [
                   MascotAvatar(
                     character: chosenChar,
+                    clothingPack: widget.appState.activeClothingPack,
                     mood: _teachAudioPulse
-                        ? MascotMood.happy
+                        ? MascotMood.speaking
                         : MascotMood.neutral,
                     size: 60,
                   ),
@@ -1462,7 +1463,11 @@ class _LessonScreenState extends State<LessonScreen>
                         children: [
                           MascotAvatar(
                             character: character,
-                            mood: mood,
+                            clothingPack: widget.appState.activeClothingPack,
+                            mood: _exercise.type == ExerciseType.speaking &&
+                                    !_checked
+                                ? MascotMood.listening
+                                : mood,
                             size: 64,
                           ),
                           const SizedBox(width: 10),
@@ -2597,6 +2602,7 @@ class _LessonScreenState extends State<LessonScreen>
                   const Spacer(),
                   MascotAvatar(
                     character: chosenAvatar,
+                    clothingPack: widget.appState.activeClothingPack,
                     mood: MascotMood.celebrating,
                     size: 146,
                   ),

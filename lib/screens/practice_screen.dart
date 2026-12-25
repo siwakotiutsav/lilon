@@ -10,6 +10,7 @@ import '../widgets/mascot_avatar.dart';
 import '../widgets/spanish_accent_bar.dart';
 import '../widgets/speaking_exercise_panel.dart';
 import '../widgets/tactile_button.dart';
+import 'tutor_screen.dart';
 
 class PracticeScreen extends StatelessWidget {
   final AppState appState;
@@ -39,6 +40,7 @@ class PracticeScreen extends StatelessWidget {
             children: [
               MascotAvatar.fromId(
                 avatarId: appState.profile.avatarId,
+                clothingPack: appState.activeClothingPack,
                 mood: MascotMood.happy,
                 size: 78,
               ),
@@ -72,6 +74,21 @@ class PracticeScreen extends StatelessWidget {
         ),
         const SizedBox(height: 18),
 
+        // 0. LILON Retrieval-Grounded AI Language Tutor
+        _PracticeCard(
+          title: appState.strings.t('ai_tutor_title'),
+          subtitle: appState.strings.t('ai_tutor_sub'),
+          badge: 'VERIFIED ONLY',
+          color: AppColors.teal,
+          icon: Icons.auto_awesome_rounded,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => TutorScreen(appState: appState),
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+
         // 1. SRS Weak-Word Review
         _PracticeCard(
           title: 'SRS Weak-Word Review',
@@ -89,19 +106,37 @@ class PracticeScreen extends StatelessWidget {
         ),
         const SizedBox(height: 12),
 
-        // 2. Listening & Speaking Drills
+        // 2. Listening & Speaking Drills (respects verified speech capabilities!)
         _PracticeCard(
           title: 'Listening & Speaking Drills',
-          subtitle:
-              'Train your ear at 1.0x & 0.65x turtle speed, plus optional offline voice check.',
-          badge: 'TTS + MIC',
-          color: AppColors.sky,
+          subtitle: appState.isActiveLanguageAsrSupported
+              ? 'Hands-free offline Whisper speaking & 1.0x / 0.65x listening for ${appState.activeCourse.name}.'
+              : 'Verified speech recognition & TTS are not yet available for ${appState.activeCourse.name} (${appState.activeDialect.name}).',
+          badge: appState.isActiveLanguageAsrSupported
+              ? 'WHISPER + TTS'
+              : 'UNSUPPORTED YET',
+          color: appState.isActiveLanguageAsrSupported
+              ? AppColors.sky
+              : AppColors.lightSubtext,
           icon: Icons.hearing_rounded,
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => _ListeningSpeakingScreen(appState: appState),
-            ),
-          ),
+          onTap: () {
+            if (!appState.isActiveLanguageAsrSupported &&
+                !appState.isActiveLanguageTtsSupported) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    'Verified speech models are not yet available for ${appState.activeCourse.name}. Text lessons & flashcards remain available!',
+                  ),
+                ),
+              );
+              return;
+            }
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => _ListeningSpeakingScreen(appState: appState),
+              ),
+            );
+          },
         ),
         const SizedBox(height: 12),
 

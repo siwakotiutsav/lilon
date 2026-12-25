@@ -1,12 +1,14 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../models/language_models.dart';
 import '../services/update_service.dart';
 import '../services/whisper_model_manager.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/mascot_avatar.dart';
 import '../widgets/tactile_button.dart';
+import 'language_catalog_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   final AppState appState;
@@ -25,7 +27,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   late final UpdateService _updateService;
 
-  String _installedVersion = '2.1.0';
+  String _installedVersion = '3.0.0';
   bool _checkingUpdates = false;
   UpdateCheckResult? _updateResult;
   bool _downloadingApk = false;
@@ -444,6 +446,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               children: [
                 MascotAvatar.fromId(
                   avatarId: profile.avatarId,
+                  clothingPack: appState.activeClothingPack,
                   mood: MascotMood.neutral,
                   size: 84,
                 ),
@@ -452,13 +455,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Spanish Learner',
-                        style: Theme.of(context).textTheme.titleLarge,
+                      const Text(
+                        'LILON Learner',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w900,
+                          fontSize: 20,
+                        ),
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Companion: ${CharacterType.fromId(profile.avatarId).name} (${CharacterType.fromId(profile.avatarId).tagline})',
+                        '${appState.activeCourse.name} (${appState.activeDialect.name}) • ${CharacterType.fromId(profile.avatarId).name}',
                         style: TextStyle(
                           fontWeight: FontWeight.w800,
                           fontSize: 12.5,
@@ -756,6 +762,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             children: [
                               MascotAvatar(
                                 character: c,
+                                clothingPack: appState.activeClothingPack,
                                 mood: selected
                                     ? MascotMood.happy
                                     : MascotMood.neutral,
@@ -790,6 +797,77 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
               ],
             ),
+          ),
+        ),
+        const SizedBox(height: 18),
+
+        // LANGUAGES & PACKS (Multilingual LILON Selector)
+        Text(
+          appState.strings.t('languages_and_packs'),
+          style: const TextStyle(
+            fontWeight: FontWeight.w900,
+            fontSize: 12,
+            letterSpacing: 0.8,
+            color: AppColors.emerald,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Card(
+          child: Column(
+            children: [
+              ListTile(
+                key: const ValueKey('profile_open_language_catalog'),
+                leading: const Icon(
+                  Icons.translate_rounded,
+                  color: AppColors.emerald,
+                ),
+                title: Text(
+                  'Learning: ${appState.activeCourse.name} (${appState.activeDialect.name})',
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+                subtitle: Text(
+                  '${appState.enrolledLanguages.length} enrolled • Manage offline packs, dialects & cultural attire',
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => LanguageCatalogScreen(appState: appState),
+                  ),
+                ),
+              ),
+              const Divider(height: 1),
+              ListTile(
+                leading: const Icon(Icons.language_rounded),
+                title: const Text(
+                  'Interface Language',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
+                subtitle: Text(
+                  LilonLanguageCatalog.interfaceLanguages
+                      .firstWhere(
+                        (l) => l.code == profile.interfaceLanguage,
+                        orElse: () =>
+                            LilonLanguageCatalog.interfaceLanguages.first,
+                      )
+                      .nativeName,
+                ),
+                trailing: DropdownButton<String>(
+                  value: profile.interfaceLanguage,
+                  underline: const SizedBox.shrink(),
+                  items: LilonLanguageCatalog.interfaceLanguages
+                      .map(
+                        (l) => DropdownMenuItem(
+                          value: l.code,
+                          child: Text(l.nativeName),
+                        ),
+                      )
+                      .toList(),
+                  onChanged: (val) {
+                    if (val != null) appState.setInterfaceLanguage(val);
+                  },
+                ),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 18),
@@ -1228,6 +1306,51 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
           ],
+        ),
+        const SizedBox(height: 18),
+
+        // ABOUT LILON
+        Text(
+          appState.strings.t('about_lilon'),
+          style: const TextStyle(
+            fontWeight: FontWeight.w900,
+            fontSize: 12,
+            letterSpacing: 0.8,
+            color: AppColors.teal,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'LILON — Learn Indigenous Languages of Nepal',
+                  style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15),
+                ),
+                const SizedBox(height: 2),
+                const Text(
+                  '"Speak Your Roots."',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 13,
+                    color: AppColors.emerald,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Noncommercial offline-first multilingual hobby platform preserving the verified Spanish learning engine while building community-verified courses for Nepal\'s indigenous and regional languages. Working brand name pending final trademark clearance. '
+                  'Audited sources tracked: ${LilonLanguageCatalog.linguisticSources.length}.',
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyMedium
+                      ?.copyWith(fontSize: 12, height: 1.4),
+                ),
+              ],
+            ),
+          ),
         ),
         const SizedBox(height: 14),
         Center(

@@ -3,11 +3,15 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/lilon_strings.dart';
 import '../models/curriculum_models.dart';
+import '../models/language_models.dart';
 import '../models/user_progress_models.dart';
+import '../services/ai_tutor_service.dart';
 import '../services/audio_service.dart';
 import '../services/curriculum_repository.dart';
 import '../services/database_service.dart';
+import '../services/language_pack_manager.dart';
 import '../utils/lesson_vocab_helper.dart';
 import '../utils/word_hint_lookup.dart';
 
@@ -15,6 +19,8 @@ class AppState extends ChangeNotifier {
   final DatabaseService db;
   final CurriculumRepository curriculum;
   final AudioService audio;
+  final LanguagePackManager packManager;
+  final AiTutorService tutor;
   final WordHintLookup wordHints = WordHintLookup();
 
   bool _isLoaded = false;
@@ -26,6 +32,8 @@ class AppState extends ChangeNotifier {
   Map<String, LessonProgress> _lessonProgress = {};
   Map<String, SrsRecord> _srsRecords = {};
   Map<String, SeenWord> _seenWords = {};
+  Map<String, EnrolledLanguage> _enrolledLanguages = {};
+  Map<String, InstalledLanguagePack> _installedPacks = {};
 
   int _selectedSectionIndex = 0;
   String? _streakFreezeNotice;
@@ -34,7 +42,10 @@ class AppState extends ChangeNotifier {
     required this.db,
     required this.curriculum,
     required this.audio,
-  });
+    LanguagePackManager? packManager,
+    AiTutorService? tutor,
+  })  : packManager = packManager ?? LanguagePackManager(),
+        tutor = tutor ?? AiTutorService();
 
   bool get isLoaded => _isLoaded;
   String? get loadError => _loadError;
@@ -45,8 +56,31 @@ class AppState extends ChangeNotifier {
   Map<String, SrsRecord> get srsRecords => _srsRecords;
   Map<String, SeenWord> get seenWords => _seenWords;
   Set<String> get seenWordKeys => _seenWords.keys.toSet();
+  Map<String, EnrolledLanguage> get enrolledLanguages => _enrolledLanguages;
+  Map<String, InstalledLanguagePack> get installedPacks => _installedPacks;
   int get selectedSectionIndex => _selectedSectionIndex;
   String? get streakFreezeNotice => _streakFreezeNotice;
+
+  // LILON multilingual helpers
+  LilonStrings get strings => LilonStrings(_profile.interfaceLanguage);
+  String get activeLanguageId => _profile.activeLanguageId;
+  LanguageCourseSpec get activeCourse =>
+      LilonLanguageCatalog.byId(_profile.activeLanguageId);
+  DialectVariety get activeDialect =>
+      activeCourse.dialectById(_profile.activeDialectId);
+  SpeechCapabilities get activeSpeechCapabilities => activeDialect.capabilities;
+  CulturalClothingPack get activeClothingPack => activeDialect.clothingPack;
+  bool get isActiveLanguageTtsSupported => activeSpeechCapabilities.ttsVerified;
+  bool get isActiveLanguageAsrSupported => activeSpeechCapabilities.asrVerified;
+
+  bool isPackInstalled(String languageId) {
+    final spec = LilonLanguageCatalog.maybeById(languageId);
+    if (spec?.isPrebundled == true) return true;
+    return _installedPacks.containsKey(languageId);
+  }
+
+  EnrolledLanguage? enrollmentFor(String languageId) =>
+      _enrolledLanguages[languageId];
 
   CefrSection? get currentSection => curriculum.sections.isEmpty
       ? null
@@ -72,10 +106,11 @@ class AppState extends ChangeNotifier {
 
   Future<void> init() async {
     try {
-      await curriculum.loadAll();
-      wordHints.indexVocabulary(curriculum.allVocab);
       await _reloadFromDb();
-      await audio.init(locale: _profile.ttsLocale);
+      await _loadActiveLanguageCurriculum();
+      audio.ttsEnabled = activeSpeechCapabilities.ttsVerified;
+      final ttsLocale = activeSpeechCapabilities.ttsLocale ?? _profile.ttsLocale;
+      await audio.init(locale: ttsLocale);
       _isLoaded = true;
       _loadError = null;
     } catch (e) {
@@ -84,33 +119,293 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Speaks text ONLY when verified offline TTS is supported for the active
+  /// learning language (prevents reading Devanagari/indigenous scripts with an
+  /// unverified wrong-language voice).
+  Future<void> speakTargetText(String text, {bool slow = false}) async {
+    if (!isActiveLanguageTtsSupported) return;
+    await audio.speak(text, slow: slow);
+  }
+
   /// Allows tests to index loaded vocabulary cleanly without full asset bundle load.
   void indexVocabForHints(List<VocabItem> vocab) {
     wordHints.indexVocabulary(vocab);
   }
 
-  Future<void> _reloadFromDb() async {
-    _profile = await db.loadProfile();
-    _activeSession = await db.loadActiveLessonSession();
-    _dailyActivities = await db.loadDailyActivities();
-    _lessonProgress = await db.loadLessonProgress();
-    _srsRecords = await db.loadSrsRecords();
-    _seenWords = await db.loadSeenWords();
+  Future<void> _loadActiveLanguageCurriculum() async {
+    final langId = _profile.activeLanguageId;
+    final installedPack = _installedPacks[langId];
+    await curriculum.loadForLanguage(
+      languageId: langId,
+      installedPack: installedPack,
+      packManager: packManager,
+    );
+    wordHints.indexVocabulary(curriculum.allVocab);
 
-    int restoredSection = _profile.lastSectionIndex;
-    if (_activeSession != null) {
+    final enrolled = _enrolledLanguages[langId];
+    int restoredSection =
+        enrolled?.lastSectionIndex ?? _profile.lastSectionIndex;
+    if (_activeSession != null && _activeSession!.languageId == langId) {
       final idx = sectionIndexForUnit(_activeSession!.unitId);
+      if (idx != null) restoredSection = idx;
+    } else if (enrolled?.lastUnitId != null) {
+      final idx = sectionIndexForUnit(enrolled!.lastUnitId!);
       if (idx != null) restoredSection = idx;
     } else if (_profile.lastUnitId != null) {
       final idx = sectionIndexForUnit(_profile.lastUnitId!);
       if (idx != null) restoredSection = idx;
     }
+
     if (curriculum.sections.isNotEmpty) {
       _selectedSectionIndex =
           restoredSection.clamp(0, curriculum.sections.length - 1);
+    } else {
+      _selectedSectionIndex = 0;
+    }
+  }
+
+  Future<void> _reloadFromDb() async {
+    _profile = await db.loadProfile();
+    _enrolledLanguages = await db.loadEnrolledLanguages();
+    _installedPacks = await db.loadInstalledLanguagePacks();
+
+    // Ensure active language has an enrollment entry
+    final activeLang = _profile.activeLanguageId;
+    if (!_enrolledLanguages.containsKey(activeLang)) {
+      final entry = EnrolledLanguage(
+        languageId: activeLang,
+        dialectId: _profile.activeDialectId,
+        isPrimary: _profile.primaryLanguageId == activeLang,
+        enrolledAt: DateTime.now().millisecondsSinceEpoch,
+        lastSectionIndex: _profile.lastSectionIndex,
+        lastUnitId: _profile.lastUnitId,
+        totalXp: activeLang == 'es' ? _profile.totalXp : 0,
+        totalAnswered: activeLang == 'es' ? _profile.totalAnswered : 0,
+        totalCorrect: activeLang == 'es' ? _profile.totalCorrect : 0,
+      );
+      _enrolledLanguages[activeLang] = entry;
+      await db.saveEnrolledLanguage(entry);
     }
 
+    await _reloadLanguageScopedProgress(activeLang);
+    _dailyActivities = await db.loadDailyActivities();
     _reconcileStreakOnLoad();
+  }
+
+  /// Loads ONLY the specified language's progress so languages NEVER mix!
+  Future<void> _reloadLanguageScopedProgress(String languageId) async {
+    _activeSession = await db.loadActiveLessonSession(languageId: languageId);
+    _lessonProgress = await db.loadLessonProgress(languageId: languageId);
+    _srsRecords = await db.loadSrsRecords(languageId: languageId);
+    _seenWords = await db.loadSeenWords(languageId: languageId);
+  }
+
+  Future<void> setInterfaceLanguage(String code) async {
+    _profile = _profile.copyWith(interfaceLanguage: code);
+    await db.saveProfile(_profile);
+    hapticLight();
+    notifyListeners();
+  }
+
+  Future<void> setKnownLanguage(String code) async {
+    _profile = _profile.copyWith(knownLanguage: code);
+    await db.saveProfile(_profile);
+    notifyListeners();
+  }
+
+  Future<void> completeOnboarding({
+    required String interfaceLanguage,
+    required String knownLanguage,
+    required String learningLanguageId,
+    required String dialectId,
+    void Function(LanguagePackInstallProgress)? onPackProgress,
+  }) async {
+    final spec = LilonLanguageCatalog.byId(learningLanguageId);
+    final chosenDialect = spec.dialectById(dialectId);
+
+    // Install pack automatically if it's a verified downloadable/modular pack
+    if (spec.hasInstallablePack && !isPackInstalled(spec.languageId)) {
+      await installLanguagePack(
+        spec.languageId,
+        dialectId: chosenDialect.dialectId,
+        onProgress: onPackProgress,
+      );
+    }
+
+    // If user chose an in-development language, keep it bookmarked as enrolled
+    // while activating a verified pack if needed; otherwise activate chosen language!
+    final targetActiveId =
+        spec.hasInstallablePack ? spec.languageId : 'es';
+    final targetActiveSpec = LilonLanguageCatalog.byId(targetActiveId);
+    final targetDialectId = spec.hasInstallablePack
+        ? chosenDialect.dialectId
+        : targetActiveSpec.dialects.first.dialectId;
+
+    // Enroll the selected language
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final selectedEnrollment = EnrolledLanguage(
+      languageId: spec.languageId,
+      dialectId: chosenDialect.dialectId,
+      isPrimary: true,
+      enrolledAt: now,
+    );
+    _enrolledLanguages[spec.languageId] = selectedEnrollment;
+    await db.saveEnrolledLanguage(selectedEnrollment);
+
+    if (targetActiveId != spec.languageId &&
+        !_enrolledLanguages.containsKey(targetActiveId)) {
+      final fallbackEnroll = EnrolledLanguage(
+        languageId: targetActiveId,
+        dialectId: targetDialectId,
+        isPrimary: false,
+        enrolledAt: now,
+      );
+      _enrolledLanguages[targetActiveId] = fallbackEnroll;
+      await db.saveEnrolledLanguage(fallbackEnroll);
+    }
+
+    _profile = _profile.copyWith(
+      interfaceLanguage: interfaceLanguage,
+      knownLanguage: knownLanguage,
+      activeLanguageId: targetActiveId,
+      activeDialectId: targetDialectId,
+      primaryLanguageId: spec.languageId,
+      onboardingCompleted: true,
+      ttsLocale: targetActiveId == 'es' ? targetDialectId : _profile.ttsLocale,
+    );
+    await db.saveProfile(_profile);
+
+    await _reloadLanguageScopedProgress(targetActiveId);
+    await _loadActiveLanguageCurriculum();
+    audio.ttsEnabled = activeSpeechCapabilities.ttsVerified;
+    if (activeSpeechCapabilities.ttsVerified &&
+        activeSpeechCapabilities.ttsLocale != null) {
+      await audio.setLocale(activeSpeechCapabilities.ttsLocale!);
+    }
+    notifyListeners();
+  }
+
+  /// Installs a verified modular language pack locally with SHA-256 verification.
+  Future<InstalledLanguagePack> installLanguagePack(
+    String languageId, {
+    String? dialectId,
+    void Function(LanguagePackInstallProgress progress)? onProgress,
+  }) async {
+    final spec = LilonLanguageCatalog.byId(languageId);
+    final chosenDialect = spec.dialectById(dialectId);
+    final installed = await packManager.installPack(
+      course: spec,
+      dialectId: chosenDialect.dialectId,
+      onProgress: onProgress,
+    );
+
+    _installedPacks[languageId] = installed;
+    await db.saveInstalledLanguagePack(installed);
+
+    if (!_enrolledLanguages.containsKey(languageId)) {
+      final enroll = EnrolledLanguage(
+        languageId: languageId,
+        dialectId: chosenDialect.dialectId,
+        isPrimary: _enrolledLanguages.isEmpty,
+        enrolledAt: DateTime.now().millisecondsSinceEpoch,
+      );
+      _enrolledLanguages[languageId] = enroll;
+      await db.saveEnrolledLanguage(enroll);
+    }
+
+    notifyListeners();
+    return installed;
+  }
+
+  /// Removes a downloaded language pack to free storage WITHOUT deleting any
+  /// user progress, completed lessons, XP, or SRS records!
+  Future<void> removeLanguagePack(String languageId) async {
+    final spec = LilonLanguageCatalog.maybeById(languageId);
+    if (spec?.isPrebundled == true) return; // Pre-bundled Spanish stays intact
+
+    final pack = _installedPacks.remove(languageId);
+    if (pack != null) {
+      await packManager.removePackFiles(pack);
+    }
+    await db.deleteInstalledLanguagePack(languageId);
+
+    // If the currently active pack was removed, switch cleanly back to Spanish
+    if (_profile.activeLanguageId == languageId) {
+      await switchLearningLanguage('es', dialectId: _profile.ttsLocale);
+      return;
+    }
+    notifyListeners();
+  }
+
+  /// Switches the active learning language & dialect, preserving all previous
+  /// language progress independently and lazily loading only the new pack.
+  Future<void> switchLearningLanguage(
+    String languageId, {
+    String? dialectId,
+  }) async {
+    final spec = LilonLanguageCatalog.byId(languageId);
+    final existingEnroll = _enrolledLanguages[languageId];
+    final chosenDialect = spec.dialectById(
+      dialectId ?? existingEnroll?.dialectId,
+    );
+
+    // Save current language's section index before switching away
+    final prevLangId = _profile.activeLanguageId;
+    final prevEnroll = _enrolledLanguages[prevLangId];
+    if (prevEnroll != null) {
+      final updatedPrev = prevEnroll.copyWith(
+        lastSectionIndex: _selectedSectionIndex,
+      );
+      _enrolledLanguages[prevLangId] = updatedPrev;
+      await db.saveEnrolledLanguage(updatedPrev);
+    }
+
+    // Create or update enrollment for target language
+    final targetEnroll = (existingEnroll ??
+            EnrolledLanguage(
+              languageId: languageId,
+              dialectId: chosenDialect.dialectId,
+              isPrimary: _profile.primaryLanguageId == languageId,
+              enrolledAt: DateTime.now().millisecondsSinceEpoch,
+            ))
+        .copyWith(dialectId: chosenDialect.dialectId);
+    _enrolledLanguages[languageId] = targetEnroll;
+    await db.saveEnrolledLanguage(targetEnroll);
+
+    _profile = _profile.copyWith(
+      activeLanguageId: languageId,
+      activeDialectId: chosenDialect.dialectId,
+      lastSectionIndex: targetEnroll.lastSectionIndex,
+      lastUnitId: targetEnroll.lastUnitId,
+      ttsLocale: languageId == 'es' ? chosenDialect.dialectId : _profile.ttsLocale,
+    );
+    await db.saveProfile(_profile);
+
+    await _reloadLanguageScopedProgress(languageId);
+    await _loadActiveLanguageCurriculum();
+    audio.ttsEnabled = activeSpeechCapabilities.ttsVerified;
+
+    if (activeSpeechCapabilities.ttsVerified &&
+        activeSpeechCapabilities.ttsLocale != null) {
+      await audio.setLocale(activeSpeechCapabilities.ttsLocale!);
+    }
+    hapticLight();
+    notifyListeners();
+  }
+
+  Future<void> setPrimaryLanguage(String languageId) async {
+    _profile = _profile.copyWith(primaryLanguageId: languageId);
+    await db.saveProfile(_profile);
+
+    for (final entry in _enrolledLanguages.entries.toList()) {
+      final updated = entry.value.copyWith(
+        isPrimary: entry.key == languageId,
+      );
+      _enrolledLanguages[entry.key] = updated;
+      await db.saveEnrolledLanguage(updated);
+    }
+    hapticLight();
+    notifyListeners();
   }
 
   int? sectionIndexForUnit(String unitId) {
@@ -122,31 +417,42 @@ class AppState extends ChangeNotifier {
     return null;
   }
 
-  /// Returns true if this Spanish word/phrase has already been completed in a
-  /// previous lesson (`seen_words` table).
-  bool isWordSeen(String spanishWord) {
-    final key = WordHintLookup.normalizeKey(spanishWord);
+  /// Returns true if this vocabulary word has already been completed in the
+  /// active learning language (`seen_words` table).
+  bool isWordSeen(String word) {
+    final key = WordHintLookup.normalizeKey(word);
     if (key.isEmpty) return true;
     return _seenWords.containsKey(key);
   }
 
   /// Marks all vocabulary words taught/practiced in a completed lesson as seen
-  /// so their "NEW WORD" highlight clears in future lessons.
+  /// for the active learning language.
   Future<void> markLessonWordsSeen(CurriculumUnit unit, Lesson lesson) async {
     final now = DateTime.now().millisecondsSinceEpoch;
+    final langId = _profile.activeLanguageId;
     final teachCards = LessonVocabHelper.buildTeachCards(unit, lesson);
     final toSave = <SeenWord>[];
 
-    void addTokens(String spanish, String vocabId) {
-      final fullKey = WordHintLookup.normalizeKey(spanish);
+    void addTokens(String targetText, String vocabId) {
+      final fullKey = WordHintLookup.normalizeKey(targetText);
       if (fullKey.isNotEmpty && !_seenWords.containsKey(fullKey)) {
-        final sw = SeenWord(wordKey: fullKey, vocabId: vocabId, seenAt: now);
+        final sw = SeenWord(
+          wordKey: fullKey,
+          languageId: langId,
+          vocabId: vocabId,
+          seenAt: now,
+        );
         _seenWords[fullKey] = sw;
         toSave.add(sw);
       }
-      for (final token in WordHintLookup.extractWordKeys(spanish)) {
+      for (final token in WordHintLookup.extractWordKeys(targetText)) {
         if (token.length >= 3 && !_seenWords.containsKey(token)) {
-          final sw = SeenWord(wordKey: token, vocabId: vocabId, seenAt: now);
+          final sw = SeenWord(
+            wordKey: token,
+            languageId: langId,
+            vocabId: vocabId,
+            seenAt: now,
+          );
           _seenWords[token] = sw;
           toSave.add(sw);
         }
@@ -169,11 +475,12 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> markWordKeySeen(String spanish, {String vocabId = ''}) async {
-    final key = WordHintLookup.normalizeKey(spanish);
+  Future<void> markWordKeySeen(String word, {String vocabId = ''}) async {
+    final key = WordHintLookup.normalizeKey(word);
     if (key.isEmpty || _seenWords.containsKey(key)) return;
     final sw = SeenWord(
       wordKey: key,
+      languageId: _profile.activeLanguageId,
       vocabId: vocabId,
       seenAt: DateTime.now().millisecondsSinceEpoch,
     );
@@ -257,6 +564,17 @@ class AppState extends ChangeNotifier {
       lastUnitId: firstUnitId,
     );
     db.saveProfile(_profile);
+
+    final enrolled = _enrolledLanguages[_profile.activeLanguageId];
+    if (enrolled != null) {
+      final updated = enrolled.copyWith(
+        lastSectionIndex: index,
+        lastUnitId: firstUnitId,
+      );
+      _enrolledLanguages[_profile.activeLanguageId] = updated;
+      db.saveEnrolledLanguage(updated);
+    }
+
     hapticLight();
     notifyListeners();
   }
@@ -269,17 +587,39 @@ class AppState extends ChangeNotifier {
       lastUnitId: unitId,
     );
     await db.saveProfile(_profile);
+
+    final enrolled = _enrolledLanguages[_profile.activeLanguageId];
+    if (enrolled != null) {
+      final updated = enrolled.copyWith(
+        lastSectionIndex: secIdx,
+        lastUnitId: unitId,
+      );
+      _enrolledLanguages[_profile.activeLanguageId] = updated;
+      await db.saveEnrolledLanguage(updated);
+    }
   }
 
   Future<void> saveActiveSession(ActiveLessonSession session) async {
-    _activeSession = session;
-    final secIdx = sectionIndexForUnit(session.unitId) ?? _selectedSectionIndex;
+    final scoped = ActiveLessonSession(
+      languageId: _profile.activeLanguageId,
+      unitId: session.unitId,
+      lessonId: session.lessonId,
+      phase: session.phase,
+      currentIndex: session.currentIndex,
+      answeredCorrectly: session.answeredCorrectly,
+      answeredIncorrectly: session.answeredIncorrectly,
+      retryExerciseIds: session.retryExerciseIds,
+      sessionXpEarned: session.sessionXpEarned,
+      lastUpdated: session.lastUpdated,
+    );
+    _activeSession = scoped;
+    final secIdx = sectionIndexForUnit(scoped.unitId) ?? _selectedSectionIndex;
     _selectedSectionIndex = secIdx;
     _profile = _profile.copyWith(
       lastSectionIndex: secIdx,
-      lastUnitId: session.unitId,
+      lastUnitId: scoped.unitId,
     );
-    await db.saveActiveLessonSession(session);
+    await db.saveActiveLessonSession(scoped);
     await db.saveProfile(_profile);
     notifyListeners();
   }
@@ -314,7 +654,8 @@ class AppState extends ChangeNotifier {
   }
 
   bool isLessonInProgress(String lessonId) {
-    return _activeSession?.lessonId == lessonId;
+    return _activeSession?.lessonId == lessonId &&
+        _activeSession?.languageId == _profile.activeLanguageId;
   }
 
   double unitCompletionRatio(CurriculumUnit unit) {
@@ -328,9 +669,10 @@ class AppState extends ChangeNotifier {
   }
 
   /// Finds either the active mid-lesson checkpoint or the very next unfinished
-  /// lesson in the current section (falling back to the first lesson).
+  /// lesson in the current section.
   (CurriculumUnit, Lesson, bool isResume)? nextRecommendedLesson() {
-    if (_activeSession != null) {
+    if (_activeSession != null &&
+        _activeSession!.languageId == _profile.activeLanguageId) {
       final u = curriculum.unitById(_activeSession!.unitId);
       final l = curriculum.lessonById(_activeSession!.lessonId);
       if (u != null && l != null) return (u, l, true);
@@ -405,6 +747,16 @@ class AppState extends ChangeNotifier {
     );
     await db.saveProfile(_profile);
 
+    final enrolled = _enrolledLanguages[_profile.activeLanguageId];
+    if (enrolled != null) {
+      final updated = enrolled.copyWith(
+        totalAnswered: enrolled.totalAnswered + 1,
+        totalCorrect: enrolled.totalCorrect + (isCorrect ? 1 : 0),
+      );
+      _enrolledLanguages[_profile.activeLanguageId] = updated;
+      await db.saveEnrolledLanguage(updated);
+    }
+
     if (vocabId != null && vocabId.isNotEmpty) {
       await recordSrsQuality(
         vocabId: vocabId,
@@ -423,6 +775,7 @@ class AppState extends ChangeNotifier {
     final existing = _srsRecords[vocabId] ??
         SrsRecord(
           vocabId: vocabId,
+          languageId: _profile.activeLanguageId,
           unitId: unitId,
           nextReviewAt: DateTime.now().millisecondsSinceEpoch,
         );
@@ -443,9 +796,11 @@ class AppState extends ChangeNotifier {
     required int earnedXp,
     CurriculumUnit? unitOverride,
   }) async {
+    final langId = _profile.activeLanguageId;
     final existing = _lessonProgress[lesson.id];
     final updated = LessonProgress(
       lessonId: lesson.id,
+      languageId: langId,
       completedCount: (existing?.completedCount ?? 0) + 1,
       bestAccuracy: existing == null
           ? accuracy
@@ -463,6 +818,7 @@ class AppState extends ChangeNotifier {
         if (!_srsRecords.containsKey(v.id)) {
           final seed = SrsRecord(
             vocabId: v.id,
+            languageId: langId,
             unitId: unit.id,
             repetitions: 1,
             intervalDays: 1,
@@ -474,8 +830,6 @@ class AppState extends ChangeNotifier {
         }
       }
       await db.saveSrsRecordsBatch(newSeeds);
-
-      // Mark this lesson's new words as seen in SQLite so highlights clear in future lessons!
       await markLessonWordsSeen(unit, lesson);
     }
 
@@ -529,6 +883,14 @@ class AppState extends ChangeNotifier {
     );
     await db.saveProfile(_profile);
 
+    // Track independent XP inside the active language enrollment too
+    final enrolled = _enrolledLanguages[_profile.activeLanguageId];
+    if (enrolled != null) {
+      final updatedEnroll = enrolled.copyWith(totalXp: enrolled.totalXp + xp);
+      _enrolledLanguages[_profile.activeLanguageId] = updatedEnroll;
+      await db.saveEnrolledLanguage(updatedEnroll);
+    }
+
     final prevDay = _dailyActivities[today];
     final updatedDay = DailyActivity(
       date: today,
@@ -547,7 +909,11 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> setTtsLocale(String locale) async {
-    _profile = _profile.copyWith(ttsLocale: locale);
+    _profile = _profile.copyWith(
+      ttsLocale: locale,
+      activeDialectId:
+          _profile.activeLanguageId == 'es' ? locale : _profile.activeDialectId,
+    );
     await db.saveProfile(_profile);
     await audio.setLocale(locale);
     notifyListeners();
@@ -572,13 +938,19 @@ class AppState extends ChangeNotifier {
   Future<void> importBackupJson(String jsonString) async {
     await db.importBackupJson(jsonString);
     await _reloadFromDb();
-    await audio.setLocale(_profile.ttsLocale);
+    await _loadActiveLanguageCurriculum();
+    if (activeSpeechCapabilities.ttsVerified) {
+      await audio.setLocale(
+        activeSpeechCapabilities.ttsLocale ?? _profile.ttsLocale,
+      );
+    }
     notifyListeners();
   }
 
   Future<void> resetAllProgress() async {
     await db.resetAllProgress();
     await _reloadFromDb();
+    await _loadActiveLanguageCurriculum();
     notifyListeners();
   }
 
