@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "language_id": "ne",
-  "audio_pack_version": "1.0.1",
+  "audio_pack_version": "1.0.2",
   "recordings": [
     {
       "recording_id": "ne_ne-NP_a1_u1_v1_60995d_518228",
@@ -2505,5 +2505,5 @@
     }
   ],
   "withdrawn_recording_ids": [],
-  "updated_at_utc": "2026-12-26T21:52:05.640844+00:00"
+  "updated_at_utc": "2026-12-26T21:53:40.112856+00:00"
 }
