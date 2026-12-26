@@ -48,11 +48,41 @@ class BatchSubmissionResult {
   });
 }
 
+class BackendHealthStatus {
+  final bool healthy;
+  final String status;
+  final String repository;
+  final int minBatchSize;
+  final bool githubPushConfigured;
+  final String? errorMessage;
+
+  const BackendHealthStatus({
+    required this.healthy,
+    this.status = 'unknown',
+    this.repository = '',
+    this.minBatchSize = 20,
+    this.githubPushConfigured = false,
+    this.errorMessage,
+  });
+}
+
 /// Manages contributor invitation sessions (zero GitHub tokens in app!),
 /// client-side WAV acoustic validation, local unfinished batch persistence,
 /// temporary assignment reservations, minimum-20 batch submission, and real
 /// contributor progress history.
 class CommunitySubmissionService {
+  /// Default live production Render backend URL (overrideable via
+  /// `--dart-define=LILON_BACKEND_URL=http://...` for local development).
+  static const String defaultProductionBackendUrl = String.fromEnvironment(
+    'LILON_BACKEND_URL',
+    defaultValue: 'https://lilon-submission-backend.onrender.com',
+  );
+
+  /// Generous timeout (90s) to handle Render Free Tier cold-start wake-up (~50s).
+  static const Duration coldStartTimeout = Duration(seconds: 90);
+  static const String wakeUpNotice =
+      'Waking up community server (may take up to 60s)...';
+
   static const int minFileBytes = 1024;
   static const int maxFileBytes = 2 * 1024 * 1024;
   static const double minDurationSec = 0.25;
@@ -113,6 +143,48 @@ class CommunitySubmissionService {
 
   static bool isValidEmail(String email) => _emailRegex.hasMatch(email.trim());
 
+  /// Verifies `/api/v1/health` with a generous 90s cold-start timeout for
+  /// Render Free Tier wake-up.
+  Future<BackendHealthStatus> checkBackendHealth({String? backendUrl}) async {
+    final target = (backendUrl ?? defaultProductionBackendUrl)
+        .trim()
+        .replaceAll(RegExp(r'/+$'), '');
+    if (target.isEmpty) {
+      return const BackendHealthStatus(
+        healthy: false,
+        errorMessage: 'Offline local mode (no community server configured).',
+      );
+    }
+    try {
+      final resp = await _http
+          .get(
+            Uri.parse('$target/api/v1/health'),
+            headers: const {'Accept': 'application/json'},
+          )
+          .timeout(coldStartTimeout);
+      if (resp.statusCode != 200) {
+        return BackendHealthStatus(
+          healthy: false,
+          errorMessage: 'Server returned HTTP ${resp.statusCode}.',
+        );
+      }
+      final body = jsonDecode(resp.body) as Map<String, dynamic>;
+      final status = (body['status'] as String?) ?? 'unknown';
+      return BackendHealthStatus(
+        healthy: status == 'ok',
+        status: status,
+        repository: (body['repository'] as String?) ?? '',
+        minBatchSize: (body['min_batch_size'] as int?) ?? 20,
+        githubPushConfigured: (body['github_push_configured'] as bool?) ?? false,
+      );
+    } catch (e) {
+      return BackendHealthStatus(
+        healthy: false,
+        errorMessage: 'Could not reach server: $e',
+      );
+    }
+  }
+
   /// Simple contributor identification (Section 8):
   /// Generates display-only `LILON-Name` plus a unique internal ID so duplicate
   /// names never collide. Stores email strictly privately — NEVER published in
@@ -154,7 +226,7 @@ class CommunitySubmissionService {
               'dialect_id': dialectId,
             }),
           )
-          .timeout(const Duration(seconds: 10));
+          .timeout(coldStartTimeout);
       if (resp.statusCode != 200) {
         throw StateError(
           'Contributor registration failed (HTTP ${resp.statusCode}).',
@@ -225,7 +297,7 @@ class CommunitySubmissionService {
               'pseudonym': cleanAlias,
             }),
           )
-          .timeout(const Duration(seconds: 10));
+          .timeout(coldStartTimeout);
       if (resp.statusCode != 200) {
         throw StateError('Invite code was rejected by the submission server (HTTP ${resp.statusCode}).');
       }
@@ -646,7 +718,7 @@ class CommunitySubmissionService {
               'recordings': recPayload,
             }),
           )
-          .timeout(const Duration(seconds: 45));
+          .timeout(coldStartTimeout);
 
       if (resp.statusCode != 200) {
         throw StateError('Submission server rejected batch (HTTP ${resp.statusCode}).');

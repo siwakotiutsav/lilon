@@ -37,6 +37,7 @@ class TrainVoiceScreen extends StatefulWidget {
   final CommunityCatalogService? catalogOverride;
   final CommunitySubmissionService? submissionOverride;
   final List<CommunityPromptItem>? promptsOverride;
+  final String? initialBackendUrlOverride;
 
   const TrainVoiceScreen({
     super.key,
@@ -44,6 +45,7 @@ class TrainVoiceScreen extends StatefulWidget {
     this.catalogOverride,
     this.submissionOverride,
     this.promptsOverride,
+    this.initialBackendUrlOverride,
   });
 
   @override
@@ -80,6 +82,8 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
   // Single-word recorder state (Section 11)
   bool _recording = false;
   bool _listening = false;
+  bool _serverBusy = false;
+  String? _serverHealthMessage;
   String? _capturedTempPath;
   AudioValidationReport? _capturedValidation;
   String? _statusMsg;
@@ -152,6 +156,8 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
     super.initState();
     _catalog = widget.catalogOverride ?? appState.communityCatalog;
     _submission = widget.submissionOverride ?? appState.communitySubmissions;
+    _serverUrlCtrl.text = widget.initialBackendUrlOverride ??
+        CommunitySubmissionService.defaultProductionBackendUrl;
     final defaultCourse =
         (appState.activeCourse.isNepalLanguage && appState.activeCourse.hasInstallablePack)
             ? appState.activeCourse
@@ -175,7 +181,11 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
           _session = saved;
           _nameCtrl.text = saved.pseudonym;
           _emailCtrl.text = saved.privateEmail;
-          _serverUrlCtrl.text = saved.backendUrl;
+          if (widget.initialBackendUrlOverride == null) {
+            _serverUrlCtrl.text = saved.backendUrl.trim().isNotEmpty
+                ? saved.backendUrl.trim()
+                : CommunitySubmissionService.defaultProductionBackendUrl;
+          }
           _preferredMascotId = saved.preferredMascotId;
           _voiceCategory = saved.voiceCategory;
           if (_recordableCourses.any((c) => c.languageId == saved.spokenLanguageId)) {
@@ -185,6 +195,24 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
         }
       });
     } catch (_) {}
+  }
+
+  Future<void> _checkCommunityServerHealth() async {
+    appState.hapticLight();
+    setState(() {
+      _serverBusy = true;
+      _serverHealthMessage = CommunitySubmissionService.wakeUpNotice;
+    });
+    final res = await _submission.checkBackendHealth(
+      backendUrl: _serverUrlCtrl.text,
+    );
+    if (!mounted) return;
+    setState(() {
+      _serverBusy = false;
+      _serverHealthMessage = res.healthy
+          ? 'Community server online (${res.repository}${res.githubPushConfigured ? " • GitHub push ready" : ""})'
+          : (res.errorMessage ?? 'Community server unavailable right now.');
+    });
   }
 
   @override
@@ -317,6 +345,13 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
 
   Future<void> _submitIdentificationForm() async {
     appState.hapticLight();
+    final hasRemote = _serverUrlCtrl.text.trim().isNotEmpty;
+    if (hasRemote) {
+      setState(() {
+        _serverBusy = true;
+        _statusMsg = CommunitySubmissionService.wakeUpNotice;
+      });
+    }
     try {
       final session = await _submission.registerContributor(
         name: _nameCtrl.text,
@@ -330,13 +365,19 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
       );
       if (!mounted) return;
       setState(() {
+        _serverBusy = false;
         _session = session;
         _statusMsg = null;
         _stage = _TrainVoiceStage.record;
       });
       await _loadVerifiedLessonPrompts();
     } catch (e) {
-      if (mounted) setState(() => _statusMsg = e.toString());
+      if (mounted) {
+        setState(() {
+          _serverBusy = false;
+          _statusMsg = e.toString();
+        });
+      }
     }
   }
 
@@ -464,6 +505,12 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
       });
       return;
     }
+    if (session.backendUrl.trim().isNotEmpty) {
+      setState(() {
+        _serverBusy = true;
+        _statusMsg = CommunitySubmissionService.wakeUpNotice;
+      });
+    }
     try {
       final result = await _submission.submitBatch(
         session: session,
@@ -477,6 +524,7 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
       );
       if (!mounted) return;
       setState(() {
+        _serverBusy = false;
         _lastSubmittedCount = result.acceptedCount;
         _draftBatch = null;
         _statusMsg = null;
@@ -484,7 +532,12 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
       });
       await _loadVerifiedLessonPrompts();
     } catch (e) {
-      if (mounted) setState(() => _statusMsg = 'Submission error: $e');
+      if (mounted) {
+        setState(() {
+          _serverBusy = false;
+          _statusMsg = 'Submission error: $e';
+        });
+      }
     }
   }
 
@@ -676,6 +729,32 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
           icon: const Icon(Icons.groups_rounded),
           label: const Text('Community Contributors & Attribution'),
         ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          key: const ValueKey('train_voice_check_server_btn'),
+          onPressed: _serverBusy ? null : _checkCommunityServerHealth,
+          icon: _serverBusy
+              ? const SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Icon(Icons.cloud_done_outlined),
+          label: Text(
+            _serverBusy
+                ? CommunitySubmissionService.wakeUpNotice
+                : 'Check Community Server Status',
+          ),
+        ),
+        if (_serverHealthMessage != null) ...[
+          const SizedBox(height: 6),
+          Text(
+            _serverHealthMessage!,
+            key: const ValueKey('train_voice_server_health_msg'),
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+          ),
+        ],
         const SizedBox(height: 14),
         TextButton.icon(
           onPressed: () => Navigator.of(context).push(

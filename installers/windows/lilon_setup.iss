@@ -3,7 +3,7 @@
 ; Strictly GitHub-only, non-commercial distribution: https://github.com/siwakotiutsav/lilon
 
 #ifndef MyAppVersion
-  #define MyAppVersion "4.1.0"
+  #define MyAppVersion "4.2.0"
 #endif
 
 #define MyAppName "LILON"
@@ -21,6 +21,12 @@ AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}/issues
 AppUpdatesURL={#MyAppURL}/releases
+VersionInfoVersion={#MyAppVersion}.0
+VersionInfoCompany={#MyAppPublisher}
+VersionInfoProductName={#MyAppFullName}
+VersionInfoProductVersion={#MyAppVersion}.0
+VersionInfoDescription=Offline-first multilingual language learning platform for Nepal's indigenous languages
+VersionInfoCopyright=Copyright (c) 2026 LILON Contributors (Non-Commercial GitHub-Only)
 DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 AllowNoIcons=yes

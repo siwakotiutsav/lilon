@@ -152,6 +152,8 @@ class _ContributorStudioScreenState extends State<ContributorStudioScreen>
         ? appState.activeLanguageId
         : 'ne';
     _selectedDialectId = _course.dialects.first.dialectId;
+    _backendUrlCtrl.text =
+        CommunitySubmissionService.defaultProductionBackendUrl;
     _bootstrapStudio();
   }
 
@@ -164,7 +166,9 @@ class _ContributorStudioScreenState extends State<ContributorStudioScreen>
       _session = session;
       if (session != null) {
         _pseudonymCtrl.text = session.pseudonym;
-        _backendUrlCtrl.text = session.backendUrl;
+        _backendUrlCtrl.text = session.backendUrl.trim().isNotEmpty
+            ? session.backendUrl.trim()
+            : CommunitySubmissionService.defaultProductionBackendUrl;
         _preferredMascotId = session.preferredMascotId;
       }
       _history = history;
@@ -758,8 +762,9 @@ class _ContributorStudioScreenState extends State<ContributorStudioScreen>
                           key: const ValueKey('contrib_backend_url_field'),
                           controller: _backendUrlCtrl,
                           decoration: const InputDecoration(
-                            labelText: 'Submission Server URL (Optional — pushes to GitHub)',
-                            hintText: 'https://your-lilon-backend.onrender.com',
+                            labelText: 'Submission Server URL (Live Render Default)',
+                            hintText:
+                                CommunitySubmissionService.defaultProductionBackendUrl,
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),

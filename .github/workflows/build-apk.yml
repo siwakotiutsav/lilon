@@ -122,6 +122,26 @@ jobs:
           & $iscc "/DMyAppVersion=${{ needs.validate-and-test.outputs.semver }}" "installers\windows\lilon_setup.iss"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+      - name: Optional Authenticode signing (gated on paid cert secrets; never fakes self-signed certs)
+        shell: pwsh
+        env:
+          WINDOWS_CERT_PFX_BASE64: ${{ secrets.WINDOWS_CERT_PFX_BASE64 }}
+          WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:WINDOWS_CERT_PFX_BASE64) -or [string]::IsNullOrWhiteSpace($env:WINDOWS_CERT_PASSWORD)) {
+            Write-Host "No paid Windows Authenticode certificate configured — shipping clean unsigned installer with full publisher metadata and SHA256SUMS.txt."
+            exit 0
+          }
+          $pfxPath = Join-Path $env:RUNNER_TEMP "lilon-codesign.pfx"
+          [IO.File]::WriteAllBytes($pfxPath, [Convert]::FromBase64String($env:WINDOWS_CERT_PFX_BASE64))
+          $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Filter signtool.exe -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match 'x64' } | Select-Object -First 1 -ExpandProperty FullName
+          if (-not $signtool) { throw "signtool.exe not found on runner" }
+          $exe = Get-ChildItem "release_assets" -Filter "*-windows-x64-setup.exe" | Select-Object -First 1 -ExpandProperty FullName
+          & $signtool sign /f $pfxPath /p $env:WINDOWS_CERT_PASSWORD /fd SHA256 /tr "http://timestamp.digicert.com" /td SHA256 $exe
+          $code = $LASTEXITCODE
+          Remove-Item $pfxPath -Force -ErrorAction SilentlyContinue
+          if ($code -ne 0) { exit $code }
+
       - name: Upload Windows Installer (.exe) artifact
         uses: actions/upload-artifact@v4
         with:
@@ -136,10 +156,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Linux GTK & audio build dependencies
+      - name: Install Linux GTK, SQLite3 & GStreamer build/runtime dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev libsqlite3-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev dpkg-dev
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev libsqlite3-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-base gstreamer1.0-plugins-good dpkg-dev
 
       - name: Set up Flutter (stable)
         uses: subosito/flutter-action@v2
@@ -155,10 +175,17 @@ jobs:
       - name: Build Linux x64 release
         run: flutter build linux --release
 
-      - name: Build native Debian/Ubuntu Installer (.deb)
+      - name: Build & verify native Debian/Ubuntu Installer (.deb)
         run: |
           chmod +x installers/linux/build_deb.sh
           bash installers/linux/build_deb.sh "${{ needs.validate-and-test.outputs.semver }}"
+          # Verify .deb installs cleanly with zero missing shared libraries on Ubuntu!
+          sudo apt-get install -y "./release_assets/lilon-${{ needs.validate-and-test.outputs.tag }}-linux-x64.deb"
+          test -x /usr/local/bin/lilon
+          test -x /opt/lilon/spanish_lingo_offline
+          test -f /usr/share/applications/lilon.desktop
+          LD_LIBRARY_PATH="/opt/lilon/lib" ldd /opt/lilon/spanish_lingo_offline
+          ! LD_LIBRARY_PATH="/opt/lilon/lib" ldd /opt/lilon/spanish_lingo_offline | grep -q "not found"
 
       - name: Upload Linux Installer (.deb) artifact
         uses: actions/upload-artifact@v4
@@ -188,7 +215,13 @@ jobs:
       - name: Build macOS release
         run: flutter build macos --release
 
-      - name: Build native macOS Disk Image Installer (.dmg)
+      - name: Build, sign (optional Developer ID or ad-hoc for Apple Silicon) & verify macOS .dmg
+        env:
+          MACOS_CERT_P12_BASE64: ${{ secrets.MACOS_CERT_P12_BASE64 }}
+          MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
           chmod +x installers/macos/build_dmg.sh
           bash installers/macos/build_dmg.sh "${{ needs.validate-and-test.outputs.semver }}"
@@ -211,16 +244,13 @@ jobs:
           path: dist
           merge-multiple: true
 
-      - name: Remove any legacy portable desktop archives from release tag
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Generate SHA256SUMS.txt for download authenticity verification
         run: |
-          TAG="${{ needs.validate-and-test.outputs.tag }}"
-          for OLD in "lilon-${TAG}-windows-x64.zip" "lilon-${TAG}-windows-arm64.zip" "lilon-${TAG}-linux-x64.tar.gz" "lilon-${TAG}-macos-universal.zip"; do
-            gh release delete-asset "$TAG" "$OLD" --yes >/dev/null 2>&1 || true
-          done
+          cd dist
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
 
-      - name: Publish Release with Native Installers directly to public siwakotiutsav/lilon
+      - name: Publish Release with Native Installers & SHA256SUMS.txt to siwakotiutsav/lilon
         uses: softprops/action-gh-release@v2
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -232,17 +262,17 @@ jobs:
 
             **Official & Exclusive GitHub Release** — Non-commercial, unpaid, voluntary community project. Not distributed on Google Play, Apple App Store, F-Droid, or any third-party store.
 
-            ### Native Installers Included
+            ### Native Installers & Checksums
             - **Android:** `lilon-${{ needs.validate-and-test.outputs.tag }}-android.apk` *(also attached as `app-release.apk` for in-app updates)*
-            - **Windows (x64 Installer):** `lilon-${{ needs.validate-and-test.outputs.tag }}-windows-x64-setup.exe` *(Inno Setup wizard with Start Menu, Desktop shortcut & Add/Remove Programs uninstaller)*
+            - **Windows (x64 Installer):** `lilon-${{ needs.validate-and-test.outputs.tag }}-windows-x64-setup.exe` *(unsigned free open-source build: click **More info → Run anyway** — see `INSTALL.md`)*
             - **Linux (x64 Installer):** `lilon-${{ needs.validate-and-test.outputs.tag }}-linux-x64.deb` *(install via `sudo apt install ./lilon-${{ needs.validate-and-test.outputs.tag }}-linux-x64.deb`)*
-            - **macOS (Installer):** `lilon-${{ needs.validate-and-test.outputs.tag }}-macos.dmg` *(open DMG and drag `LILON.app` to `Applications`)*
+            - **macOS (Installer):** `lilon-${{ needs.validate-and-test.outputs.tag }}-macos.dmg` *(ad-hoc signed for Apple Silicon: right-click → **Open** or `xattr -dr com.apple.quarantine /Applications/LILON.app` — see `INSTALL.md`)*
+            - **Integrity Verification:** `SHA256SUMS.txt` *(verify every installer is authentic from `siwakotiutsav/lilon`)*
 
-            ### Highlights in v4.1.0
-            - **Strict GitHub-Only, Non-Commercial Policy:** Explicit `LICENSE`, `NOTICE`, and `README.md` prohibiting app-store re-uploads and affirming 100% unpaid voluntary collaboration & zero AI voice training.
-            - **Full Nepali (`ne-NP`) A1–C1 Curriculum Expansion:** Preserves all 16 verified Nepali Foundations entries & 32 offline WAV clips untouched while expanding to 5 CEFR sections, 29 units, 120 lessons, 286 vocab, and 833 exercises with honest `DRAFT_NEEDS_REVIEW` tags.
-            - **Subtle Nepal-Inspired Multicolor UI Polish:** Restrained Nepal Crimson (`#DC143C`), Deep Himalayan Blue (`#003893`), and muted Marigold/Prayer-Flag accents across crisp light & dark modes.
-            - **Flexible 20+ Batch Submissions & Zero-Cost Render Backend (`render.yaml`)** + **v4.0.0 Community Course Builder, Binary 👍/👎 Curation, Voice Diversity Pruning & Contributor Attribution**.
+            ### What's New in v4.2.0
+            - **Live Render Backend Wired by Default:** Connects directly to `https://lilon-submission-backend.onrender.com` (overridable via `--dart-define=LILON_BACKEND_URL=...`) with 90-second cold-start wake-up timeouts and clear *"Waking up community server (may take up to 60s)..."* feedback.
+            - **Installer Trust, Optional Paid-Cert Signing & Linux Runtime Fixes:** Optional Authenticode / Apple notarization CI hooks, Apple Silicon ad-hoc signing + DMG mount verification, complete Linux GTK3/SQLite3/GStreamer `.deb` runtime dependencies verified via live `apt-get install` & `ldd` in CI, `SHA256SUMS.txt`, and `INSTALL.md`.
+            - **Complete Nepali (`ne-NP`) A1–C1 Curriculum Verified:** All 5 CEFR sections, 29 units (2 verified Foundations + 27 canonical A1–C1), 120 lessons, 286 vocabulary items (16 verified untouched + 270 `DRAFT_NEEDS_REVIEW`), and 833 exercises verified cleanly offline.
             - Built from commit `${{ github.sha }}`
           files: dist/*
           make_latest: true

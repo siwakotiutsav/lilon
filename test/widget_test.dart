@@ -3567,6 +3567,7 @@ void main() {
                 catalogOverride: catalog,
                 submissionOverride: submission,
                 promptsOverride: prompts,
+                initialBackendUrlOverride: '',
               ),
             ),
           ),
@@ -4310,6 +4311,116 @@ void main() {
       expect(workflow, contains('-windows-x64-setup.exe'));
       expect(workflow, contains('-linux-x64.deb'));
       expect(workflow, contains('-macos.dmg'));
+    });
+
+    test('v4.2.0 Live Render backend default URL, 90s cold-start health check, installers & exhaustive ne-NP zero-crash audit', () async {
+      // 1. Live Render backend URL default & 90s cold-start timeout
+      expect(
+        CommunitySubmissionService.defaultProductionBackendUrl,
+        equals('https://lilon-submission-backend.onrender.com'),
+      );
+      expect(
+        CommunitySubmissionService.coldStartTimeout.inSeconds,
+        greaterThanOrEqualTo(75),
+      );
+      expect(
+        CommunitySubmissionService.wakeUpNotice,
+        contains('Waking up community server'),
+      );
+
+      final mockClient = MockClient((req) async {
+        if (req.url.toString() ==
+            'https://lilon-submission-backend.onrender.com/api/v1/health') {
+          return http.Response(
+            jsonEncode({
+              'status': 'ok',
+              'architecture': 'single_repository',
+              'repository': 'siwakotiutsav/lilon',
+              'min_batch_size': 20,
+              'github_push_configured': true,
+            }),
+            200,
+          );
+        }
+        return http.Response('{"error":"not_found"}', 404);
+      });
+      final sub = CommunitySubmissionService(httpClient: mockClient);
+      final health = await sub.checkBackendHealth();
+      expect(health.healthy, isTrue);
+      expect(health.githubPushConfigured, isTrue);
+      expect(health.repository, equals('siwakotiutsav/lilon'));
+
+      // 2. INSTALL.md, SHA256SUMS.txt, optional paid signing & Linux .deb checks
+      final installGuide = File('INSTALL.md').readAsStringSync();
+      expect(installGuide, contains('More info'));
+      expect(installGuide, contains('Run anyway'));
+      expect(installGuide, contains('com.apple.quarantine'));
+      expect(installGuide, contains('sudo apt install'));
+      expect(installGuide, contains('SHA256SUMS.txt'));
+
+      final workflow = File('.github/workflows/build-apk.yml').readAsStringSync();
+      expect(workflow, contains('WINDOWS_CERT_PFX_BASE64'));
+      expect(workflow, contains('MACOS_CERT_P12_BASE64'));
+      expect(workflow, contains('SHA256SUMS.txt'));
+      expect(workflow, contains('ldd /opt/lilon/spanish_lingo_offline'));
+
+      final linuxScript = File('installers/linux/build_deb.sh').readAsStringSync();
+      expect(linuxScript, contains('gstreamer1.0-plugins-good'));
+      expect(linuxScript, contains('LD_LIBRARY_PATH'));
+      final macScript = File('installers/macos/build_dmg.sh').readAsStringSync();
+      expect(macScript, contains('codesign --force --deep --sign -'));
+      expect(macScript, contains('hdiutil attach'));
+
+      // 3. Exhaustive zero-crash audit of full Nepali (ne-NP) against ALL 5 Spanish A1-C1 JSON files
+      final expectedUnits = <String>{};
+      final expectedLessons = <String>{};
+      final expectedVocabs = <String>{};
+      for (final f in [
+        'section_a1.json',
+        'section_a2.json',
+        'section_b1.json',
+        'section_b2.json',
+        'section_c1.json',
+      ]) {
+        final sec = jsonDecode(File('assets/curriculum/$f').readAsStringSync())
+            as Map<String, dynamic>;
+        for (final u in (sec['units'] as List<dynamic>)) {
+          final um = u as Map<String, dynamic>;
+          expectedUnits.add(um['id'] as String);
+          for (final v in (um['vocabulary'] as List<dynamic>)) {
+            expectedVocabs.add((v as Map)['id'] as String);
+          }
+          for (final l in (um['lessons'] as List<dynamic>)) {
+            expectedLessons.add((l as Map)['id'] as String);
+          }
+        }
+      }
+
+      final nePayload = jsonDecode(
+        File('assets/language_packs/ne_np_beginner_v1.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final repo = CurriculumRepository();
+      repo.loadFromPackJson(languageId: 'ne', payload: nePayload);
+
+      final actualUnits = repo.allUnits.map((u) => u.id).toSet();
+      final actualLessons = repo.allLessons.map((l) => l.id).toSet();
+      final actualVocabs = repo.allVocab.map((v) => v.id).toSet();
+
+      expect(actualUnits.containsAll(expectedUnits), isTrue);
+      expect(actualLessons.containsAll(expectedLessons), isTrue);
+      expect(actualVocabs.containsAll(expectedVocabs), isTrue);
+      // Preserved verified Foundations untouched
+      expect(actualUnits.containsAll({'ne_u1', 'ne_u2'}), isTrue);
+      expect(actualVocabs.containsAll({'ne_v1', 'ne_v16'}), isTrue);
+
+      // Zero-crash LessonVocabHelper + exercise validation across ALL 120 Nepali lessons!
+      for (final unit in repo.allUnits) {
+        for (final lesson in unit.lessons) {
+          expect(lesson.exercises, isNotEmpty, reason: '${lesson.id} has no exercises');
+          final cards = LessonVocabHelper.buildTeachCards(unit, lesson);
+          expect(cards, isNotEmpty, reason: '${lesson.id} produced zero teach cards');
+        }
+      }
     });
   });
 }

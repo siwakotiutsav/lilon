@@ -735,7 +735,7 @@ class CommunityCourseBuilderService {
                 'pack_sha256': sha256.convert(utf8.encode(rawJson)).toString(),
               }),
             )
-            .timeout(const Duration(seconds: 30));
+            .timeout(CommunitySubmissionService.coldStartTimeout);
         uploaded = resp.statusCode == 200;
       } catch (_) {}
     }

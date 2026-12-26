@@ -348,7 +348,7 @@ class CommunityCatalogService {
                 'vote': isUpvote ? 'up' : 'down',
               }),
             )
-            .timeout(const Duration(seconds: 8));
+            .timeout(const Duration(seconds: 90));
       } catch (_) {}
     }
 
@@ -904,7 +904,7 @@ class CommunityCatalogService {
                 'notes': notes,
               }),
             )
-            .timeout(const Duration(seconds: 8));
+            .timeout(const Duration(seconds: 90));
         sent = resp.statusCode == 200;
       } catch (_) {}
     }
@@ -999,7 +999,7 @@ class CommunityCatalogService {
                 'restore': false,
               }),
             )
-            .timeout(const Duration(seconds: 15));
+            .timeout(const Duration(seconds: 90));
         removedOnGitHub = resp.statusCode == 200;
       } catch (_) {}
     }
@@ -1056,7 +1056,7 @@ class CommunityCatalogService {
                 'restore': true,
               }),
             )
-            .timeout(const Duration(seconds: 15));
+            .timeout(const Duration(seconds: 90));
         restoredOnGitHub = resp.statusCode == 200;
       } catch (_) {}
     }

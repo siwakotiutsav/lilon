@@ -16,6 +16,15 @@ LILON (*working brand name pending final trademark clearance*) is a **noncommerc
 
 ---
 
+## Live Render Backend, Installer Trust/Fixes & Verified Full Nepali Catalogue (v4.2.0)
+- **Live Render Backend Wired by Default (`https://lilon-submission-backend.onrender.com`):** Flutter contribution flows (`Train Voice`, `Contributor Studio`, `Community Course Builder`) now connect directly to the live Render backend out of the box (overridable via `--dart-define=LILON_BACKEND_URL=...`), with **90-second cold-start wake-up timeouts**, a live *"Waking up community server (may take up to 60s)..."* status notice, and a 1-tap server health check.
+- **Cross-Platform Installers, Optional Paid-Cert Signing, Linux Fixes & `INSTALL.md`:**
+  - **Windows (`setup.exe`):** Full publisher/version metadata + optional Authenticode signing gated on paid cert secrets (`WINDOWS_CERT_PFX_BASE64`, `WINDOWS_CERT_PASSWORD`; never fakes self-signed certs).
+  - **macOS (`.dmg`):** Optional Developer ID signing + Apple `notarytool` stapling gated on secrets, with honest ad-hoc signing (`codesign --force --deep --sign -`) and automated DMG mount verification so Apple Silicon M1–M4 launches cleanly.
+  - **Linux (`.deb`):** Complete GTK3, SQLite3, GStreamer (`plugins-base`/`plugins-good`), and `LD_LIBRARY_PATH` wrapper verified via live `apt-get install` and `ldd` checks in CI.
+  - **Authenticity & Honest Install Guide:** Every release publishes **`SHA256SUMS.txt`**, and [`INSTALL.md`](INSTALL.md) documents clear install steps (Windows *More info → Run anyway*, macOS *Right-click → Open* / `xattr`, Linux `sudo apt install`, and SHA-256 verification).
+- **Verified Complete Nepali (`ne-NP`) A1–C1 Catalogue:** Exhaustively verified against all 5 CEFR sections, 27 canonical units, 116 canonical lessons, and 270 canonical `vocab_id`s (preserving all 16 verified Foundations entries & 32 bundled WAV clips untouched; newly added entries honestly tagged `DRAFT_NEEDS_REVIEW` / `origin: "community_draft"`).
+
 ## Non-Commercial Policy, Full Nepali A1–C1 Curriculum Expansion & Nepal-Inspired UI Polish (v4.1.0)
 - **Strict GitHub-Only Policy (`LICENSE`, `NOTICE`, `README.md`):** Explicitly prohibits unauthorized app-store re-uploads/repackaging and reaffirms 100% unpaid, freewill, voluntary noncommercial collaboration with zero AI voice training.
 - **Full Nepali (`ne-NP`) A1–C1 Curriculum Expansion:** Preserves all 16 existing verified Nepali Foundations entries (`ne_v1`..`ne_v16`), 4 verified lessons, and 32 bundled offline WAV clips completely untouched, while expanding `language_packs/nepali/` and `assets/language_packs/ne_np_beginner_v1.json` across the **full 5 CEFR sections (A1–C1), all 27 canonical units, all 116 canonical lessons, and all 270 canonical `vocab_id`s** matching the English/Spanish skeleton — with natural Nepali (Devanagari) + Romanized pronunciation and honest `DRAFT_NEEDS_REVIEW` / `origin: "community_draft"` tags so native speakers can confirm, refine honorifics (*तँ / तिमी / तपाईं*), or voice words via **Train Voice** & 👍/👎 feedback.
