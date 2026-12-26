@@ -101,7 +101,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v1",
+                "unit_id": "nepal_bhasa_u1",
+                "text": "थ्व",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v1.wav",
+                "pack_relative_path": "words/nepal_bhasa_v1.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 1808,
+                "rms_dbfs": -17.12,
+                "size_bytes": 57900,
+                "sha256": "768b812cd0b4cec555be315ce30eaf42210eb789c5f6ace1171b654ed348d982",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v2",
@@ -624,7 +645,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v13",
+                "unit_id": "nepal_bhasa_u2",
+                "text": "अजा",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v13.wav",
+                "pack_relative_path": "words/nepal_bhasa_v13.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 1696,
+                "rms_dbfs": -15.49,
+                "size_bytes": 54316,
+                "sha256": "5df91e5a784305995bc6bb2120f6e946f2f282fde00e394c7a9fe32409f151db",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v14",
@@ -636,7 +678,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v14",
+                "unit_id": "nepal_bhasa_u2",
+                "text": "अबु",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v14.wav",
+                "pack_relative_path": "words/nepal_bhasa_v14.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 1808,
+                "rms_dbfs": -15.23,
+                "size_bytes": 57900,
+                "sha256": "6b95cd84bdb1b2c005b41a1e86220809874f2ba640f4c4cb6ae82108dc6db353",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v15",
@@ -648,7 +711,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v15",
+                "unit_id": "nepal_bhasa_u2",
+                "text": "जुजु",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v15.wav",
+                "pack_relative_path": "words/nepal_bhasa_v15.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 1712,
+                "rms_dbfs": -17.49,
+                "size_bytes": 54828,
+                "sha256": "b16c3bc129b134e5bf53f071790ee345c40fb84bf11d6d0e07827414b428b676",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v16",
@@ -660,7 +744,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v16",
+                "unit_id": "nepal_bhasa_u2",
+                "text": "माँ",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v16.wav",
+                "pack_relative_path": "words/nepal_bhasa_v16.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 1888,
+                "rms_dbfs": -16.73,
+                "size_bytes": 60460,
+                "sha256": "deb863699fbfa3c0e678f4257cd5bd6725f903cf66a72495f153822a6ed4a7a3",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v17",
@@ -672,7 +777,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v17",
+                "unit_id": "nepal_bhasa_u2",
+                "text": "मचा",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v17.wav",
+                "pack_relative_path": "words/nepal_bhasa_v17.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 1760,
+                "rms_dbfs": -18.01,
+                "size_bytes": 56364,
+                "sha256": "0f26bbd99d8985ba284334f4aad1c71066f8f16298f894bb9e2da278fde6c67a",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v18",
@@ -684,7 +810,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v18",
+                "unit_id": "nepal_bhasa_u2",
+                "text": "मिजंमचा",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v18.wav",
+                "pack_relative_path": "words/nepal_bhasa_v18.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 3632,
+                "rms_dbfs": -17.51,
+                "size_bytes": 116268,
+                "sha256": "6827f11b0d1e12a7309be71b0e96d8f1c57f42affccd1c5f0410cb329ad1d481",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v19",
@@ -696,7 +843,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v19",
+                "unit_id": "nepal_bhasa_u2",
+                "text": "मिसामचा",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v19.wav",
+                "pack_relative_path": "words/nepal_bhasa_v19.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 3520,
+                "rms_dbfs": -18.73,
+                "size_bytes": 112684,
+                "sha256": "a2fa1cba380a6caa8979ac974ca7af89d9befca7143ca6c1d215c615d06f366e",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v20",
@@ -708,7 +876,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v20",
+                "unit_id": "nepal_bhasa_u2",
+                "text": "म्ह्याय्",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v20.wav",
+                "pack_relative_path": "words/nepal_bhasa_v20.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 3363,
+                "rms_dbfs": -16.98,
+                "size_bytes": 107670,
+                "sha256": "dd74653c0afd13c163101a59c969be31db049a7a3fede3d427564c79808eb9a3",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v21",
@@ -1147,7 +1336,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v25",
+                "unit_id": "nepal_bhasa_u3",
+                "text": "ख्वबि",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v25.wav",
+                "pack_relative_path": "words/nepal_bhasa_v25.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 2512,
+                "rms_dbfs": -18.39,
+                "size_bytes": 80428,
+                "sha256": "96b44be43161ef2dd57c9281b4075ab0dc4c504430d0538b0889a97137d722a5",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v26",
@@ -1159,7 +1369,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v26",
+                "unit_id": "nepal_bhasa_u3",
+                "text": "छ",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v26.wav",
+                "pack_relative_path": "words/nepal_bhasa_v26.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 992,
+                "rms_dbfs": -17.18,
+                "size_bytes": 31788,
+                "sha256": "aa694aa04ee78a0bf1dcae9de04ef08affbc9c4d490857b37f64e5aab680fae1",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v27",
@@ -1171,7 +1402,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v27",
+                "unit_id": "nepal_bhasa_u3",
+                "text": "ने",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v27.wav",
+                "pack_relative_path": "words/nepal_bhasa_v27.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 1392,
+                "rms_dbfs": -16.69,
+                "size_bytes": 44588,
+                "sha256": "6ddeb043bec9cc745c7b3f049ff7805de0ab20832031a096a3fb889a6ce6471c",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v28",
@@ -1183,7 +1435,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v28",
+                "unit_id": "nepal_bhasa_u3",
+                "text": "न्या",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v28.wav",
+                "pack_relative_path": "words/nepal_bhasa_v28.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 1984,
+                "rms_dbfs": -15.12,
+                "size_bytes": 63532,
+                "sha256": "c85eea215cd37c8ed4ddfcb4cffa41077bce025891668dc4abe58bf745b9fdc2",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v29",
@@ -1195,7 +1468,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v29",
+                "unit_id": "nepal_bhasa_u3",
+                "text": "पे",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v29.wav",
+                "pack_relative_path": "words/nepal_bhasa_v29.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 1216,
+                "rms_dbfs": -16.16,
+                "size_bytes": 38956,
+                "sha256": "c5f75baa11ec37c5e03748cc508acef743ced6d12b68450f19bc50b84deb279c",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v30",
@@ -1207,7 +1501,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v30",
+                "unit_id": "nepal_bhasa_u3",
+                "text": "ल्याः",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v30.wav",
+                "pack_relative_path": "words/nepal_bhasa_v30.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 2464,
+                "rms_dbfs": -15.51,
+                "size_bytes": 78892,
+                "sha256": "b74fc44cde8480f7b696813faf96b198f86d8f71b06c0b1e2ad01373b3c9acde",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v31",
@@ -1219,7 +1534,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v31",
+                "unit_id": "nepal_bhasa_u3",
+                "text": "स्व",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v31.wav",
+                "pack_relative_path": "words/nepal_bhasa_v31.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 1728,
+                "rms_dbfs": -16.76,
+                "size_bytes": 55340,
+                "sha256": "c3461729e0d2100b61db797952ee0f6752e6f1db0c3119e5ad5fa5a8e90681c4",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v32",
@@ -2046,7 +2382,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v50",
+                "unit_id": "nepal_bhasa_u4",
+                "text": "आफ्वः",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v50.wav",
+                "pack_relative_path": "words/nepal_bhasa_v50.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 2368,
+                "rms_dbfs": -17.07,
+                "size_bytes": 75820,
+                "sha256": "baa02c6ab3f2ceb5566049b50e78d4e25f4676ce242df13c7da789138ccc3b73",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v51",
@@ -2058,7 +2415,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v51",
+                "unit_id": "nepal_bhasa_u4",
+                "text": "चाकुहि",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v51.wav",
+                "pack_relative_path": "words/nepal_bhasa_v51.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 2512,
+                "rms_dbfs": -18.25,
+                "size_bytes": 80428,
+                "sha256": "96fabfbfb8cde1f9c0893717953069c4ce5343f057135fd3b60e9f95305b3be8",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v52",
@@ -2070,7 +2448,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v52",
+                "unit_id": "nepal_bhasa_u4",
+                "text": "जः",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v52.wav",
+                "pack_relative_path": "words/nepal_bhasa_v52.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 1464,
+                "rms_dbfs": -16.59,
+                "size_bytes": 46906,
+                "sha256": "e7d89b900f3fc9ea8ea049331a47def5066d184a7384082160ed6545c97de27e",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v53",
@@ -2082,7 +2481,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v53",
+                "unit_id": "nepal_bhasa_u4",
+                "text": "ड्वाकु",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v53.wav",
+                "pack_relative_path": "words/nepal_bhasa_v53.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 3248,
+                "rms_dbfs": -17.01,
+                "size_bytes": 103980,
+                "sha256": "3b9d2fcab586d5c21c907b010e2bfeaf33fc1b8b3de271353043913e26ad5168",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v54",
@@ -2094,7 +2514,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v54",
+                "unit_id": "nepal_bhasa_u4",
+                "text": "म्हासु",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v54.wav",
+                "pack_relative_path": "words/nepal_bhasa_v54.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 3024,
+                "rms_dbfs": -15.96,
+                "size_bytes": 96812,
+                "sha256": "f4a4a223354668156f50032539b7f4f29a16448fada56384697d13d4f68d699e",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v55",
@@ -2106,7 +2547,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v55",
+                "unit_id": "nepal_bhasa_u4",
+                "text": "वचु",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v55.wav",
+                "pack_relative_path": "words/nepal_bhasa_v55.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 1872,
+                "rms_dbfs": -15.81,
+                "size_bytes": 59948,
+                "sha256": "3a9aebd6e6b4b18c7cc8d3e785fbc1e17386a1f56c6f225cde0fd2712671657a",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v56",
@@ -2118,7 +2580,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v56",
+                "unit_id": "nepal_bhasa_u4",
+                "text": "सियु",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v56.wav",
+                "pack_relative_path": "words/nepal_bhasa_v56.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 2208,
+                "rms_dbfs": -18.39,
+                "size_bytes": 70700,
+                "sha256": "421d67bfa1757fb18799d08014d40b2b32a58c8cbd174723419a2306fea70bd0",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v57",
@@ -2130,7 +2613,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v57",
+                "unit_id": "nepal_bhasa_u4",
+                "text": "वांगु",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v57.wav",
+                "pack_relative_path": "words/nepal_bhasa_v57.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 2528,
+                "rms_dbfs": -16.5,
+                "size_bytes": 80940,
+                "sha256": "257b95da90df3d2c5a114914c06270d3a275fcea2eb6f7d4ac8a273656c00bc2",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v58",
@@ -2142,7 +2646,28 @@
               "example_es": "",
               "example_en": "",
               "source": "en_wiktionary_new",
-              "verification_status": "LINGUIST_REVIEW_REQUIRED"
+              "verification_status": "LINGUIST_REVIEW_REQUIRED",
+              "audio": {
+                "language_id": "nepal_bhasa",
+                "dialect": "new_kathmandu_patan",
+                "word_id": "nepal_bhasa_v58",
+                "unit_id": "nepal_bhasa_u4",
+                "text": "सन्त्रासि",
+                "audio_source": "synthetic_tts_mms_new",
+                "audio_path": "assets/audio_packs/nepal_bhasa/words/nepal_bhasa_v58.wav",
+                "pack_relative_path": "words/nepal_bhasa_v58.wav",
+                "tts_model": "facebook/mms-tts-new",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 16000,
+                "duration_ms": 4304,
+                "rms_dbfs": -17.76,
+                "size_bytes": 137772,
+                "sha256": "dd8311f60a7f80e6b6a84b31dfd0776a3750cc4b1034234ca71dcadd8a75be93",
+                "license": "CC-BY-NC-4.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "nepal_bhasa_v59",

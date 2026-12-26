@@ -101,10 +101,14 @@ jobs:
           body: |
             ## LILON — Learn Indigenous Languages of Nepal (${{ steps.version.outputs.tag }})
             *"Speak Your Roots."*
-            - **Real Offline Nepali Audio Pack (32 WAV Clips):** 16 word + 16 sentence clips synthesized via `sherpa-onnx` v2.0.4 Piper Chitwan int8 (`CC0-1.0`), silence-trimmed and normalized to `-1.5 dBFS`, playable offline out of the box (`AWAITING_NATIVE_REVIEW`)
-            - **20-Language `audio_packs/` Database & Speech Resource Registry:** Structured manifests, sources, licenses, and native recording prompts for all 20 Nepal languages (zero fake audio) + `docs/speech_resource_registry.json` (OpenSLR 143/54/43, Mozilla Data Collective Nwāchā Munā, FLEURS, Common Voice, IndicVoices, Meta MMS-TTS)
-            - **Native-Speaker Recording & Review Studio:** Built into Practice Hub with explicit speaker consent, dialect tagging, `PENDING_REVIEW` queue, reviewer Approve/Reject workflow, and approved manifest export
-            - **Reproducible Pipelines:** `tool/generate_audio_packs.dart` & `tool/train_tts_pipeline.py`
+            - **82 Real Synthesized Offline WAV Pronunciation Clips (3 Nepal Languages):**
+              - **Nepali (`ne-NP`):** 32 clips (16 words + 16 sentences, 641 KB, Piper Chitwan int8 `CC0-1.0`) + **2 offline Nepali Listening Comprehension exercises**
+              - **Maithili (`mai`):** 25 Devanagari clips (888 KB, Meta MMS-TTS `mai`, `CC-BY-NC-4.0`)
+              - **Nepal Bhasa (`new`):** 25 Devanagari Kathmandu–Patan clips (1.74 MB, Meta MMS-TTS `new`, `CC-BY-NC-4.0`)
+              - All 82 clips silence-trimmed, normalized to `-1.5 dBFS`, and honestly labeled `AWAITING_NATIVE_REVIEW` (zero fake audio in the remaining 17 Nepal languages; zero wrong-language fallback)
+            - **Downloadable Offline Audio Pack Manager:** Install, verify (per-clip SHA-256), update, or remove pronunciation Audio Packs in Settings without touching lesson progress
+            - **Dedicated Replay Buttons & Playback Speeds (`0.75x` / `1.0x` / `1.25x`):** Across Teach-First cards, Listening prompts, Word Bank, and Gopi the Parrot Record → Replay → Compare
+            - **Native-Speaker Recording & Review Studio:** Consent-verified contributor recordings, `PENDING_REVIEW` queue, reviewer Approve/Reject workflow, and approved manifest export
             - Preserves 100% of Spanish A1–C1, Nepali Foundations, Tamang, Maithili, Tharu, Nepal Bhasa, 6 mascots, Whisper ASR, and independent SQLite v4 progress
             - Built from public repo commit `${{ github.sha }}` (binary APK only)
           files: build/app/outputs/flutter-apk/app-release.apk

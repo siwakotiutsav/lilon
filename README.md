@@ -10,27 +10,31 @@ LILON (*working brand name pending final trademark clearance*) is a **noncommerc
 
 ---
 
-## Universal Multilingual Audio, Real Nepali Audio Pack & Recording Studio (v3.4.0)
-- **Real Synthesized Offline Nepali Audio Pack (`audio_packs/nepali/` + `assets/audio_packs/nepali/`):** **32 real, silence-trimmed, `-1.5 dBFS` normalized 22.05 kHz WAV clips** (16 words + 16 example sentences) synthesized via `sherpa-onnx` v2.0.4 (`vits-piper-ne_NP-chitwan-medium-int8`, `CC0-1.0`) using `NepaliDevanagariPhonemizer`. Plays immediately offline out of the box (honestly marked `is_synthetic: true`, `AWAITING_NATIVE_REVIEW`).
-- **20-Language Extensible `audio_packs/` Structure:** Every one of LILON's 20 Nepal languages has a clean `audio_packs/<language>/` manifest, source/license record, and real native-speaker recording prompts (`recording_prompts.json`) with **zero fake audio** in unsupported languages.
+## Universal Multilingual Audio, 82 Real Offline WAV Clips, Audio Pack Manager & Recording Studio (v3.5.0)
+- **82 Real Synthesized Offline WAV Pronunciation Clips across 3 Nepal Languages** (silence-trimmed, `-1.5 dBFS` normalized, honestly marked `is_synthetic: true`, `AWAITING_NATIVE_REVIEW`):
+  - **Nepali (`ne-NP`):** **32 WAV clips** (16 words + 16 example sentences, `641.2 KB`) via `sherpa-onnx` v2.0.4 Piper Chitwan int8 (`CC0-1.0`) + **2 offline Nepali Listening Comprehension exercises** (`ne_u1_l1_e6` & `ne_u2_l1_e6`).
+  - **Maithili (`mai`):** **25 WAV clips** (`887.8 KB`) covering Devanagari Tatoeba greetings & beginner Wiktionary vocabulary via `sherpa-onnx` v2.0.4 + Meta MMS-TTS (`mai`, `CC-BY-NC-4.0`).
+  - **Nepal Bhasa (`new`):** **25 WAV clips** (`1,782.4 KB`) covering Devanagari Kathmandu–Patan Newar beginner vocabulary via `sherpa-onnx` v2.0.4 + Meta MMS-TTS (`new`, `CC-BY-NC-4.0`).
+- **Downloadable Offline `AudioPackManager` (Profile → Settings):** Install, verify (per-clip SHA-256), update, or remove offline pronunciation Audio Packs with exact sizes, coverage badges, and progress bar — removing an audio pack frees storage **without deleting lesson progress**.
+- **20-Language Extensible `audio_packs/` Structure:** Every one of LILON's 20 Nepal languages has a clean `audio_packs/<language>/` manifest, source/license record, and real native-speaker recording prompts (`recording_prompts.json`) with **zero fake audio** in the remaining 17 languages without verified speech models.
 - **Native-Speaker Recording & Community Review Studio:** Built directly into **Practice Hub → Native Speaker Recording Studio** (`ContributorStudioScreen` + `NativeRecordingStore`): select language & dialect, record & replay, confirm explicit speaker consent & license (`CC0-1.0` / `CC-BY-4.0`), submit into `PENDING_REVIEW`, and review/approve/export manifests without ever auto-publishing.
 - **Reproducible Pipelines & Discovery Registry:**
   - Speech dataset discovery registry: [`docs/speech_resource_registry.json`](docs/speech_resource_registry.json) (auditing OpenSLR 143/54/43, Mozilla Data Collective Nwāchā Munā, FLEURS, Common Voice, AI4Bharat IndicVoices, and Meta MMS-TTS)
-  - Audio generation & DSP pipeline: [`tool/generate_audio_packs.dart`](tool/generate_audio_packs.dart)
+  - Audio generation & DSP pipelines: [`tool/generate_audio_packs.dart`](tool/generate_audio_packs.dart) & [`tool/generate_mms_audio_packs.dart`](tool/generate_mms_audio_packs.dart)
   - Language-specific TTS training & export pipeline: [`tool/train_tts_pipeline.py`](tool/train_tts_pipeline.py)
   - 24-Language Capability Matrix: [`docs/LANGUAGE_SPEECH_CAPABILITIES.md`](docs/LANGUAGE_SPEECH_CAPABILITIES.md)
-- **5-Tier Universal Audio Router & Speeds (`0.75x` / `1.0x` / `1.25x`):** Verified Native Recording → Pre-Generated Language Audio Pack → Live Offline `sherpa-onnx` TTS → Strictly Validated Android System TTS (zero wrong-language fallback!) → Honest unavailable notice, plus Gopi the Parrot Listen → Record → Replay → Compare.
+- **5-Tier Universal Audio Router, Replay Buttons & Speeds (`0.75x` / `1.0x` / `1.25x`):** Verified Native Recording → Pre-Generated Language Audio Pack → Live Offline `sherpa-onnx` TTS → Strictly Validated Android System TTS (zero wrong-language fallback!) → Honest unavailable notice, plus Gopi the Parrot Listen → Record → Replay → Compare.
 
-## Downloadable Language Courses (v3.2.0–v3.3.0)
+## Downloadable Language Courses (v3.2.0–v3.5.0)
 
 | Language | Variety / Dialect | Units | Lessons | Vocab | Exercises | Pack Size | Verification Status | Speech / Audio |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
 | **Spanish** *(pre-bundled)* | Latin American (`es-MX`) / Spain (`es-ES`) | 27 | 116 | 270+ | 928 | Built-in | `PUBLISHED` | Verified TTS + Whisper ASR |
-| **Nepali** | Standard Nepali (`ne-NP`) | 2 | 4 | 16 | 19 | ~21 KB | `VERIFIED` | Experimental Whisper ASR (`ne`); TTS disabled |
-| **Nepal Bhasa (Newari)** | Kathmandu–Patan (`new_kathmandu_patan`, ISO `new`) | 20 | 93 | 457 | 558 | ~613 KB | `LINGUIST_REVIEW_REQUIRED` | Text-only offline (Audio/ASR disabled) |
-| **Tamang** | Western Tamang — Sahu (`tamang_western`, ISO `tdg`) | 18 | 77 | 373 | 462 | ~502 KB | `LINGUIST_REVIEW_REQUIRED` | Text-only offline (Audio/ASR disabled) |
-| **Maithili** | Standard Mithila/Janakpur (`mai_nepal_standard`, ISO `mai`) | 14 | 39 | 181 | 234 | ~265 KB | `LINGUIST_REVIEW_REQUIRED` | Text-only offline (Audio/ASR disabled) |
-| **Tharu** | Kathoriya Tharu (`tharu_kathoriya`, ISO `tkt`, Kailali) | 9 | 17 | 71 | 102 | ~110 KB | `LINGUIST_REVIEW_REQUIRED` | Text-only offline (Audio/ASR disabled) |
+| **Nepali** | Standard Nepali (`ne-NP`) | 2 | 4 | 16 | 21 | ~60 KB | `VERIFIED` | **32 WAV clips offline** + Piper int8 TTS + strict Android `ne-NP` TTS + Whisper ASR (`EXPERIMENTAL`) |
+| **Nepal Bhasa (Newari)** | Kathmandu–Patan (`new_kathmandu_patan`, ISO `new`) | 20 | 93 | 457 | 558 | ~638 KB | `LINGUIST_REVIEW_REQUIRED` | **25 MMS-TTS WAV clips offline** (`AWAITING_NATIVE_REVIEW`); ASR disabled |
+| **Tamang** | Western Tamang — Sahu (`tamang_western`, ISO `tdg`) | 18 | 77 | 373 | 462 | ~502 KB | `LINGUIST_REVIEW_REQUIRED` | Text-only offline (Native Recording Studio ready; `taj` never mixed) |
+| **Maithili** | Standard Mithila/Janakpur (`mai_nepal_standard`, ISO `mai`) | 14 | 39 | 181 | 234 | ~289 KB | `LINGUIST_REVIEW_REQUIRED` | **25 MMS-TTS WAV clips offline** (`AWAITING_NATIVE_REVIEW`); ASR disabled |
+| **Tharu** | Kathoriya Tharu (`tharu_kathoriya`, ISO `tkt`, Kailali) | 9 | 17 | 71 | 102 | ~110 KB | `LINGUIST_REVIEW_REQUIRED` | Text-only offline (Native Recording Studio ready; `thl` never mixed) |
 
 ### Structured Language Databases in GitHub (`language_packs/`)
 Source-controlled, reproducible language databases live under:

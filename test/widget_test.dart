@@ -18,6 +18,7 @@ import 'package:spanish_lingo_offline/screens/lesson_screen.dart';
 import 'package:spanish_lingo_offline/screens/onboarding_screen.dart';
 import 'package:spanish_lingo_offline/screens/profile_screen.dart';
 import 'package:spanish_lingo_offline/services/ai_tutor_service.dart';
+import 'package:spanish_lingo_offline/services/audio_pack_manager.dart';
 import 'package:spanish_lingo_offline/services/audio_playback_engine.dart';
 import 'package:spanish_lingo_offline/services/audio_service.dart';
 import 'package:spanish_lingo_offline/services/curriculum_repository.dart';
@@ -2279,8 +2280,22 @@ void main() {
             final wavPath = s['audio_path'] as String;
             expect(File(wavPath).existsSync(), isTrue, reason: 'Missing $wavPath');
           }
+        } else if (folder == 'maithili' || folder == 'nepal_bhasa') {
+          expect(m['word_audio_count'], 25);
+          expect(m['audio_file_count'], 25);
+          expect(m['is_synthetic'], isTrue);
+          expect(m['verification_status'], 'AWAITING_NATIVE_REVIEW');
+          for (final w in (m['words'] as List)) {
+            final wavPath = w['audio_path'] as String;
+            final wavFile = File(wavPath);
+            expect(wavFile.existsSync(), isTrue, reason: 'Missing $wavPath');
+            final bytes = wavFile.readAsBytesSync();
+            expect(bytes.length, greaterThan(1000));
+            expect(String.fromCharCodes(bytes.sublist(0, 4)), 'RIFF');
+            expect(String.fromCharCodes(bytes.sublist(8, 12)), 'WAVE');
+          }
         } else {
-          // Strict anti-fabrication: zero fake audio files for unsupported languages!
+          // Strict anti-fabrication: zero fake audio files for the remaining 17 languages!
           expect(m['audio_file_count'], 0);
         }
       }
@@ -2436,6 +2451,141 @@ void main() {
         await tester.drag(find.byType(ListView).first, const Offset(0, -450));
         await tester.pump();
         expect(find.byKey(const ValueKey('studio_submit_btn')), findsOneWidget);
+      } finally {
+        if (tmpDir.existsSync()) {
+          tmpDir.deleteSync(recursive: true);
+        }
+      }
+    });
+
+    test('v3.5.0 AudioPackManager verifies SHA-256, rejects corrupt clips, and removes pack without deleting progress', () async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_audio_pack_mgr_');
+      try {
+        final mgr = AudioPackManager(
+          directoryResolver: () async => tmpDir,
+          assetStringLoader: (assetPath) async => File(assetPath).readAsStringSync(),
+          assetByteLoader: (assetPath) async {
+            final bytes = File(assetPath).readAsBytesSync();
+            return ByteData.sublistView(Uint8List.fromList(bytes));
+          },
+        );
+
+        final neSpec = AudioPackManager.specForLanguage('ne')!;
+        final installed = await mgr.installAudioPack(neSpec);
+        expect(installed.clipCount, 32);
+        expect(installed.sizeBytes, neSpec.totalSizeBytes);
+        expect(await mgr.isPackInstalled('ne'), isTrue);
+
+        final localClip = await mgr.resolveLocalClipPath('ne', 'words/ne_v1.wav');
+        expect(localClip, isNotNull);
+        expect(File(localClip!).existsSync(), isTrue);
+
+        // Removing the audio pack frees local storage without touching SQLite progress
+        await mgr.removeAudioPack('ne');
+        expect(await mgr.isPackInstalled('ne'), isFalse);
+        expect(File(localClip).existsSync(), isFalse);
+
+        // Tampered bytes must fail SHA-256 verification and clean up
+        final corruptMgr = AudioPackManager(
+          directoryResolver: () async => tmpDir,
+          assetStringLoader: (assetPath) async => File(assetPath).readAsStringSync(),
+          assetByteLoader: (_) async => ByteData.sublistView(
+            Uint8List.fromList([1, 2, 3, 4]),
+          ),
+        );
+        await expectLater(
+          corruptMgr.installAudioPack(AudioPackManager.specForLanguage('maithili')!),
+          throwsA(isA<StateError>()),
+        );
+        expect(await corruptMgr.isPackInstalled('maithili'), isFalse);
+      } finally {
+        if (tmpDir.existsSync()) {
+          tmpDir.deleteSync(recursive: true);
+        }
+      }
+    });
+
+    test('v3.5.0 Maithili & Nepal Bhasa play real offline MMS-TTS WAV clips & Nepali includes listening drills', () async {
+      final maiJson = jsonDecode(
+        File('assets/language_packs/maithili_mai_beginner_v1.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final newJson = jsonDecode(
+        File('assets/language_packs/nepal_bhasa_new_beginner_v1.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final neJson = jsonDecode(
+        File('assets/language_packs/ne_np_beginner_v1.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+
+      final maiRepo = CurriculumRepository()
+        ..loadFromPackJson(languageId: 'maithili', payload: maiJson);
+      final newRepo = CurriculumRepository()
+        ..loadFromPackJson(languageId: 'nepal_bhasa', payload: newJson);
+      final neRepo = CurriculumRepository()
+        ..loadFromPackJson(languageId: 'ne', payload: neJson);
+
+      final maiAudioWords =
+          maiRepo.allVocab.where((v) => v.audio?.audioAvailable ?? false).toList();
+      final newAudioWords =
+          newRepo.allVocab.where((v) => v.audio?.audioAvailable ?? false).toList();
+      expect(maiAudioWords.length, 25);
+      expect(newAudioWords.length, 25);
+
+      // Verify Nepali Foundations includes real offline Listening Comprehension exercises
+      final neListening = neRepo.allUnits
+          .expand((u) => u.lessons)
+          .expand((l) => l.exercises)
+          .where((e) => e.type == ExerciseType.listening)
+          .toList();
+      expect(neListening.length, greaterThanOrEqualTo(2));
+      expect(neListening.map((e) => e.id), containsAll(['ne_u1_l1_e6', 'ne_u2_l1_e6']));
+
+      final fakePlayer = _FakeAudioPlayerBackend();
+      final emptySysTts = _FakeSystemTtsBackend(const {});
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_mai_new_play_');
+      try {
+        final svc = AudioService(
+          systemTts: emptySysTts,
+          playbackEngine: AudioPlaybackEngine(backend: fakePlayer),
+          ttsModels: TtsModelManager(directoryResolver: () async => tmpDir),
+          sherpaTts: _FakeOfflineTtsSynthesizer(''),
+          whisperModels: _FakeWhisperModelManager(),
+          whisperEngine: _FakeWhisperTranscriber(),
+        );
+
+        final maiCaps = LilonLanguageCatalog.byId('maithili')
+            .dialectById('mai_nepal_standard')
+            .capabilities;
+        final maiRes = await svc.speakUniversal(
+          text: maiAudioWords.first.spanish,
+          languageId: 'maithili',
+          capabilities: maiCaps,
+          audioClip: maiAudioWords.first.audio,
+        );
+        expect(maiRes.played, isTrue);
+        expect(maiRes.source, AudioPlaybackSource.audioPackClip);
+        expect(fakePlayer.playedAssets.last, startsWith('assets/audio_packs/maithili/words/'));
+
+        final newCaps = LilonLanguageCatalog.byId('nepal_bhasa')
+            .dialectById('new_kathmandu_patan')
+            .capabilities;
+        final newRes = await svc.speakUniversal(
+          text: newAudioWords.first.spanish,
+          languageId: 'nepal_bhasa',
+          capabilities: newCaps,
+          audioClip: newAudioWords.first.audio,
+        );
+        expect(newRes.played, isTrue);
+        expect(newRes.source, AudioPlaybackSource.audioPackClip);
+        expect(fakePlayer.playedAssets.last, startsWith('assets/audio_packs/nepal_bhasa/words/'));
+
+        // Any word without an audio clip still fails honestly with ZERO wrong-language fallback
+        final noClipRes = await svc.speakUniversal(
+          text: 'unrecorded word',
+          languageId: 'maithili',
+          capabilities: maiCaps,
+        );
+        expect(noClipRes.played, isFalse);
+        expect(noClipRes.source, AudioPlaybackSource.unavailable);
       } finally {
         if (tmpDir.existsSync()) {
           tmpDir.deleteSync(recursive: true);

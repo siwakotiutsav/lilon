@@ -1173,7 +1173,7 @@ class _LessonScreenState extends State<LessonScreen>
                                 return Column(
                                   children: [
                                     Wrap(
-                                      spacing: 12,
+                                      spacing: 10,
                                       runSpacing: 10,
                                       alignment: WrapAlignment.center,
                                       children: [
@@ -1195,10 +1195,22 @@ class _LessonScreenState extends State<LessonScreen>
                                             audioClip: v.audio,
                                           ),
                                         ),
+                                        IconButton.outlined(
+                                          key: ValueKey('replay_teach_${v.id}'),
+                                          tooltip: 'Replay pronunciation',
+                                          onPressed: loading
+                                              ? null
+                                              : () => _playTeachAudio(
+                                                    v.spanish,
+                                                    audioClip: v.audio,
+                                                  ),
+                                          icon: const Icon(Icons.replay_rounded),
+                                        ),
                                       ],
                                     ),
                                     if (widget.appState
-                                        .isActiveLanguageTtsSupported) ...[
+                                            .isActiveLanguageTtsSupported ||
+                                        (v.audio?.audioAvailable ?? false)) ...[
                                       const SizedBox(height: 10),
                                       ValueListenableBuilder<double>(
                                         valueListenable: widget.appState.audio
@@ -1638,18 +1650,44 @@ class _LessonScreenState extends State<LessonScreen>
     );
   }
 
+  AudioClipMetadata? _audioClipForText(String text) {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty) return null;
+    for (final v in widget.unit.vocabulary) {
+      if (v.spanish.trim() == trimmed && v.audio?.audioAvailable == true) {
+        return v.audio;
+      }
+      if (v.exampleEs.trim() == trimmed &&
+          v.sentenceAudio?.audioAvailable == true) {
+        return v.sentenceAudio;
+      }
+    }
+    if (_exercise.vocabId.isNotEmpty) {
+      for (final v in widget.unit.vocabulary) {
+        if (v.id == _exercise.vocabId) {
+          if (trimmed.contains(' ') && v.sentenceAudio?.audioAvailable == true) {
+            return v.sentenceAudio;
+          }
+          if (v.audio?.audioAvailable == true) return v.audio;
+        }
+      }
+    }
+    return null;
+  }
+
   String _exerciseHeader(ExerciseType type) {
+    final langName = widget.appState.activeCourse.name;
     switch (type) {
       case ExerciseType.wordBank:
         return _exercise.promptLang == 'es'
             ? 'Listen & translate to English'
-            : 'Build this sentence in Spanish';
+            : 'Build this sentence in $langName';
       case ExerciseType.multipleChoice:
         return 'Select the correct meaning';
       case ExerciseType.listening:
         return 'What do you hear?';
       case ExerciseType.speaking:
-        return 'Speak this Spanish phrase aloud';
+        return 'Speak this $langName phrase aloud';
       case ExerciseType.matchPairs:
         return 'Tap the matching pairs';
       case ExerciseType.fillBlank:
@@ -1663,6 +1701,7 @@ class _LessonScreenState extends State<LessonScreen>
     String spanishText, {
     String? caption,
   }) {
+    final clip = _audioClipForText(spanishText);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1693,13 +1732,18 @@ class _LessonScreenState extends State<LessonScreen>
           children: [
             PulsingAudioButton(
               label: 'Normal 1.0x',
-              onPressed: () => widget.appState.audio.speak(spanishText),
+              onPressed: () => _playTeachAudio(spanishText, audioClip: clip),
             ),
             PulsingAudioButton(
               slow: true,
               label: 'Slow 0.65x',
               onPressed: () =>
-                  widget.appState.audio.speak(spanishText, slow: true),
+                  _playTeachAudio(spanishText, slow: true, audioClip: clip),
+            ),
+            IconButton.outlined(
+              tooltip: 'Replay',
+              onPressed: () => _playTeachAudio(spanishText, audioClip: clip),
+              icon: const Icon(Icons.replay_rounded, size: 20),
             ),
           ],
         ),

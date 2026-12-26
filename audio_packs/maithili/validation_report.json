@@ -1,0 +1,10 @@
+{
+  "language_id": "maithili",
+  "validated_at_utc": "2026-12-26T00:49:07.820638Z",
+  "all_wav_headers_valid": true,
+  "all_clips_non_silent": true,
+  "audio_files_verified": 25,
+  "total_size_bytes": 909094,
+  "native_speaker_verified": false,
+  "verification_status": "AWAITING_NATIVE_REVIEW"
+}

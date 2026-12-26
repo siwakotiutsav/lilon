@@ -634,6 +634,23 @@
                     "घर"
                   ],
                   "explanation": "धेरै धन्यवाद (dherai dhanyabād) means 'Thank you very much'."
+                },
+                {
+                  "id": "ne_u1_l1_e6",
+                  "type": "listening",
+                  "vocab_id": "ne_v3",
+                  "prompt": "Tap what you hear in Nepali",
+                  "prompt_lang": "es",
+                  "audio_text": "मलाई सन्चै छ।",
+                  "answer": "मलाई सन्चै छ",
+                  "word_bank": [
+                    "मलाई",
+                    "सन्चै",
+                    "छ",
+                    "नमस्ते",
+                    "होइन"
+                  ],
+                  "explanation": "मलाई सन्चै छ। (malāī sanchai cha) means 'I am well.' Powered by LILON's offline Nepali audio pack."
                 }
               ]
             },
@@ -1305,6 +1322,23 @@
                     "होइन"
                   ],
                   "explanation": "मिठो (miṭho) means 'delicious' or 'sweet'."
+                },
+                {
+                  "id": "ne_u2_l1_e6",
+                  "type": "listening",
+                  "vocab_id": "ne_v11",
+                  "prompt": "Tap what you hear in Nepali",
+                  "prompt_lang": "es",
+                  "audio_text": "खाना मिठो छ।",
+                  "answer": "खाना मिठो छ",
+                  "word_bank": [
+                    "खाना",
+                    "मिठो",
+                    "छ",
+                    "पानी",
+                    "घर"
+                  ],
+                  "explanation": "खाना मिठो छ। (khānā miṭho cha) means 'The food is delicious.' Powered by LILON's offline Nepali audio pack."
                 }
               ]
             },

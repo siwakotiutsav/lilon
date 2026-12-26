@@ -1,0 +1,10 @@
+{
+  "language_id": "nepal_bhasa",
+  "validated_at_utc": "2026-12-26T00:52:14.817663Z",
+  "all_wav_headers_valid": true,
+  "all_clips_non_silent": true,
+  "audio_files_verified": 25,
+  "total_size_bytes": 1825220,
+  "native_speaker_verified": false,
+  "verification_status": "AWAITING_NATIVE_REVIEW"
+}

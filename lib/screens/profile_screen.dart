@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/language_models.dart';
+import '../services/audio_pack_manager.dart';
 import '../services/tts_model_manager.dart';
 import '../services/update_service.dart';
 import '../services/whisper_model_manager.dart';
@@ -29,7 +30,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   late final UpdateService _updateService;
 
-  String _installedVersion = '3.4.0';
+  String _installedVersion = '3.5.0';
   bool _checkingUpdates = false;
   UpdateCheckResult? _updateResult;
   bool _downloadingApk = false;
@@ -45,6 +46,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
   double _ttsDownloadProgress = 0.0;
   String? _ttsStatusText;
 
+  String? _downloadingAudioPackLangId;
+  double _audioPackProgress = 0.0;
+  String? _audioPackStatusText;
+
   AppState get appState => widget.appState;
 
   @override
@@ -54,6 +59,56 @@ class _ProfileScreenState extends State<ProfileScreen> {
     _loadInstalledVersion();
     appState.audio.refreshWhisperStatus();
     appState.audio.refreshTtsModelStatus();
+  }
+
+  Future<void> _downloadAudioPack(AudioPackSpec spec) async {
+    appState.hapticMedium();
+    setState(() {
+      _downloadingAudioPackLangId = spec.languageId;
+      _audioPackProgress = 0.0;
+      _audioPackStatusText =
+          'Downloading ${spec.languageName} audio pack (${spec.sizeLabel})...';
+    });
+    try {
+      await appState.installAudioPack(
+        spec,
+        onProgress: (p) {
+          if (!mounted) return;
+          setState(() {
+            _audioPackProgress = p.progress;
+            _audioPackStatusText = p.statusText;
+          });
+        },
+      );
+      if (!mounted) return;
+      setState(() {
+        _downloadingAudioPackLangId = null;
+        _audioPackStatusText =
+            '${spec.languageName} audio pack v${spec.version} SHA-256 verified offline!';
+      });
+    } on AudioPackDownloadCancelledException {
+      if (!mounted) return;
+      setState(() {
+        _downloadingAudioPackLangId = null;
+        _audioPackStatusText = 'Audio pack download cancelled.';
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _downloadingAudioPackLangId = null;
+        _audioPackStatusText = e.toString().replaceFirst('Exception: ', '');
+      });
+    }
+  }
+
+  Future<void> _removeAudioPack(AudioPackSpec spec) async {
+    appState.hapticLight();
+    await appState.removeAudioPack(spec.languageId);
+    if (!mounted) return;
+    setState(() {
+      _audioPackStatusText =
+          '${spec.languageName} audio pack removed (${spec.sizeLabel} freed; lesson progress preserved).';
+    });
   }
 
   Future<void> _downloadTtsVoice(TtsVoiceModelSpec spec) async {
@@ -1013,6 +1068,120 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 onChanged: appState.toggleHaptics,
               ),
             ],
+          ),
+        ),
+        const SizedBox(height: 18),
+
+        // OFFLINE AUDIO PACKS (Pre-Generated Word & Sentence Clips)
+        const Text(
+          'OFFLINE AUDIO PACKS (PRONUNCIATION CLIPS)',
+          style: TextStyle(
+            fontWeight: FontWeight.w900,
+            fontSize: 12,
+            letterSpacing: 0.8,
+            color: AppColors.emerald,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Download SHA-256 verified offline word & sentence audio packs per language. Removing an audio pack frees storage without deleting your learning progress.',
+                  style: TextStyle(fontSize: 12.5, height: 1.35),
+                ),
+                if (_downloadingAudioPackLangId != null) ...[
+                  const SizedBox(height: 10),
+                  LinearProgressIndicator(
+                    value: _audioPackProgress,
+                    valueColor:
+                        const AlwaysStoppedAnimation(AppColors.emerald),
+                  ),
+                  const SizedBox(height: 6),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          _audioPackStatusText ?? 'Installing audio pack...',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: appState.audioPacks.cancelDownload,
+                        child: const Text('Cancel'),
+                      ),
+                    ],
+                  ),
+                ] else if (_audioPackStatusText != null) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    _audioPackStatusText!,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.emeraldDark,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 10),
+                ...AudioPackManager.catalog.map((spec) {
+                  final installed =
+                      appState.isAudioPackInstalled(spec.languageId);
+                  final busy = _downloadingAudioPackLangId != null;
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${spec.languageName} • ${spec.dialectName}',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 13,
+                                ),
+                              ),
+                              Text(
+                                '${spec.coverageLabel} • ${spec.sizeLabel} • v${spec.version}\n${spec.license} • ${spec.verificationStatus}',
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyMedium
+                                    ?.copyWith(fontSize: 11),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        if (installed)
+                          OutlinedButton(
+                            key: ValueKey('remove_ap_${spec.languageId}'),
+                            style: OutlinedButton.styleFrom(
+                              foregroundColor: AppColors.coral,
+                            ),
+                            onPressed: busy ? null : () => _removeAudioPack(spec),
+                            child: const Text('Remove'),
+                          )
+                        else
+                          FilledButton(
+                            key: ValueKey('download_ap_${spec.languageId}'),
+                            onPressed:
+                                busy ? null : () => _downloadAudioPack(spec),
+                            child: Text(spec.sizeLabel),
+                          ),
+                      ],
+                    ),
+                  );
+                }),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 18),

@@ -15,8 +15,8 @@
   "native_speaker_verified": false,
   "reviewer": null,
   "bundled_pack_asset": "assets/language_packs/maithili_mai_beginner_v1.json",
-  "pack_size_bytes": 271227,
-  "pack_sha256": "d412b6aa081abf7d021942c2e10b51a634379ecac2172b5e584bc47e6db21add",
+  "pack_size_bytes": 295918,
+  "pack_sha256": "9628146281ab72597f0497e1730e98312c7153dc83a872bc62fa7235eed43741",
   "counts": {
     "sections": 3,
     "units": 14,
@@ -24,7 +24,8 @@
     "vocabulary": 181,
     "exercises": 234,
     "grammar_topics": 16,
-    "native_audio_recordings": 0
+    "native_audio_recordings": 0,
+    "synthetic_audio_clips_awaiting_review": 25
   },
   "capabilities": {
     "language_id": "maithili",

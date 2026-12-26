@@ -8,6 +8,7 @@ import '../models/curriculum_models.dart';
 import '../models/language_models.dart';
 import '../models/user_progress_models.dart';
 import '../services/ai_tutor_service.dart';
+import '../services/audio_pack_manager.dart';
 import '../services/audio_service.dart';
 import '../services/curriculum_repository.dart';
 import '../services/database_service.dart';
@@ -21,6 +22,7 @@ class AppState extends ChangeNotifier {
   final CurriculumRepository curriculum;
   final AudioService audio;
   final LanguagePackManager packManager;
+  final AudioPackManager audioPacks;
   final AiTutorService tutor;
   final WordHintLookup wordHints = WordHintLookup();
 
@@ -35,6 +37,7 @@ class AppState extends ChangeNotifier {
   Map<String, SeenWord> _seenWords = {};
   Map<String, EnrolledLanguage> _enrolledLanguages = {};
   Map<String, InstalledLanguagePack> _installedPacks = {};
+  Map<String, InstalledAudioPack> _installedAudioPacks = {};
 
   int _selectedSectionIndex = 0;
   String? _streakFreezeNotice;
@@ -44,8 +47,10 @@ class AppState extends ChangeNotifier {
     required this.curriculum,
     required this.audio,
     LanguagePackManager? packManager,
+    AudioPackManager? audioPacks,
     AiTutorService? tutor,
   })  : packManager = packManager ?? LanguagePackManager(),
+        audioPacks = audioPacks ?? AudioPackManager(),
         tutor = tutor ?? AiTutorService();
 
   bool get isLoaded => _isLoaded;
@@ -59,6 +64,8 @@ class AppState extends ChangeNotifier {
   Set<String> get seenWordKeys => _seenWords.keys.toSet();
   Map<String, EnrolledLanguage> get enrolledLanguages => _enrolledLanguages;
   Map<String, InstalledLanguagePack> get installedPacks => _installedPacks;
+  Map<String, InstalledAudioPack> get installedAudioPacks =>
+      _installedAudioPacks;
   int get selectedSectionIndex => _selectedSectionIndex;
   String? get streakFreezeNotice => _streakFreezeNotice;
 
@@ -89,6 +96,35 @@ class AppState extends ChangeNotifier {
     final spec = LilonLanguageCatalog.maybeById(languageId);
     if (spec?.isPrebundled == true) return true;
     return _installedPacks.containsKey(languageId);
+  }
+
+  bool isAudioPackInstalled(String languageId) =>
+      _installedAudioPacks.containsKey(languageId);
+
+  Future<void> refreshAudioPacks() async {
+    try {
+      _installedAudioPacks = await audioPacks.loadInstalledPacks();
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  Future<InstalledAudioPack> installAudioPack(
+    AudioPackSpec spec, {
+    void Function(AudioPackProgress progress)? onProgress,
+  }) async {
+    final installed = await audioPacks.installAudioPack(
+      spec,
+      onProgress: onProgress,
+    );
+    _installedAudioPacks[spec.languageId] = installed;
+    notifyListeners();
+    return installed;
+  }
+
+  Future<void> removeAudioPack(String languageId) async {
+    await audioPacks.removeAudioPack(languageId);
+    _installedAudioPacks.remove(languageId);
+    notifyListeners();
   }
 
   EnrolledLanguage? enrollmentFor(String languageId) =>
@@ -123,6 +159,7 @@ class AppState extends ChangeNotifier {
       audio.setActiveCapabilities(activeSpeechCapabilities);
       final ttsLocale = activeSpeechCapabilities.ttsLocale ?? _profile.ttsLocale;
       await audio.init(locale: ttsLocale);
+      await refreshAudioPacks();
       _isLoaded = true;
       _loadError = null;
     } catch (e) {

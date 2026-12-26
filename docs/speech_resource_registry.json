@@ -163,8 +163,8 @@
     },
     {
       "dataset_id": "meta_mms_tts_nepal",
-      "name": "Meta MMS-TTS (9 Nepal Target Languages via OpenVoiceOS ONNX Exports)",
-      "url": "https://huggingface.co/facebook/mms-tts",
+      "name": "Meta MMS-TTS (9 Nepal Target Languages via willwade / sherpa-onnx ONNX Exports)",
+      "url": "https://huggingface.co/willwade/mms-tts-multilingual-models-onnx",
       "language_id": "multi (taj, new, mai, awa, thl, lif, xsr, suz, dhi)",
       "dialect": "Bible-domain single-speaker VITS models per ISO 639-3 code",
       "size_mb": 114.0,
@@ -174,11 +174,11 @@
       "recording_quality": "Experimental synthetic VITS (domain-limited; requires native speaker audit)",
       "speaker_info": "Upstream MMS single-speaker checkpoints",
       "license": "CC-BY-NC-4.0",
-      "download_requirements": "Public Hugging Face download; requires sherpa-onnx ONNX metadata packaging before Android deployment",
+      "download_requirements": "Public Hugging Face download (sherpa-onnx v2.0.4 native character frontend compatible)",
       "redistribution_permitted": "Noncommercial only (CC-BY-NC-4.0)",
       "tts_suitable": true,
       "asr_suitable": false,
-      "notes": "Covers Eastern Tamang (taj), Nepal Bhasa (new), Maithili (mai), Awadhi (awa), Dangaura Tharu (thl), Limbu (lif), Sherpa (xsr), Sunuwar (suz), Dhimal (dhi). Strictly NOT mixed across dialects (e.g. taj != tdg, thl != tkt) and held at AWAITING NATIVE REVIEW until converted and acoustically validated."
+      "notes": "Covers Eastern Tamang (taj), Nepal Bhasa (new), Maithili (mai), Awadhi (awa), Dangaura Tharu (thl), Limbu (lif), Sherpa (xsr), Sunuwar (suz), Dhimal (dhi). In v3.5.0, LILON synthesized 25 real offline Devanagari WAV clips for Maithili (mai, 887.8 KB) and 25 for Nepal Bhasa (new, 1,782.4 KB) via sherpa-onnx v2.0.4 (all marked is_synthetic: true, AWAITING_NATIVE_REVIEW). Strictly NOT mixed across dialects (taj != tdg, thl != tkt)."
     }
   ],
   "language_summary_20_nepal": [

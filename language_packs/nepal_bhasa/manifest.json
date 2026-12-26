@@ -15,8 +15,8 @@
   "native_speaker_verified": false,
   "reviewer": null,
   "bundled_pack_asset": "assets/language_packs/nepal_bhasa_new_beginner_v1.json",
-  "pack_size_bytes": 627586,
-  "pack_sha256": "5c0ab2a53fbef7e9b16929caf610ae4bcd4917b9a10f782b99d445e970a264e0",
+  "pack_size_bytes": 652813,
+  "pack_sha256": "2ade6029c0fbb87d640ce30335c293098c256590dd31b38b6732f1b16505b49a",
   "counts": {
     "sections": 4,
     "units": 20,
@@ -24,7 +24,8 @@
     "vocabulary": 457,
     "exercises": 558,
     "grammar_topics": 22,
-    "native_audio_recordings": 0
+    "native_audio_recordings": 0,
+    "synthetic_audio_clips_awaiting_review": 25
   },
   "capabilities": {
     "language_id": "nepal_bhasa",

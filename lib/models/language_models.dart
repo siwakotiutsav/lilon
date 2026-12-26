@@ -793,7 +793,7 @@ class LilonLanguageCatalog {
       supportedLevelLabel: 'Beginner Foundations (2 Units • 4 Lessons)',
       verificationStatus: ContentVerificationStatus.verified,
       packVersion: '1.0.0',
-      estimatedPackBytes: 18432,
+      estimatedPackBytes: 60810,
       isPrebundled: false,
       bundledPackAssetPath: 'assets/language_packs/ne_np_beginner_v1.json',
       sourceIds: const ['lilon_ne_beginner', 'mozilla_common_voice'],
@@ -903,7 +903,7 @@ class LilonLanguageCatalog {
           'Beginner–Elementary Vocabulary (Kathmandu–Patan • 20 Units • 93 Lessons)',
       verificationStatus: ContentVerificationStatus.linguistReviewRequired,
       packVersion: '1.0.0',
-      estimatedPackBytes: 627586,
+      estimatedPackBytes: 652813,
       isPrebundled: false,
       bundledPackAssetPath:
           'assets/language_packs/nepal_bhasa_new_beginner_v1.json',
@@ -928,7 +928,7 @@ class LilonLanguageCatalog {
             textLessons: true,
             candidateMmsIso: 'new',
             notes:
-                'Source-checked Kathmandu–Patan Newar text & vocabulary pack (457 words, 93 lessons) ready offline. Upstream Meta MMS-TTS (facebook/mms-tts-new, CC-BY-NC-4.0) requires sherpa-onnx metadata conversion & native speaker validation before enabling; Nwāchā Munā lacks a redistribution license.',
+                'Source-checked Kathmandu–Patan Newar text & vocabulary pack (457 words, 93 lessons) ready offline, plus 25 synthesized Devanagari WAV clips via Meta MMS-TTS (new, CC-BY-NC-4.0, marked synthetic • AWAITING_NATIVE_REVIEW). Nwāchā Munā is ASR-only (CC-BY-NC-4.0, MDC login required).',
           ),
         ),
         DialectVariety(
@@ -964,7 +964,7 @@ class LilonLanguageCatalog {
           'Beginner Course (Maithili • 14 Units • 39 Lessons)',
       verificationStatus: ContentVerificationStatus.linguistReviewRequired,
       packVersion: '1.0.0',
-      estimatedPackBytes: 271227,
+      estimatedPackBytes: 295918,
       isPrebundled: false,
       bundledPackAssetPath:
           'assets/language_packs/maithili_mai_beginner_v1.json',
@@ -989,7 +989,7 @@ class LilonLanguageCatalog {
             textLessons: true,
             candidateMmsIso: 'mai',
             notes:
-                'Source-checked Maithili text, greeting, and vocabulary pack (181 words/phrases, 39 lessons) ready offline. Upstream Meta MMS-TTS (facebook/mms-tts-mai, CC-BY-NC-4.0) requires sherpa-onnx metadata conversion & native speaker validation before enabling.',
+                'Source-checked Maithili text, greeting, and vocabulary pack (181 words/phrases, 39 lessons) ready offline, plus 25 synthesized Devanagari WAV clips via Meta MMS-TTS (mai, CC-BY-NC-4.0, marked synthetic • AWAITING_NATIVE_REVIEW).',
           ),
         ),
       ],
