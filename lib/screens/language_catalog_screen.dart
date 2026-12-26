@@ -652,8 +652,51 @@ class _LanguageCatalogScreenState extends State<LanguageCatalogScreen> {
           ),
           const SizedBox(height: 10),
 
-          // Full Catalog List (with direct one-tap Download / Start Learning buttons!)
-          ..._filteredCourses.map((course) {
+          // SECTION A: AVAILABLE TO LEARN (Playable validated lessons first!)
+          if (_filteredCourses.any((c) => c.hasInstallablePack)) ...[
+            const Padding(
+              padding: EdgeInsets.only(top: 4, bottom: 8),
+              child: Text(
+                'AVAILABLE TO LEARN',
+                key: ValueKey('catalog_section_available'),
+                style: TextStyle(
+                  fontWeight: FontWeight.w900,
+                  fontSize: 12,
+                  letterSpacing: 0.8,
+                  color: AppColors.emerald,
+                ),
+              ),
+            ),
+            ..._filteredCourses
+                .where((c) => c.hasInstallablePack)
+                .map((course) => _buildCatalogCard(context, course)),
+          ],
+
+          // SECTION B: COMING SOON (Placeholders with ZERO Download buttons)
+          if (_filteredCourses.any((c) => !c.hasInstallablePack)) ...[
+            const Padding(
+              padding: EdgeInsets.only(top: 12, bottom: 8),
+              child: Text(
+                'COMING SOON',
+                key: ValueKey('catalog_section_coming_soon'),
+                style: TextStyle(
+                  fontWeight: FontWeight.w900,
+                  fontSize: 12,
+                  letterSpacing: 0.8,
+                  color: AppColors.goldDark,
+                ),
+              ),
+            ),
+            ..._filteredCourses
+                .where((c) => !c.hasInstallablePack)
+                .map((course) => _buildCatalogCard(context, course)),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCatalogCard(BuildContext context, LanguageCourseSpec course) {
             final installed = appState.isPackInstalled(course.languageId);
             final isActive = appState.activeLanguageId == course.languageId;
             final badgeColor = _availabilityColor(course.availability);
@@ -690,7 +733,9 @@ class _LanguageCatalogScreenState extends State<LanguageCatalogScreen> {
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
-                                  '${course.supportedLevelLabel} • ${course.writingSystem}',
+                                  course.hasInstallablePack
+                                      ? '${course.supportedLevelLabel} • ${course.writingSystem}'
+                                      : 'Coming Soon • Placeholder (${course.writingSystem})',
                                   style: Theme.of(context)
                                       .textTheme
                                       .bodyMedium
@@ -712,7 +757,9 @@ class _LanguageCatalogScreenState extends State<LanguageCatalogScreen> {
                                         borderRadius: BorderRadius.circular(7),
                                       ),
                                       child: Text(
-                                        _availabilityLabel(course.availability),
+                                        course.hasInstallablePack
+                                            ? _availabilityLabel(course.availability)
+                                            : 'Coming Soon',
                                         style: TextStyle(
                                           fontSize: 10.5,
                                           fontWeight: FontWeight.w900,
@@ -720,30 +767,6 @@ class _LanguageCatalogScreenState extends State<LanguageCatalogScreen> {
                                         ),
                                       ),
                                     ),
-                                    if (course.hasInstallablePack &&
-                                        course.verificationStatus ==
-                                            ContentVerificationStatus
-                                                .linguistReviewRequired)
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 7,
-                                          vertical: 2,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: AppColors.gold
-                                              .withValues(alpha: 0.18),
-                                          borderRadius:
-                                              BorderRadius.circular(7),
-                                        ),
-                                        child: const Text(
-                                          'AWAITING NATIVE REVIEW',
-                                          style: TextStyle(
-                                            fontSize: 9.5,
-                                            fontWeight: FontWeight.w900,
-                                            color: AppColors.goldDark,
-                                          ),
-                                        ),
-                                      ),
                                     if (installed)
                                       Container(
                                         padding: const EdgeInsets.symmetric(
@@ -846,10 +869,6 @@ class _LanguageCatalogScreenState extends State<LanguageCatalogScreen> {
                 ),
               ),
             );
-          }),
-        ],
-      ),
-    );
   }
 }
 

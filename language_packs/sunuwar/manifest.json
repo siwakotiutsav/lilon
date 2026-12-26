@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "language_id": "sunuwar",
+  "language_name": "Sunuwar (Koints)",
+  "native_name": "सुनुवार / कोइँच",
+  "iso_code": "suz",
+  "dialects": [
+    {
+      "dialect_id": "sunuwar_koints",
+      "name": "Koints Sunuwar"
+    }
+  ],
+  "playable_lessons": false,
+  "availability": "coming_soon",
+  "counts": {
+    "vocabulary": 0,
+    "lessons": 0,
+    "exercises": 0
+  },
+  "note": "Placeholder only — no verified lessons published yet.",
+  "updated_at_utc": "2026-12-26T14:58:24.753283Z"
+}

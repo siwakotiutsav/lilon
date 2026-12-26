@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "language_id": "awadhi",
+  "language_name": "Awadhi",
+  "native_name": "अवधी",
+  "iso_code": "awa",
+  "dialects": [
+    {
+      "dialect_id": "awa_nepal",
+      "name": "Nepal Awadhi"
+    }
+  ],
+  "playable_lessons": false,
+  "availability": "coming_soon",
+  "counts": {
+    "vocabulary": 0,
+    "lessons": 0,
+    "exercises": 0
+  },
+  "note": "Placeholder only — no verified lessons published yet.",
+  "updated_at_utc": "2026-12-26T14:58:24.753283Z"
+}

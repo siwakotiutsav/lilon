@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "language_id": "limbu",
+  "language_name": "Limbu (Yakthung)",
+  "native_name": "लिम्बु / ᤕᤠᤰᤌᤢᤱ",
+  "iso_code": "lif",
+  "dialects": [
+    {
+      "dialect_id": "limbu_panthare",
+      "name": "Panthare Limbu"
+    },
+    {
+      "dialect_id": "limbu_phedappe",
+      "name": "Phedappe Limbu"
+    }
+  ],
+  "playable_lessons": false,
+  "availability": "coming_soon",
+  "counts": {
+    "vocabulary": 0,
+    "lessons": 0,
+    "exercises": 0
+  },
+  "note": "Placeholder only — no verified lessons published yet.",
+  "updated_at_utc": "2026-12-26T14:58:24.753283Z"
+}

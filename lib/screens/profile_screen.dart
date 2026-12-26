@@ -34,7 +34,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   late final UpdateService _updateService;
 
-  String _installedVersion = '3.8.0';
+  String _installedVersion = '3.9.0';
   bool _checkingUpdates = false;
   UpdateCheckResult? _updateResult;
   bool _downloadingApk = false;

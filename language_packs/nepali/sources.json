@@ -1,0 +1,11 @@
+{
+  "language_id": "ne",
+  "dialect_id": "ne-NP",
+  "sources": [
+    {
+      "source_id": "lilon_ne_beginner",
+      "name": "LILON Nepali Beginner Foundations",
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

@@ -243,7 +243,7 @@ class _ContributorStudioScreenState extends State<ContributorStudioScreen>
           for (final rawV in (u['vocabulary'] as List<dynamic>? ?? const [])) {
             final v = rawV as Map<String, dynamic>;
             final wid = (v['id'] as String?) ?? '';
-            final txt = (v['spanish'] as String?) ?? '';
+            final txt = (v['es'] as String?) ?? (v['spanish'] as String?) ?? '';
             if (wid.isEmpty || txt.isEmpty) continue;
             list.add(
               CommunityPromptItem(
@@ -253,8 +253,11 @@ class _ContributorStudioScreenState extends State<ContributorStudioScreen>
                 category: cat,
                 itemType: 'vocabulary',
                 text: txt,
-                transliteration: (v['pronunciation'] as String?) ?? '',
-                translation: (v['english'] as String?) ?? '',
+                transliteration: (v['phonetic'] as String?) ??
+                    (v['pronunciation'] as String?) ??
+                    '',
+                translation:
+                    (v['en'] as String?) ?? (v['english'] as String?) ?? '',
               ),
             );
             final ex = (v['example_es'] as String? ?? '').trim();

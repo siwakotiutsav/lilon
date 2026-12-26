@@ -7,7 +7,7 @@ import 'dictionary_screen.dart';
 import 'learn_screen.dart';
 import 'practice_screen.dart';
 import 'profile_screen.dart';
-import 'pronunciation_screen.dart';
+import 'train_voice_screen.dart';
 
 class HomeShell extends StatefulWidget {
   final AppState appState;
@@ -40,7 +40,7 @@ class _HomeShellState extends State<HomeShell> {
                 children: [
                   LearnScreen(appState: widget.appState),
                   PracticeScreen(appState: widget.appState),
-                  PronunciationScreen(appState: widget.appState),
+                  TrainVoiceScreen(appState: widget.appState),
                   DictionaryScreen(appState: widget.appState),
                   ProfileScreen(appState: widget.appState),
                 ],
@@ -83,13 +83,14 @@ class _HomeShellState extends State<HomeShell> {
               ),
               label: widget.appState.strings.t('tab_practice'),
             ),
-            NavigationDestination(
-              icon: const Icon(Icons.record_voice_over_outlined),
-              selectedIcon: const Icon(
-                Icons.record_voice_over_rounded,
+            const NavigationDestination(
+              key: ValueKey('nav_tab_train_voice'),
+              icon: Icon(Icons.mic_none_rounded),
+              selectedIcon: Icon(
+                Icons.mic_rounded,
                 color: AppColors.teal,
               ),
-              label: widget.appState.strings.t('tab_sounds'),
+              label: 'Train Voice',
             ),
             NavigationDestination(
               icon: const Icon(Icons.menu_book_outlined),

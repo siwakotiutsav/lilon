@@ -1,0 +1,51 @@
+{
+  "language_id": "ne",
+  "dialect_id": "ne-NP",
+  "lessons": [
+    {
+      "unit_id": "ne_u1",
+      "lesson_id": "ne_u1_l1",
+      "title": "Warm Greetings",
+      "vocabulary_ids": [
+        "ne_v1",
+        "ne_v2",
+        "ne_v3"
+      ],
+      "exercise_count": 6
+    },
+    {
+      "unit_id": "ne_u1",
+      "lesson_id": "ne_u1_l2",
+      "title": "Polite Introductions",
+      "vocabulary_ids": [
+        "ne_v4",
+        "ne_v7",
+        "ne_v8"
+      ],
+      "exercise_count": 5
+    },
+    {
+      "unit_id": "ne_u2",
+      "lesson_id": "ne_u2_l1",
+      "title": "Water, Tea & Food",
+      "vocabulary_ids": [
+        "ne_v9",
+        "ne_v10",
+        "ne_v16",
+        "ne_v11"
+      ],
+      "exercise_count": 6
+    },
+    {
+      "unit_id": "ne_u2",
+      "lesson_id": "ne_u2_l2",
+      "title": "Numbers 1–3 & Home",
+      "vocabulary_ids": [
+        "ne_v13",
+        "ne_v12",
+        "ne_v15"
+      ],
+      "exercise_count": 4
+    }
+  ]
+}

@@ -10,6 +10,15 @@ LILON (*working brand name pending final trademark clearance*) is a **noncommerc
 
 ---
 
+## Simplified Single-Repo Architecture & Dedicated "Train Voice" Tab (v3.9.0)
+- **Single-Repository Architecture (`siwakotiutsav/lilon`):** All 20 Nepal language databases (`language_packs/<language>/`) and the master catalog (`language_packs/catalog.json`) now live cleanly inside `siwakotiutsav/lilon` (the 21 experimental `lilon-languages` / `lilon-lang-*` repositories have been safely archived).
+- **Clear Language Selection (`AVAILABLE TO LEARN` vs. `COMING SOON`):** Both Onboarding and the Language Catalog list playable, validated courses first (**Nepali, Tamang, Nepal Bhasa, Maithili, Tharu, Spanish**) with working **Start Learning** / **Download** buttons, followed by **Coming Soon** placeholders with zero broken download buttons.
+- **Dedicated `Train Voice` Bottom Navigation Tab:**
+  - Welcome screen (*"Help LILON Speak Your Language"* — authentic human pronunciation recordings, zero AI voice training).
+  - Simple Contributor ID form (`Name` + private `Email` + `Language` + `Dialect` → display-only `LILON-Name` ID; emails are kept strictly private and never published to GitHub).
+  - Records directly against **existing verified LILON lesson vocabulary IDs** (`RECORD / STOP / LISTEN / RERECORD / ACCEPT / SKIP`) in **20-word batches** (with automatic `<20` remaining exception), followed by *"Thank you for helping LILON! Would you like to record 20 more?"* (`Yes, 20 More` / `Finish for Now`).
+  - Automatic ETag catalog updates from `siwakotiutsav/lilon/main/language_packs/catalog.json` + incremental offline audio caching + 3 community voice playback modes (**Consistent**, **Random**, **Preferred Contributor**).
+
 ## GitHub-Based Community Pronunciation System & 21-Repo Architecture (v3.7.0)
 - **Multi-Repository Language Architecture:**
   - Master catalog: https://github.com/siwakotiutsav/lilon-languages (`catalog.json` + `update-catalog.yml`)

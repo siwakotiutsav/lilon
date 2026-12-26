@@ -81,7 +81,7 @@ class PronunciationReportResult {
 /// - Preserves existing learning progress and previously cached offline audio.
 class CommunityCatalogService {
   static const String defaultMasterCatalogUrl =
-      'https://raw.githubusercontent.com/siwakotiutsav/lilon-languages/main/catalog.json';
+      'https://raw.githubusercontent.com/siwakotiutsav/lilon/main/language_packs/catalog.json';
   static const String bundledSnapshotAsset =
       'assets/community_catalog_snapshot.json';
 
@@ -117,8 +117,8 @@ class CommunityCatalogService {
         ? await _dirResolver()
         : await getApplicationSupportDirectory();
     final dir = Directory(p.join(base.path, 'lilon_community_audio'));
-    if (!await dir.exists()) {
-      await dir.create(recursive: true);
+    if (!dir.existsSync()) {
+      dir.createSync(recursive: true);
     }
     return dir;
   }
@@ -136,7 +136,7 @@ class CommunityCatalogService {
   Future<File> _langManifestFile(String languageId) async {
     final root = await _rootDir();
     final dir = Directory(p.join(root.path, languageId));
-    if (!await dir.exists()) await dir.create(recursive: true);
+    if (!dir.existsSync()) dir.createSync(recursive: true);
     return File(p.join(dir.path, 'pronunciations.json'));
   }
 
@@ -152,9 +152,9 @@ class CommunityCatalogService {
       return;
     }
     final f = await _flagsFile();
-    if (!await f.exists()) return;
+    if (!f.existsSync()) return;
     try {
-      final decoded = jsonDecode(await f.readAsString()) as Map<String, dynamic>;
+      final decoded = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
       for (final id in (decoded['flagged'] as List? ?? const [])) {
         _flaggedRecordingIds.add(id.toString());
       }
@@ -170,7 +170,7 @@ class CommunityCatalogService {
 
   Future<void> _saveFlags() async {
     final f = await _flagsFile();
-    await f.writeAsString(
+    f.writeAsStringSync(
       jsonEncode({
         'flagged': _flaggedRecordingIds.toList(),
         'flagged_contributors': _flaggedContributorIds.toList(),
@@ -251,9 +251,9 @@ class CommunityCatalogService {
       return _applyLocalFlags(_recordingsByLang[languageId]!);
     }
     final file = await _langManifestFile(languageId);
-    if (!await file.exists()) return const [];
+    if (!file.existsSync()) return const [];
     try {
-      final decoded = jsonDecode(await file.readAsString()) as Map<String, dynamic>;
+      final decoded = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
       final list = (decoded['recordings'] as List<dynamic>? ?? const [])
           .map((e) => CommunityRecordingEntry.fromJson(e as Map<String, dynamic>))
           .toList();
@@ -296,7 +296,7 @@ class CommunityCatalogService {
     }
     _recordingsByLang[languageId] = existing;
     final file = await _langManifestFile(languageId);
-    await file.writeAsString(
+    file.writeAsStringSync(
       const JsonEncoder.withIndent('  ').convert({
         'schema_version': 1,
         'language_id': languageId,

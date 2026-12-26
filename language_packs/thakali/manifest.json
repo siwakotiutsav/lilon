@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "language_id": "thakali",
+  "language_name": "Thakali",
+  "native_name": "थकाली",
+  "iso_code": "ths",
+  "dialects": [
+    {
+      "dialect_id": "thakali_thak_khola",
+      "name": "Thak Khola Thakali"
+    }
+  ],
+  "playable_lessons": false,
+  "availability": "coming_soon",
+  "counts": {
+    "vocabulary": 0,
+    "lessons": 0,
+    "exercises": 0
+  },
+  "note": "Placeholder only — no verified lessons published yet.",
+  "updated_at_utc": "2026-12-26T14:58:24.753283Z"
+}

@@ -74,7 +74,7 @@ class CommunitySubmissionService {
         ? await _dirResolver()
         : await getApplicationSupportDirectory();
     final dir = Directory(p.join(base.path, 'lilon_contributor_workspace'));
-    if (!await dir.exists()) await dir.create(recursive: true);
+    if (!dir.existsSync()) dir.createSync(recursive: true);
     return dir;
   }
 
@@ -89,10 +89,10 @@ class CommunitySubmissionService {
 
   Future<ContributorSession?> loadSession() async {
     final f = await _sessionFile();
-    if (!await f.exists()) return null;
+    if (!f.existsSync()) return null;
     try {
       return ContributorSession.fromJson(
-        jsonDecode(await f.readAsString()) as Map<String, dynamic>,
+        jsonDecode(f.readAsStringSync()) as Map<String, dynamic>,
       );
     } catch (_) {
       return null;
@@ -101,12 +101,98 @@ class CommunitySubmissionService {
 
   Future<void> saveSession(ContributorSession session) async {
     final f = await _sessionFile();
-    await f.writeAsString(jsonEncode(session.toJson()), flush: true);
+    f.writeAsStringSync(jsonEncode(session.toJson()), flush: true);
   }
 
   Future<void> clearSession() async {
     final f = await _sessionFile();
-    if (await f.exists()) await f.delete();
+    if (f.existsSync()) f.deleteSync();
+  }
+
+  static final RegExp _emailRegex = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
+  static bool isValidEmail(String email) => _emailRegex.hasMatch(email.trim());
+
+  /// Simple contributor identification (Section 8):
+  /// Generates display-only `LILON-Name` plus a unique internal ID so duplicate
+  /// names never collide. Stores email strictly privately — NEVER published in
+  /// GitHub or audio manifests!
+  Future<ContributorSession> registerContributor({
+    required String name,
+    required String email,
+    required String languageId,
+    required String dialectId,
+    String? displayPseudonym,
+    String preferredMascotId = 'parrot',
+    String backendUrl = '',
+  }) async {
+    final cleanName = name.trim();
+    final cleanEmail = email.trim().toLowerCase();
+    if (cleanName.length < 2) {
+      throw const FormatException('Please enter your name (at least 2 characters).');
+    }
+    if (!isValidEmail(cleanEmail)) {
+      throw const FormatException('Please enter a valid email address.');
+    }
+
+    final displaySource = (displayPseudonym != null && displayPseudonym.trim().isNotEmpty)
+        ? displayPseudonym.trim()
+        : cleanName;
+    final displayId = ContributorSession.formatDisplayId(displaySource);
+
+    if (backendUrl.trim().isNotEmpty) {
+      final base = backendUrl.trim().replaceAll(RegExp(r'/+$'), '');
+      final resp = await _http
+          .post(
+            Uri.parse('$base/api/v1/contributors/register'),
+            headers: {'Content-Type': 'application/json'},
+            body: jsonEncode({
+              'name': displaySource,
+              'email': cleanEmail,
+              'language_id': languageId,
+              'dialect_id': dialectId,
+            }),
+          )
+          .timeout(const Duration(seconds: 10));
+      if (resp.statusCode != 200) {
+        throw StateError(
+          'Contributor registration failed (HTTP ${resp.statusCode}).',
+        );
+      }
+      final body = jsonDecode(resp.body) as Map<String, dynamic>;
+      final session = ContributorSession(
+        contributorId: body['contributor_id'] as String,
+        displayId: (body['display_id'] as String?) ?? displayId,
+        pseudonym: displaySource,
+        privateEmail: cleanEmail,
+        spokenLanguageId: languageId,
+        spokenDialectId: dialectId,
+        preferredMascotId: preferredMascotId,
+        sessionToken: (body['session_token'] as String?) ?? '',
+        backendUrl: base,
+        inviteVerified: true,
+      );
+      await saveSession(session);
+      return session;
+    }
+
+    // Offline / local contributor session with unique internal ID per email+name
+    final digest =
+        sha256.convert(utf8.encode('$cleanEmail:$displaySource')).toString();
+    final session = ContributorSession(
+      contributorId: 'contrib_${digest.substring(0, 12)}',
+      displayId: displayId,
+      pseudonym: displaySource,
+      privateEmail: cleanEmail,
+      spokenLanguageId: languageId,
+      spokenDialectId: dialectId,
+      preferredMascotId: preferredMascotId,
+      sessionToken: 'local_${digest.substring(12, 24)}',
+      backendUrl: '',
+      inviteVerified: true,
+    );
+    await saveSession(session);
+    return session;
   }
 
   /// Verifies an invited contributor code via the secure backend proxy (or
@@ -349,14 +435,14 @@ class CommunitySubmissionService {
     Set<String> existingHashes = const {},
   }) async {
     final f = File(filePath);
-    if (!await f.exists()) {
+    if (!f.existsSync()) {
       return const AudioValidationReport(
         isValid: false,
         errorMessage: 'Recording file not found.',
       );
     }
     return validateWavBytes(
-      await f.readAsBytes(),
+      f.readAsBytesSync(),
       existingHashes: existingHashes,
     );
   }
@@ -373,13 +459,13 @@ class CommunitySubmissionService {
   }) async {
     final root = await _rootDir();
     final clipsDir = Directory(p.join(root.path, 'draft_clips', languageId, dialectId));
-    if (!await clipsDir.exists()) await clipsDir.create(recursive: true);
+    if (!clipsDir.existsSync()) clipsDir.createSync(recursive: true);
 
     final destPath = p.join(
       clipsDir.path,
       '${prompt.wordId}_${DateTime.now().millisecondsSinceEpoch}.wav',
     );
-    await File(tempAudioPath).copy(destPath);
+    File(tempAudioPath).copySync(destPath);
 
     final existing = await loadDraftBatch(languageId, dialectId);
     final updatedList = List<DraftBatchRecording>.from(
@@ -408,8 +494,8 @@ class CommunitySubmissionService {
       recordings: updatedList,
       updatedAtMs: DateTime.now().millisecondsSinceEpoch,
     );
-    await (await _batchFile(languageId, dialectId))
-        .writeAsString(jsonEncode(batch.toJson()), flush: true);
+    (await _batchFile(languageId, dialectId))
+        .writeAsStringSync(jsonEncode(batch.toJson()), flush: true);
     return batch;
   }
 
@@ -418,10 +504,10 @@ class CommunitySubmissionService {
     String dialectId,
   ) async {
     final f = await _batchFile(languageId, dialectId);
-    if (!await f.exists()) return null;
+    if (!f.existsSync()) return null;
     try {
       final batch = SavedRecordingBatch.fromJson(
-        jsonDecode(await f.readAsString()) as Map<String, dynamic>,
+        jsonDecode(f.readAsStringSync()) as Map<String, dynamic>,
       );
       final live = batch.recordings
           .where((r) => File(r.localAudioPath).existsSync())
@@ -440,14 +526,14 @@ class CommunitySubmissionService {
 
   Future<void> clearDraftBatch(String languageId, String dialectId) async {
     final f = await _batchFile(languageId, dialectId);
-    if (await f.exists()) await f.delete();
+    if (f.existsSync()) f.deleteSync();
   }
 
   Future<List<ContributionHistoryRecord>> loadHistory() async {
     final f = await _historyFile();
-    if (!await f.exists()) return const [];
+    if (!f.existsSync()) return const [];
     try {
-      final list = jsonDecode(await f.readAsString()) as List<dynamic>;
+      final list = jsonDecode(f.readAsStringSync()) as List<dynamic>;
       return list
           .map(
             (e) => ContributionHistoryRecord.fromJson(e as Map<String, dynamic>),
@@ -461,7 +547,7 @@ class CommunitySubmissionService {
   Future<void> _appendHistory(ContributionHistoryRecord record) async {
     final list = List<ContributionHistoryRecord>.from(await loadHistory());
     list.insert(0, record);
-    await (await _historyFile()).writeAsString(
+    (await _historyFile()).writeAsStringSync(
       jsonEncode(list.map((e) => e.toJson()).toList()),
       flush: true,
     );

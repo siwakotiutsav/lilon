@@ -1,0 +1,22 @@
+{
+  "language_id": "ne",
+  "dialect_id": "ne-NP",
+  "validated_at_utc": "2026-12-26T14:58:31.456934Z",
+  "automated_checks_passed": true,
+  "automated_validation_is_not_linguistic_verification": true,
+  "verification_status": "VERIFIED",
+  "native_speaker_verified": false,
+  "counts_checked": {
+    "vocabulary": 16,
+    "lessons": 4,
+    "exercises": 21,
+    "sources": 1,
+    "licenses": 1
+  },
+  "error_count": 0,
+  "warning_count": 1,
+  "errors": [],
+  "warnings": [
+    "Content is VERIFIED (source-checked from open linguistic corpora) and still requires native-speaker & linguist review before promotion to NATIVE_SPEAKER_VERIFIED."
+  ]
+}

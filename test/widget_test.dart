@@ -15,10 +15,12 @@ import 'package:spanish_lingo_offline/models/curriculum_models.dart';
 import 'package:spanish_lingo_offline/models/language_models.dart';
 import 'package:spanish_lingo_offline/models/user_progress_models.dart';
 import 'package:spanish_lingo_offline/screens/contributor_studio_screen.dart';
+import 'package:spanish_lingo_offline/screens/home_shell.dart';
 import 'package:spanish_lingo_offline/screens/language_catalog_screen.dart';
 import 'package:spanish_lingo_offline/screens/lesson_screen.dart';
 import 'package:spanish_lingo_offline/screens/onboarding_screen.dart';
 import 'package:spanish_lingo_offline/screens/profile_screen.dart';
+import 'package:spanish_lingo_offline/screens/train_voice_screen.dart';
 import 'package:spanish_lingo_offline/services/ai_tutor_service.dart';
 import 'package:spanish_lingo_offline/services/audio_pack_manager.dart';
 import 'package:spanish_lingo_offline/services/audio_playback_engine.dart';
@@ -3358,6 +3360,303 @@ void main() {
         expect(File('community_submission_backend/Dockerfile').existsSync(), isTrue);
         expect(File('community_submission_backend/render.yaml').existsSync(), isTrue);
         expect(File('assets/community_catalog_snapshot.json').existsSync(), isTrue);
+      } finally {
+        if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
+      }
+    });
+  });
+
+  group('LILON v3.9.0 Simplified Single-Repo, Available vs Coming Soon & Train Voice Tab', () {
+    test('Single-repo catalog points to siwakotiutsav/lilon, covers all 20 Nepal languages, and keeps private emails out of manifests', () async {
+      expect(
+        CommunityCatalogService.defaultMasterCatalogUrl,
+        'https://raw.githubusercontent.com/siwakotiutsav/lilon/main/language_packs/catalog.json',
+      );
+      final catalogFile = File('language_packs/catalog.json');
+      expect(catalogFile.existsSync(), isTrue);
+      final cat = jsonDecode(catalogFile.readAsStringSync()) as Map<String, dynamic>;
+      expect(cat['architecture'], 'single_repository');
+      expect(cat['repository'], 'siwakotiutsav/lilon');
+      final langs = cat['languages'] as List<dynamic>;
+      expect(langs.length, 20);
+      // Verify zero obsolete lilon-lang-* or lilon-languages runtime URLs
+      final rawStr = catalogFile.readAsStringSync();
+      expect(rawStr.contains('lilon-languages'), isFalse);
+      expect(rawStr.contains('lilon-lang-'), isFalse);
+
+      // Contributor identification: LILON-Name format, email validation, duplicate-name unique internal IDs & email privacy
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_v39_reg_');
+      try {
+        final sub = CommunitySubmissionService(directoryResolver: () async => tmpDir);
+        expect(ContributorSession.formatDisplayId('Utsav'), 'LILON-Utsav');
+        expect(CommunitySubmissionService.isValidEmail('utsav@example.com'), isTrue);
+        expect(CommunitySubmissionService.isValidEmail('not-an-email'), isFalse);
+
+        await expectLater(
+          sub.registerContributor(
+            name: 'Utsav',
+            email: 'bad-email',
+            languageId: 'ne',
+            dialectId: 'ne-NP',
+          ),
+          throwsA(isA<FormatException>()),
+        );
+
+        final u1 = await sub.registerContributor(
+          name: 'Utsav',
+          email: 'utsav1@example.com',
+          languageId: 'ne',
+          dialectId: 'ne-NP',
+        );
+        final u2 = await sub.registerContributor(
+          name: 'Utsav',
+          email: 'utsav2@example.com',
+          languageId: 'ne',
+          dialectId: 'ne-NP',
+        );
+        expect(u1.effectiveDisplayId, 'LILON-Utsav');
+        expect(u2.effectiveDisplayId, 'LILON-Utsav');
+        // Duplicate names MUST receive distinct internal IDs!
+        expect(u1.contributorId, isNot(equals(u2.contributorId)));
+
+        // Published CommunityRecordingEntry MUST NEVER contain email addresses!
+        const entry = CommunityRecordingEntry(
+          recordingId: 'ne_ne_v1_test',
+          contributorId: 'contrib_1234',
+          contributorPseudonym: 'LILON-Utsav',
+          languageId: 'ne',
+          dialectId: 'ne-NP',
+          wordId: 'ne_v1',
+        );
+        expect(jsonEncode(entry.toJson()).contains('utsav1@example.com'), isFalse);
+      } finally {
+        if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
+      }
+    });
+
+    testWidgets('HomeShell exposes dedicated Train Voice tab & LanguageCatalog splits AVAILABLE TO LEARN vs COMING SOON', (tester) async {
+      final appState = AppState(
+        db: _InMemoryDatabaseService(),
+        curriculum: CurriculumRepository(),
+        audio: _RecordingAudioService(),
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light(),
+          home: HomeShell(appState: appState),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 150));
+
+      // 1. Train Voice tab is directly visible in bottom navigation!
+      expect(find.byKey(const ValueKey('nav_tab_train_voice')), findsOneWidget);
+      expect(find.text('Train Voice'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('nav_tab_train_voice')));
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(find.text('Help LILON Speak Your Language'), findsOneWidget);
+      expect(find.byKey(const ValueKey('train_voice_start_btn')), findsOneWidget);
+      await tester.drag(find.byType(ListView).first, const Offset(0, -180));
+      await tester.pump();
+      expect(find.byKey(const ValueKey('train_voice_learn_more_btn')), findsOneWidget);
+
+      // 2. LanguageCatalogScreen splits AVAILABLE TO LEARN vs COMING SOON with zero Download buttons for placeholders
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light(),
+          home: LanguageCatalogScreen(appState: appState),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(find.byKey(const ValueKey('catalog_section_available')), findsOneWidget);
+      // Coming Soon placeholder (e.g. Bhojpuri) has NO download button!
+      expect(find.byKey(const ValueKey('card_download_bhojpuri')), findsNothing);
+    });
+
+    testWidgets('TrainVoiceScreen end-to-end: Welcome -> LILON-Name form -> Record/Stop/Listen/Rerecord/Accept/Skip -> Submit -> 20 More', (tester) async {
+      tester.view.physicalSize = const Size(800, 1600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_tv_e2e_');
+      try {
+        // Generate valid PCM WAV file for recorder mock
+        const sampleRate = 16000;
+        const numSamples = 9600;
+        const dataSize = numSamples * 2;
+        final bd = ByteData(44 + dataSize);
+        void ascii(int o, String s) {
+          for (int i = 0; i < s.length; i++) {
+            bd.setUint8(o + i, s.codeUnitAt(i));
+          }
+        }
+        ascii(0, 'RIFF');
+        bd.setUint32(4, 36 + dataSize, Endian.little);
+        ascii(8, 'WAVE');
+        ascii(12, 'fmt ');
+        bd.setUint32(16, 16, Endian.little);
+        bd.setUint16(20, 1, Endian.little);
+        bd.setUint16(22, 1, Endian.little);
+        bd.setUint32(24, sampleRate, Endian.little);
+        bd.setUint32(28, sampleRate * 2, Endian.little);
+        bd.setUint16(32, 2, Endian.little);
+        bd.setUint16(34, 16, Endian.little);
+        ascii(36, 'data');
+        bd.setUint32(40, dataSize, Endian.little);
+        for (int i = 0; i < numSamples; i++) {
+          final v = (math.sin(2 * math.pi * 440 * i / sampleRate) * 0.35 * 32767).round();
+          bd.setInt16(44 + i * 2, v, Endian.little);
+        }
+        final recWav = File('${tmpDir.path}/voice_clip.wav')
+          ..writeAsBytesSync(bd.buffer.asUint8List());
+
+        final fakePlayer = _FakeAudioPlayerBackend();
+        final appState = AppState(
+          db: _InMemoryDatabaseService(),
+          curriculum: CurriculumRepository(),
+          audio: _RecordingAudioService(
+            playbackEngine: AudioPlaybackEngine(backend: fakePlayer),
+            comparisonRecorder: _FakeComparisonRecorder(recWav.path),
+          ),
+        );
+        final catalog = CommunityCatalogService(
+          directoryResolver: () async => tmpDir,
+          assetStringLoader: (p) async => File(p).readAsStringSync(),
+        );
+        final submission = CommunitySubmissionService(
+          directoryResolver: () async => tmpDir,
+        );
+
+        // 2-word remaining vocabulary test (<20 exception lets us exercise full flow cleanly without fabricating words!)
+        const prompts = [
+          CommunityPromptItem(
+            wordId: 'ne_v1',
+            languageId: 'ne',
+            dialectId: 'ne-NP',
+            category: 'Greetings',
+            itemType: 'vocabulary',
+            text: 'नमस्ते',
+            translation: 'Hello',
+          ),
+          CommunityPromptItem(
+            wordId: 'ne_v2',
+            languageId: 'ne',
+            dialectId: 'ne-NP',
+            category: 'Greetings',
+            itemType: 'vocabulary',
+            text: 'धन्यवाद',
+            translation: 'Thank you',
+          ),
+        ];
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light(),
+            home: Scaffold(
+              body: TrainVoiceScreen(
+                appState: appState,
+                catalogOverride: catalog,
+                submissionOverride: submission,
+                promptsOverride: prompts,
+              ),
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+
+        // 1. Welcome -> Start Contributing
+        await tester.tap(find.byKey(const ValueKey('train_voice_start_btn')));
+        await tester.pump();
+
+        // 2. Contributor Identification form (Name -> LILON-Utsav + private email)
+        await tester.enterText(find.byKey(const ValueKey('tv_name_field')), 'Utsav');
+        await tester.enterText(find.byKey(const ValueKey('tv_email_field')), 'utsav@example.com');
+        await tester.pump();
+        expect(find.text('Contributor ID: LILON-Utsav'), findsOneWidget);
+
+        final continueBtn = find.byKey(const ValueKey('tv_continue_to_record_btn'));
+        await tester.tap(continueBtn);
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 250)));
+        await tester.pump();
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 250)));
+        await tester.pump();
+        final visibleTexts = tester.widgetList<Text>(find.byType(Text)).map((t) => t.data).whereType<String>().toList();
+        expect(find.byKey(const ValueKey('tv_word_text')), findsOneWidget, reason: 'Visible texts: $visibleTexts');
+        expect(find.text('नमस्ते'), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('tv_record_btn')));
+        await tester.pump();
+        await tester.tap(find.byKey(const ValueKey('tv_stop_btn')));
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+        await tester.pump();
+        await tester.tap(find.byKey(const ValueKey('tv_listen_btn')));
+        await tester.pump();
+        expect(fakePlayer.playedFiles, contains(recWav.path));
+
+        await tester.tap(find.byKey(const ValueKey('tv_rerecord_btn')));
+        await tester.pump();
+        await tester.tap(find.byKey(const ValueKey('tv_record_btn')));
+        await tester.pump();
+        await tester.tap(find.byKey(const ValueKey('tv_stop_btn')));
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+        await tester.pump();
+        await tester.tap(find.byKey(const ValueKey('tv_accept_btn')));
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 80)));
+        await tester.pump();
+
+        // Progress advanced to 1 / 2 and next word धन्यवाद loaded!
+        expect(find.text('1 / 2'), findsOneWidget);
+        expect(find.text('धन्यवाद'), findsOneWidget);
+
+        // Record & accept 2nd word with distinct frequency so SHA-256 differs, then submit & verify "20 More"!
+        final bd2 = ByteData(44 + dataSize);
+        for (int i = 0; i < 44; i++) {
+          bd2.setUint8(i, bd.getUint8(i));
+        }
+        for (int i = 0; i < numSamples; i++) {
+          final v = (math.sin(2 * math.pi * 660 * i / sampleRate) * 0.35 * 32767).round();
+          bd2.setInt16(44 + i * 2, v, Endian.little);
+        }
+        recWav.writeAsBytesSync(bd2.buffer.asUint8List());
+
+        await tester.tap(find.byKey(const ValueKey('tv_record_btn')));
+        await tester.pump();
+        await tester.tap(find.byKey(const ValueKey('tv_stop_btn')));
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 60)));
+        await tester.pump();
+        await tester.tap(find.byKey(const ValueKey('tv_accept_btn')));
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 80)));
+        await tester.pump();
+        expect(find.text('2 / 2'), findsOneWidget);
+
+        // Scroll to consent checkboxes & Submit button
+        await tester.drag(find.byType(ListView).first, const Offset(0, -650));
+        await tester.pump();
+        for (final k in [
+          'tv_consent_playback',
+          'tv_consent_packs',
+          'tv_consent_offline',
+          'tv_consent_no_ai',
+          'tv_consent_non_retractable',
+          'tv_submit_batch_btn',
+        ]) {
+          final f = find.byKey(ValueKey(k));
+          await tester.ensureVisible(f);
+          await tester.pump();
+          await tester.tap(f);
+          await tester.pump();
+        }
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 120)));
+        await tester.pump();
+
+        // Completion screen & "Would you like to record 20 more?"
+        expect(find.text('Thank you for helping LILON!'), findsOneWidget);
+        expect(find.text('You contributed pronunciation for 2 words.'), findsOneWidget);
+        expect(find.text('Would you like to record 20 more?'), findsOneWidget);
+        expect(find.byKey(const ValueKey('tv_yes_20_more_btn')), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('tv_yes_20_more_btn')));
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 80)));
+        await tester.pump();
+        expect(find.byKey(const ValueKey('tv_record_btn')), findsOneWidget);
       } finally {
         if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
       }

@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "language_id": "ne",
+  "language_name": "Nepali",
+  "native_name": "नेपाली",
+  "iso_code": "ne",
+  "dialect_id": "ne-NP",
+  "dialect_name": "Standard Nepali (Kathmandu)",
+  "playable_lessons": true,
+  "verification_status": "VERIFIED",
+  "bundled_pack_asset": "assets/language_packs/ne_np_beginner_v1.json",
+  "pack_size_bytes": 60810,
+  "pack_sha256": "1edf10e43d319a78a160be88bc131a1cf3268645b41d67d800eca1b63de6787f",
+  "counts": {
+    "vocabulary": 16,
+    "lessons": 4,
+    "exercises": 21
+  },
+  "capabilities": {
+    "language_id": "ne",
+    "dialect": "ne-NP",
+    "text_lessons": true,
+    "native_audio_available": false,
+    "tts_supported": true,
+    "asr_supported": true,
+    "pronunciation_scoring": false
+  },
+  "updated_at_utc": "2026-12-26T14:58:24.753283Z"
+}

@@ -119,8 +119,12 @@ class ContributorConsent {
 }
 
 class ContributorSession {
-  final String contributorId;
+  final String contributorId; // Unique internal ID (handles duplicate names safely)
+  final String displayId; // Display-only identifier e.g. 'LILON-Utsav' (NOT a password/token)
   final String pseudonym;
+  final String privateEmail; // Stored strictly locally/privately — NEVER published!
+  final String spokenLanguageId;
+  final String spokenDialectId;
   final String preferredMascotId;
   final String sessionToken;
   final String backendUrl;
@@ -128,16 +132,35 @@ class ContributorSession {
 
   const ContributorSession({
     required this.contributorId,
+    this.displayId = '',
     required this.pseudonym,
+    this.privateEmail = '',
+    this.spokenLanguageId = 'ne',
+    this.spokenDialectId = 'ne-NP',
     this.preferredMascotId = 'parrot',
     this.sessionToken = '',
     this.backendUrl = '',
     this.inviteVerified = false,
   });
 
+  /// Formats a human-readable display identifier (`LILON-Name`).
+  /// Display-only — never used as a security credential.
+  static String formatDisplayId(String name) {
+    final cleaned = name.trim().replaceAll(RegExp(r'[^A-Za-z0-9]+'), '');
+    final base = cleaned.isEmpty ? 'Contributor' : cleaned;
+    return 'LILON-${base.length > 24 ? base.substring(0, 24) : base}';
+  }
+
+  String get effectiveDisplayId =>
+      displayId.isNotEmpty ? displayId : formatDisplayId(pseudonym);
+
   ContributorSession copyWith({
     String? contributorId,
+    String? displayId,
     String? pseudonym,
+    String? privateEmail,
+    String? spokenLanguageId,
+    String? spokenDialectId,
     String? preferredMascotId,
     String? sessionToken,
     String? backendUrl,
@@ -145,7 +168,11 @@ class ContributorSession {
   }) {
     return ContributorSession(
       contributorId: contributorId ?? this.contributorId,
+      displayId: displayId ?? this.displayId,
       pseudonym: pseudonym ?? this.pseudonym,
+      privateEmail: privateEmail ?? this.privateEmail,
+      spokenLanguageId: spokenLanguageId ?? this.spokenLanguageId,
+      spokenDialectId: spokenDialectId ?? this.spokenDialectId,
       preferredMascotId: preferredMascotId ?? this.preferredMascotId,
       sessionToken: sessionToken ?? this.sessionToken,
       backendUrl: backendUrl ?? this.backendUrl,
@@ -153,9 +180,14 @@ class ContributorSession {
     );
   }
 
+  /// Persists locally on device ONLY. Never serialize privateEmail into public manifests!
   Map<String, dynamic> toJson() => {
         'contributor_id': contributorId,
+        'display_id': effectiveDisplayId,
         'pseudonym': pseudonym,
+        'private_email': privateEmail,
+        'spoken_language_id': spokenLanguageId,
+        'spoken_dialect_id': spokenDialectId,
         'preferred_mascot_id': preferredMascotId,
         'session_token': sessionToken,
         'backend_url': backendUrl,
@@ -163,9 +195,15 @@ class ContributorSession {
       };
 
   factory ContributorSession.fromJson(Map<String, dynamic> json) {
+    final alias = (json['pseudonym'] as String?) ?? 'Contributor';
     return ContributorSession(
       contributorId: (json['contributor_id'] as String?) ?? '',
-      pseudonym: (json['pseudonym'] as String?) ?? 'Contributor',
+      displayId:
+          (json['display_id'] as String?) ?? formatDisplayId(alias),
+      pseudonym: alias,
+      privateEmail: (json['private_email'] as String?) ?? '',
+      spokenLanguageId: (json['spoken_language_id'] as String?) ?? 'ne',
+      spokenDialectId: (json['spoken_dialect_id'] as String?) ?? 'ne-NP',
       preferredMascotId: (json['preferred_mascot_id'] as String?) ?? 'parrot',
       sessionToken: (json['session_token'] as String?) ?? '',
       backendUrl: (json['backend_url'] as String?) ?? '',

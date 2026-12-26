@@ -18,6 +18,7 @@ const allowedVerificationStates = {
   'IMPORTED',
   'SOURCE_CHECKED',
   'LINGUIST_REVIEW_REQUIRED',
+  'VERIFIED',
   'NATIVE_SPEAKER_VERIFIED',
   'PUBLISHED',
 };
@@ -48,6 +49,28 @@ Map<String, dynamic> validateLanguageFolder(Directory dir, String repoRoot) {
   final folderName = dir.path.split(Platform.pathSeparator).last;
   final errors = <String>[];
   final warnings = <String>[];
+
+  final manifestFile = File('${dir.path}${Platform.pathSeparator}manifest.json');
+  if (manifestFile.existsSync()) {
+    final preview = jsonDecode(manifestFile.readAsStringSync()) as Map<String, dynamic>;
+    if (preview['playable_lessons'] == false || preview['availability'] == 'coming_soon') {
+      return {
+        'folder': folderName,
+        'language_id': preview['language_id'],
+        'dialect_id': (preview['dialects'] is List && (preview['dialects'] as List).isNotEmpty)
+            ? (preview['dialects'] as List).first['dialect_id']
+            : '',
+        'verification_status': 'COMING_SOON_PLACEHOLDER',
+        'playable_lessons': false,
+        'automated_checks_passed': true,
+        'counts_checked': {'vocabulary': 0, 'lessons': 0, 'exercises': 0},
+        'error_count': 0,
+        'warning_count': 0,
+        'errors': <String>[],
+        'warnings': <String>[],
+      };
+    }
+  }
 
   const requiredFiles = [
     'manifest.json',

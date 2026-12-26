@@ -292,6 +292,96 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   Widget _buildStepLearningLanguage(BuildContext context) {
+    final availableCourses = LilonLanguageCatalog.courses
+        .where((c) => c.hasInstallablePack)
+        .toList();
+    final comingSoonCourses = LilonLanguageCatalog.courses
+        .where((c) => !c.hasInstallablePack)
+        .toList();
+
+    Widget buildTile(LanguageCourseSpec course) {
+      final selected = _selectedLearningId == course.languageId;
+      final badgeColor = _availabilityColor(course.availability);
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 9),
+        child: TactileTile(
+          key: ValueKey('onboard_learn_${course.languageId}'),
+          selected: selected,
+          onTap: () {
+            setState(() {
+              _selectedLearningId = course.languageId;
+              _selectedDialectId = course.dialects.first.dialectId;
+            });
+          },
+          padding: const EdgeInsets.all(13),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            '${course.name} • ${course.nativeName}',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w900,
+                              fontSize: 15,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 3),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 7,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: badgeColor.withValues(alpha: 0.16),
+                            borderRadius: BorderRadius.circular(7),
+                          ),
+                          child: Text(
+                            course.hasInstallablePack
+                                ? _availabilityLabel(course.availability)
+                                : 'Coming Soon',
+                            style: TextStyle(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w900,
+                              color: badgeColor,
+                            ),
+                          ),
+                        ),
+                        if (course.hasInstallablePack)
+                          Text(
+                            course.supportedLevelLabel,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodyMedium
+                                ?.copyWith(fontSize: 11),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              if (selected)
+                const Icon(
+                  Icons.check_circle_rounded,
+                  color: AppColors.emerald,
+                ),
+            ],
+          ),
+        ),
+      );
+    }
+
     return ListView(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       children: [
@@ -353,92 +443,43 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               borderRadius: BorderRadius.circular(14),
             ),
             child: Text(
-              '${_selectedCourse.name} is currently "${_availabilityLabel(_selectedCourse.availability)}". '
-              'LILON will save it as your primary heritage goal and open the verified Spanish A1–C1 course so you can practice immediately while verified ${_selectedCourse.name} packs are being reviewed.',
+              '${_selectedCourse.name} is Coming Soon (no playable lessons yet). '
+              'LILON will save it as your heritage goal and start you with a playable course right away.',
               style: const TextStyle(fontSize: 12.5, height: 1.35),
             ),
           ),
 
-        ...LilonLanguageCatalog.courses.map((course) {
-          final selected = _selectedLearningId == course.languageId;
-          final badgeColor = _availabilityColor(course.availability);
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 9),
-            child: TactileTile(
-              key: ValueKey('onboard_learn_${course.languageId}'),
-              selected: selected,
-              onTap: () {
-                setState(() {
-                  _selectedLearningId = course.languageId;
-                  _selectedDialectId = course.dialects.first.dialectId;
-                });
-              },
-              padding: const EdgeInsets.all(13),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Flexible(
-                              child: Text(
-                                '${course.name} • ${course.nativeName}',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: 15,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 3),
-                        Wrap(
-                          spacing: 6,
-                          runSpacing: 4,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 7,
-                                vertical: 2,
-                              ),
-                              decoration: BoxDecoration(
-                                color: badgeColor.withValues(alpha: 0.16),
-                                borderRadius: BorderRadius.circular(7),
-                              ),
-                              child: Text(
-                                _availabilityLabel(course.availability),
-                                style: TextStyle(
-                                  fontSize: 10.5,
-                                  fontWeight: FontWeight.w900,
-                                  color: badgeColor,
-                                ),
-                              ),
-                            ),
-                            if (course.hasInstallablePack)
-                              Text(
-                                'Pack: ${course.sizeLabel}',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyMedium
-                                    ?.copyWith(fontSize: 11),
-                              ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (selected)
-                    const Icon(
-                      Icons.check_circle_rounded,
-                      color: AppColors.emerald,
-                    ),
-                ],
-              ),
+        // SECTION A: AVAILABLE TO LEARN (Playable courses first!)
+        const Padding(
+          padding: EdgeInsets.only(top: 4, bottom: 8),
+          child: Text(
+            'AVAILABLE TO LEARN',
+            key: ValueKey('onboard_section_available'),
+            style: TextStyle(
+              fontWeight: FontWeight.w900,
+              fontSize: 12,
+              letterSpacing: 0.8,
+              color: AppColors.emerald,
             ),
-          );
-        }),
+          ),
+        ),
+        ...availableCourses.map(buildTile),
+
+        // SECTION B: COMING SOON (Placeholders without playable lessons)
+        const Padding(
+          padding: EdgeInsets.only(top: 12, bottom: 8),
+          child: Text(
+            'COMING SOON',
+            key: ValueKey('onboard_section_coming_soon'),
+            style: TextStyle(
+              fontWeight: FontWeight.w900,
+              fontSize: 12,
+              letterSpacing: 0.8,
+              color: AppColors.goldDark,
+            ),
+          ),
+        ),
+        ...comingSoonCourses.map(buildTile),
       ],
     );
   }

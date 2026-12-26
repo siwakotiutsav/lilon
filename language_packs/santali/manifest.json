@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "language_id": "santali",
+  "language_name": "Santali",
+  "native_name": "सन्ताली / ᱥᱟᱱᱛᱟᱲᱤ",
+  "iso_code": "sat",
+  "dialects": [
+    {
+      "dialect_id": "santali_nepal",
+      "name": "Nepal Santali"
+    }
+  ],
+  "playable_lessons": false,
+  "availability": "coming_soon",
+  "counts": {
+    "vocabulary": 0,
+    "lessons": 0,
+    "exercises": 0
+  },
+  "note": "Placeholder only — no verified lessons published yet.",
+  "updated_at_utc": "2026-12-26T14:58:24.753283Z"
+}

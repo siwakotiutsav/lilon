@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "language_id": "bantawa",
+  "language_name": "Bantawa (Rai)",
+  "native_name": "बान्तवा राई",
+  "iso_code": "bap",
+  "dialects": [
+    {
+      "dialect_id": "bantawa_bhojpur",
+      "name": "Bhojpur Bantawa"
+    }
+  ],
+  "playable_lessons": false,
+  "availability": "coming_soon",
+  "counts": {
+    "vocabulary": 0,
+    "lessons": 0,
+    "exercises": 0
+  },
+  "note": "Placeholder only — no verified lessons published yet.",
+  "updated_at_utc": "2026-12-26T14:58:24.753283Z"
+}

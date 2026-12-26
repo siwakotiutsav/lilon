@@ -12,6 +12,7 @@ import '../widgets/spanish_accent_bar.dart';
 import '../widgets/speaking_exercise_panel.dart';
 import '../widgets/tactile_button.dart';
 import 'contributor_studio_screen.dart';
+import 'pronunciation_screen.dart';
 import 'tutor_screen.dart';
 
 class PracticeScreen extends StatelessWidget {
@@ -173,6 +174,25 @@ class PracticeScreen extends StatelessWidget {
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
               builder: (_) => _FlashcardScreen(appState: appState),
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+
+        // 4b. Alphabet & Sounds Pronunciation Guide (preserved 1-tap from Practice Hub)
+        _PracticeCard(
+          title: 'Alphabet & Sounds Guide',
+          subtitle:
+              'Vowels, tricky consonants, accent marks, and tap-to-hear pronunciation reference.',
+          badge: 'SOUNDS GUIDE',
+          color: AppColors.teal,
+          icon: Icons.abc_rounded,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => Scaffold(
+                appBar: AppBar(title: const Text('Alphabet & Sounds')),
+                body: PronunciationScreen(appState: appState),
+              ),
             ),
           ),
         ),

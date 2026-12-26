@@ -101,9 +101,10 @@ jobs:
           body: |
             ## LILON — Learn Indigenous Languages of Nepal (${{ steps.version.outputs.tag }})
             *"Speak Your Roots."*
-            - **GitHub-Based Community Pronunciation System (21 Repositories):** Master catalog `siwakotiutsav/lilon-languages` + 20 dedicated `siwakotiutsav/lilon-lang-*` repos with automated `validate.yml` & `publish.yml` workflows
-            - **Contribute Your Voice Studio:** Trusted invite-code auth (pseudonymous, zero GitHub tokens in app), missing-pronunciation priority queue (`P1..P5`), minimum 20-recording batch rule (with `<20` exception & unlimited `30/50/100+` continuation), local unfinished batch resume, 8-button recorder toolbar, explicit no-AI-training consent, and Contributor Progress dashboard
-            - **Incremental Offline Community Audio & 3 Voice Modes:** ETag catalog updates (no new APK required), SHA-256 incremental clip downloads, **Consistent / Random / Preferred Contributor** voice playback modes strictly within the same dialect, mascot animation sync, and learner error reporting
+            - **Simplified Single-Repository Architecture (`siwakotiutsav/lilon`):** Consolidated all 20 Nepal language packs & `language_packs/catalog.json` into the single main repo (all 21 obsolete multi-repos safely archived)
+            - **Clear Language Selection (`AVAILABLE TO LEARN` vs. `COMING SOON`):** Playable validated courses appear first (Nepali, Tamang, Nepal Bhasa, Maithili, Tharu, Spanish) while placeholder languages appear cleanly under Coming Soon with zero broken download buttons
+            - **Dedicated `Train Voice` Bottom Navigation Tab:** Welcome screen (*"Help LILON Speak Your Language"*), simple `LILON-Name` + private email identification (emails never published!), real existing lesson vocabulary prompts (`RECORD / STOP / LISTEN / RERECORD / ACCEPT / SKIP`), 20-word batches, and *"Would you like to record 20 more?"* flow
+            - **Automatic Single-Repo Audio Updates & Lesson Playback:** ETag incremental downloads from `siwakotiutsav/lilon` + Consistent / Random / Preferred Contributor community human voices + animated mascot sync
             - Preserves 100% of Spanish A1–C1, Nepali Foundations, Tamang, Maithili, Tharu, Nepal Bhasa, Google Android TTS + optional Cloud TTS proxy, 6 mascots, `sherpa-onnx` Whisper ASR, and independent SQLite v4 progress
             - Built from public repo commit `${{ github.sha }}` (binary APK only)
           files: build/app/outputs/flutter-apk/app-release.apk

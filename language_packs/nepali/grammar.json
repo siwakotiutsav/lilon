@@ -1,0 +1,24 @@
+{
+  "language_id": "ne",
+  "dialect_id": "ne-NP",
+  "topics": [
+    {
+      "title": "Respect Levels (तपाईं vs तिमी)",
+      "explanation": "Use तपाईं (tapāī̃) for elders, strangers, and polite conversation. Use तिमी (timī) with close friends or younger people.",
+      "example_es": "तपाईंलाई कस्तो छ? — मलाई सन्चै छ।",
+      "example_en": "How are you? (polite) — I am well."
+    },
+    {
+      "title": "Subject–Object–Verb (SOV) Order",
+      "explanation": "Unlike English (SVO), Nepali places the verb at the end of the sentence.",
+      "example_es": "मेरो नाम माया हो।",
+      "example_en": "My name is Maya (lit. My name Maya is)."
+    },
+    {
+      "title": "Hospitality & Food (खाना खानुभयो?)",
+      "explanation": "Asking 'खाना खानुभयो?' (Have you eaten a meal?) is a classic warm Nepali greeting.",
+      "example_es": "तातो चिया मिठो छ।",
+      "example_en": "Hot tea is delicious."
+    }
+  ]
+}
