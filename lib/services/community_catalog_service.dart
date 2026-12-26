@@ -72,9 +72,10 @@ class PronunciationReportResult {
   });
 }
 
-/// Manages LILON's GitHub-backed Master Language Catalog (`lilon-languages`),
-/// ETag conditional updates, incremental checksum-verified offline audio
-/// downloads, 3 community voice playback modes, and learner error reporting.
+/// Manages LILON's GitHub-backed Master Language Catalog (`siwakotiutsav/lilon`
+/// `language_packs/catalog.json`), ETag conditional updates, incremental
+/// checksum-verified offline audio downloads, 3 community voice playback modes,
+/// and learner error reporting.
 ///
 /// - Never polls continuously (checks on startup, course open, contribute open, or refresh).
 /// - Never requires a new APK when new community recordings are published.
@@ -393,7 +394,9 @@ class CommunityCatalogService {
     if (totalNew > 0) {
       msg = 'Updated $totalNew voice clip${totalNew == 1 ? '' : 's'}!';
     } else if (totalFailed > 0 && totalCached == 0) {
-      msg = 'Could not reach voice catalog right now. Offline voices remain ready.';
+      msg = _lastFetchReturnedFresh200
+          ? 'Catalog loaded, but $totalFailed voice clip${totalFailed == 1 ? '' : 's'} could not be downloaded.'
+          : 'Could not reach voice catalog right now. Offline voices remain ready.';
     } else {
       msg = 'Up to date ($totalCached cached clip${totalCached == 1 ? '' : 's'}).';
     }
@@ -713,7 +716,8 @@ class CommunityCatalogService {
     );
   }
 
-  /// Fetches the Master Language Catalog from `siwakotiutsav/lilon-languages`
+  /// Fetches the Master Language Catalog from
+  /// `https://raw.githubusercontent.com/siwakotiutsav/lilon/main/language_packs/catalog.json`
   /// using conditional `If-None-Match` caching; falls back cleanly to local
   /// cache or bundled offline snapshot when offline.
   Future<MasterLanguageCatalog> fetchMasterCatalog({

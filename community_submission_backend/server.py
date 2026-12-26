@@ -471,6 +471,20 @@ def _publish_batch_to_main_repo(
             existing_recordings.append(entry)
             existing_ids.add(entry["recording_id"])
             uploaded_count += 1
+        else:
+            # Refresh live release URL, tag, sha256 & size so manifests never
+            # point to deleted/stale audio release tags!
+            for idx, old in enumerate(existing_recordings):
+                if old.get("recording_id") == entry["recording_id"]:
+                    merged = dict(old)
+                    merged["download_url"] = entry["download_url"]
+                    merged["release_tag"] = entry["release_tag"]
+                    merged["sha256"] = entry.get("sha256", old.get("sha256", ""))
+                    merged["size_bytes"] = entry.get("size_bytes", old.get("size_bytes", 0))
+                    merged["withdrawn"] = False
+                    existing_recordings[idx] = merged
+                    uploaded_count += 1
+                    break
 
     # Apply v4.0.0 diversity voice caps (Top 3 male, Top 3 female, Top 2 child, Top 1 other)
     kept_recordings, pruned_recordings = prune_recordings_list(existing_recordings)
@@ -523,6 +537,35 @@ def _update_single_repo_catalog(lang_id: str, folder: str, pron_doc: dict) -> No
                 round((len(unique_words) / total_v) * 100.0, 2) if total_v else 0.0
             )
             entry.setdefault("checksums", {})["pronunciations_json_sha256"] = pron_sha
+            # Also sync per-dialect stats & latest audio release tag
+            for d in entry.get("available_dialects", []):
+                d_id = d.get("dialect_id", "")
+                d_active = [r for r in active if r.get("dialect_id") == d_id]
+                d_words = {r.get("word_id") for r in d_active if r.get("word_id")}
+                d["covered_unique_words"] = len(d_words)
+                d["published_recording_count"] = len(d_active)
+                d["pronunciation_coverage_percent"] = (
+                    round((len(d_words) / total_v) * 100.0, 2) if total_v else 0.0
+                )
+            rel_tags = {}
+            for r in active:
+                rt = r.get("release_tag", "")
+                if rt:
+                    rel_tags[rt] = rel_tags.get(rt, 0) + 1
+            if rel_tags:
+                latest_tag = list(rel_tags.keys())[-1]
+                entry.setdefault("download", {})["latest_audio_release_tag"] = latest_tag
+                entry["download"]["latest_audio_release_url"] = (
+                    f"https://github.com/{GITHUB_REPO}/releases/tag/{latest_tag}"
+                )
+                entry["audio_releases"] = [
+                    {
+                        "tag": t,
+                        "release_url": f"https://github.com/{GITHUB_REPO}/releases/tag/{t}",
+                        "recording_count": c,
+                    }
+                    for t, c in rel_tags.items()
+                ]
             entry["updated_at_utc"] = datetime.now(timezone.utc).isoformat()
             break
 

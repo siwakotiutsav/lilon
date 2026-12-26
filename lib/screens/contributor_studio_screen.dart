@@ -491,7 +491,7 @@ class _ContributorStudioScreenState extends State<ContributorStudioScreen>
   Future<void> _syncCommunityCatalog() async {
     setState(() {
       _syncingCatalog = true;
-      _statusMsg = 'Checking lilon-languages master catalog...';
+      _statusMsg = 'Checking siwakotiutsav/lilon voice catalog...';
     });
     try {
       await _catalog.fetchMasterCatalog(forceRefresh: true);
@@ -1282,7 +1282,7 @@ class _ContributorStudioScreenState extends State<ContributorStudioScreen>
                       ),
                       const SizedBox(height: 4),
                       const Text(
-                        'Checks siwakotiutsav/lilon-languages via ETag caching and downloads only new/updated recordings with SHA-256 verification — no new APK required.',
+                        'Checks siwakotiutsav/lilon via ETag caching and downloads only new/updated recordings with SHA-256 verification — no new APK required.',
                         style: TextStyle(fontSize: 12.5),
                       ),
                       const SizedBox(height: 10),

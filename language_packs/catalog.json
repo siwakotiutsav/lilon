@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "catalog_version": 5,
+  "catalog_version": 6,
   "architecture": "single_repository",
   "project": "LILON — Learn Indigenous Languages of Nepal",
   "repository": "siwakotiutsav/lilon",
-  "updated_at_utc": "2026-12-26T21:53:41.395833+00:00",
+  "updated_at_utc": "2026-12-26T22:53:23.679129Z",
   "policy": {
     "coverage_metric": "unique_vocabulary_ids_per_language_and_dialect",
     "no_ai_voice_training": true,
@@ -26,9 +26,9 @@
           "dialect_id": "ne-NP",
           "name": "Standard Nepali (Kathmandu)",
           "verified_vocabulary_count": 16,
-          "covered_unique_words": 0,
-          "published_recording_count": 0,
-          "pronunciation_coverage_percent": 0.0
+          "covered_unique_words": 100,
+          "published_recording_count": 100,
+          "pronunciation_coverage_percent": 34.97
         }
       ],
       "latest_content_version": "2.0.0",
@@ -40,17 +40,27 @@
       "pronunciation_coverage_percent": 34.97,
       "download": {
         "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon/main/language_packs/nepali/pronunciations.json",
-        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon/releases/latest"
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon/releases/latest",
+        "latest_audio_release_tag": "audio-nepali-v1.0.2",
+        "latest_audio_release_url": "https://github.com/siwakotiutsav/lilon/releases/tag/audio-nepali-v1.0.2"
       },
       "checksums": {
-        "pronunciations_json_sha256": "4e805662b8d24f9a44a9b3b59e1258a02fc7c74cca8fa4f9a7d33ea9da6b4193",
+        "pronunciations_json_sha256": "fa8761a8e727882a177ff24dfe5858f3d2a75962f84886d66fdd4d70745f4dd8",
         "pack_sha256": "57fa3a4c3b0e68cf10227bce986a82dd8b75e9af99a7e06152bfd20de1434dd9",
         "pack_size_bytes": 978533,
         "vocabulary_json_sha256": "518d1487183183e384609206c15a64cebe9e02fffee39838e2265d011ca25cc1"
       },
-      "updated_at_utc": "2026-12-26T21:53:41.395815+00:00",
+      "updated_at_utc": "2026-12-26T22:53:23.679129Z",
       "unit_count": 29,
-      "expansion_status": "DRAFT_NEEDS_REVIEW"
+      "expansion_status": "DRAFT_NEEDS_REVIEW",
+      "audio_releases": [
+        {
+          "tag": "audio-nepali-v1.0.2",
+          "release_url": "https://github.com/siwakotiutsav/lilon/releases/tag/audio-nepali-v1.0.2",
+          "recording_count": 100,
+          "published_at_utc": "2026-12-26T21:52:18Z"
+        }
+      ]
     },
     {
       "language_id": "tamang",
@@ -81,7 +91,7 @@
       ],
       "latest_content_version": "1.0.0",
       "latest_audio_version": "1.0.0",
-      "vocabulary_count": 0,
+      "vocabulary_count": 373,
       "lesson_count": 77,
       "published_recording_count": 0,
       "covered_unique_word_count": 0,
@@ -91,7 +101,8 @@
         "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon/releases/latest"
       },
       "checksums": {
-        "pronunciations_json_sha256": "d4daac0711594c56d78da52577891e6d95886d688b29ca5fe8765cd1eb4b3123"
+        "pronunciations_json_sha256": "d4daac0711594c56d78da52577891e6d95886d688b29ca5fe8765cd1eb4b3123",
+        "vocabulary_json_sha256": "bdf4916aa53519a3383e6ae137156beac067da430169ac2c02e49fef83d4f563"
       },
       "updated_at_utc": "2026-12-26T14:58:24.753283Z"
     },
@@ -132,7 +143,7 @@
       ],
       "latest_content_version": "1.0.0",
       "latest_audio_version": "1.0.0",
-      "vocabulary_count": 0,
+      "vocabulary_count": 457,
       "lesson_count": 93,
       "published_recording_count": 0,
       "covered_unique_word_count": 0,
@@ -142,7 +153,8 @@
         "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon/releases/latest"
       },
       "checksums": {
-        "pronunciations_json_sha256": "d3715193ba0fbf97572cfef8d9286ce7c747a1320a1297da4edada6c2d8b177b"
+        "pronunciations_json_sha256": "d3715193ba0fbf97572cfef8d9286ce7c747a1320a1297da4edada6c2d8b177b",
+        "vocabulary_json_sha256": "bf590b59a1791f4e20e2af81010c191f6940f1df2df80328e18f484170dfeee4"
       },
       "updated_at_utc": "2026-12-26T14:58:24.753283Z"
     },
@@ -167,7 +179,7 @@
       ],
       "latest_content_version": "1.0.0",
       "latest_audio_version": "1.0.0",
-      "vocabulary_count": 0,
+      "vocabulary_count": 181,
       "lesson_count": 39,
       "published_recording_count": 0,
       "covered_unique_word_count": 0,
@@ -177,7 +189,8 @@
         "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon/releases/latest"
       },
       "checksums": {
-        "pronunciations_json_sha256": "b49056e98adb56b9336fffeb57d262fe529c895191d1a9f0e6cd3cbcd6bac3ce"
+        "pronunciations_json_sha256": "b49056e98adb56b9336fffeb57d262fe529c895191d1a9f0e6cd3cbcd6bac3ce",
+        "vocabulary_json_sha256": "96c96ad3aaa4a37e7205d6ecd6fb959b71fc4c89350dbbec03382214ea85011a"
       },
       "updated_at_utc": "2026-12-26T14:58:24.753283Z"
     },
@@ -304,7 +317,7 @@
       ],
       "latest_content_version": "1.0.0",
       "latest_audio_version": "1.0.0",
-      "vocabulary_count": 0,
+      "vocabulary_count": 71,
       "lesson_count": 17,
       "published_recording_count": 0,
       "covered_unique_word_count": 0,
@@ -314,7 +327,8 @@
         "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon/releases/latest"
       },
       "checksums": {
-        "pronunciations_json_sha256": "efd78f034bc34ce00162ce983ce104735e3f2316faf560db3d3aaa0b05896d66"
+        "pronunciations_json_sha256": "efd78f034bc34ce00162ce983ce104735e3f2316faf560db3d3aaa0b05896d66",
+        "vocabulary_json_sha256": "3d7b7a32e774d79e6059adf347502bab81c6356f465a04dce016230c71edb859"
       },
       "updated_at_utc": "2026-12-26T14:58:24.753283Z"
     },
