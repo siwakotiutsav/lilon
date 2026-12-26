@@ -10,6 +10,7 @@ import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../utils/answer_checker.dart';
 import '../utils/lesson_vocab_helper.dart';
+import '../utils/responsive_layout.dart';
 import '../utils/word_hint_lookup.dart';
 import '../widgets/community_attribution_bar.dart';
 import '../widgets/confetti_overlay.dart';
@@ -888,15 +889,89 @@ class _LessonScreenState extends State<LessonScreen>
     }
   }
 
+  void _handleKeyboardPlayAudio() {
+    if (_phase == _LessonPhase.learnWords && _teachCards.isNotEmpty) {
+      final card = _teachCards[_teachIndex.clamp(0, _teachCards.length - 1)];
+      _playTeachAudio(
+        card.vocab.spanish,
+        audioClip: card.vocab.audio,
+        wordId: card.vocab.id,
+      );
+      return;
+    }
+    if (_phase == _LessonPhase.quiz) {
+      final phrase = _spanishPhraseFor(_exercise);
+      if (phrase.isNotEmpty) {
+        widget.appState.speakTargetText(
+          phrase,
+          wordId: _exercise.vocabId,
+        );
+      }
+    }
+  }
+
+  void _handleKeyboardEnter() {
+    if (_phase == _LessonPhase.learnWords) {
+      _advanceTeachCard();
+      return;
+    }
+    if (_phase == _LessonPhase.quiz) {
+      if (_checked) {
+        _continueNext();
+      } else if (_canCheck) {
+        _checkAnswer();
+      }
+      return;
+    }
+    if (_phase == _LessonPhase.completed && mounted) {
+      Navigator.of(context).pop();
+    }
+  }
+
+  void _handleKeyboardOptionDigit(int zeroBasedIndex) {
+    if (_phase != _LessonPhase.quiz || _checked) return;
+    if (_exercise.type == ExerciseType.multipleChoice &&
+        zeroBasedIndex < _exercise.options.length) {
+      widget.appState.hapticLight();
+      setState(() => _selectedOptionIndex = zeroBasedIndex);
+      return;
+    }
+    if (_exercise.type == ExerciseType.fillBlank &&
+        zeroBasedIndex < _exercise.options.length) {
+      widget.appState.hapticLight();
+      setState(() => _selectedBlankOption = _exercise.options[zeroBasedIndex]);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 280),
-      child: switch (_phase) {
-        _LessonPhase.learnWords => _buildLearnWordsPhase(context),
-        _LessonPhase.quiz => _buildQuizPhase(context),
-        _LessonPhase.completed => _buildCompletionScreen(context),
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.space): _handleKeyboardPlayAudio,
+        const SingleActivator(LogicalKeyboardKey.keyR): _handleKeyboardPlayAudio,
+        const SingleActivator(LogicalKeyboardKey.enter): _handleKeyboardEnter,
+        const SingleActivator(LogicalKeyboardKey.numpadEnter):
+            _handleKeyboardEnter,
+        const SingleActivator(LogicalKeyboardKey.digit1): () =>
+            _handleKeyboardOptionDigit(0),
+        const SingleActivator(LogicalKeyboardKey.digit2): () =>
+            _handleKeyboardOptionDigit(1),
+        const SingleActivator(LogicalKeyboardKey.digit3): () =>
+            _handleKeyboardOptionDigit(2),
+        const SingleActivator(LogicalKeyboardKey.digit4): () =>
+            _handleKeyboardOptionDigit(3),
       },
+      child: Focus(
+        autofocus: true,
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 280),
+          child: switch (_phase) {
+            _LessonPhase.learnWords => _buildLearnWordsPhase(context),
+            _LessonPhase.quiz => _buildQuizPhase(context),
+            _LessonPhase.completed => _buildCompletionScreen(context),
+          },
+        ),
+      ),
     );
   }
 
@@ -1263,6 +1338,14 @@ class _LessonScreenState extends State<LessonScreen>
                                         translationText: v.english,
                                         onSkipAndAdvance: _advanceTeachCard,
                                       ),
+                                    ] else ...[
+                                      const SizedBox(height: 10),
+                                      InlineVoiceRatingStrip(
+                                        appState: widget.appState,
+                                        vocabId: v.id,
+                                        wordText: v.spanish,
+                                        translationText: v.english,
+                                      ),
                                     ],
                                     if (widget.appState
                                         .isActiveCourseCommunityCreated) ...[
@@ -1536,9 +1619,24 @@ class _LessonScreenState extends State<LessonScreen>
 
             _buildResumeChip(),
 
+            // Subtle desktop keyboard shortcuts legend on wide viewports
+            if (ResponsiveLayout.isDesktopWidth(MediaQuery.sizeOf(context).width))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Text(
+                  'Shortcuts: Space / R = Play audio • 1–4 = Pick option • Enter = Check / Continue',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w600,
+                      ),
+                ),
+              ),
+
             // Exercise Body with smooth slide & fade transition
             Expanded(
-              child: AnimatedSwitcher(
+              child: ResponsiveCenterContainer(
+                maxWidth: ResponsiveLayout.maxLessonWidth,
+                child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 260),
                 switchInCurve: Curves.easeOutCubic,
                 switchOutCurve: Curves.easeInCubic,
@@ -1658,6 +1756,7 @@ class _LessonScreenState extends State<LessonScreen>
                     ],
                   ),
                 ),
+              ),
               ),
             ),
 

@@ -57,6 +57,7 @@ import 'package:spanish_lingo_offline/widgets/pulsing_audio_button.dart';
 import 'package:spanish_lingo_offline/widgets/spanish_accent_bar.dart';
 import 'package:spanish_lingo_offline/widgets/speaking_exercise_panel.dart';
 import 'package:spanish_lingo_offline/widgets/tactile_button.dart';
+import 'package:spanish_lingo_offline/widgets/voice_updates_panel.dart';
 
 class _FakeWhisperModelManager extends WhisperModelManager {
   final bool installed;
@@ -4633,6 +4634,215 @@ void main() {
       }
     });
   });
+
+  group('LILON v4.4.0 Desktop Stability, Adaptive UI, Branding & Voice Deduplication', () {
+    test('Desktop audio engine safely rejects missing/corrupt WAVs & handles rapid double-taps without crashing', () async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_v44_audio_');
+      try {
+        // 1. DeviceAudioPlayerBackend rejects missing & tiny corrupt WAVs (<44 bytes) before touching native codecs
+        final corruptFile = File('${tmpDir.path}/corrupt.wav')
+          ..writeAsBytesSync(const [1, 2, 3, 4]);
+        final deviceBackend = DeviceAudioPlayerBackend();
+        await expectLater(
+          deviceBackend.playFile('${tmpDir.path}/missing.wav'),
+          throwsA(isA<FileSystemException>()),
+        );
+        await expectLater(
+          deviceBackend.playFile(corruptFile.path),
+          throwsA(isA<FileSystemException>()),
+        );
+
+        // 2. AudioPlaybackEngine serializes rapid concurrent taps with generation guard (only latest executes)
+        final validFile1 = File('${tmpDir.path}/valid1.wav')
+          ..writeAsBytesSync(List<int>.filled(64, 0));
+        final validFile2 = File('${tmpDir.path}/valid2.wav')
+          ..writeAsBytesSync(List<int>.filled(64, 0));
+        final backend = _FakeSlowAudioPlayerBackend();
+        final engine = AudioPlaybackEngine(backend: backend);
+
+        await Future.wait([
+          engine.playLocalFile(validFile1.path, speed: 1.0),
+          engine.playLocalFile(validFile2.path, speed: 0.75),
+        ]);
+
+        // Latest playback request always wins without deadlock or overlap
+        expect(backend.playedFiles.last, equals(validFile2.path));
+        await engine.stop();
+        await engine.dispose();
+      } finally {
+        if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
+      }
+    });
+
+    test('CommunityRecordingEntry.deduplicateAndRank deduplicates overlapping releases & preserves normalized status', () {
+      final raw = [
+        // Older unverified duplicate of same contributor/word from v1.0.1-1841
+        const CommunityRecordingEntry(
+          recordingId: 'rec_old',
+          languageId: 'ne',
+          dialectId: 'ne_standard',
+          wordId: 'ne_v1',
+          contributorId: 'LILON-Sita',
+          audioUrl: 'https://github.com/siwakotiutsav/lilon/releases/download/audio-nepali-v1.0.1-1841/ne_v1.wav',
+          releaseTag: 'audio-nepali-v1.0.1-1841',
+          sha256: 'aaa111',
+          publicationStatus: PublicationStatus.pendingReview,
+          upvotes: 1,
+          downvotes: 2,
+          submittedAtUtc: '2026-12-20T10:00:00Z',
+        ),
+        // Newer verified clip from audio-nepali-v1.0.2
+        const CommunityRecordingEntry(
+          recordingId: 'rec_new',
+          languageId: 'ne',
+          dialectId: 'ne_standard',
+          wordId: 'ne_v1',
+          contributorId: 'LILON-Sita',
+          audioUrl: 'https://github.com/siwakotiutsav/lilon/releases/download/audio-nepali-v1.0.2/ne_v1.wav',
+          releaseTag: 'audio-nepali-v1.0.2',
+          sha256: 'bbb222',
+          publicationStatus: PublicationStatus.nativeSpeakerVerified,
+          upvotes: 6,
+          downvotes: 0,
+          submittedAtUtc: '2026-12-25T10:00:00Z',
+        ),
+        // Distinct contributor alternative for same word (should be kept!)
+        const CommunityRecordingEntry(
+          recordingId: 'rec_ram',
+          languageId: 'ne',
+          dialectId: 'ne_standard',
+          wordId: 'ne_v1',
+          contributorId: 'LILON-Ram',
+          audioUrl: 'https://github.com/siwakotiutsav/lilon/releases/download/audio-nepali-v1.0.2/ne_v1_ram.wav',
+          releaseTag: 'audio-nepali-v1.0.2',
+          sha256: 'ccc333',
+          publicationStatus: PublicationStatus.communityContributed,
+          upvotes: 3,
+          downvotes: 0,
+          submittedAtUtc: '2026-12-25T11:00:00Z',
+        ),
+      ];
+
+      final deduped = CommunityRecordingEntry.deduplicateAndRank(raw);
+      expect(deduped.length, equals(2));
+      expect(deduped.first.recordingId, equals('rec_new'));
+      expect(deduped.first.releaseTag, equals('audio-nepali-v1.0.2'));
+      expect(deduped.first.normalizedVoiceStatus, equals('verified'));
+      expect(deduped[1].contributorId, equals('LILON-Ram'));
+      expect(deduped[1].normalizedVoiceStatus, equals('community'));
+      expect(raw.first.normalizedVoiceStatus, equals('needs_review'));
+    });
+
+    testWidgets('HomeShell adapts cleanly across Mobile (<600), Tablet (600-1024), and Desktop (>1024)', (tester) async {
+      final appState = AppState(
+        db: _InMemoryDatabaseService(),
+        curriculum: CurriculumRepository(),
+        audio: _RecordingAudioService(),
+      );
+
+      // 1. Mobile (420x840) -> bottom NavigationBar
+      tester.view.physicalSize = const Size(420, 840);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        MaterialApp(theme: AppTheme.light(), home: HomeShell(appState: appState)),
+      );
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(find.byKey(const ValueKey('home_shell_mobile')), findsOneWidget);
+      expect(find.byType(NavigationBar), findsOneWidget);
+      expect(find.byKey(const ValueKey('nav_tab_train_voice')), findsOneWidget);
+
+      // 2. Tablet (820x900) -> compact NavigationRail
+      tester.view.physicalSize = const Size(820, 900);
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(find.byKey(const ValueKey('home_shell_tablet')), findsOneWidget);
+      expect(find.byType(NavigationRail), findsOneWidget);
+      expect(find.byKey(const ValueKey('nav_tab_train_voice')), findsOneWidget);
+
+      // 3. Desktop (1280x900) -> persistent left sidebar with LILON logo, switcher & Voice Updates badge
+      tester.view.physicalSize = const Size(1280, 900);
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(find.byKey(const ValueKey('home_shell_desktop')), findsOneWidget);
+      expect(find.byKey(const ValueKey('desktop_sidebar')), findsOneWidget);
+      expect(find.byKey(const ValueKey('desktop_language_switcher')), findsOneWidget);
+      expect(find.byKey(const ValueKey('desktop_voice_updates_badge')), findsOneWidget);
+      expect(find.byKey(const ValueKey('nav_tab_train_voice')), findsOneWidget);
+    });
+
+    testWidgets('VoiceUpdatesPanel renders installed vs available counts, toggle & Check & Update Voices button', (tester) async {
+      final appState = AppState(
+        db: _InMemoryDatabaseService(),
+        curriculum: CurriculumRepository(),
+        audio: _RecordingAudioService(),
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light(),
+          home: Scaffold(body: VoiceUpdatesPanel(appState: appState)),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 150));
+
+      expect(find.byKey(const ValueKey('voice_packs_updates_panel')), findsOneWidget);
+      expect(find.text('Voice Packs & Updates'), findsOneWidget);
+      expect(find.byKey(const ValueKey('auto_check_voices_daily_switch')), findsOneWidget);
+      expect(find.byKey(const ValueKey('check_and_update_voices_btn')), findsOneWidget);
+    });
+
+    test('Desktop branding & regenerated multi-size LILON icons are present on Windows, macOS & Linux', () {
+      // Windows multi-size .ico (header: 00 00 01 00, >= 7 frames) + Runner.rc
+      final winIco = File('windows/runner/resources/app_icon.ico');
+      expect(winIco.existsSync(), isTrue);
+      final icoBytes = winIco.readAsBytesSync();
+      expect(icoBytes.length, greaterThan(10000));
+      expect(icoBytes[2], equals(1)); // ICO type
+      expect(icoBytes[4], greaterThanOrEqualTo(7)); // 7 icon sizes
+
+      final runnerRc = File('windows/runner/Runner.rc').readAsStringSync();
+      expect(runnerRc, contains('LILON'));
+      expect(runnerRc.toLowerCase(), isNot(contains('spanish lingo')));
+
+      // macOS AppIcon.appiconset + Info.plist
+      for (final s in [16, 32, 64, 128, 256, 512, 1024]) {
+        expect(
+          File('macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_$s.png')
+              .existsSync(),
+          isTrue,
+        );
+      }
+      final macPlist = File('macos/Runner/Info.plist').readAsStringSync();
+      expect(macPlist, contains('<key>CFBundleDisplayName</key>'));
+      expect(macPlist, contains('<string>LILON</string>'));
+
+      // Linux .desktop & window title
+      final linuxCpp = File('linux/runner/my_application.cc').readAsStringSync();
+      expect(linuxCpp, contains('LILON'));
+    });
+  });
+}
+
+class _FakeSlowAudioPlayerBackend implements AudioPlayerBackend {
+  final List<String> playedFiles = [];
+  @override
+  Future<void> playAsset(String assetPath, {double playbackRate = 1.0}) async {}
+
+  @override
+  Future<void> playFile(String filePath, {double playbackRate = 1.0}) async {
+    final file = File(filePath);
+    if (!file.existsSync() || file.lengthSync() < 44) {
+      throw FileSystemException('Invalid file', filePath);
+    }
+    playedFiles.add(filePath);
+  }
+
+  @override
+  Future<void> stop() async {}
+
+  @override
+  Future<void> dispose() async {}
 }
 
 class _FakeGoogleAndroidTtsBackend implements GoogleAndroidTtsBackend {

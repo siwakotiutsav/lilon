@@ -16,6 +16,15 @@ LILON (*working brand name pending final trademark clearance*) is a **noncommerc
 
 ---
 
+## Desktop Crash Fixes, Adaptive Desktop/Tablet UI, Official LILON Branding & Voice Pack Panel (v4.4.0)
+- **Desktop Audio Hang & Crash Fixes (`AudioPlaybackEngine`, `AudioService`, `main.dart`):** Replaced blocking desktop TTS/audio calls with a serialized, generation-guarded async playback queue, fixed Windows MediaFoundation `setPlaybackRate` ordering and SAPI UI-thread deadlocks, validated WAV files before playback, and added global `FlutterError.onError` / `PlatformDispatcher.instance.onError` crash guards.
+- **True Adaptive Desktop & Tablet UI (`HomeShell`, `ResponsiveLayout`, `DictionaryScreen`, `PracticeScreen`, `LessonScreen`):**
+  - **Mobile (`< 600 px`):** Clean bottom `NavigationBar`.
+  - **Tablet (`600–1024 px`, including Android tablets):** Compact `NavigationRail` + 2-column content grids.
+  - **Desktop (`> 1024 px` — Windows, macOS, Linux):** Persistent left sidebar with LILON logo, active language switcher, hover-reactive navigation, and **Voice Updates** status badge + constrained centered workspace (`maxWidth: 1180`), master-detail Vocabulary view, and lesson keyboard shortcuts (`Space` / `R` play sound, `1–4` multiple-choice options, `Enter` check/continue).
+- **Official LILON Branding & Icons Everywhere:** Regenerated multi-size Windows `app_icon.ico` (16–256px) and `Runner.rc` metadata, regenerated all 7 macOS `AppIcon.appiconset` PNGs (16–1024px) and `Info.plist`, and cleaned leftover `"Spanish Lingo"` UI/metadata strings.
+- **Voice Scanning, Deduplication, Voice Packs Panel & Inline Rating:** Deduplicates overlapping releases (e.g. `audio-nepali-v1.0.2` vs `audio-nepali-v1.0.1-1841`) while tagging every clip with `language`, `vocab_id`, `contributor`, `release_tag`, `sha256`, and normalized status (`verified` / `needs_review` / `community`); adds a dedicated **Voice Packs & Updates** panel (`VoiceUpdatesPanel`) with installed vs. available clip counts, last checked timestamp, daily toggle, and live progress bar; and adds inline 👍/👎 + **"Suggest Correction / Re-record"** next to play buttons in Lessons, Dictionary, and Flashcards.
+
 ## Render 502/Multithreading Fix, Voice Update Toggle, Platform-Aware Updates & Android In-Place Signing (v4.3.0)
 - **Render Backend Multithreading & 502 Fix ([`community_submission_backend/server.py`](community_submission_backend/server.py)):** Upgraded from single-threaded `HTTPServer` to `ThreadingHTTPServer` so `/api/v1/health` always responds immediately during WAV validation and GitHub uploads, added redacted upstream GitHub error diagnostics (`stderr`, `flush=True`) + safe descriptive JSON 502 messages, and freed base64/WAV buffers promptly for Render Free Tier's 512 MB RAM budget.
 - **Manual `"Update Voices"` + Optional Daily Auto-Check Toggle:** Added `"Auto-check for new voices daily"` (OFF by default — zero background downloads when off; lightweight 24h ETag check when on) and a one-tap `"Update Voices"` button in **Profile → Voice Settings** and **Train Voice** that incrementally fetches new SHA-256-verified clips with zero app restart needed.

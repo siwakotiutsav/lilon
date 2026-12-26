@@ -256,6 +256,7 @@ class CommunityRecordingEntry {
   final String text;
   final String audioUrl;
   final String? localPath;
+  final String releaseTag; // e.g. 'audio-nepali-v1.0.2'
   final String sha256;
   final double durationSec;
   final int sizeBytes;
@@ -282,6 +283,7 @@ class CommunityRecordingEntry {
     this.text = '',
     this.audioUrl = '',
     this.localPath,
+    this.releaseTag = '',
     this.sha256 = '',
     this.durationSec = 0.0,
     this.sizeBytes = 0,
@@ -299,6 +301,58 @@ class CommunityRecordingEntry {
   int get netScore => upvotes - downvotes;
   int get totalVotes => upvotes + downvotes;
   double get disapprovalRatio => totalVotes == 0 ? 0.0 : downvotes / totalVotes;
+
+  /// Normalized voice tag (`verified` | `needs_review` | `community`).
+  String get normalizedVoiceStatus {
+    if (publicationStatus == PublicationStatus.nativeSpeakerVerified) {
+      return 'verified';
+    }
+    if (publicationStatus == PublicationStatus.pendingReview ||
+        publicationStatus == PublicationStatus.pendingValidation ||
+        publicationStatus == PublicationStatus.draftLocal) {
+      return 'needs_review';
+    }
+    return 'community';
+  }
+
+  /// Prevents duplicate indexing across overlapping GitHub Releases (e.g.,
+  /// `audio-nepali-v1.0.2` and `audio-nepali-v1.0.1-1841`) while keeping
+  /// distinct contributor alternatives selectable and ranking the best
+  /// verified / highest-rated / latest clip first.
+  static List<CommunityRecordingEntry> deduplicateAndRank(
+    List<CommunityRecordingEntry> entries,
+  ) {
+    final sorted = List<CommunityRecordingEntry>.from(entries)
+      ..sort((a, b) {
+        final aVer = a.publicationStatus == PublicationStatus.nativeSpeakerVerified ? 1 : 0;
+        final bVer = b.publicationStatus == PublicationStatus.nativeSpeakerVerified ? 1 : 0;
+        if (aVer != bVer) return bVer.compareTo(aVer);
+        final byNet = b.netScore.compareTo(a.netScore);
+        if (byNet != 0) return byNet;
+        final byRel = b.releaseTag.compareTo(a.releaseTag);
+        if (byRel != 0) return byRel;
+        final byTime = b.submittedAtUtc.compareTo(a.submittedAtUtc);
+        if (byTime != 0) return byTime;
+        return a.recordingId.compareTo(b.recordingId);
+      });
+
+    final seenRecIds = <String>{};
+    final seenSemanticKeys = <String>{};
+    final deduped = <CommunityRecordingEntry>[];
+
+    for (final rec in sorted) {
+      if (rec.recordingId.isNotEmpty && !seenRecIds.add(rec.recordingId)) {
+        continue;
+      }
+      final semKey =
+          '${rec.languageId}|${rec.dialectId}|${rec.wordId}|${rec.contributorId}';
+      if (!seenSemanticKeys.add(semKey)) {
+        continue;
+      }
+      deduped.add(rec);
+    }
+    return deduped;
+  }
 
   String get displayAttributionName => contributorPseudonym.startsWith('LILON-')
       ? contributorPseudonym
@@ -331,6 +385,7 @@ class CommunityRecordingEntry {
       text: text,
       audioUrl: audioUrl,
       localPath: localPath ?? this.localPath,
+      releaseTag: releaseTag,
       sha256: sha256,
       durationSec: durationSec,
       sizeBytes: sizeBytes,
@@ -359,7 +414,9 @@ class CommunityRecordingEntry {
         'text': text,
         'download_url': audioUrl,
         'local_path': localPath,
+        'release_tag': releaseTag,
         'sha256': sha256,
+        'status': normalizedVoiceStatus,
         'duration_sec': durationSec,
         'size_bytes': sizeBytes,
         'submitted_at_utc': submittedAtUtc,
@@ -391,6 +448,7 @@ class CommunityRecordingEntry {
           (json['audio_url'] as String?) ??
           '',
       localPath: json['local_path'] as String?,
+      releaseTag: (json['release_tag'] as String?) ?? '',
       sha256: (json['sha256'] as String?) ?? '',
       durationSec: ((json['duration_sec'] as num?) ?? 0.0).toDouble(),
       sizeBytes: (json['size_bytes'] as int?) ?? 0,

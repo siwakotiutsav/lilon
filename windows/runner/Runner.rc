@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.spanishlingo" "\0"
-            VALUE "FileDescription", "spanish_lingo_offline" "\0"
+            VALUE "CompanyName", "LILON Community" "\0"
+            VALUE "FileDescription", "LILON — Learn Indigenous Languages of Nepal" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "spanish_lingo_offline" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.spanishlingo. All rights reserved." "\0"
+            VALUE "InternalName", "LILON" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 LILON Contributors. Non-Commercial GitHub-Only." "\0"
             VALUE "OriginalFilename", "spanish_lingo_offline.exe" "\0"
-            VALUE "ProductName", "spanish_lingo_offline" "\0"
+            VALUE "ProductName", "LILON" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

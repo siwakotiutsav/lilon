@@ -1,3 +1,6 @@
+import 'dart:ui';
+
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -14,6 +17,18 @@ import 'widgets/mascot_avatar.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Global error guards so unexpected desktop audio/codec/plugin exceptions
+  // log cleanly instead of silently terminating the desktop application.
+  FlutterError.onError = (FlutterErrorDetails details) {
+    FlutterError.presentError(details);
+    debugPrint('[LILON FlutterError] ${details.exceptionAsString()}');
+  };
+  PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {
+    debugPrint('[LILON PlatformError] $error\n$stack');
+    return true;
+  };
+
   PlatformSupport.initializeDatabaseFactory();
   runApp(const LilonApp());
 }

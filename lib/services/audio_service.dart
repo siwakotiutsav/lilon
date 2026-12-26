@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
 import '../models/language_models.dart';
+import '../utils/platform_support.dart';
 import 'audio_playback_engine.dart';
 import 'google_android_tts_service.dart';
 import 'google_cloud_tts_service.dart';
@@ -113,37 +114,78 @@ abstract class SystemTtsBackend {
 class FlutterSystemTtsBackend implements SystemTtsBackend {
   final FlutterTts _tts = FlutterTts();
 
+  bool get _isUnsupportedDesktopPlatform => PlatformSupport.isLinux;
+
   @override
   Future<void> init() async {
-    await _tts.awaitSpeakCompletion(true);
-    await _tts.setVolume(1.0);
-    await _tts.setPitch(1.0);
+    if (_isUnsupportedDesktopPlatform) return;
+    try {
+      // NEVER enable awaitSpeakCompletion(true) on Windows/macOS desktop —
+      // Windows SAPI/WinRT blocks the UI thread and deadlocks on rapid taps!
+      if (!PlatformSupport.isDesktop) {
+        await _tts.awaitSpeakCompletion(true).timeout(const Duration(seconds: 3));
+      } else {
+        await _tts.awaitSpeakCompletion(false).timeout(const Duration(seconds: 3));
+      }
+      await _tts.setVolume(1.0).timeout(const Duration(seconds: 3));
+      await _tts.setPitch(1.0).timeout(const Duration(seconds: 3));
+    } catch (e) {
+      debugPrint('FlutterSystemTtsBackend init notice: $e');
+    }
   }
 
   @override
   Future<bool> isLanguageAvailable(String locale) async {
-    final avail = await _tts.isLanguageAvailable(locale);
-    return avail == true || avail == 1;
+    if (_isUnsupportedDesktopPlatform) return false;
+    try {
+      final avail = await _tts
+          .isLanguageAvailable(locale)
+          .timeout(const Duration(seconds: 3));
+      return avail == true || avail == 1;
+    } catch (e) {
+      debugPrint('FlutterSystemTtsBackend isLanguageAvailable notice: $e');
+      return false;
+    }
   }
 
   @override
   Future<void> setLanguage(String locale) async {
-    await _tts.setLanguage(locale);
+    if (_isUnsupportedDesktopPlatform) return;
+    try {
+      await _tts.setLanguage(locale).timeout(const Duration(seconds: 3));
+    } catch (e) {
+      debugPrint('FlutterSystemTtsBackend setLanguage notice: $e');
+    }
   }
 
   @override
   Future<void> setSpeechRate(double rate) async {
-    await _tts.setSpeechRate(rate);
+    if (_isUnsupportedDesktopPlatform) return;
+    try {
+      await _tts.setSpeechRate(rate).timeout(const Duration(seconds: 3));
+    } catch (e) {
+      debugPrint('FlutterSystemTtsBackend setSpeechRate notice: $e');
+    }
   }
 
   @override
   Future<void> speak(String text) async {
-    await _tts.speak(text);
+    if (_isUnsupportedDesktopPlatform) return;
+    try {
+      await _tts.speak(text).timeout(const Duration(seconds: 5));
+    } catch (e) {
+      debugPrint('FlutterSystemTtsBackend speak notice: $e');
+    }
   }
 
   @override
   Future<void> stop() async {
-    await _tts.stop();
+    if (_isUnsupportedDesktopPlatform) return;
+    try {
+      await _tts.stop().timeout(const Duration(seconds: 2));
+    } catch (e) {
+      debugPrint('FlutterSystemTtsBackend stop notice: $e');
+    }
   }
 }
 

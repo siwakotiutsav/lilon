@@ -15,6 +15,7 @@ import '../theme/app_theme.dart';
 import '../widgets/mascot_avatar.dart';
 import '../widgets/pulsing_audio_button.dart';
 import '../widgets/tactile_button.dart';
+import '../widgets/voice_updates_panel.dart';
 import 'community_welcome_screen.dart';
 import 'language_catalog_screen.dart';
 
@@ -35,7 +36,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   late final UpdateService _updateService;
 
-  String _installedVersion = '4.3.0';
+  String _installedVersion = '4.4.0';
   bool _checkingUpdates = false;
   UpdateCheckResult? _updateResult;
   bool _downloadingApk = false;
@@ -1145,7 +1146,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   selected: {profile.ttsLocale},
                   onSelectionChanged: (s) {
                     appState.setTtsLocale(s.first);
-                    appState.audio.speak('¡Hola! Bienvenido a SpanishLingo.');
+                    appState.audio.speak('¡Hola! Bienvenido a LILON.');
                   },
                 ),
               ),
@@ -2049,23 +2050,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
               }
             },
           ),
+          const SizedBox(height: 12),
+          VoiceUpdatesPanel(appState: appState),
           const SizedBox(height: 10),
-          SwitchListTile(
-            key: const ValueKey('auto_check_voices_daily_switch'),
-            contentPadding: EdgeInsets.zero,
-            dense: true,
-            title: const Text(
-              'Auto-check for new voices daily',
-              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
-            ),
-            subtitle: const Text(
-              'When ON, runs a lightweight ETag check once every 24h for your active languages.',
-              style: TextStyle(fontSize: 11.5),
-            ),
-            value: appState.autoCheckVoicesDaily,
-            onChanged: (val) => appState.setAutoCheckVoicesDaily(val),
-          ),
-          const SizedBox(height: 8),
           Wrap(
             spacing: 8,
             runSpacing: 8,

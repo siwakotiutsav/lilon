@@ -6,6 +6,7 @@ import '../models/curriculum_models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../utils/answer_checker.dart';
+import '../utils/responsive_layout.dart';
 import '../widgets/community_attribution_bar.dart';
 import '../widgets/mascot_avatar.dart';
 import '../widgets/pulsing_audio_button.dart';
@@ -26,194 +27,218 @@ class PracticeScreen extends StatelessWidget {
     final dueCount = appState.dueSrsCount;
     final totalTables = appState.curriculum.allConjugationTables.length;
 
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
-      children: [
-        // Hero Banner
-        Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [AppColors.sky, Color(0xFF0E88D3)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(22),
+    final cards = <Widget>[
+      // 0. LILON Retrieval-Grounded AI Language Tutor
+      _PracticeCard(
+        title: appState.strings.t('ai_tutor_title'),
+        subtitle: appState.strings.t('ai_tutor_sub'),
+        badge: 'VERIFIED ONLY',
+        color: AppColors.teal,
+        icon: Icons.auto_awesome_rounded,
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => TutorScreen(appState: appState),
           ),
-          child: Row(
-            children: [
-              MascotAvatar.fromId(
-                avatarId: appState.profile.avatarId,
-                clothingPack: appState.activeClothingPack,
-                mood: MascotMood.happy,
-                size: 78,
+        ),
+      ),
+
+      // 1. SRS Weak-Word Review
+      _PracticeCard(
+        title: 'SRS Weak-Word Review',
+        subtitle: dueCount > 0
+            ? '$dueCount words due for spaced-repetition review right now.'
+            : 'Review vocabulary from A1–C1 to build your SRS memory queue.',
+        badge: dueCount > 0 ? '$dueCount DUE' : 'SMART QUEUE',
+        color: AppColors.emerald,
+        icon: Icons.psychology_rounded,
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => SrsQuizScreen(appState: appState),
+          ),
+        ),
+      ),
+
+      // 2. Listening & Speaking Drills (Gopi-guided, respects verified speech capabilities!)
+      _PracticeCard(
+        title: 'Listening & Speaking Drills',
+        subtitle: (appState.isActiveLanguageTtsSupported ||
+                appState.isActiveLanguageAsrSupported)
+            ? 'Gopi guides reference playback (0.75x–1.25x), record & replay comparison, and offline Whisper for ${appState.activeCourse.name}.'
+            : 'Pronunciation audio is not available for ${appState.activeCourse.name} (${appState.activeDialect.name}) yet.',
+        badge: appState.isActiveLanguageAsrSupported
+            ? 'GOPI • WHISPER + AUDIO'
+            : (appState.isActiveLanguageTtsSupported
+                ? 'GOPI • LISTEN & COMPARE'
+                : 'AUDIO UNAVAILABLE'),
+        color: (appState.isActiveLanguageTtsSupported ||
+                appState.isActiveLanguageAsrSupported)
+            ? AppColors.sky
+            : AppColors.lightSubtext,
+        icon: Icons.hearing_rounded,
+        onTap: () {
+          if (!appState.isActiveLanguageAsrSupported &&
+              !appState.isActiveLanguageTtsSupported) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  'Pronunciation audio is not available for ${appState.activeCourse.name} yet. Text lessons & flashcards remain available!',
+                ),
               ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
+            );
+            return;
+          }
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => _ListeningSpeakingScreen(appState: appState),
+            ),
+          );
+        },
+      ),
+
+      // 3. Verb Conjugation Trainer
+      _PracticeCard(
+        title: 'Verb Conjugation Trainer',
+        subtitle:
+            'Drill $totalTables verb tables across Present, Preterite, Imperfect, Future, Conditional & Subjunctive.',
+        badge: 'ALL TENSES',
+        color: AppColors.purple,
+        icon: Icons.table_chart_rounded,
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => _ConjugationTrainerScreen(appState: appState),
+          ),
+        ),
+      ),
+
+      // 4. Interactive Flashcard Mode
+      _PracticeCard(
+        title: 'Flashcard Mode (SM-2)',
+        subtitle:
+            'Flip cards, hear native pronunciation, and rate Again / Hard / Good / Easy.',
+        badge: '${appState.curriculum.allVocab.length} CARDS',
+        color: AppColors.streakOrange,
+        icon: Icons.style_rounded,
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => _FlashcardScreen(appState: appState),
+          ),
+        ),
+      ),
+
+      // 4b. Alphabet & Sounds Pronunciation Guide
+      _PracticeCard(
+        title: 'Alphabet & Sounds Guide',
+        subtitle:
+            'Vowels, tricky consonants, accent marks, and tap-to-hear pronunciation reference.',
+        badge: 'SOUNDS GUIDE',
+        color: AppColors.teal,
+        icon: Icons.abc_rounded,
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => Scaffold(
+              appBar: AppBar(title: const Text('Alphabet & Sounds')),
+              body: PronunciationScreen(appState: appState),
+            ),
+          ),
+        ),
+      ),
+
+      // 5. Contribute Your Voice — Community Pronunciation Studio
+      _PracticeCard(
+        title: 'Contribute Your Voice',
+        subtitle:
+            'Record 20+ authentic human pronunciations for missing words across all 20 Nepal languages, track coverage, and manage community voices.',
+        badge: 'COMMUNITY VOICE',
+        color: AppColors.emeraldDark,
+        icon: Icons.record_voice_over_rounded,
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => ContributorStudioScreen(appState: appState),
+          ),
+        ),
+      ),
+    ];
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns =
+            ResponsiveLayout.gridColumnsForWidth(constraints.maxWidth, maxColumns: 2);
+
+        return ListView(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
+          children: [
+            // Hero Banner
+            Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  colors: [AppColors.sky, Color(0xFF0E88D3)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(22),
+              ),
+              child: Row(
+                children: [
+                  MascotAvatar.fromId(
+                    avatarId: appState.profile.avatarId,
+                    clothingPack: appState.activeClothingPack,
+                    mood: MascotMood.happy,
+                    size: 78,
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Practice Hub',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w900,
+                            fontSize: 22,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          '100% offline drills powered by SM-2 Spaced Repetition, device voices, community audio, and optional on-device speech.',
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.92),
+                            fontSize: 13,
+                            height: 1.35,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 18),
+            if (columns == 1)
+              for (int i = 0; i < cards.length; i++) ...[
+                cards[i],
+                if (i < cards.length - 1) const SizedBox(height: 12),
+              ]
+            else
+              for (int row = 0; row < (cards.length / 2).ceil(); row++) ...[
+                Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Practice Hub',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w900,
-                        fontSize: 22,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      '100% offline drills powered by SM-2 Spaced Repetition, Android TTS, and optional on-device speech.',
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.92),
-                        fontSize: 13,
-                        height: 1.35,
-                      ),
+                    Expanded(child: cards[row * 2]),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: (row * 2 + 1) < cards.length
+                          ? cards[row * 2 + 1]
+                          : const SizedBox.shrink(),
                     ),
                   ],
                 ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 18),
-
-        // 0. LILON Retrieval-Grounded AI Language Tutor
-        _PracticeCard(
-          title: appState.strings.t('ai_tutor_title'),
-          subtitle: appState.strings.t('ai_tutor_sub'),
-          badge: 'VERIFIED ONLY',
-          color: AppColors.teal,
-          icon: Icons.auto_awesome_rounded,
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => TutorScreen(appState: appState),
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-
-        // 1. SRS Weak-Word Review
-        _PracticeCard(
-          title: 'SRS Weak-Word Review',
-          subtitle: dueCount > 0
-              ? '$dueCount words due for spaced-repetition review right now.'
-              : 'Review vocabulary from A1–C1 to build your SRS memory queue.',
-          badge: dueCount > 0 ? '$dueCount DUE' : 'SMART QUEUE',
-          color: AppColors.emerald,
-          icon: Icons.psychology_rounded,
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => SrsQuizScreen(appState: appState),
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-
-        // 2. Listening & Speaking Drills (Gopi-guided, respects verified speech capabilities!)
-        _PracticeCard(
-          title: 'Listening & Speaking Drills',
-          subtitle: (appState.isActiveLanguageTtsSupported ||
-                  appState.isActiveLanguageAsrSupported)
-              ? 'Gopi guides reference playback (0.75x–1.25x), record & replay comparison, and offline Whisper for ${appState.activeCourse.name}.'
-              : 'Pronunciation audio is not available for ${appState.activeCourse.name} (${appState.activeDialect.name}) yet.',
-          badge: appState.isActiveLanguageAsrSupported
-              ? 'GOPI • WHISPER + AUDIO'
-              : (appState.isActiveLanguageTtsSupported
-                  ? 'GOPI • LISTEN & COMPARE'
-                  : 'AUDIO UNAVAILABLE'),
-          color: (appState.isActiveLanguageTtsSupported ||
-                  appState.isActiveLanguageAsrSupported)
-              ? AppColors.sky
-              : AppColors.lightSubtext,
-          icon: Icons.hearing_rounded,
-          onTap: () {
-            if (!appState.isActiveLanguageAsrSupported &&
-                !appState.isActiveLanguageTtsSupported) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    'Pronunciation audio is not available for ${appState.activeCourse.name} yet. Text lessons & flashcards remain available!',
-                  ),
-                ),
-              );
-              return;
-            }
-            Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => _ListeningSpeakingScreen(appState: appState),
-              ),
-            );
-          },
-        ),
-        const SizedBox(height: 12),
-
-        // 3. Verb Conjugation Trainer
-        _PracticeCard(
-          title: 'Verb Conjugation Trainer',
-          subtitle:
-              'Drill $totalTables verb tables across Present, Preterite, Imperfect, Future, Conditional & Subjunctive.',
-          badge: 'ALL TENSES',
-          color: AppColors.purple,
-          icon: Icons.table_chart_rounded,
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => _ConjugationTrainerScreen(appState: appState),
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-
-        // 4. Interactive Flashcard Mode
-        _PracticeCard(
-          title: 'Flashcard Mode (SM-2)',
-          subtitle:
-              'Flip cards, hear native pronunciation, and rate Again / Hard / Good / Easy.',
-          badge: '${appState.curriculum.allVocab.length} CARDS',
-          color: AppColors.streakOrange,
-          icon: Icons.style_rounded,
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => _FlashcardScreen(appState: appState),
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-
-        // 4b. Alphabet & Sounds Pronunciation Guide (preserved 1-tap from Practice Hub)
-        _PracticeCard(
-          title: 'Alphabet & Sounds Guide',
-          subtitle:
-              'Vowels, tricky consonants, accent marks, and tap-to-hear pronunciation reference.',
-          badge: 'SOUNDS GUIDE',
-          color: AppColors.teal,
-          icon: Icons.abc_rounded,
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => Scaffold(
-                appBar: AppBar(title: const Text('Alphabet & Sounds')),
-                body: PronunciationScreen(appState: appState),
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-
-        // 5. Contribute Your Voice — Community Pronunciation Studio
-        _PracticeCard(
-          title: 'Contribute Your Voice',
-          subtitle:
-              'Record 20+ authentic human pronunciations for missing words across all 20 Nepal languages, track coverage, and manage community voices.',
-          badge: 'COMMUNITY VOICE',
-          color: AppColors.emeraldDark,
-          icon: Icons.record_voice_over_rounded,
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => ContributorStudioScreen(appState: appState),
-            ),
-          ),
-        ),
-      ],
+                const SizedBox(height: 12),
+              ],
+          ],
+        );
+      },
     );
   }
 }
@@ -1223,6 +1248,14 @@ class _FlashcardScreenState extends State<_FlashcardScreen> {
                     _index = (_index + 1) % _cards.length;
                   });
                 },
+              ),
+            ] else ...[
+              const SizedBox(height: 8),
+              InlineVoiceRatingStrip(
+                appState: widget.appState,
+                vocabId: card.id,
+                wordText: card.spanish,
+                translationText: card.english,
               ),
             ],
             if (!isFront && card.exampleEs.isNotEmpty) ...[

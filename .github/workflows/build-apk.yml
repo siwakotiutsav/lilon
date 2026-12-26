@@ -292,11 +292,11 @@ jobs:
             - **macOS (Installer):** `lilon-${{ needs.validate-and-test.outputs.tag }}-macos.dmg` *(ad-hoc signed for Apple Silicon: right-click → **Open** or `xattr -dr com.apple.quarantine /Applications/LILON.app` — see `INSTALL.md`)*
             - **Integrity Verification:** `SHA256SUMS.txt` *(verify every installer is authentic from `siwakotiutsav/lilon`)*
 
-            ### What's New in v4.3.0
-            - **Render Backend Multithreading & 502 Fix (`server.py`):** Switched to `ThreadingHTTPServer` so `/api/v1/health` never blocks during batch uploads, added redacted upstream GitHub error logging + descriptive JSON 502 errors, and freed base64/WAV buffers promptly for Render Free Tier's 512 MB RAM budget.
-            - **Voice Updates Toggle & Manual Sync:** Added optional **"Auto-check for new voices daily"** toggle (OFF by default — zero background downloads when off) + one-tap **"Update Voices"** button that refreshes community voices immediately without restarting or reinstalling.
-            - **Platform-Aware App Update Downloads:** Windows downloads `.exe`, macOS downloads `.dmg`, Linux downloads `.deb`, and Android downloads `.apk` — desktop OSes never download `.apk`.
-            - **Persistent Android Release Signing Ready:** Gradle & CI wired to `ANDROID_KEYSTORE_*` secrets + monotonic `versionCode` (`4.3.0+20`) with step-by-step setup in `docs/RELEASE_SIGNING.md`.
+            ### What's New in v4.4.0
+            - **Desktop Audio Hang & Crash Fixes (Windows / macOS / Linux):** Serialized playback queue with monotonic generation guards prevents rapid-tap/word-switch deadlocks on Windows WinRT/MediaFoundation, rejects corrupt/missing WAV files cleanly, disables desktop blocking SAPI `awaitSpeakCompletion`, and adds global `FlutterError` / `PlatformDispatcher` crash guards.
+            - **True Adaptive Desktop & Tablet UI Redesign:** Responsive `LayoutBuilder` shell (`<600px` mobile bottom bar, `600–1024px` Android/iPad tablet `NavigationRail` + 2-column grids, `>1024px` persistent desktop left sidebar with LILON branding, language switcher, and Voice Updates badge + constrained centered workspace), master-detail Vocabulary screen, and desktop lesson keyboard shortcuts (`Space`/`R` play sound, `1–4` pick option, `Enter` check/continue).
+            - **Official LILON Branding & Icons Across All Desktop Platforms:** Regenerated multi-size Windows `app_icon.ico` (16–256px) + `Runner.rc` metadata, all 7 macOS `AppIcon.appiconset` PNGs + `Info.plist`, and verified Linux `.desktop` & Android icons/labels.
+            - **Accurate Voice Deduplication, Voice Packs Panel & Inline Rating/Correction:** Deduplicates overlapping voice releases (e.g., `audio-nepali-v1.0.2` vs `audio-nepali-v1.0.1-1841`) with `verified`/`needs_review`/`community` status tags, adds a dedicated **Voice Packs & Updates** panel with live progress bar, and adds inline 👍/👎 + **"Suggest Correction / Re-record"** buttons right next to play buttons in Lessons, Dictionary, and Flashcards.
             - Built from commit `${{ github.sha }}`
           files: dist/*
           make_latest: true

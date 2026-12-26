@@ -315,22 +315,26 @@ class AppState extends ChangeNotifier {
           lessonScopeKey: lessonScopeKey,
         );
         if (communityRec != null && communityRec.localPath != null) {
-          _lastPlayedCommunityRecording = communityRec;
-          final effectiveSpeed = slow ? 0.75 : (speed ?? playbackSpeed);
-          await audio.stopSpeaking();
-          await audio.playbackEngine.playLocalFile(
-            communityRec.localPath!,
-            speed: effectiveSpeed,
-          );
-          notifyListeners();
-          return AudioPlaybackResult(
-            played: true,
-            source: AudioPlaybackSource.nativeRecording,
-            providerType: AudioVoiceProvider.humanRecording,
-            voiceIdentifier: communityRec.recordingId,
-            message:
-                'Community voice (${communityRec.contributorPseudonym} • ${communityRec.publicationStatus.wire})',
-          );
+          try {
+            _lastPlayedCommunityRecording = communityRec;
+            final effectiveSpeed = slow ? 0.75 : (speed ?? playbackSpeed);
+            await audio.stopSpeaking();
+            await audio.playbackEngine.playLocalFile(
+              communityRec.localPath!,
+              speed: effectiveSpeed,
+            );
+            notifyListeners();
+            return AudioPlaybackResult(
+              played: true,
+              source: AudioPlaybackSource.nativeRecording,
+              providerType: AudioVoiceProvider.humanRecording,
+              voiceIdentifier: communityRec.recordingId,
+              message:
+                  'Community voice (${communityRec.displayAttributionName} • ${communityRec.publicationStatus.wire})',
+            );
+          } catch (e) {
+            debugPrint('Community voice playback fallback notice: $e');
+          }
         }
       }
 
@@ -341,6 +345,14 @@ class AppState extends ChangeNotifier {
         audioClip: audioClip,
         slow: slow,
         speed: speed,
+      );
+    } catch (e) {
+      debugPrint('Audio playback error handled safely: $e');
+      return AudioPlaybackResult(
+        played: false,
+        source: AudioPlaybackSource.unavailable,
+        providerType: AudioVoiceProvider.unknown,
+        message: 'Audio playback unavailable right now (check sound output device).',
       );
     } finally {
       isPlayingPronunciationNotifier.value = false;

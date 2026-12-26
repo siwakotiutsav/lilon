@@ -93,6 +93,22 @@ class WeeklySyncReport {
   });
 }
 
+class VoicePackSyncSnapshot {
+  final String languageId;
+  final int installedClipsCount;
+  final int availableOnGitHubCount;
+  final DateTime? lastCheckedAtUtc;
+  final bool autoCheckDaily;
+
+  const VoicePackSyncSnapshot({
+    required this.languageId,
+    required this.installedClipsCount,
+    required this.availableOnGitHubCount,
+    this.lastCheckedAtUtc,
+    this.autoCheckDaily = false,
+  });
+}
+
 class ManualVoiceUpdateResult {
   final int newlyDownloadedCount;
   final int alreadyCachedCount;
@@ -146,6 +162,10 @@ class CommunityCatalogService {
         _clock = clock ?? DateTime.now;
 
   MasterLanguageCatalog? get cachedCatalog => _cachedCatalog;
+
+  List<CommunityRecordingEntry> cachedRecordingsFor(String languageId) {
+    return List.unmodifiable(_recordingsByLang[languageId] ?? const []);
+  }
 
   Future<Directory> _rootDir() async {
     final base = _dirResolver != null
@@ -298,14 +318,37 @@ class CommunityCatalogService {
     );
   }
 
+  Future<VoicePackSyncSnapshot> getVoicePackSyncSnapshot(
+    String languageId,
+  ) async {
+    final local = await loadLocalRecordings(languageId);
+    final installed = local
+        .where((r) =>
+            r.isEligibleForPlayback &&
+            r.localPath != null &&
+            File(r.localPath!).existsSync())
+        .length;
+    final available =
+        _cachedCatalog?.byLanguageId(languageId)?.publishedRecordingCount ?? 0;
+    return VoicePackSyncSnapshot(
+      languageId: languageId,
+      installedClipsCount: installed,
+      availableOnGitHubCount: math.max(available, installed),
+      lastCheckedAtUtc: await getLastCatalogCheckAt(),
+      autoCheckDaily: await getAutoCheckVoicesDaily(),
+    );
+  }
+
   /// Explicit one-tap `"Update Voices"` action: ignores ETag cooldown, fetches
   /// the latest `language_packs/catalog.json`, incrementally downloads new
   /// SHA-256-verified clips, and refreshes in-memory playback immediately.
   Future<ManualVoiceUpdateResult> updateVoicesNow({
     required List<String> languageIds,
     void Function(String status)? onStatus,
+    void Function(double progress, String status)? onProgress,
   }) async {
     onStatus?.call('Checking community voice catalog...');
+    onProgress?.call(0.1, 'Checking community voice catalog...');
     final now = _clock().toUtc();
     await fetchMasterCatalog(forceRefresh: true);
     await setLastCatalogCheckAt(now);
@@ -315,15 +358,29 @@ class CommunityCatalogService {
     int totalFailed = 0;
 
     final targets = languageIds.where((id) => id.isNotEmpty).toSet().toList();
-    for (final langId in targets) {
+    for (int idx = 0; idx < targets.length; idx++) {
+      final langId = targets[idx];
+      final baseRatio = 0.15 + (0.8 * idx / math.max(1, targets.length));
       onStatus?.call('Checking new clips for $langId...');
+      onProgress?.call(baseRatio, 'Scanning $langId voice releases...');
       try {
-        final res = await syncLanguageAudioIncremental(langId);
+        final res = await syncLanguageAudioIncremental(
+          langId,
+          onClipProgress: (done, total) {
+            final frac = total > 0 ? done / total : 1.0;
+            final ratio = (baseRatio + (0.8 / math.max(1, targets.length)) * frac)
+                .clamp(0.15, 0.98);
+            onProgress?.call(
+              ratio,
+              'Syncing $langId ($done / $total clips)...',
+            );
+          },
+        );
         totalNew += res.newlyDownloadedCount;
         totalCached += res.skippedAlreadyCachedCount;
         totalFailed += res.failedCount;
         if (res.newlyDownloadedCount > 0) {
-          onStatus?.call('Downloading ${res.newlyDownloadedCount} new clip(s)...');
+          onStatus?.call('Downloaded ${res.newlyDownloadedCount} new clip(s)...');
         }
         // Reload into memory immediately so lessons pick up new audio with no restart
         await loadLocalRecordings(langId);
@@ -341,6 +398,7 @@ class CommunityCatalogService {
       msg = 'Up to date ($totalCached cached clip${totalCached == 1 ? '' : 's'}).';
     }
     onStatus?.call(msg);
+    onProgress?.call(1.0, msg);
     return ManualVoiceUpdateResult(
       newlyDownloadedCount: totalNew,
       alreadyCachedCount: totalCached,
@@ -763,21 +821,18 @@ class CommunityCatalogService {
     final existing = List<CommunityRecordingEntry>.from(
       await loadLocalRecordings(languageId),
     );
-    final existingIds = existing.map((e) => e.recordingId).toSet();
-    for (final rec in incoming) {
-      if (!existingIds.contains(rec.recordingId)) {
-        existing.add(rec);
-        existingIds.add(rec.recordingId);
-      }
-    }
-    _recordingsByLang[languageId] = existing;
+    final deduped = CommunityRecordingEntry.deduplicateAndRank([
+      ...existing,
+      ...incoming,
+    ]);
+    _recordingsByLang[languageId] = deduped;
     final file = await _langManifestFile(languageId);
     file.writeAsStringSync(
       const JsonEncoder.withIndent('  ').convert({
         'schema_version': 1,
         'language_id': languageId,
         'audio_pack_version': audioVersion,
-        'recordings': existing.map((e) => e.toJson()).toList(),
+        'recordings': deduped.map((e) => e.toJson()).toList(),
       }),
       flush: true,
     );
@@ -789,6 +844,7 @@ class CommunityCatalogService {
   Future<IncrementalSyncResult> syncLanguageAudioIncremental(
     String languageId, {
     String? manifestUrlOverride,
+    void Function(int processed, int total)? onClipProgress,
   }) async {
     final catalog = _cachedCatalog ?? await fetchMasterCatalog();
     final summary = catalog.byLanguageId(languageId);
@@ -817,10 +873,12 @@ class CommunityCatalogService {
     final manifestJson = jsonDecode(resp.body) as Map<String, dynamic>;
     final audioVersion =
         (manifestJson['audio_pack_version'] as String?) ?? '1.0.0';
-    final remoteEntries = (manifestJson['recordings'] as List<dynamic>? ?? const [])
-        .map((e) => CommunityRecordingEntry.fromJson(e as Map<String, dynamic>))
-        .where((e) => e.isEligibleForPlayback)
-        .toList();
+    final remoteEntries = CommunityRecordingEntry.deduplicateAndRank(
+      (manifestJson['recordings'] as List<dynamic>? ?? const [])
+          .map((e) => CommunityRecordingEntry.fromJson(e as Map<String, dynamic>))
+          .where((e) => e.isEligibleForPlayback)
+          .toList(),
+    );
 
     final root = await _rootDir();
     final audioDir = Directory(p.join(root.path, languageId, 'clips'));
@@ -833,7 +891,9 @@ class CommunityCatalogService {
     int failed = 0;
     final hydrated = <CommunityRecordingEntry>[];
 
-    for (final rec in remoteEntries) {
+    for (int i = 0; i < remoteEntries.length; i++) {
+      final rec = remoteEntries[i];
+      onClipProgress?.call(i + 1, remoteEntries.length);
       final localClip = File(p.join(audioDir.path, '${rec.recordingId}.wav'));
       if (await localClip.exists()) {
         final existingBytes = await localClip.readAsBytes();
@@ -976,17 +1036,19 @@ class CommunityCatalogService {
     String? preferredContributorId,
     String lessonScopeKey = 'default',
   }) {
-    final eligible = all
-        .where(
-          (r) =>
-              r.languageId == languageId &&
-              r.dialectId == dialectId &&
-              r.wordId == wordId &&
-              r.isEligibleForPlayback &&
-              r.localPath != null &&
-              File(r.localPath!).existsSync(),
-        )
-        .toList();
+    final eligible = CommunityRecordingEntry.deduplicateAndRank(
+      all
+          .where(
+            (r) =>
+                r.languageId == languageId &&
+                r.dialectId == dialectId &&
+                r.wordId == wordId &&
+                r.isEligibleForPlayback &&
+                r.localPath != null &&
+                File(r.localPath!).existsSync(),
+          )
+          .toList(),
+    );
     if (eligible.isEmpty) return null;
 
     if (mode == CommunityVoiceMode.randomCommunity) {

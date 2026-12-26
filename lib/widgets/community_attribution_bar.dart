@@ -222,6 +222,22 @@ class _CommunityVoiceAttributionChipState
                 ),
                 onPressed: _handleDownvote,
               ),
+              IconButton(
+                key: const ValueKey('suggest_correction_rerecord_btn'),
+                tooltip: 'Suggest Correction / Re-record',
+                visualDensity: VisualDensity.compact,
+                icon: const Icon(Icons.record_voice_over_outlined, size: 18),
+                onPressed: () => _showSingleWordFixDialog(
+                  context: context,
+                  appState: widget.appState,
+                  languageId: rec.languageId,
+                  dialectId: rec.dialectId,
+                  vocabId: rec.wordId,
+                  wordText: widget.vocabText ?? rec.text,
+                  translationText: widget.translationText ?? '',
+                  onSingleWordCorrection: widget.onSingleWordCorrection,
+                ),
+              ),
             ],
           ),
           if (_feedbackNotice != null)
@@ -238,6 +254,105 @@ class _CommunityVoiceAttributionChipState
             ),
         ],
       ),
+    );
+  }
+}
+
+/// Compact inline rating & "Suggest Correction / Re-record" action strip
+/// designed to sit right next to play buttons in Dictionary, Lessons & Review.
+class InlineVoiceRatingStrip extends StatefulWidget {
+  final AppState appState;
+  final String vocabId;
+  final String wordText;
+  final String translationText;
+  final VoidCallback? onJumpToRecord;
+
+  const InlineVoiceRatingStrip({
+    super.key,
+    required this.appState,
+    required this.vocabId,
+    required this.wordText,
+    required this.translationText,
+    this.onJumpToRecord,
+  });
+
+  @override
+  State<InlineVoiceRatingStrip> createState() => _InlineVoiceRatingStripState();
+}
+
+class _InlineVoiceRatingStripState extends State<InlineVoiceRatingStrip> {
+  String? _vote;
+
+  Future<void> _voteBinary(bool isUp) async {
+    widget.appState.hapticLight();
+    await widget.appState.communityCatalog.recordBinaryFeedback(
+      entryId: '${widget.appState.activeLanguageId}_${widget.vocabId}',
+      targetType: 'voice',
+      languageId: widget.appState.activeLanguageId,
+      dialectId: widget.appState.activeDialect.dialectId,
+      vocabId: widget.vocabId,
+      isUpvote: isUp,
+    );
+    if (!mounted) return;
+    setState(() => _vote = isUp ? 'up' : 'down');
+    if (!isUp) {
+      await showCommunityThumbsDownSheet(
+        context: context,
+        appState: widget.appState,
+        entryId: '${widget.appState.activeLanguageId}_${widget.vocabId}',
+        languageId: widget.appState.activeLanguageId,
+        dialectId: widget.appState.activeDialect.dialectId,
+        vocabId: widget.vocabId,
+        wordText: widget.wordText,
+        translationText: widget.translationText,
+        onOpenBatchContribution: widget.onJumpToRecord,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        IconButton(
+          tooltip: 'Good pronunciation',
+          visualDensity: VisualDensity.compact,
+          iconSize: 17,
+          icon: Icon(
+            _vote == 'up' ? Icons.thumb_up_rounded : Icons.thumb_up_outlined,
+            color: _vote == 'up' ? AppColors.emerald : null,
+          ),
+          onPressed: () => _voteBinary(true),
+        ),
+        IconButton(
+          tooltip: 'Needs improvement',
+          visualDensity: VisualDensity.compact,
+          iconSize: 17,
+          icon: Icon(
+            _vote == 'down'
+                ? Icons.thumb_down_rounded
+                : Icons.thumb_down_outlined,
+            color: _vote == 'down' ? AppColors.coral : null,
+          ),
+          onPressed: () => _voteBinary(false),
+        ),
+        IconButton(
+          tooltip: 'Suggest Correction / Re-record',
+          visualDensity: VisualDensity.compact,
+          iconSize: 17,
+          icon: const Icon(Icons.edit_note_rounded),
+          onPressed: () => _showSingleWordFixDialog(
+            context: context,
+            appState: widget.appState,
+            languageId: widget.appState.activeLanguageId,
+            dialectId: widget.appState.activeDialect.dialectId,
+            vocabId: widget.vocabId,
+            wordText: widget.wordText,
+            translationText: widget.translationText,
+          ),
+        ),
+      ],
     );
   }
 }
