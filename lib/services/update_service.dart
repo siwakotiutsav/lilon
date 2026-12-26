@@ -8,6 +8,8 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import '../utils/platform_support.dart';
+
 enum UpdateCheckStatus {
   upToDate,
   updateAvailable,
@@ -75,7 +77,7 @@ class UpdateService {
       final info = await PackageInfo.fromPlatform();
       return info.version;
     } catch (_) {
-      return '3.9.1';
+      return '4.0.0';
     }
   }
 
@@ -263,8 +265,12 @@ class UpdateService {
     }
   }
 
-  /// Launches the Android system package installer for the downloaded APK.
+  /// Launches the Android system package installer for the downloaded APK
+  /// (or opens the downloaded desktop package cleanly on desktop OSes).
   Future<OpenResult> installApk(String apkPath) {
+    if (!PlatformSupport.supportsApkDirectInstall) {
+      return OpenFilex.open(apkPath);
+    }
     return OpenFilex.open(
       apkPath,
       type: 'application/vnd.android.package-archive',

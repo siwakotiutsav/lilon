@@ -11,6 +11,8 @@ import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/mascot_avatar.dart';
 import '../widgets/tactile_button.dart';
+import 'community_course_builder_screen.dart';
+import 'community_welcome_screen.dart';
 import 'contributor_studio_screen.dart';
 
 enum _TrainVoiceStage {
@@ -64,6 +66,8 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
   String _selectedDialectId = 'ne-NP';
   String _selectedCategory = 'All';
   String _preferredMascotId = CharacterType.parrot.id;
+  VoiceCategory _voiceCategory = VoiceCategory.other;
+  int _liveBatchCount = 0;
 
   // Lesson vocabulary recording queue (Sections 9–14)
   List<CommunityPromptItem> _allVerifiedPrompts = [];
@@ -158,16 +162,24 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
   Future<void> _restoreSavedContributor() async {
     try {
       final saved = await _submission.loadSession();
-      if (!mounted || saved == null) return;
+      final history = await _submission.loadHistory();
+      final liveBatches = history
+          .where((h) => h.status == 'COMMUNITY_CONTRIBUTED' || h.publishedCount > 0)
+          .length;
+      if (!mounted) return;
       setState(() {
-        _session = saved;
-        _nameCtrl.text = saved.pseudonym;
-        _emailCtrl.text = saved.privateEmail;
-        _serverUrlCtrl.text = saved.backendUrl;
-        _preferredMascotId = saved.preferredMascotId;
-        if (_recordableCourses.any((c) => c.languageId == saved.spokenLanguageId)) {
-          _selectedLangId = saved.spokenLanguageId;
-          _selectedDialectId = saved.spokenDialectId;
+        _liveBatchCount = liveBatches;
+        if (saved != null) {
+          _session = saved;
+          _nameCtrl.text = saved.pseudonym;
+          _emailCtrl.text = saved.privateEmail;
+          _serverUrlCtrl.text = saved.backendUrl;
+          _preferredMascotId = saved.preferredMascotId;
+          _voiceCategory = saved.voiceCategory;
+          if (_recordableCourses.any((c) => c.languageId == saved.spokenLanguageId)) {
+            _selectedLangId = saved.spokenLanguageId;
+            _selectedDialectId = saved.spokenDialectId;
+          }
         }
       });
     } catch (_) {}
@@ -311,6 +323,7 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
         dialectId: _selectedDialectId,
         displayPseudonym: _pseudonymCtrl.text,
         preferredMascotId: _preferredMascotId,
+        voiceCategory: _voiceCategory,
         backendUrl: _serverUrlCtrl.text,
       );
       if (!mounted) return;
@@ -586,6 +599,37 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
             ),
           ),
         ),
+        if (_liveBatchCount > 0) ...[
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: AppColors.gold.withValues(alpha: 0.16),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(
+                color: AppColors.goldDark.withValues(alpha: 0.45),
+              ),
+            ),
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.emoji_events_rounded,
+                  color: AppColors.goldDark,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Milestone: $_liveBatchCount submitted voice batch(es) are live! Thank you for helping preserve Nepal\'s languages.',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 12.5,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
         const SizedBox(height: 16),
         TactileButton(
           key: const ValueKey('train_voice_start_btn'),
@@ -597,11 +641,37 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
           child: const Text('Start Contributing'),
         ),
         const SizedBox(height: 10),
+        TactileButton(
+          key: const ValueKey('open_course_builder_btn'),
+          color: AppColors.purple,
+          onPressed: () {
+            appState.hapticLight();
+            Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    CommunityCourseBuilderScreen(appState: appState),
+              ),
+            );
+          },
+          child: const Text('Build a New Language Course'),
+        ),
+        const SizedBox(height: 10),
         OutlinedButton.icon(
           key: const ValueKey('train_voice_learn_more_btn'),
           onPressed: _showLearnMoreDialog,
           icon: const Icon(Icons.info_outline_rounded),
           label: const Text('Learn More'),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          key: const ValueKey('train_voice_contributors_btn'),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => CommunityWelcomeScreen(appState: appState),
+            ),
+          ),
+          icon: const Icon(Icons.groups_rounded),
+          label: const Text('Community Contributors & Attribution'),
         ),
         const SizedBox(height: 14),
         TextButton.icon(
@@ -763,6 +833,26 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
               .toList(),
           onChanged: (val) {
             if (val != null) setState(() => _selectedDialectId = val);
+          },
+        ),
+        const SizedBox(height: 10),
+        DropdownButtonFormField<VoiceCategory>(
+          key: const ValueKey('tv_voice_category_dropdown'),
+          initialValue: _voiceCategory,
+          decoration: const InputDecoration(
+            labelText: '5. Voice category (helps voice diversity)',
+            border: OutlineInputBorder(),
+          ),
+          items: VoiceCategory.values
+              .map(
+                (v) => DropdownMenuItem(
+                  value: v,
+                  child: Text(v.label),
+                ),
+              )
+              .toList(),
+          onChanged: (val) {
+            if (val != null) setState(() => _voiceCategory = val);
           },
         ),
         const SizedBox(height: 10),

@@ -19,6 +19,7 @@ import '../services/google_cloud_tts_service.dart';
 import '../services/language_pack_manager.dart';
 import '../services/tts_model_manager.dart';
 import '../utils/lesson_vocab_helper.dart';
+import '../utils/platform_support.dart';
 import '../utils/word_hint_lookup.dart';
 
 class AppState extends ChangeNotifier {
@@ -165,6 +166,12 @@ class AppState extends ChangeNotifier {
         (id) => TtsModelManager.specById(id)?.languageId == activeLanguageId,
       );
   bool get isActiveLanguageAsrSupported => activeSpeechCapabilities.asrVerified;
+  bool get isActiveCourseCommunityCreated {
+    final summary = communityCatalog.cachedCatalog?.byLanguageId(activeLanguageId);
+    if (summary != null && summary.isCommunityCreated) return true;
+    return curriculum.verificationStatus == ContentVerificationStatus.underReview ||
+        curriculum.verificationStatus == ContentVerificationStatus.unverified;
+  }
   double get playbackSpeed => audio.playbackSpeed;
 
   void setPlaybackSpeed(double speed) {
@@ -242,6 +249,12 @@ class AppState extends ChangeNotifier {
       await audio.init(locale: ttsLocale);
       await refreshAudioPacks();
       await refreshCommunityCatalog();
+      // Weekly automatic conditional ETag database sync (once every 7 days)
+      try {
+        await communityCatalog.checkWeeklySyncIfDue(
+          activeLanguageId: activeLanguageId,
+        );
+      } catch (_) {}
       _isLoaded = true;
       _loadError = null;
     } catch (e) {
@@ -813,19 +826,19 @@ class AppState extends ChangeNotifier {
   }
 
   void hapticLight() {
-    if (_profile.hapticsEnabled) {
+    if (_profile.hapticsEnabled && PlatformSupport.supportsHaptics) {
       HapticFeedback.lightImpact();
     }
   }
 
   void hapticMedium() {
-    if (_profile.hapticsEnabled) {
+    if (_profile.hapticsEnabled && PlatformSupport.supportsHaptics) {
       HapticFeedback.mediumImpact();
     }
   }
 
   void hapticHeavy() {
-    if (_profile.hapticsEnabled) {
+    if (_profile.hapticsEnabled && PlatformSupport.supportsHaptics) {
       HapticFeedback.heavyImpact();
     }
   }

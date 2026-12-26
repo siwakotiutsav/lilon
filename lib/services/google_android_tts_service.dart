@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import '../utils/platform_support.dart';
+
 /// Represents an installed Android TextToSpeech engine (e.g. Google Speech Services).
 class AndroidTtsEngineInfo {
   final String packageName;
@@ -156,6 +158,9 @@ class MethodChannelGoogleAndroidTtsBackend implements GoogleAndroidTtsBackend {
     bool preferGoogle = true,
     String? enginePackage,
   }) async {
+    if (!PlatformSupport.supportsAndroidNativeTts) {
+      return (initialized: false, engine: '', isGoogleEngine: false);
+    }
     try {
       final res = await _channel.invokeMapMethod<dynamic, dynamic>(
         'initEngine',
@@ -181,6 +186,7 @@ class MethodChannelGoogleAndroidTtsBackend implements GoogleAndroidTtsBackend {
 
   @override
   Future<List<AndroidTtsEngineInfo>> getEngines() async {
+    if (!PlatformSupport.supportsAndroidNativeTts) return const [];
     try {
       final raw = await _channel.invokeListMethod<dynamic>('getEngines');
       if (raw == null) return const [];
@@ -195,6 +201,7 @@ class MethodChannelGoogleAndroidTtsBackend implements GoogleAndroidTtsBackend {
 
   @override
   Future<List<AndroidTtsVoiceInfo>> getVoices() async {
+    if (!PlatformSupport.supportsAndroidNativeTts) return const [];
     try {
       final raw = await _channel.invokeListMethod<dynamic>('getVoices');
       if (raw == null) return const [];
@@ -209,6 +216,14 @@ class MethodChannelGoogleAndroidTtsBackend implements GoogleAndroidTtsBackend {
 
   @override
   Future<AndroidLanguageStatus> checkLanguageAvailability(String locale) async {
+    if (!PlatformSupport.supportsAndroidNativeTts) {
+      return AndroidLanguageStatus(
+        locale: locale,
+        available: false,
+        missingData: false,
+        status: 'desktop_not_applicable',
+      );
+    }
     try {
       final res = await _channel.invokeMapMethod<dynamic, dynamic>(
         'checkLanguageAvailability',
@@ -240,6 +255,12 @@ class MethodChannelGoogleAndroidTtsBackend implements GoogleAndroidTtsBackend {
     String? voiceName,
     double speechRate = 1.0,
   }) async {
+    if (!PlatformSupport.supportsAndroidNativeTts) {
+      return const AndroidTtsSpeakResult(
+        played: false,
+        status: 'desktop_not_applicable',
+      );
+    }
     try {
       final res = await _channel.invokeMapMethod<dynamic, dynamic>(
         'speak',
@@ -278,6 +299,7 @@ class MethodChannelGoogleAndroidTtsBackend implements GoogleAndroidTtsBackend {
 
   @override
   Future<bool> openInstallVoiceData() async {
+    if (!PlatformSupport.supportsAndroidNativeTts) return false;
     try {
       return (await _channel.invokeMethod<bool>('openInstallVoiceData')) ??
           false;

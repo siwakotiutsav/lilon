@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import 'screens/community_welcome_screen.dart';
 import 'screens/home_shell.dart';
 import 'screens/onboarding_screen.dart';
 import 'services/audio_service.dart';
@@ -7,10 +9,12 @@ import 'services/curriculum_repository.dart';
 import 'services/database_service.dart';
 import 'state/app_state.dart';
 import 'theme/app_theme.dart';
+import 'utils/platform_support.dart';
 import 'widgets/mascot_avatar.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  PlatformSupport.initializeDatabaseFactory();
   runApp(const LilonApp());
 }
 
@@ -25,7 +29,10 @@ class LilonApp extends StatefulWidget {
 }
 
 class _LilonAppState extends State<LilonApp> {
+  static const String _welcomeSeenKey = 'lilon_welcome_seen_v4';
   late final AppState _appState;
+  bool _welcomeChecked = false;
+  bool _welcomeSeen = true;
 
   @override
   void initState() {
@@ -36,6 +43,35 @@ class _LilonAppState extends State<LilonApp> {
       audio: AudioService(),
     );
     _appState.init();
+    _loadWelcomeFlag();
+  }
+
+  Future<void> _loadWelcomeFlag() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final seen = prefs.getBool(_welcomeSeenKey) ?? false;
+      if (mounted) {
+        setState(() {
+          _welcomeSeen = seen;
+          _welcomeChecked = true;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _welcomeSeen = true;
+          _welcomeChecked = true;
+        });
+      }
+    }
+  }
+
+  Future<void> _dismissWelcome() async {
+    setState(() => _welcomeSeen = true);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_welcomeSeenKey, true);
+    } catch (_) {}
   }
 
   @override
@@ -136,6 +172,13 @@ class _LilonAppState extends State<LilonApp> {
     }
 
     if (!_appState.profile.onboardingCompleted) {
+      if (_welcomeChecked && !_welcomeSeen) {
+        return CommunityWelcomeScreen(
+          appState: _appState,
+          isFirstLaunch: true,
+          onContinue: _dismissWelcome,
+        );
+      }
       return OnboardingScreen(appState: _appState);
     }
 

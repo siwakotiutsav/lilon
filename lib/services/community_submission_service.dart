@@ -124,6 +124,7 @@ class CommunitySubmissionService {
     required String dialectId,
     String? displayPseudonym,
     String preferredMascotId = 'parrot',
+    VoiceCategory voiceCategory = VoiceCategory.other,
     String backendUrl = '',
   }) async {
     final cleanName = name.trim();
@@ -168,6 +169,7 @@ class CommunitySubmissionService {
         spokenLanguageId: languageId,
         spokenDialectId: dialectId,
         preferredMascotId: preferredMascotId,
+        voiceCategory: voiceCategory,
         sessionToken: (body['session_token'] as String?) ?? '',
         backendUrl: base,
         inviteVerified: true,
@@ -187,6 +189,7 @@ class CommunitySubmissionService {
       spokenLanguageId: languageId,
       spokenDialectId: dialectId,
       preferredMascotId: preferredMascotId,
+      voiceCategory: voiceCategory,
       sessionToken: 'local_${digest.substring(12, 24)}',
       backendUrl: '',
       inviteVerified: true,
@@ -544,6 +547,11 @@ class CommunitySubmissionService {
     }
   }
 
+  Future<void> appendContributionHistory(
+    ContributionHistoryRecord record,
+  ) =>
+      _appendHistory(record);
+
   Future<void> _appendHistory(ContributionHistoryRecord record) async {
     final list = List<ContributionHistoryRecord>.from(await loadHistory());
     list.insert(0, record);
@@ -632,6 +640,7 @@ class CommunitySubmissionService {
               'language_id': batch.languageId,
               'dialect_id': batch.dialectId,
               'preferred_mascot_id': session.preferredMascotId,
+              'voice_category': session.voiceCategory.wire,
               'remaining_uncovered_count': remainingUncoveredPrompts,
               'consent': consent.toJson(),
               'recordings': recPayload,
@@ -654,8 +663,9 @@ class CommunitySubmissionService {
         recordingId:
             '${batch.languageId}_${batch.dialectId}_${d.wordId}_${session.contributorId}_$shortSha',
         contributorId: session.contributorId,
-        contributorPseudonym: session.pseudonym,
+        contributorPseudonym: session.effectiveDisplayId,
         preferredMascotId: session.preferredMascotId,
+        voiceCategory: session.voiceCategory,
         languageId: batch.languageId,
         dialectId: batch.dialectId,
         wordId: d.wordId,

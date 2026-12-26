@@ -79,25 +79,43 @@ class PronunciationReportResult {
 /// - Never polls continuously (checks on startup, course open, contribute open, or refresh).
 /// - Never requires a new APK when new community recordings are published.
 /// - Preserves existing learning progress and previously cached offline audio.
+class WeeklySyncReport {
+  final bool ranCheck;
+  final bool catalogChanged;
+  final DateTime? lastCheckedAtUtc;
+  final IncrementalSyncResult? audioSyncResult;
+
+  const WeeklySyncReport({
+    required this.ranCheck,
+    required this.catalogChanged,
+    this.lastCheckedAtUtc,
+    this.audioSyncResult,
+  });
+}
+
 class CommunityCatalogService {
   static const String defaultMasterCatalogUrl =
       'https://raw.githubusercontent.com/siwakotiutsav/lilon/main/language_packs/catalog.json';
   static const String bundledSnapshotAsset =
       'assets/community_catalog_snapshot.json';
+  static const Duration weeklySyncInterval = Duration(days: 7);
 
   final String masterCatalogUrl;
   final http.Client _http;
   final Future<Directory> Function()? _dirResolver;
   final Future<String> Function(String assetPath)? _assetStringLoader;
   final math.Random _random;
+  final DateTime Function() _clock;
 
   MasterLanguageCatalog? _cachedCatalog;
   String? _catalogEtag;
+  bool _lastFetchReturnedFresh200 = false;
   final Map<String, List<CommunityRecordingEntry>> _recordingsByLang = {};
   final Map<String, String> _consistentSpeakerByLesson = {};
   final Map<String, int> _localReportCounts = {};
   final Set<String> _flaggedRecordingIds = {};
   final Set<String> _flaggedContributorIds = {};
+  final Map<String, ScoredCommunityEntry> _feedbackScores = {};
 
   CommunityCatalogService({
     this.masterCatalogUrl = defaultMasterCatalogUrl,
@@ -105,10 +123,12 @@ class CommunityCatalogService {
     Future<Directory> Function()? directoryResolver,
     Future<String> Function(String assetPath)? assetStringLoader,
     math.Random? random,
+    DateTime Function()? clock,
   })  : _http = httpClient ?? http.Client(),
         _dirResolver = directoryResolver,
         _assetStringLoader = assetStringLoader,
-        _random = random ?? math.Random();
+        _random = random ?? math.Random(),
+        _clock = clock ?? DateTime.now;
 
   MasterLanguageCatalog? get cachedCatalog => _cachedCatalog;
 
@@ -143,6 +163,316 @@ class CommunityCatalogService {
   Future<File> _flagsFile() async {
     final root = await _rootDir();
     return File(p.join(root.path, 'flagged_recordings.json'));
+  }
+
+  Future<File> _syncStateFile() async {
+    final root = await _rootDir();
+    return File(p.join(root.path, 'sync_state.json'));
+  }
+
+  Future<File> _feedbackFile() async {
+    final root = await _rootDir();
+    return File(p.join(root.path, 'community_feedback.json'));
+  }
+
+  Future<File> _correctionsFile() async {
+    final root = await _rootDir();
+    return File(p.join(root.path, 'single_word_corrections.json'));
+  }
+
+  Future<DateTime?> getLastCatalogCheckAt() async {
+    final f = await _syncStateFile();
+    if (!f.existsSync()) return null;
+    try {
+      final decoded = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
+      final iso = decoded['last_catalog_check_at'] as String?;
+      if (iso == null || iso.isEmpty) return null;
+      return DateTime.tryParse(iso)?.toUtc();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> setLastCatalogCheckAt(DateTime timestampUtc) async {
+    final f = await _syncStateFile();
+    f.writeAsStringSync(
+      jsonEncode({
+        'last_catalog_check_at': timestampUtc.toUtc().toIso8601String(),
+        'last_catalog_check_ms': timestampUtc.toUtc().millisecondsSinceEpoch,
+      }),
+      flush: true,
+    );
+  }
+
+  /// Returns `true` if no sync has occurred yet or >= 7 days have elapsed.
+  Future<bool> shouldRunWeeklySync({DateTime? now}) async {
+    final last = await getLastCatalogCheckAt();
+    if (last == null) return true;
+    final current = (now ?? _clock()).toUtc();
+    return current.difference(last) >= weeklySyncInterval;
+  }
+
+  /// Automatically runs a conditional ETag catalog check once every 7 days
+  /// (storing `last_catalog_check_at` locally) and incrementally downloads
+  /// only new/changed SHA-256-verified clips for [activeLanguageId].
+  Future<WeeklySyncReport> checkWeeklySyncIfDue({
+    String? activeLanguageId,
+    bool force = false,
+  }) async {
+    final now = _clock().toUtc();
+    final due = force || await shouldRunWeeklySync(now: now);
+    if (!due) {
+      return WeeklySyncReport(
+        ranCheck: false,
+        catalogChanged: false,
+        lastCheckedAtUtc: await getLastCatalogCheckAt(),
+      );
+    }
+
+    _lastFetchReturnedFresh200 = false;
+    await fetchMasterCatalog(forceRefresh: force);
+    await setLastCatalogCheckAt(now);
+
+    IncrementalSyncResult? audioRes;
+    if (_lastFetchReturnedFresh200 &&
+        activeLanguageId != null &&
+        activeLanguageId.isNotEmpty) {
+      try {
+        audioRes = await syncLanguageAudioIncremental(activeLanguageId);
+      } catch (_) {}
+    }
+
+    return WeeklySyncReport(
+      ranCheck: true,
+      catalogChanged: _lastFetchReturnedFresh200,
+      lastCheckedAtUtc: now,
+      audioSyncResult: audioRes,
+    );
+  }
+
+  Future<void> _loadFeedbackIfNeeded() async {
+    if (_feedbackScores.isNotEmpty) return;
+    final f = await _feedbackFile();
+    if (!f.existsSync()) return;
+    try {
+      final decoded = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
+      decoded.forEach((k, v) {
+        if (v is Map<String, dynamic>) {
+          _feedbackScores[k] = ScoredCommunityEntry.fromJson(v);
+        }
+      });
+    } catch (_) {}
+  }
+
+  Future<void> _saveFeedback() async {
+    final f = await _feedbackFile();
+    f.writeAsStringSync(
+      jsonEncode(
+        _feedbackScores.map((k, v) => MapEntry(k, v.toJson())),
+      ),
+      flush: true,
+    );
+  }
+
+  /// Records a binary 👍 (`isUpvote: true`) or 👎 (`isUpvote: false`) learner
+  /// vote (never a 1–5 star rating), updates net_score locally, and optionally
+  /// forwards the signal to the single-repo backend.
+  Future<ScoredCommunityEntry> recordBinaryFeedback({
+    required String entryId,
+    required String targetType,
+    required String languageId,
+    required String dialectId,
+    required String vocabId,
+    required bool isUpvote,
+    String? backendBaseUrl,
+  }) async {
+    await _loadFeedbackIfNeeded();
+    final prev = _feedbackScores[entryId] ??
+        ScoredCommunityEntry(
+          entryId: entryId,
+          targetType: targetType,
+          languageId: languageId,
+          dialectId: dialectId,
+          vocabId: vocabId,
+        );
+
+    int up = prev.upvotes;
+    int down = prev.downvotes;
+    if (prev.learnerVote == 'up' && !isUpvote) {
+      up = math.max(0, up - 1);
+      down += 1;
+    } else if (prev.learnerVote == 'down' && isUpvote) {
+      down = math.max(0, down - 1);
+      up += 1;
+    } else if (prev.learnerVote == null) {
+      if (isUpvote) {
+        up += 1;
+      } else {
+        down += 1;
+      }
+    }
+
+    final updated = prev.copyWith(
+      upvotes: up,
+      downvotes: down,
+      learnerVote: isUpvote ? 'up' : 'down',
+    );
+    _feedbackScores[entryId] = updated;
+    await _saveFeedback();
+
+    // Reflect score into loaded in-memory recordings when applicable
+    final recs = _recordingsByLang[languageId];
+    if (recs != null) {
+      _recordingsByLang[languageId] = recs
+          .map(
+            (r) => r.recordingId == entryId
+                ? r.copyWith(upvotes: up, downvotes: down)
+                : r,
+          )
+          .toList();
+    }
+
+    if (backendBaseUrl != null && backendBaseUrl.trim().isNotEmpty) {
+      try {
+        final base = backendBaseUrl.trim().replaceAll(RegExp(r'/+$'), '');
+        await _http
+            .post(
+              Uri.parse('$base/api/v1/feedback'),
+              headers: {'Content-Type': 'application/json'},
+              body: jsonEncode({
+                'entry_id': entryId,
+                'target_type': targetType,
+                'language_id': languageId,
+                'dialect_id': dialectId,
+                'vocab_id': vocabId,
+                'vote': isUpvote ? 'up' : 'down',
+              }),
+            )
+            .timeout(const Duration(seconds: 8));
+      } catch (_) {}
+    }
+
+    return updated;
+  }
+
+  Future<ScoredCommunityEntry?> getFeedbackScore(String entryId) async {
+    await _loadFeedbackIfNeeded();
+    return _feedbackScores[entryId];
+  }
+
+  /// Stores a single-word translation/phonetic correction submitted via the
+  /// 👎 Needs Improvement bottom sheet (v4.0.0 Section 4.2 Option 1).
+  Future<void> queueSingleWordCorrection({
+    required String languageId,
+    required String dialectId,
+    required String vocabId,
+    required String correctedText,
+    String phoneticHint = '',
+  }) async {
+    final f = await _correctionsFile();
+    final existing = <dynamic>[];
+    if (f.existsSync()) {
+      try {
+        existing.addAll(jsonDecode(f.readAsStringSync()) as List<dynamic>);
+      } catch (_) {}
+    }
+    existing.add({
+      'language_id': languageId,
+      'dialect_id': dialectId,
+      'vocab_id': vocabId,
+      'corrected_text': correctedText.trim(),
+      'phonetic_hint': phoneticHint.trim(),
+      'submitted_at_utc': _clock().toUtc().toIso8601String(),
+      'status': 'PENDING_REVIEW',
+    });
+    f.writeAsStringSync(jsonEncode(existing), flush: true);
+  }
+
+  /// Aggregates strictly public contributor attributions across all locally
+  /// cached language manifests & submission history. NEVER emits emails!
+  Future<List<PublicContributorAttribution>>
+      collectPublicContributorAttributions({
+    List<ContributionHistoryRecord> historyRecords = const [],
+  }) async {
+    final root = await _rootDir();
+    final map = <String, PublicContributorAttribution>{};
+
+    if (root.existsSync()) {
+      for (final entity in root.listSync()) {
+        if (entity is! Directory) continue;
+        final langId = p.basename(entity.path);
+        final recs = await loadLocalRecordings(langId);
+        for (final rec in recs) {
+          if (rec.withdrawn) continue;
+          final key = '${rec.contributorId}|${rec.languageId}|${rec.dialectId}';
+          final existing = map[key];
+          if (existing == null) {
+            map[key] = PublicContributorAttribution(
+              contributorId: rec.contributorId,
+              displayName: rec.displayAttributionName,
+              languageId: rec.languageId,
+              dialectId: rec.dialectId,
+              preferredMascotId: rec.preferredMascotId,
+              voiceCategory: rec.voiceCategory,
+              recordingCount: 1,
+              batchCount: 1,
+            );
+          } else {
+            map[key] = PublicContributorAttribution(
+              contributorId: existing.contributorId,
+              displayName: existing.displayName,
+              languageId: existing.languageId,
+              dialectId: existing.dialectId,
+              preferredMascotId: existing.preferredMascotId,
+              voiceCategory: existing.voiceCategory,
+              recordingCount: existing.recordingCount + 1,
+              batchCount: math.max(
+                existing.batchCount,
+                ((existing.recordingCount + 1) / 20).ceil(),
+              ),
+            );
+          }
+        }
+      }
+    }
+
+    for (final h in historyRecords) {
+      final key = '${h.contributorId}|${h.languageId}|${h.dialectId}';
+      if (!map.containsKey(key)) {
+        map[key] = PublicContributorAttribution(
+          contributorId: h.contributorId,
+          displayName: ContributorSession.formatDisplayId(h.contributorId),
+          languageId: h.languageId,
+          dialectId: h.dialectId,
+          recordingCount: h.publishedCount,
+          batchCount: 1,
+        );
+      }
+    }
+
+    final list = map.values.toList()
+      ..sort((a, b) => b.recordingCount.compareTo(a.recordingCount));
+    return list;
+  }
+
+  /// Applies v4.0.0 Smart Voice Capping & Diversity Pruning (top 3 male,
+  /// top 3 female, top 2 child, top 1 other) to locally cached recordings.
+  Future<VoicePruneResult> pruneLocalLanguageRecordings(
+    String languageId,
+  ) async {
+    final current = await loadLocalRecordings(languageId);
+    final result = CommunityVoicePruner.pruneRecordings(current);
+    _recordingsByLang[languageId] = result.kept;
+    final file = await _langManifestFile(languageId);
+    file.writeAsStringSync(
+      const JsonEncoder.withIndent('  ').convert({
+        'schema_version': 1,
+        'language_id': languageId,
+        'recordings': result.kept.map((e) => e.toJson()).toList(),
+      }),
+      flush: true,
+    );
+    return result;
   }
 
   Future<void> _loadFlagsIfNeeded() async {
@@ -208,6 +538,7 @@ class CommunityCatalogService {
         final decoded = jsonDecode(resp.body) as Map<String, dynamic>;
         final catalog = MasterLanguageCatalog.fromJson(decoded);
         _cachedCatalog = catalog;
+        _lastFetchReturnedFresh200 = true;
         await cacheFile.writeAsString(resp.body, flush: true);
         final newEtag = resp.headers['etag'];
         if (newEtag != null && newEtag.isNotEmpty) {

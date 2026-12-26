@@ -11,6 +11,7 @@ import '../theme/app_theme.dart';
 import '../utils/answer_checker.dart';
 import '../utils/lesson_vocab_helper.dart';
 import '../utils/word_hint_lookup.dart';
+import '../widgets/community_attribution_bar.dart';
 import '../widgets/confetti_overlay.dart';
 import '../widgets/hintable_spanish_text.dart';
 import '../widgets/mascot_avatar.dart';
@@ -358,6 +359,7 @@ class _LessonScreenState extends State<LessonScreen>
     bool slow = false,
     double? speed,
     AudioClipMetadata? audioClip,
+    String? wordId,
   }) async {
     widget.appState.hapticLight();
     setState(() => _teachAudioPulse = true);
@@ -370,6 +372,8 @@ class _LessonScreenState extends State<LessonScreen>
       slow: slow,
       speed: speed,
       audioClip: audioClip,
+      wordId: wordId,
+      lessonScopeKey: widget.lesson.id,
     );
     if (!mounted) return;
     if (!res.played) {
@@ -1119,7 +1123,11 @@ class _LessonScreenState extends State<LessonScreen>
                             ),
                             const SizedBox(height: 18),
                             GestureDetector(
-                              onTap: () => _playTeachAudio(v.spanish),
+                              onTap: () => _playTeachAudio(
+                                v.spanish,
+                                audioClip: v.audio,
+                                wordId: v.id,
+                              ),
                               child: Text(
                                 v.spanish,
                                 textAlign: TextAlign.center,
@@ -1183,6 +1191,7 @@ class _LessonScreenState extends State<LessonScreen>
                                           onPressed: () => _playTeachAudio(
                                             v.spanish,
                                             audioClip: v.audio,
+                                            wordId: v.id,
                                           ),
                                         ),
                                         PulsingAudioButton(
@@ -1193,6 +1202,7 @@ class _LessonScreenState extends State<LessonScreen>
                                             v.spanish,
                                             slow: true,
                                             audioClip: v.audio,
+                                            wordId: v.id,
                                           ),
                                         ),
                                         IconButton.outlined(
@@ -1203,6 +1213,7 @@ class _LessonScreenState extends State<LessonScreen>
                                               : () => _playTeachAudio(
                                                     v.spanish,
                                                     audioClip: v.audio,
+                                                    wordId: v.id,
                                                   ),
                                           icon: const Icon(Icons.replay_rounded),
                                         ),
@@ -1234,6 +1245,30 @@ class _LessonScreenState extends State<LessonScreen>
                                               fontSize: 12,
                                               fontStyle: FontStyle.italic,
                                             ),
+                                      ),
+                                    ],
+                                    if (widget.appState
+                                                .lastPlayedCommunityRecording !=
+                                            null &&
+                                        widget.appState
+                                                .lastPlayedCommunityRecording!
+                                                .wordId ==
+                                            v.id) ...[
+                                      const SizedBox(height: 12),
+                                      CommunityVoiceAttributionChip(
+                                        appState: widget.appState,
+                                        recording: widget.appState
+                                            .lastPlayedCommunityRecording!,
+                                        vocabText: v.spanish,
+                                        translationText: v.english,
+                                        onSkipAndAdvance: _advanceTeachCard,
+                                      ),
+                                    ],
+                                    if (widget.appState
+                                        .isActiveCourseCommunityCreated) ...[
+                                      const SizedBox(height: 10),
+                                      const CommunityCourseDisclaimerBanner(
+                                        compact: true,
                                       ),
                                     ],
                                   ],

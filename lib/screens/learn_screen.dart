@@ -6,6 +6,7 @@ import '../models/curriculum_models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../utils/lesson_vocab_helper.dart';
+import '../widgets/community_attribution_bar.dart';
 import '../widgets/mascot_avatar.dart';
 import '../widgets/tactile_button.dart';
 import 'guidebook_screen.dart';
@@ -594,6 +595,11 @@ class _LearnScreenState extends State<LearnScreen> {
 
     return Column(
       children: [
+        if (appState.isActiveCourseCommunityCreated)
+          const Padding(
+            padding: EdgeInsets.fromLTRB(14, 10, 14, 0),
+            child: CommunityCourseDisclaimerBanner(),
+          ),
         // Section Selector Header Bar
         Padding(
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),

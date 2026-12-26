@@ -29,6 +29,7 @@ import math
 import os
 import re
 import struct
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -39,6 +40,16 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from typing import Any, Dict, List, Set, Tuple
 
+# Reuse deterministic diversity pruning engine from tool/prune_community_voices.py
+_TOOL_DIR = (Path(__file__).resolve().parent.parent / "tool")
+if str(_TOOL_DIR) not in sys.path:
+    sys.path.insert(0, str(_TOOL_DIR))
+try:
+    from prune_community_voices import prune_recordings_list
+except Exception:  # pragma: no cover
+    def prune_recordings_list(recordings: List[dict], bucket_caps=None):
+        return recordings, []
+
 GITHUB_REPO = os.environ.get("LILON_GITHUB_REPO", "siwakotiutsav/lilon")
 GITHUB_TOKEN = os.environ.get("GITHUB_LILON_CONTRIB_TOKEN", "").strip()
 ADMIN_SECRET = os.environ.get("LILON_ADMIN_SECRET", "").strip()
@@ -46,6 +57,18 @@ SIGNING_SECRET = os.environ.get("LILON_SESSION_SECRET", "dev-change-me-in-prod")
 STORAGE_DIR = Path(os.environ.get("LILON_PRIVATE_STORAGE_DIR", "./private_submissions")).resolve()
 MIN_BATCH_SIZE = 20
 AUTO_FLAG_REPORT_THRESHOLD = 2
+CONSENSUS_MIN_VOTES = 3
+CONSENSUS_MAX_DISAPPROVAL_RATIO = 0.60
+
+# CRITICAL SAFETY CONSTRAINT (v4.0.0): Strictly locked complete courses
+LOCKED_COMPLETE_LANGUAGES = {
+    "es", "es-mx", "es-es", "spanish",
+    "ne", "ne-np", "nepali",
+    "nepal_bhasa", "nepal-bhasa", "new", "new_kathmandu_patan", "newari",
+    "tamang", "tdg", "tamang_western",
+    "maithili", "mai", "mai_nepal_standard",
+    "tharu", "tkt", "tharu_kathoriya",
+}
 
 LANG_TO_FOLDER = {
     "ne": "nepali",
@@ -72,6 +95,36 @@ LANG_TO_FOLDER = {
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 _reports_by_recording: Dict[str, List[Dict[str, Any]]] = {}
+_feedback_by_entry: Dict[str, Dict[str, Any]] = {}
+
+
+def _is_locked_complete_language(*values: str) -> bool:
+    for v in values:
+        norm = re.sub(r"[^a-z0-9]+", "_", (v or "").strip().lower()).strip("_")
+        raw = (v or "").strip().lower()
+        if raw in LOCKED_COMPLETE_LANGUAGES or norm in LOCKED_COMPLETE_LANGUAGES:
+            return True
+    return False
+
+
+def _evaluate_consensus_state(entry: Dict[str, Any], competing: List[Dict[str, Any]]) -> Dict[str, Any]:
+    up = int(entry.get("upvotes", 0))
+    down = int(entry.get("downvotes", 0))
+    net = up - down
+    total = up + down
+    ratio = (down / total) if total > 0 else 0.0
+    better = [
+        c for c in competing
+        if c.get("entry_id") != entry.get("entry_id")
+        and (int(c.get("upvotes", 0)) + int(c.get("downvotes", 0))) >= CONSENSUS_MIN_VOTES
+        and (int(c.get("upvotes", 0)) - int(c.get("downvotes", 0))) > net
+    ]
+    if better:
+        better.sort(key=lambda c: (int(c.get("upvotes", 0)) - int(c.get("downvotes", 0)), int(c.get("upvotes", 0))), reverse=True)
+        return {"needs_replacement": True, "promoted_entry_id": better[0].get("entry_id")}
+    if total >= CONSENSUS_MIN_VOTES and ratio > CONSENSUS_MAX_DISAPPROVAL_RATIO:
+        return {"needs_replacement": True, "promoted_entry_id": None}
+    return {"needs_replacement": False, "promoted_entry_id": None}
 
 
 def _format_display_id(name: str) -> str:
@@ -303,14 +356,17 @@ def _publish_batch_to_main_repo(
             existing_ids.add(entry["recording_id"])
             uploaded_count += 1
 
+    # Apply v4.0.0 diversity voice caps (Top 3 male, Top 3 female, Top 2 child, Top 1 other)
+    kept_recordings, pruned_recordings = prune_recordings_list(existing_recordings)
+
     pron_doc["audio_pack_version"] = new_version
-    pron_doc["recordings"] = existing_recordings
+    pron_doc["recordings"] = kept_recordings
     pron_doc["updated_at_utc"] = datetime.now(timezone.utc).isoformat()
     _gh_put_json_file(
         pron_path,
         pron_doc,
         pron_sha,
-        f"feat(audio): publish {uploaded_count} {folder} community recordings ({tag_name})",
+        f"feat(audio): publish {uploaded_count} {folder} community recordings ({tag_name}, pruned {len(pruned_recordings)})",
     )
 
     # 2. Update language_packs/catalog.json inside the same single repo!
@@ -321,6 +377,7 @@ def _publish_batch_to_main_repo(
         "repository": GITHUB_REPO,
         "release_tag": tag_name,
         "uploaded_count": uploaded_count,
+        "pruned_count": len(pruned_recordings),
     }
 
 
@@ -446,6 +503,7 @@ class SimplifiedSubmissionHandler(BaseHTTPRequestHandler):
             lang_id = str(body.get("language_id", "")).strip()
             dialect_id = str(body.get("dialect_id", "")).strip()
             preferred_mascot = str(body.get("preferred_mascot_id", "parrot")).strip() or "parrot"
+            voice_category = str(body.get("voice_category", "other")).strip().lower() or "other"
             remaining_uncovered = int(body.get("remaining_uncovered_count", MIN_BATCH_SIZE))
             consent = body.get("consent", {})
             recordings = body.get("recordings", [])
@@ -505,6 +563,11 @@ class SimplifiedSubmissionHandler(BaseHTTPRequestHandler):
                     "size_bytes": check["size_bytes"],
                     "validation_status": "TECHNICAL_PASS",
                     "publication_status": "COMMUNITY_CONTRIBUTED",
+                    "voice_category": voice_category,
+                    "origin": "community_created",
+                    "upvotes": 0,
+                    "downvotes": 0,
+                    "net_score": 0,
                     "submitted_at_utc": datetime.now(timezone.utc).isoformat(),
                 }
                 accepted_items.append((meta, raw))
@@ -559,6 +622,85 @@ class SimplifiedSubmissionHandler(BaseHTTPRequestHandler):
                     "flagged_for_review": len(lst) >= AUTO_FLAG_REPORT_THRESHOLD or reason == "offensive_content",
                 },
             )
+            return
+
+        if self.path == "/api/v1/feedback":
+            body = self._read_json(4096)
+            if not body:
+                self._send_json(400, {"error": "invalid_json"})
+                return
+            entry_id = str(body.get("entry_id", "")).strip()
+            vote = str(body.get("vote", "")).strip().lower()
+            vocab_id = str(body.get("vocab_id", "")).strip()
+            dialect_id = str(body.get("dialect_id", "")).strip()
+            if not entry_id or vote not in ("up", "down"):
+                self._send_json(400, {"error": "binary_vote_up_or_down_required"})
+                return
+            rec = _feedback_by_entry.setdefault(
+                entry_id,
+                {
+                    "entry_id": entry_id,
+                    "vocab_id": vocab_id,
+                    "dialect_id": dialect_id,
+                    "upvotes": 0,
+                    "downvotes": 0,
+                },
+            )
+            if vote == "up":
+                rec["upvotes"] += 1
+            else:
+                rec["downvotes"] += 1
+            rec["net_score"] = rec["upvotes"] - rec["downvotes"]
+            competing = [
+                v for v in _feedback_by_entry.values()
+                if v.get("vocab_id") == vocab_id and v.get("dialect_id") == dialect_id
+            ]
+            consensus = _evaluate_consensus_state(rec, competing)
+            self._send_json(200, {**rec, **consensus})
+            return
+
+        if self.path == "/api/v1/community-courses":
+            auth = self._auth_contributor()
+            if not auth:
+                self._send_json(401, {"error": "unauthorized"})
+                return
+            body = self._read_json(8 * 1024 * 1024)
+            if not body:
+                self._send_json(400, {"error": "invalid_payload"})
+                return
+            target = body.get("target_language", {})
+            lang_id = str(target.get("language_id", "")).strip()
+            dialect_id = str(target.get("dialect_id", "")).strip()
+            lang_name = str(target.get("name", "")).strip()
+            iso = str(target.get("iso_639_3", "")).strip()
+            if _is_locked_complete_language(lang_id, dialect_id, lang_name, iso):
+                self._send_json(
+                    403,
+                    {"error": "locked_complete_course", "message": "Existing complete courses cannot be modified."},
+                )
+                return
+            consent = body.get("consent", {})
+            if not (consent.get("public_playback") and consent.get("no_ai_training_acknowledged")):
+                self._send_json(400, {"error": "consent_required"})
+                return
+            out_dir = STORAGE_DIR / "community_courses" / re.sub(r"[^a-z0-9_]+", "_", lang_id.lower())
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "pack_submission.json").write_text(
+                json.dumps(
+                    {
+                        "origin": "community_created",
+                        "status": "COMMUNITY_CREATED",
+                        "verification_status": "PENDING_REVIEW",
+                        "target_language": target,
+                        "pack_payload": body.get("pack_payload", {}),
+                        "submitted_at_utc": datetime.now(timezone.utc).isoformat(),
+                    },
+                    indent=2,
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            self._send_json(200, {"accepted": True, "origin": "community_created", "status": "COMMUNITY_CREATED"})
             return
 
         if self.path == "/api/v1/admin/withdraw-contributor":

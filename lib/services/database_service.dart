@@ -7,6 +7,7 @@ import 'package:sqflite/sqflite.dart';
 
 import '../models/language_models.dart';
 import '../models/user_progress_models.dart';
+import '../utils/platform_support.dart';
 
 class DatabaseService {
   // Keep existing DB filename so upgrading users retain 100% of local progress!
@@ -17,6 +18,7 @@ class DatabaseService {
 
   Future<Database> get database async {
     if (_db != null) return _db!;
+    PlatformSupport.initializeDatabaseFactory();
     final dbPath = await getDatabasesPath();
     final fullPath = p.join(dbPath, _dbName);
     _db = await openDatabase(

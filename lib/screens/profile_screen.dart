@@ -15,6 +15,7 @@ import '../theme/app_theme.dart';
 import '../widgets/mascot_avatar.dart';
 import '../widgets/pulsing_audio_button.dart';
 import '../widgets/tactile_button.dart';
+import 'community_welcome_screen.dart';
 import 'language_catalog_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -34,7 +35,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   late final UpdateService _updateService;
 
-  String _installedVersion = '3.9.1';
+  String _installedVersion = '4.0.0';
   bool _checkingUpdates = false;
   UpdateCheckResult? _updateResult;
   bool _downloadingApk = false;
@@ -1645,6 +1646,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ],
                 ),
                 const SizedBox(height: 14),
+                OutlinedButton.icon(
+                  key: const ValueKey('profile_community_contributors_btn'),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => CommunityWelcomeScreen(appState: appState),
+                    ),
+                  ),
+                  icon: const Icon(Icons.groups_rounded),
+                  label: const Text('Community Contributors & Attribution'),
+                ),
+                const SizedBox(height: 12),
                 TactileButton(
                   color: AppColors.purple,
                   onPressed: (_checkingUpdates || _downloadingApk)

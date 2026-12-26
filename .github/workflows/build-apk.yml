@@ -1,4 +1,4 @@
-name: Build & Release Android APK
+name: Build & Release LILON (Android, Windows, Linux, macOS)
 
 on:
   push:
@@ -9,18 +9,14 @@ permissions:
   contents: write
 
 jobs:
-  build-apk:
+  validate-and-test:
     runs-on: ubuntu-latest
-
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      raw: ${{ steps.version.outputs.raw }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
 
       - name: Set up Flutter (stable)
         uses: subosito/flutter-action@v2
@@ -42,35 +38,222 @@ jobs:
       - name: Validate modular language packs
         run: dart run tool/validate_language_packs.dart
 
+      - name: Self-test voice diversity pruning engine
+        run: python3 tool/prune_community_voices.py --self-test
+
       - name: Analyze Dart code
         run: flutter analyze
 
-      - name: Run automated tests
+      - name: Run automated unit & widget tests
         run: flutter test
 
-      - name: Build signed release Android APK
+  build-android:
+    needs: validate-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build release Android APK
         run: flutter build apk --release
 
-      - name: Upload APK workflow artifact
+      - name: Prepare Android release assets
+        run: |
+          mkdir -p release_assets
+          cp build/app/outputs/flutter-apk/app-release.apk release_assets/app-release.apk
+          cp build/app/outputs/flutter-apk/app-release.apk "release_assets/lilon-${{ needs.validate-and-test.outputs.tag }}-android.apk"
+
+      - name: Upload Android APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: lilon-android-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: release_assets/*
           if-no-files-found: error
 
-      - name: Publish signed APK Release directly to public lilon repo
+  build-windows-x64:
+    needs: validate-and-test
+    runs-on: windows-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Enable Windows desktop & fetch packages
+        run: |
+          flutter config --enable-windows-desktop
+          flutter pub get
+
+      - name: Build Windows x64 release
+        run: flutter build windows --release
+
+      - name: Package Windows x64 zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release_assets | Out-Null
+          Compress-Archive -Path "build/windows/x64/runner/Release/*" -DestinationPath "release_assets/lilon-${{ needs.validate-and-test.outputs.tag }}-windows-x64.zip" -Force
+
+      - name: Upload Windows x64 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lilon-windows-x64
+          path: release_assets/*.zip
+
+  build-windows-arm64:
+    needs: validate-and-test
+    runs-on: windows-11-arm
+    continue-on-error: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Enable Windows desktop & fetch packages
+        run: |
+          flutter config --enable-windows-desktop
+          flutter pub get
+
+      - name: Build Windows ARM64 release
+        run: flutter build windows --release
+
+      - name: Package Windows ARM64 zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release_assets | Out-Null
+          $releaseDir = if (Test-Path "build/windows/arm64/runner/Release") { "build/windows/arm64/runner/Release/*" } else { "build/windows/x64/runner/Release/*" }
+          Compress-Archive -Path $releaseDir -DestinationPath "release_assets/lilon-${{ needs.validate-and-test.outputs.tag }}-windows-arm64.zip" -Force
+
+      - name: Upload Windows ARM64 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lilon-windows-arm64
+          path: release_assets/*.zip
+
+  build-linux-x64:
+    needs: validate-and-test
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux GTK & audio build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev libsqlite3-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Enable Linux desktop & fetch packages
+        run: |
+          flutter config --enable-linux-desktop
+          flutter pub get
+
+      - name: Build Linux x64 release
+        run: flutter build linux --release
+
+      - name: Package Linux x64 tar.gz
+        run: |
+          mkdir -p release_assets
+          tar -czf "release_assets/lilon-${{ needs.validate-and-test.outputs.tag }}-linux-x64.tar.gz" -C build/linux/x64/release/bundle .
+
+      - name: Upload Linux x64 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lilon-linux-x64
+          path: release_assets/*.tar.gz
+
+  build-macos:
+    needs: validate-and-test
+    runs-on: macos-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Enable macOS desktop & fetch packages
+        run: |
+          flutter config --enable-macos-desktop
+          flutter pub get
+
+      - name: Build macOS release (universal / arm64+x64)
+        run: flutter build macos --release
+
+      - name: Package macOS zip
+        run: |
+          mkdir -p release_assets
+          cd build/macos/Build/Products/Release
+          zip -r "$GITHUB_WORKSPACE/release_assets/lilon-${{ needs.validate-and-test.outputs.tag }}-macos-universal.zip" *.app
+
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lilon-macos-universal
+          path: release_assets/*.zip
+
+  publish-release:
+    needs: [validate-and-test, build-android, build-windows-x64, build-windows-arm64, build-linux-x64, build-macos]
+    if: always() && needs.validate-and-test.result == 'success' && needs.build-android.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all built platform artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Publish multi-platform Release directly to public siwakotiutsav/lilon
         uses: softprops/action-gh-release@v2
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          tag_name: ${{ steps.version.outputs.tag }}
-          name: "LILON ${{ steps.version.outputs.tag }}"
+          tag_name: ${{ needs.validate-and-test.outputs.tag }}
+          name: "LILON ${{ needs.validate-and-test.outputs.tag }}"
           body: |
-            ## LILON — Learn Indigenous Languages of Nepal (${{ steps.version.outputs.tag }})
+            ## LILON — Learn Indigenous Languages of Nepal (${{ needs.validate-and-test.outputs.tag }})
             *"Speak Your Roots."*
-            - **Single-Repository Architecture (`siwakotiutsav/lilon`):** All language packs, catalog, source code, and public APK releases now live directly inside `siwakotiutsav/lilon` with zero external release repos or extra tokens required
-            - **Clear Language Selection (`AVAILABLE TO LEARN` vs. `COMING SOON`):** Playable validated courses appear first (Nepali, Tamang, Nepal Bhasa, Maithili, Tharu, Spanish) while placeholder languages appear cleanly under Coming Soon with zero broken download buttons
-            - **Dedicated `Train Voice` Bottom Navigation Tab:** Welcome screen (*"Help LILON Speak Your Language"*), simple `LILON-Name` + private email identification (emails never published), verified lesson vocabulary prompts (`RECORD / STOP / LISTEN / RERECORD / ACCEPT / SKIP`), 20-word batches, and *"Would you like to record 20 more?"* flow
-            - Preserves 100% of Spanish A1–C1, Nepali Foundations, Tamang, Maithili, Tharu, Nepal Bhasa, Google Android TTS + optional Cloud TTS proxy, 6 mascots, `sherpa-onnx` Whisper ASR, and independent SQLite v4 progress
+
+            ### What's New in v4.0.0
+            - **Community Course & Language Builder (Single-Repo):** Contributors can bootstrap new `COMING_SOON` or custom dialect courses directly from LILON's canonical English/Nepali lesson skeleton (strictly locking out the 6 complete courses: Spanish, Nepali, Nepal Bhasa, Tamang, Maithili, Tharu) with `origin: "community_created"` and `PENDING_REVIEW` / `COMMUNITY_CREATED` status.
+            - **Contributor Attribution, Mascot Pairing & Welcome Screen:** Displays both the contributor's chosen LILON mascot and `Voiced by LILON-<Name>` during playback, plus a skip-able Community Contributors Welcome screen and live batch milestone badges (emails strictly private).
+            - **Weekly Automatic Database Sync & Honest Disclaimers:** Conditional ETag sync runs automatically every 7 days (`last_catalog_check_at`) alongside manual updates, with clear community-contributed disclaimers.
+            - **Binary 👍/👎 Feedback & Self-Healing Curation:** Compact thumbs up/down on community voices & translations, actionable 👎 sheet (*Fix just this word*, *20-word batch*, *Report issue*, or *Skip & move forward*), and automated consensus promotion.
+            - **Smart Voice Capping & Diversity Pruning (`tool/prune_community_voices.py`):** Retains top 3 male, top 3 female, top 2 child, and top 1 other/mascot voice per word (never deletes the last recording).
+            - **Cross-Platform Desktop Support:** Adds Windows (x64/arm64), Linux (x64), and macOS builds with `sqflite_common_ffi` and platform-guarded native audio bridges.
             - Built from commit `${{ github.sha }}`
-          files: build/app/outputs/flutter-apk/app-release.apk
+          files: dist/*
           make_latest: true

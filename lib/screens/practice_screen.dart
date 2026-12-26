@@ -6,6 +6,7 @@ import '../models/curriculum_models.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../utils/answer_checker.dart';
+import '../widgets/community_attribution_bar.dart';
 import '../widgets/mascot_avatar.dart';
 import '../widgets/pulsing_audio_button.dart';
 import '../widgets/spanish_accent_bar.dart';
@@ -1038,7 +1039,11 @@ class _FlashcardScreenState extends State<_FlashcardScreen> {
                     widget.appState.hapticLight();
                     setState(() => _flipped = !_flipped);
                     if (!_flipped) {
-                      widget.appState.audio.speak(card.spanish);
+                      widget.appState.speakTargetText(
+                        card.spanish,
+                        wordId: card.id,
+                        audioClip: card.audio,
+                      );
                     }
                   },
                   child: TweenAnimationBuilder<double>(
@@ -1178,17 +1183,48 @@ class _FlashcardScreenState extends State<_FlashcardScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 IconButton.filledTonal(
-                  onPressed: () => widget.appState.audio.speak(card.spanish),
+                  onPressed: () async {
+                    await widget.appState.speakTargetText(
+                      card.spanish,
+                      wordId: card.id,
+                      audioClip: card.audio,
+                    );
+                    if (mounted) setState(() {});
+                  },
                   icon: const Icon(Icons.volume_up_rounded),
                 ),
                 const SizedBox(width: 10),
                 IconButton.filledTonal(
-                  onPressed: () =>
-                      widget.appState.audio.speak(card.spanish, slow: true),
+                  onPressed: () async {
+                    await widget.appState.speakTargetText(
+                      card.spanish,
+                      slow: true,
+                      wordId: card.id,
+                      audioClip: card.audio,
+                    );
+                    if (mounted) setState(() {});
+                  },
                   icon: const Text('🐢', style: TextStyle(fontSize: 18)),
                 ),
               ],
             ),
+            if (widget.appState.lastPlayedCommunityRecording != null &&
+                widget.appState.lastPlayedCommunityRecording!.wordId ==
+                    card.id) ...[
+              const SizedBox(height: 10),
+              CommunityVoiceAttributionChip(
+                appState: widget.appState,
+                recording: widget.appState.lastPlayedCommunityRecording!,
+                vocabText: card.spanish,
+                translationText: card.english,
+                onSkipAndAdvance: () {
+                  setState(() {
+                    _flipped = false;
+                    _index = (_index + 1) % _cards.length;
+                  });
+                },
+              ),
+            ],
             if (!isFront && card.exampleEs.isNotEmpty) ...[
               const SizedBox(height: 20),
               const Divider(),

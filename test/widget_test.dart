@@ -14,6 +14,8 @@ import 'package:spanish_lingo_offline/models/community_pronunciation_models.dart
 import 'package:spanish_lingo_offline/models/curriculum_models.dart';
 import 'package:spanish_lingo_offline/models/language_models.dart';
 import 'package:spanish_lingo_offline/models/user_progress_models.dart';
+import 'package:spanish_lingo_offline/screens/community_course_builder_screen.dart';
+import 'package:spanish_lingo_offline/screens/community_welcome_screen.dart';
 import 'package:spanish_lingo_offline/screens/contributor_studio_screen.dart';
 import 'package:spanish_lingo_offline/screens/home_shell.dart';
 import 'package:spanish_lingo_offline/screens/language_catalog_screen.dart';
@@ -26,6 +28,7 @@ import 'package:spanish_lingo_offline/services/audio_pack_manager.dart';
 import 'package:spanish_lingo_offline/services/audio_playback_engine.dart';
 import 'package:spanish_lingo_offline/services/audio_service.dart';
 import 'package:spanish_lingo_offline/services/community_catalog_service.dart';
+import 'package:spanish_lingo_offline/services/community_course_builder_service.dart';
 import 'package:spanish_lingo_offline/services/community_submission_service.dart';
 import 'package:spanish_lingo_offline/services/curriculum_repository.dart';
 import 'package:spanish_lingo_offline/services/database_service.dart';
@@ -43,6 +46,8 @@ import 'package:spanish_lingo_offline/state/app_state.dart';
 import 'package:spanish_lingo_offline/theme/app_theme.dart';
 import 'package:spanish_lingo_offline/utils/answer_checker.dart';
 import 'package:spanish_lingo_offline/utils/lesson_vocab_helper.dart';
+import 'package:spanish_lingo_offline/utils/platform_support.dart';
+import 'package:spanish_lingo_offline/widgets/community_attribution_bar.dart';
 import 'package:spanish_lingo_offline/utils/nepali_phonemizer.dart';
 import 'package:spanish_lingo_offline/utils/speech_grader.dart';
 import 'package:spanish_lingo_offline/utils/vad_state_machine.dart';
@@ -3664,6 +3669,424 @@ void main() {
       } finally {
         if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
       }
+    });
+  });
+
+  group('LILON v4.0.0 Community Course Builder, Weekly Sync, Binary Feedback, Voice Pruning & Desktop Support', () {
+    test('CommunityCourseBuilderService strictly locks out the 6 complete courses and keeps canonical non-randomized order', () async {
+      // 1. All 6 complete courses & aliases MUST be locked!
+      for (final locked in [
+        'es',
+        'es-MX',
+        'es-ES',
+        'Spanish',
+        'ne',
+        'ne-NP',
+        'Nepali',
+        'nepal_bhasa',
+        'new_kathmandu_patan',
+        'new',
+        'tamang',
+        'tamang_western',
+        'tdg',
+        'maithili',
+        'mai_nepal_standard',
+        'mai',
+        'tharu',
+        'tharu_kathoriya',
+        'tkt',
+      ]) {
+        expect(
+          CommunityCourseBuilderService.isLockedCompleteCourse(locked),
+          isTrue,
+          reason: '$locked must be locked against Community Course Builder edits',
+        );
+        expect(
+          () => CommunityCourseBuilderService.assertCourseEditable(languageId: locked),
+          throwsStateError,
+        );
+      }
+
+      // 2. Eligible Coming Soon list MUST exclude all 6 complete courses
+      final eligible = CommunityCourseBuilderService.eligibleComingSoonCourses();
+      expect(eligible, isNotEmpty);
+      for (final c in eligible) {
+        expect(CommunityCourseBuilderService.lockedCompleteLanguageIds.contains(c.languageId), isFalse);
+        expect(c.hasInstallablePack, isFalse);
+      }
+
+      // 3. Canonical skeleton loads in deterministic non-randomized order & builds community_created pack
+      final nePackRaw = File('assets/language_packs/ne_np_beginner_v1.json').readAsStringSync();
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_v4_builder_');
+      try {
+        final builder = CommunityCourseBuilderService(
+          directoryResolver: () async => tmpDir,
+          assetLoader: (_) async => nePackRaw,
+        );
+        final skel1 = await builder.loadCanonicalDualLanguageSkeleton();
+        final skel2 = await builder.loadCanonicalDualLanguageSkeleton();
+        expect(skel1.length, greaterThanOrEqualTo(10));
+        expect(
+          skel1.map((e) => e.vocabId).toList(),
+          equals(skel2.map((e) => e.vocabId).toList()),
+        );
+        expect(skel1.first.englishText, isNotEmpty);
+        expect(skel1.first.nepaliText, isNotEmpty);
+
+        const target = CustomLanguageSpec(
+          languageId: 'bhojpuri',
+          name: 'Bhojpuri',
+          nativeName: 'भोजपुरी',
+          dialectId: 'bhojpuri_parsa',
+          dialectName: 'Parsa Bhojpuri',
+          iso6393: 'bho',
+        );
+        const contrib = ContributorSession(
+          contributorId: 'contrib_bho_1',
+          displayId: 'LILON-Ramesh',
+          pseudonym: 'Ramesh',
+          privateEmail: 'ramesh_private@example.com',
+          preferredMascotId: 'adult_male',
+          voiceCategory: VoiceCategory.male,
+        );
+        final entries = skel1.take(3).map((w) {
+          return CommunityWordContribution(
+            vocabId: w.vocabId,
+            orderIndex: w.orderIndex,
+            unitId: w.unitId,
+            unitTitle: w.unitTitle,
+            lessonId: w.lessonId,
+            lessonTitle: w.lessonTitle,
+            englishSource: w.englishText,
+            nepaliSource: w.nepaliText,
+            translatedText: 'प्रणाम_${w.orderIndex}',
+            phoneticHint: 'pranaam_${w.orderIndex}',
+          );
+        }).toList();
+
+        final payload = builder.buildSingleRepoPackPayload(
+          target: target,
+          contributor: contrib,
+          completedEntries: entries,
+        );
+        expect(payload['origin'], equals('community_created'));
+        expect(payload['status'], equals('COMMUNITY_CREATED'));
+        expect((payload['verification'] as Map)['status'], equals('PENDING_REVIEW'));
+        expect(jsonEncode(payload).contains('ramesh_private@example.com'), isFalse);
+      } finally {
+        if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
+      }
+    });
+
+    test('Weekly automatic ETag catalog sync runs once every 7 days using last_catalog_check_at', () async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_v4_weekly_');
+      try {
+        DateTime fakeNow = DateTime.utc(2026, 12, 1, 10, 0, 0);
+        int httpHits = 0;
+        final mockHttp = MockClient((req) async {
+          httpHits++;
+          if (req.headers['If-None-Match'] == '"etag-v4"') {
+            return http.Response('', 304);
+          }
+          return http.Response(
+            jsonEncode({
+              'catalog_version': 4,
+              'updated_at_utc': fakeNow.toIso8601String(),
+              'languages': const [],
+            }),
+            200,
+            headers: {'etag': '"etag-v4"'},
+          );
+        });
+
+        final catalog = CommunityCatalogService(
+          httpClient: mockHttp,
+          directoryResolver: () async => tmpDir,
+          clock: () => fakeNow,
+        );
+
+        // Day 0 -> due immediately!
+        expect(await catalog.shouldRunWeeklySync(), isTrue);
+        final r1 = await catalog.checkWeeklySyncIfDue();
+        expect(r1.ranCheck, isTrue);
+        expect(r1.catalogChanged, isTrue);
+        expect(httpHits, equals(1));
+
+        // Day 3 -> NOT due yet (zero network calls!)
+        fakeNow = fakeNow.add(const Duration(days: 3));
+        expect(await catalog.shouldRunWeeklySync(), isFalse);
+        final r2 = await catalog.checkWeeklySyncIfDue();
+        expect(r2.ranCheck, isFalse);
+        expect(httpHits, equals(1));
+
+        // Day 7 -> due again and sends conditional If-None-Match ETag!
+        fakeNow = fakeNow.add(const Duration(days: 4));
+        expect(await catalog.shouldRunWeeklySync(), isTrue);
+        final r3 = await catalog.checkWeeklySyncIfDue();
+        expect(r3.ranCheck, isTrue);
+        expect(r3.catalogChanged, isFalse); // 304 Not Modified!
+        expect(httpHits, equals(2));
+      } finally {
+        if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
+      }
+    });
+
+    test('Smart Voice Capping & Diversity Pruning retains top 3 male, 3 female, 2 child, 1 other & never deletes last clip', () {
+      final recs = <CommunityRecordingEntry>[];
+      // 5 male -> keep top 3
+      for (int i = 0; i < 5; i++) {
+        recs.add(CommunityRecordingEntry(
+          recordingId: 'm_$i',
+          contributorId: 'cm_$i',
+          languageId: 'ne',
+          dialectId: 'ne-NP',
+          wordId: 'ne_v1',
+          voiceCategory: VoiceCategory.male,
+          upvotes: i * 2,
+          downvotes: 0,
+          submittedAtUtc: '2026-12-0${i + 1}T00:00:00Z',
+        ));
+      }
+      // 4 female -> keep top 3
+      for (int i = 0; i < 4; i++) {
+        recs.add(CommunityRecordingEntry(
+          recordingId: 'f_$i',
+          contributorId: 'cf_$i',
+          languageId: 'ne',
+          dialectId: 'ne-NP',
+          wordId: 'ne_v1',
+          voiceCategory: VoiceCategory.female,
+          upvotes: i * 3,
+          downvotes: 1,
+          submittedAtUtc: '2026-12-0${i + 1}T00:00:00Z',
+        ));
+      }
+      // 4 child (2 child_male + 2 child_female) -> keep top 2 combined
+      final childCats = [
+        VoiceCategory.childMale,
+        VoiceCategory.childFemale,
+        VoiceCategory.childMale,
+        VoiceCategory.childFemale,
+      ];
+      for (int i = 0; i < childCats.length; i++) {
+        recs.add(CommunityRecordingEntry(
+          recordingId: 'c_$i',
+          contributorId: 'cc_$i',
+          languageId: 'ne',
+          dialectId: 'ne-NP',
+          wordId: 'ne_v1',
+          voiceCategory: childCats[i],
+          upvotes: i + 1,
+          downvotes: 0,
+        ));
+      }
+      // 3 other -> keep top 1
+      for (int i = 0; i < 3; i++) {
+        recs.add(CommunityRecordingEntry(
+          recordingId: 'o_$i',
+          contributorId: 'co_$i',
+          languageId: 'ne',
+          dialectId: 'ne-NP',
+          wordId: 'ne_v1',
+          voiceCategory: VoiceCategory.other,
+          upvotes: i,
+          downvotes: 0,
+        ));
+      }
+
+      final result = CommunityVoicePruner.pruneRecordings(recs);
+      final keptIds = result.kept.map((e) => e.recordingId).toSet();
+      expect(result.kept.length, equals(9)); // 3M + 3F + 2C + 1O
+      expect(result.pruned.length, equals(7));
+      expect(keptIds.containsAll({'m_4', 'm_3', 'm_2'}), isTrue);
+      expect(keptIds.containsAll({'f_3', 'f_2', 'f_1'}), isTrue);
+      expect(keptIds.containsAll({'c_3', 'c_2'}), isTrue);
+      expect(keptIds.contains('o_2'), isTrue);
+
+      // Safety invariant: NEVER delete the last remaining clip even if cap == 0
+      final lone = [
+        const CommunityRecordingEntry(
+          recordingId: 'sole_clip',
+          contributorId: 'c_sole',
+          languageId: 'ne',
+          dialectId: 'ne-NP',
+          wordId: 'ne_v99',
+          voiceCategory: VoiceCategory.other,
+          upvotes: 0,
+          downvotes: 10,
+        ),
+      ];
+      final loneResult = CommunityVoicePruner.pruneRecordings(
+        lone,
+        bucketCaps: const {'other': 0},
+      );
+      expect(loneResult.kept.length, equals(1));
+      expect(loneResult.kept.first.recordingId, equals('sole_clip'));
+      expect(loneResult.pruned, isEmpty);
+    });
+
+    test('Binary 👍/👎 consensus promotion & desktop platform guards behave accurately', () async {
+      const current = ScoredCommunityEntry(
+        entryId: 'rec_old',
+        targetType: 'voice',
+        languageId: 'bhojpuri',
+        dialectId: 'bhojpuri_parsa',
+        vocabId: 'ne_v1',
+        upvotes: 1,
+        downvotes: 4,
+      );
+      const better = ScoredCommunityEntry(
+        entryId: 'rec_new',
+        targetType: 'voice',
+        languageId: 'bhojpuri',
+        dialectId: 'bhojpuri_parsa',
+        vocabId: 'ne_v1',
+        upvotes: 5,
+        downvotes: 0,
+      );
+      final promoted = CommunityConsensusEngine.evaluateReplacement(
+        current: current,
+        candidates: const [better],
+      );
+      expect(promoted.shouldMarkCurrentForReplacement, isTrue);
+      expect(promoted.promotedCandidate?.entryId, equals('rec_new'));
+
+      final flaggedOnly = CommunityConsensusEngine.evaluateReplacement(
+        current: current,
+        candidates: const [],
+      );
+      expect(flaggedOnly.shouldMarkCurrentForReplacement, isTrue);
+      expect(flaggedOnly.promotedCandidate, isNull);
+
+      // Desktop platform guards prevent Android-only channels on Windows/Linux/macOS
+      try {
+        PlatformSupport.overrideForTest(isAndroid: false, isWindows: true);
+        expect(PlatformSupport.isDesktop, isTrue);
+        expect(PlatformSupport.supportsAndroidNativeTts, isFalse);
+        expect(PlatformSupport.supportsApkDirectInstall, isFalse);
+
+        final androidChannel = MethodChannelGoogleAndroidTtsBackend();
+        final initRes = await androidChannel.initEngine();
+        expect(initRes.initialized, isFalse);
+        final speakRes = await androidChannel.speak(text: 'नमस्ते', locale: 'ne-NP');
+        expect(speakRes.played, isFalse);
+        expect(speakRes.status, equals('desktop_not_applicable'));
+        expect(await androidChannel.openInstallVoiceData(), isFalse);
+      } finally {
+        PlatformSupport.resetTestOverride();
+      }
+    });
+
+    testWidgets('CommunityVoiceAttributionChip shows Mascot + LILON-Name, handles 👎 Skip & move forward, and CommunityWelcomeScreen hides emails', (tester) async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_v4_ui_');
+      try {
+        final catalog = CommunityCatalogService(directoryResolver: () async => tmpDir);
+        final submission = CommunitySubmissionService(directoryResolver: () async => tmpDir);
+        final appState = AppState(
+          db: _InMemoryDatabaseService(),
+          curriculum: CurriculumRepository(),
+          audio: AudioService(
+            systemTts: _FakeSystemTtsBackend(const {'ne-NP'}),
+            playbackEngine: AudioPlaybackEngine(backend: _FakeAudioPlayerBackend()),
+          ),
+          communityCatalog: catalog,
+          communitySubmissions: submission,
+        );
+
+        const rec = CommunityRecordingEntry(
+          recordingId: 'rec_sita_1',
+          contributorId: 'contrib_sita',
+          contributorPseudonym: 'LILON-Sita',
+          preferredMascotId: 'adult_female',
+          voiceCategory: VoiceCategory.female,
+          languageId: 'ne',
+          dialectId: 'ne-NP',
+          wordId: 'ne_v1',
+          text: 'नमस्ते',
+        );
+        await catalog.mergeLocalRecordings('ne', const [rec]);
+
+        bool skippedForward = false;
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light(),
+            home: Scaffold(
+              body: Column(
+                children: [
+                  CommunityVoiceAttributionChip(
+                    appState: appState,
+                    recording: rec,
+                    vocabText: 'नमस्ते',
+                    translationText: 'Hello',
+                    onSkipAndAdvance: () => skippedForward = true,
+                  ),
+                  const SizedBox(height: 12),
+                  Expanded(
+                    child: CommunityWelcomeScreen(
+                      appState: appState,
+                      isFirstLaunch: true,
+                      onContinue: () {},
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 120)));
+        await tester.pump();
+
+        // Both MascotAvatar and "Voiced by LILON-Sita" appear!
+        expect(find.text('Voiced by LILON-Sita'), findsOneWidget);
+        expect(find.byType(MascotAvatar), findsWidgets);
+        // Welcome screen shows public attribution without emails
+        expect(find.text('Thank You for Preserving Nepal\'s Languages'), findsOneWidget);
+        expect(find.textContaining('@'), findsNothing);
+
+        // Tap 👎 -> opens actionable sheet -> tap "Skip & move forward"
+        await tester.tap(find.byKey(const ValueKey('feedback_thumbs_down')));
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 80)));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 350));
+        expect(
+          find.text('Would you like to contribute the correct pronunciation or word translation?'),
+          findsOneWidget,
+        );
+        await tester.tap(find.byKey(const ValueKey('thumbs_down_skip_forward')));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 350));
+        expect(skippedForward, isTrue);
+
+        // Verify binary downvote persisted!
+        final score = await catalog.getFeedbackScore('rec_sita_1');
+        expect(score?.downvotes, equals(1));
+        expect(score?.netScore, equals(-1));
+      } finally {
+        if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
+      }
+    });
+
+    testWidgets('CommunityCourseBuilderScreen renders Coming Soon languages and never lists locked complete courses', (tester) async {
+      final appState = AppState(
+        db: _InMemoryDatabaseService(),
+        curriculum: CurriculumRepository(),
+        audio: AudioService(
+          systemTts: _FakeSystemTtsBackend(const {}),
+          playbackEngine: AudioPlaybackEngine(backend: _FakeAudioPlayerBackend()),
+        ),
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light(),
+          home: CommunityCourseBuilderScreen(appState: appState),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.text('Community Course Builder'), findsOneWidget);
+      expect(find.byKey(const ValueKey('builder_coming_soon_dropdown')), findsOneWidget);
+      expect(find.byKey(const ValueKey('community_disclaimer_banner')), findsOneWidget);
     });
   });
 }

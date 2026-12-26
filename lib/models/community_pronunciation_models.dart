@@ -47,9 +47,33 @@ enum PronunciationErrorReason {
   const PronunciationErrorReason(this.wire, this.label);
 }
 
+enum VoiceCategory {
+  male('male', 'Male', 'male'),
+  female('female', 'Female', 'female'),
+  childMale('child_male', 'Child (Boy)', 'child'),
+  childFemale('child_female', 'Child (Girl)', 'child'),
+  other('other', 'Other / Mascot', 'other');
+
+  final String wire;
+  final String label;
+  final String pruneBucket;
+
+  const VoiceCategory(this.wire, this.label, this.pruneBucket);
+
+  static VoiceCategory fromWire(String? raw) {
+    final norm = (raw ?? '').trim().toLowerCase();
+    for (final v in values) {
+      if (v.wire == norm) return v;
+    }
+    return VoiceCategory.other;
+  }
+}
+
 enum PublicationStatus {
   draftLocal('DRAFT_LOCAL'),
   pendingValidation('PENDING_VALIDATION'),
+  pendingReview('PENDING_REVIEW'),
+  communityCreated('COMMUNITY_CREATED'),
   communityContributed('COMMUNITY_CONTRIBUTED'),
   nativeSpeakerVerified('NATIVE_SPEAKER_VERIFIED'),
   flagged('FLAGGED'),
@@ -67,6 +91,7 @@ enum PublicationStatus {
 
   bool get isPlayablePublished =>
       this == PublicationStatus.communityContributed ||
+      this == PublicationStatus.communityCreated ||
       this == PublicationStatus.nativeSpeakerVerified;
 }
 
@@ -126,6 +151,7 @@ class ContributorSession {
   final String spokenLanguageId;
   final String spokenDialectId;
   final String preferredMascotId;
+  final VoiceCategory voiceCategory;
   final String sessionToken;
   final String backendUrl;
   final bool inviteVerified;
@@ -138,6 +164,7 @@ class ContributorSession {
     this.spokenLanguageId = 'ne',
     this.spokenDialectId = 'ne-NP',
     this.preferredMascotId = 'parrot',
+    this.voiceCategory = VoiceCategory.other,
     this.sessionToken = '',
     this.backendUrl = '',
     this.inviteVerified = false,
@@ -162,6 +189,7 @@ class ContributorSession {
     String? spokenLanguageId,
     String? spokenDialectId,
     String? preferredMascotId,
+    VoiceCategory? voiceCategory,
     String? sessionToken,
     String? backendUrl,
     bool? inviteVerified,
@@ -174,6 +202,7 @@ class ContributorSession {
       spokenLanguageId: spokenLanguageId ?? this.spokenLanguageId,
       spokenDialectId: spokenDialectId ?? this.spokenDialectId,
       preferredMascotId: preferredMascotId ?? this.preferredMascotId,
+      voiceCategory: voiceCategory ?? this.voiceCategory,
       sessionToken: sessionToken ?? this.sessionToken,
       backendUrl: backendUrl ?? this.backendUrl,
       inviteVerified: inviteVerified ?? this.inviteVerified,
@@ -189,6 +218,7 @@ class ContributorSession {
         'spoken_language_id': spokenLanguageId,
         'spoken_dialect_id': spokenDialectId,
         'preferred_mascot_id': preferredMascotId,
+        'voice_category': voiceCategory.wire,
         'session_token': sessionToken,
         'backend_url': backendUrl,
         'invite_verified': inviteVerified,
@@ -205,6 +235,7 @@ class ContributorSession {
       spokenLanguageId: (json['spoken_language_id'] as String?) ?? 'ne',
       spokenDialectId: (json['spoken_dialect_id'] as String?) ?? 'ne-NP',
       preferredMascotId: (json['preferred_mascot_id'] as String?) ?? 'parrot',
+      voiceCategory: VoiceCategory.fromWire(json['voice_category'] as String?),
       sessionToken: (json['session_token'] as String?) ?? '',
       backendUrl: (json['backend_url'] as String?) ?? '',
       inviteVerified: (json['invite_verified'] as bool?) ?? false,
@@ -217,6 +248,7 @@ class CommunityRecordingEntry {
   final String contributorId;
   final String contributorPseudonym;
   final String preferredMascotId;
+  final VoiceCategory voiceCategory;
   final String languageId;
   final String dialectId;
   final String wordId;
@@ -230,6 +262,10 @@ class CommunityRecordingEntry {
   final String submittedAtUtc;
   final String validationStatus;
   final PublicationStatus publicationStatus;
+  final String origin; // 'community_created' | 'verified_curriculum'
+  final int upvotes;
+  final int downvotes;
+  final bool needsReplacement;
   final bool withdrawn;
   final bool flagged;
 
@@ -238,6 +274,7 @@ class CommunityRecordingEntry {
     required this.contributorId,
     this.contributorPseudonym = 'Community Contributor',
     this.preferredMascotId = 'parrot',
+    this.voiceCategory = VoiceCategory.other,
     required this.languageId,
     required this.dialectId,
     required this.wordId,
@@ -251,15 +288,32 @@ class CommunityRecordingEntry {
     this.submittedAtUtc = '',
     this.validationStatus = 'TECHNICAL_PASS',
     this.publicationStatus = PublicationStatus.communityContributed,
+    this.origin = 'community_created',
+    this.upvotes = 0,
+    this.downvotes = 0,
+    this.needsReplacement = false,
     this.withdrawn = false,
     this.flagged = false,
   });
+
+  int get netScore => upvotes - downvotes;
+  int get totalVotes => upvotes + downvotes;
+  double get disapprovalRatio => totalVotes == 0 ? 0.0 : downvotes / totalVotes;
+
+  String get displayAttributionName => contributorPseudonym.startsWith('LILON-')
+      ? contributorPseudonym
+      : ContributorSession.formatDisplayId(contributorPseudonym);
 
   bool get isEligibleForPlayback =>
       publicationStatus.isPlayablePublished && !withdrawn && !flagged;
 
   CommunityRecordingEntry copyWith({
     String? localPath,
+    VoiceCategory? voiceCategory,
+    String? preferredMascotId,
+    int? upvotes,
+    int? downvotes,
+    bool? needsReplacement,
     bool? withdrawn,
     bool? flagged,
     PublicationStatus? publicationStatus,
@@ -268,7 +322,8 @@ class CommunityRecordingEntry {
       recordingId: recordingId,
       contributorId: contributorId,
       contributorPseudonym: contributorPseudonym,
-      preferredMascotId: preferredMascotId,
+      preferredMascotId: preferredMascotId ?? this.preferredMascotId,
+      voiceCategory: voiceCategory ?? this.voiceCategory,
       languageId: languageId,
       dialectId: dialectId,
       wordId: wordId,
@@ -282,6 +337,10 @@ class CommunityRecordingEntry {
       submittedAtUtc: submittedAtUtc,
       validationStatus: validationStatus,
       publicationStatus: publicationStatus ?? this.publicationStatus,
+      origin: origin,
+      upvotes: upvotes ?? this.upvotes,
+      downvotes: downvotes ?? this.downvotes,
+      needsReplacement: needsReplacement ?? this.needsReplacement,
       withdrawn: withdrawn ?? this.withdrawn,
       flagged: flagged ?? this.flagged,
     );
@@ -292,6 +351,7 @@ class CommunityRecordingEntry {
         'contributor_id': contributorId,
         'contributor_pseudonym': contributorPseudonym,
         'preferred_mascot_id': preferredMascotId,
+        'voice_category': voiceCategory.wire,
         'language_id': languageId,
         'dialect_id': dialectId,
         'word_id': wordId,
@@ -305,6 +365,11 @@ class CommunityRecordingEntry {
         'submitted_at_utc': submittedAtUtc,
         'validation_status': validationStatus,
         'publication_status': publicationStatus.wire,
+        'origin': origin,
+        'upvotes': upvotes,
+        'downvotes': downvotes,
+        'net_score': netScore,
+        'needs_replacement': needsReplacement,
         'withdrawn': withdrawn,
         'flagged': flagged,
       };
@@ -316,6 +381,7 @@ class CommunityRecordingEntry {
       contributorPseudonym:
           (json['contributor_pseudonym'] as String?) ?? 'Community Contributor',
       preferredMascotId: (json['preferred_mascot_id'] as String?) ?? 'parrot',
+      voiceCategory: VoiceCategory.fromWire(json['voice_category'] as String?),
       languageId: (json['language_id'] as String?) ?? '',
       dialectId: (json['dialect_id'] as String?) ?? '',
       wordId: (json['word_id'] as String?) ?? '',
@@ -332,6 +398,10 @@ class CommunityRecordingEntry {
       validationStatus: (json['validation_status'] as String?) ?? 'TECHNICAL_PASS',
       publicationStatus:
           PublicationStatus.fromWire(json['publication_status'] as String?),
+      origin: (json['origin'] as String?) ?? 'community_created',
+      upvotes: (json['upvotes'] as int?) ?? 0,
+      downvotes: (json['downvotes'] as int?) ?? 0,
+      needsReplacement: (json['needs_replacement'] as bool?) ?? false,
       withdrawn: (json['withdrawn'] as bool?) ?? false,
       flagged: (json['flagged'] as bool?) ?? false,
     );
@@ -655,6 +725,8 @@ class LanguageCatalogSummary {
   final double pronunciationCoveragePercent;
   final String pronunciationsManifestUrl;
   final String pronunciationsJsonSha256;
+  final String origin; // 'verified_curriculum' | 'community_created'
+  final String status;
 
   const LanguageCatalogSummary({
     required this.languageId,
@@ -670,7 +742,14 @@ class LanguageCatalogSummary {
     required this.pronunciationCoveragePercent,
     required this.pronunciationsManifestUrl,
     required this.pronunciationsJsonSha256,
+    this.origin = 'verified_curriculum',
+    this.status = 'AVAILABLE',
   });
+
+  bool get isCommunityCreated =>
+      origin == 'community_created' ||
+      status == 'COMMUNITY_CREATED' ||
+      status == 'PENDING_REVIEW';
 
   factory LanguageCatalogSummary.fromJson(Map<String, dynamic> json) {
     final dl = json['download'] as Map<String, dynamic>? ?? const {};
@@ -692,7 +771,284 @@ class LanguageCatalogSummary {
           (dl['pronunciations_manifest_url'] as String?) ?? '',
       pronunciationsJsonSha256:
           (cs['pronunciations_json_sha256'] as String?) ?? '',
+      origin: (json['origin'] as String?) ?? 'verified_curriculum',
+      status: (json['status'] as String?) ?? 'AVAILABLE',
     );
+  }
+}
+
+/// Strictly public contributor attribution entry — NEVER stores email!
+class PublicContributorAttribution {
+  final String contributorId;
+  final String displayName;
+  final String languageId;
+  final String dialectId;
+  final String preferredMascotId;
+  final VoiceCategory voiceCategory;
+  final int recordingCount;
+  final int batchCount;
+
+  const PublicContributorAttribution({
+    required this.contributorId,
+    required this.displayName,
+    required this.languageId,
+    required this.dialectId,
+    this.preferredMascotId = 'parrot',
+    this.voiceCategory = VoiceCategory.other,
+    required this.recordingCount,
+    this.batchCount = 1,
+  });
+
+  Map<String, dynamic> toPublicJson() => {
+        'contributor_id': contributorId,
+        'display_name': displayName,
+        'language_id': languageId,
+        'dialect_id': dialectId,
+        'preferred_mascot_id': preferredMascotId,
+        'voice_category': voiceCategory.wire,
+        'recording_count': recordingCount,
+        'batch_count': batchCount,
+      };
+}
+
+/// Binary thumbs up/down feedback score for a community translation or voice clip.
+class ScoredCommunityEntry {
+  final String entryId;
+  final String targetType; // 'voice' | 'translation'
+  final String languageId;
+  final String dialectId;
+  final String vocabId;
+  final int upvotes;
+  final int downvotes;
+  final bool isActive;
+  final bool needsReplacement;
+  final String? learnerVote; // 'up' | 'down' | null
+
+  const ScoredCommunityEntry({
+    required this.entryId,
+    required this.targetType,
+    required this.languageId,
+    required this.dialectId,
+    required this.vocabId,
+    this.upvotes = 0,
+    this.downvotes = 0,
+    this.isActive = true,
+    this.needsReplacement = false,
+    this.learnerVote,
+  });
+
+  int get netScore => upvotes - downvotes;
+  int get totalVotes => upvotes + downvotes;
+  double get disapprovalRatio => totalVotes == 0 ? 0.0 : downvotes / totalVotes;
+
+  ScoredCommunityEntry copyWith({
+    int? upvotes,
+    int? downvotes,
+    bool? isActive,
+    bool? needsReplacement,
+    String? learnerVote,
+  }) {
+    return ScoredCommunityEntry(
+      entryId: entryId,
+      targetType: targetType,
+      languageId: languageId,
+      dialectId: dialectId,
+      vocabId: vocabId,
+      upvotes: upvotes ?? this.upvotes,
+      downvotes: downvotes ?? this.downvotes,
+      isActive: isActive ?? this.isActive,
+      needsReplacement: needsReplacement ?? this.needsReplacement,
+      learnerVote: learnerVote ?? this.learnerVote,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'entry_id': entryId,
+        'target_type': targetType,
+        'language_id': languageId,
+        'dialect_id': dialectId,
+        'vocab_id': vocabId,
+        'upvotes': upvotes,
+        'downvotes': downvotes,
+        'net_score': netScore,
+        'is_active': isActive,
+        'needs_replacement': needsReplacement,
+        'learner_vote': learnerVote,
+      };
+
+  factory ScoredCommunityEntry.fromJson(Map<String, dynamic> json) {
+    return ScoredCommunityEntry(
+      entryId: (json['entry_id'] as String?) ?? '',
+      targetType: (json['target_type'] as String?) ?? 'voice',
+      languageId: (json['language_id'] as String?) ?? '',
+      dialectId: (json['dialect_id'] as String?) ?? '',
+      vocabId: (json['vocab_id'] as String?) ?? '',
+      upvotes: (json['upvotes'] as int?) ?? 0,
+      downvotes: (json['downvotes'] as int?) ?? 0,
+      isActive: (json['is_active'] as bool?) ?? true,
+      needsReplacement: (json['needs_replacement'] as bool?) ?? false,
+      learnerVote: json['learner_vote'] as String?,
+    );
+  }
+}
+
+class ConsensusReplacementDecision {
+  final bool shouldMarkCurrentForReplacement;
+  final ScoredCommunityEntry? promotedCandidate;
+  final String reason;
+
+  const ConsensusReplacementDecision({
+    required this.shouldMarkCurrentForReplacement,
+    this.promotedCandidate,
+    required this.reason,
+  });
+}
+
+/// Automated low-moderation consensus promotion engine (v4.0.0 Section 4.3).
+/// Uses binary thumbs up/down signals only (never 1–5 star ratings).
+class CommunityConsensusEngine {
+  static const int defaultMinVotes = 3;
+  static const double defaultMaxDisapprovalRatio = 0.60;
+
+  static ConsensusReplacementDecision evaluateReplacement({
+    required ScoredCommunityEntry current,
+    required List<ScoredCommunityEntry> candidates,
+    int minVotes = defaultMinVotes,
+    double maxDisapprovalRatio = defaultMaxDisapprovalRatio,
+  }) {
+    final eligibleCandidates = candidates
+        .where(
+          (c) =>
+              c.entryId != current.entryId &&
+              c.vocabId == current.vocabId &&
+              c.dialectId == current.dialectId &&
+              c.totalVotes >= minVotes &&
+              c.netScore > current.netScore,
+        )
+        .toList()
+      ..sort((a, b) {
+        final byNet = b.netScore.compareTo(a.netScore);
+        if (byNet != 0) return byNet;
+        final byUp = b.upvotes.compareTo(a.upvotes);
+        if (byUp != 0) return byUp;
+        return a.entryId.compareTo(b.entryId);
+      });
+
+    if (eligibleCandidates.isNotEmpty) {
+      final winner = eligibleCandidates.first;
+      return ConsensusReplacementDecision(
+        shouldMarkCurrentForReplacement: true,
+        promotedCandidate: winner,
+        reason:
+            'Promoted ${winner.entryId} (net ${winner.netScore} with ${winner.totalVotes} votes > current net ${current.netScore}).',
+      );
+    }
+
+    if (current.totalVotes >= minVotes &&
+        current.disapprovalRatio > maxDisapprovalRatio) {
+      return ConsensusReplacementDecision(
+        shouldMarkCurrentForReplacement: true,
+        promotedCandidate: null,
+        reason:
+            'Current entry flagged for replacement (${(current.disapprovalRatio * 100).round()}% disapproval across ${current.totalVotes} votes).',
+      );
+    }
+
+    return const ConsensusReplacementDecision(
+      shouldMarkCurrentForReplacement: false,
+      promotedCandidate: null,
+      reason: 'Active entry remains healthy under learner consensus.',
+    );
+  }
+}
+
+class VoicePruneResult {
+  final List<CommunityRecordingEntry> kept;
+  final List<CommunityRecordingEntry> pruned;
+
+  const VoicePruneResult({required this.kept, required this.pruned});
+}
+
+/// Deterministic voice diversity pruning engine (v4.0.0 Section 5).
+/// Keeps per `(dialectId, wordId)`:
+///   - Top 3 `male`
+///   - Top 3 `female`
+///   - Top 2 `child` (`child_male` + `child_female`)
+///   - Top 1 `other` / mascot-paired
+/// NEVER deletes the last remaining recording for a word.
+class CommunityVoicePruner {
+  static const Map<String, int> defaultBucketCaps = {
+    'male': 3,
+    'female': 3,
+    'child': 2,
+    'other': 1,
+  };
+
+  static int compareRank(CommunityRecordingEntry a, CommunityRecordingEntry b) {
+    final byScore = b.netScore.compareTo(a.netScore);
+    if (byScore != 0) return byScore;
+    final byUp = b.upvotes.compareTo(a.upvotes);
+    if (byUp != 0) return byUp;
+    final aTech = a.validationStatus == 'TECHNICAL_PASS' ? 1 : 0;
+    final bTech = b.validationStatus == 'TECHNICAL_PASS' ? 1 : 0;
+    if (aTech != bTech) return bTech.compareTo(aTech);
+    final byRecent = b.submittedAtUtc.compareTo(a.submittedAtUtc);
+    if (byRecent != 0) return byRecent;
+    return a.recordingId.compareTo(b.recordingId);
+  }
+
+  static VoicePruneResult pruneRecordings(
+    List<CommunityRecordingEntry> recordings, {
+    Map<String, int> bucketCaps = defaultBucketCaps,
+  }) {
+    final byGroup = <String, List<CommunityRecordingEntry>>{};
+    final inactive = <CommunityRecordingEntry>[];
+
+    for (final rec in recordings) {
+      if (!rec.isEligibleForPlayback) {
+        inactive.add(rec);
+        continue;
+      }
+      final key = '${rec.dialectId}||${rec.wordId}';
+      byGroup.putIfAbsent(key, () => []).add(rec);
+    }
+
+    final kept = <CommunityRecordingEntry>[...inactive];
+    final pruned = <CommunityRecordingEntry>[];
+
+    for (final group in byGroup.values) {
+      final byBucket = <String, List<CommunityRecordingEntry>>{};
+      for (final rec in group) {
+        byBucket.putIfAbsent(rec.voiceCategory.pruneBucket, () => []).add(rec);
+      }
+
+      final groupKept = <CommunityRecordingEntry>[];
+      final groupPruned = <CommunityRecordingEntry>[];
+
+      for (final entry in byBucket.entries) {
+        final sorted = List<CommunityRecordingEntry>.from(entry.value)
+          ..sort(compareRank);
+        final cap = bucketCaps[entry.key] ?? 1;
+        for (int i = 0; i < sorted.length; i++) {
+          if (i < cap) {
+            groupKept.add(sorted[i]);
+          } else {
+            groupPruned.add(sorted[i]);
+          }
+        }
+      }
+
+      // Safety invariant: NEVER delete the last remaining recording for a word!
+      if (groupKept.isEmpty && groupPruned.isNotEmpty) {
+        groupPruned.sort(compareRank);
+        groupKept.add(groupPruned.removeAt(0));
+      }
+
+      kept.addAll(groupKept);
+      pruned.addAll(groupPruned);
+    }
+
+    return VoicePruneResult(kept: kept, pruned: pruned);
   }
 }
 
