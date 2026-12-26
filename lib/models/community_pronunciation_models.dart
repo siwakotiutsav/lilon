@@ -485,6 +485,31 @@ class ContributionPriorityEngine {
         : remainingUncoveredPrompts;
   }
 
+  /// Returns `true` as soon as [acceptedCount] reaches the minimum batch size
+  /// (20, or fewer if `<20` verified prompts remain). Never enforces multiples
+  /// of 20 — 20, 21, 25, 32, etc. are all immediately submittable.
+  static bool isBatchReady({
+    required int acceptedCount,
+    required int remainingUncoveredPrompts,
+  }) {
+    final minReq = minimumBatchSize(
+      remainingUncoveredPrompts: remainingUncoveredPrompts,
+    );
+    return acceptedCount > 0 && acceptedCount >= minReq;
+  }
+
+  /// Clear helper text showing that contributors can submit immediately once
+  /// the minimum is met OR keep adding any number of extra words (no +20 lock).
+  static String batchReadyHelperText({
+    required int acceptedCount,
+    required int requiredMin,
+  }) {
+    if (acceptedCount >= requiredMin && acceptedCount > 0) {
+      return '$acceptedCount words ready • Minimum $requiredMin met — submit anytime or keep adding!';
+    }
+    return 'Saved $acceptedCount / $requiredMin. Next word ready!';
+  }
+
   /// Calculates coverage strictly using UNIQUE vocabulary IDs for [dialectId].
   /// Multiple contributors recording the same word NEVER inflate coverage %.
   static DialectCoverageStats computeUniqueCoverage({

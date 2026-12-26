@@ -53,3 +53,7 @@ android/key.properties
 *.jks
 *.keystore
 
+# Private community backend contributor storage (emails & pending audio)
+private_submissions/
+community_submission_backend/private_submissions/
+

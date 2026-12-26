@@ -418,7 +418,7 @@ class _ContributorStudioScreenState extends State<ContributorStudioScreen>
       _currentTempRecordingPath = null;
       _currentValidation = null;
       _statusMsg = count >= minReq
-          ? '$count recordings completed! You can submit now or continue helping.'
+          ? '$count words ready • Minimum $minReq met — submit anytime or keep adding!'
           : 'Saved locally ($count / $minReq). Unfinished batches resume automatically!';
       if (_promptIndex + 1 < _queue.length) {
         _promptIndex++;
@@ -923,7 +923,7 @@ class _ContributorStudioScreenState extends State<ContributorStudioScreen>
                       const SizedBox(height: 6),
                       Text(
                         batchCount >= minReq
-                            ? '$batchCount recordings completed! You can submit now or continue helping (30, 50, 100+ recordings welcome!).'
+                            ? '$batchCount words ready • Minimum $minReq met — submit anytime or keep adding!'
                             : 'Missing pronunciations are prioritized first. Save unfinished batches locally and resume anytime.',
                         style: Theme.of(context)
                             .textTheme

@@ -38,8 +38,11 @@ jobs:
       - name: Validate modular language packs
         run: dart run tool/validate_language_packs.dart
 
-      - name: Self-test voice diversity pruning engine
-        run: python3 tool/prune_community_voices.py --self-test
+      - name: Self-test voice diversity pruning engine & backend server
+        run: |
+          python3 tool/prune_community_voices.py --self-test
+          python3 -m py_compile community_submission_backend/server.py
+          python3 community_submission_backend/server.py --self-test
 
       - name: Analyze Dart code
         run: flutter analyze

@@ -41,14 +41,60 @@ from pathlib import Path
 from typing import Any, Dict, List, Set, Tuple
 
 # Reuse deterministic diversity pruning engine from tool/prune_community_voices.py
+# when available; otherwise fall back cleanly to an identical built-in 3M/3F/2C/1O
+# pruner so standalone deployments (Render rootDir / Docker) remain 100% functional.
 _TOOL_DIR = (Path(__file__).resolve().parent.parent / "tool")
-if str(_TOOL_DIR) not in sys.path:
+if _TOOL_DIR.exists() and str(_TOOL_DIR) not in sys.path:
     sys.path.insert(0, str(_TOOL_DIR))
 try:
     from prune_community_voices import prune_recordings_list
-except Exception:  # pragma: no cover
+except Exception:
+    def _fallback_bucket(raw_cat: str | None) -> str:
+        norm = (raw_cat or "other").strip().lower()
+        if norm in ("male", "female"):
+            return norm
+        if norm in ("child", "child_male", "child_female"):
+            return "child"
+        return "other"
+
     def prune_recordings_list(recordings: List[dict], bucket_caps=None):
-        return recordings, []
+        caps = {"male": 3, "female": 3, "child": 2, "other": 1}
+        if bucket_caps is not None:
+            caps.update(bucket_caps)
+        groups: Dict[Tuple[str, str], List[dict]] = {}
+        inactive: List[dict] = []
+        for rec in recordings:
+            st = str(rec.get("publication_status", "")).upper()
+            active = st in ("COMMUNITY_CONTRIBUTED", "COMMUNITY_CREATED", "NATIVE_SPEAKER_VERIFIED")
+            if not active or rec.get("withdrawn", False) or rec.get("flagged", False):
+                inactive.append(rec)
+                continue
+            groups.setdefault((str(rec.get("dialect_id", "")), str(rec.get("word_id", ""))), []).append(rec)
+        kept: List[dict] = list(inactive)
+        pruned: List[dict] = []
+        for group in groups.values():
+            by_bucket: Dict[str, List[dict]] = {}
+            for rec in group:
+                by_bucket.setdefault(_fallback_bucket(rec.get("voice_category")), []).append(rec)
+            g_kept: List[dict] = []
+            g_pruned: List[dict] = []
+            for bucket, items in by_bucket.items():
+                ordered = sorted(
+                    items,
+                    key=lambda r: (
+                        -(int(r.get("net_score", int(r.get("upvotes", 0)) - int(r.get("downvotes", 0))))),
+                        -int(r.get("upvotes", 0)),
+                        str(r.get("recording_id", "")),
+                    ),
+                )
+                cap = caps.get(bucket, 1)
+                g_kept.extend(ordered[:cap])
+                g_pruned.extend(ordered[cap:])
+            if not g_kept and g_pruned:
+                g_kept.append(g_pruned.pop(0))
+            kept.extend(g_kept)
+            pruned.extend(g_pruned)
+        return kept, pruned
 
 GITHUB_REPO = os.environ.get("LILON_GITHUB_REPO", "siwakotiutsav/lilon")
 GITHUB_TOKEN = os.environ.get("GITHUB_LILON_CONTRIB_TOKEN", "").strip()
@@ -96,6 +142,17 @@ LANG_TO_FOLDER = {
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 _reports_by_recording: Dict[str, List[Dict[str, Any]]] = {}
 _feedback_by_entry: Dict[str, Dict[str, Any]] = {}
+
+
+def _required_min_batch_size(remaining_uncovered: int) -> int:
+    """Requires >= MIN_BATCH_SIZE (20), or remaining_uncovered when < 20 remain.
+    Any count >= required_min (20, 21, 27, 35, ...) is accepted with NO +20 step lock!"""
+    return MIN_BATCH_SIZE if remaining_uncovered >= MIN_BATCH_SIZE else max(1, remaining_uncovered)
+
+
+def validate_batch_count(recording_count: int, remaining_uncovered: int) -> Tuple[bool, int]:
+    required_min = _required_min_batch_size(remaining_uncovered)
+    return (recording_count >= required_min and recording_count > 0), required_min
 
 
 def _is_locked_complete_language(*values: str) -> bool:
@@ -520,8 +577,8 @@ class SimplifiedSubmissionHandler(BaseHTTPRequestHandler):
                 self._send_json(400, {"error": "consent_required"})
                 return
 
-            required_min = MIN_BATCH_SIZE if remaining_uncovered >= MIN_BATCH_SIZE else max(1, remaining_uncovered)
-            if len(recordings) < required_min:
+            ok_count, required_min = validate_batch_count(len(recordings), remaining_uncovered)
+            if not ok_count:
                 self._send_json(400, {"error": "minimum_recordings_not_met", "required": required_min})
                 return
 
@@ -741,7 +798,26 @@ class SimplifiedSubmissionHandler(BaseHTTPRequestHandler):
         self._send_json(404, {"error": "not_found"})
 
 
+def run_self_test() -> None:
+    # 1. Verify flexible 20+ submission acceptance (20, 21, 27 accepted; 19 blocked when >=20 remain)
+    assert validate_batch_count(19, 50) == (False, 20)
+    assert validate_batch_count(20, 50) == (True, 20)
+    assert validate_batch_count(21, 50) == (True, 20)
+    assert validate_batch_count(27, 50) == (True, 20)
+    # 2. Verify <20 remaining exception
+    assert validate_batch_count(8, 8) == (True, 8)
+    assert validate_batch_count(7, 8) == (False, 8)
+    # 3. Verify 6-course lock
+    for locked in ("es", "ne", "nepal_bhasa", "tamang", "maithili", "tharu"):
+        assert _is_locked_complete_language(locked), f"{locked} must be locked"
+    assert not _is_locked_complete_language("bhojpuri")
+    print("server.py self-test PASSED (flexible 20/21/27 batch acceptance + 6-course lock)")
+
+
 def main() -> None:
+    if "--self-test" in sys.argv:
+        run_self_test()
+        return
     port = int(os.environ.get("PORT", "8090"))
     STORAGE_DIR.mkdir(parents=True, exist_ok=True)
     server = HTTPServer(("0.0.0.0", port), SimplifiedSubmissionHandler)

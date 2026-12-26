@@ -559,6 +559,21 @@ class _CommunityCourseBuilderScreenState
           minHeight: 8,
           borderRadius: BorderRadius.circular(6),
         ),
+        if (_completedCount >= _batchTarget && _completedCount > 0) ...[
+          const SizedBox(height: 6),
+          Text(
+            ContributionPriorityEngine.batchReadyHelperText(
+              acceptedCount: _completedCount,
+              requiredMin: _batchTarget,
+            ),
+            key: const ValueKey('builder_flexible_submit_hint'),
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+              color: AppColors.emeraldDark,
+            ),
+          ),
+        ],
         const SizedBox(height: 12),
 
         if (word != null)
@@ -750,7 +765,9 @@ class _CommunityCourseBuilderScreenState
                       ? _submitBatch
                       : null,
                   child: Text(
-                    'Submit Batch ($_completedCount / $_batchTarget)',
+                    _completedCount >= _batchTarget
+                        ? 'Submit All $_completedCount Words'
+                        : 'Submit Batch ($_completedCount / $_batchTarget)',
                   ),
                 ),
               ],

@@ -134,8 +134,10 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
     );
   }
 
-  bool get _canSubmitBatch =>
-      _acceptedInBatch >= _batchTarget && _acceptedInBatch > 0;
+  bool get _canSubmitBatch => ContributionPriorityEngine.isBatchReady(
+        acceptedCount: _acceptedInBatch,
+        remainingUncoveredPrompts: _coverage.missingWordCount,
+      );
 
   ContributorConsent get _consent => ContributorConsent(
         publicPlayback: _consentPlayback,
@@ -434,9 +436,10 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
       _capturedTempPath = null;
       _capturedValidation = null;
       if (_currentIdx + 1 < _queue.length) _currentIdx++;
-      _statusMsg = batch.recordings.length >= _batchTarget
-          ? '${batch.recordings.length} words accepted! Confirm consent below to submit.'
-          : 'Saved ${batch.recordings.length} / $_batchTarget. Next word ready!';
+      _statusMsg = ContributionPriorityEngine.batchReadyHelperText(
+        acceptedCount: batch.recordings.length,
+        requiredMin: _batchTarget,
+      );
     });
   }
 
@@ -960,6 +963,22 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
                   borderRadius: BorderRadius.circular(6),
                 ),
                 const SizedBox(height: 6),
+                if (_canSubmitBatch)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Text(
+                      ContributionPriorityEngine.batchReadyHelperText(
+                        acceptedCount: accepted,
+                        requiredMin: target,
+                      ),
+                      key: const ValueKey('tv_flexible_submit_hint'),
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.emeraldDark,
+                      ),
+                    ),
+                  ),
                 Text(
                   'Coverage: ${cov.coveredUniqueWords}/${cov.totalVerifiedWords} unique words (${cov.coveragePercent.toStringAsFixed(1)}%) • ${cov.missingWordCount} words still need pronunciation',
                   style: Theme.of(context)

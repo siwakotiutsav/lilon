@@ -4088,6 +4088,159 @@ void main() {
       expect(find.byKey(const ValueKey('builder_coming_soon_dropdown')), findsOneWidget);
       expect(find.byKey(const ValueKey('community_disclaimer_banner')), findsOneWidget);
     });
+
+    test('Flexible 20+ batch submission accepts 20, 21, and 25+ recordings without +20 step lock & blocks <20 when >=20 remain', () async {
+      // 1. Readiness & helper text across 19, 20, 21, 23, 25, 27
+      expect(
+        ContributionPriorityEngine.isBatchReady(
+          acceptedCount: 19,
+          remainingUncoveredPrompts: 50,
+        ),
+        isFalse,
+      );
+      for (final count in [20, 21, 23, 25, 27, 32]) {
+        expect(
+          ContributionPriorityEngine.isBatchReady(
+            acceptedCount: count,
+            remainingUncoveredPrompts: 50,
+          ),
+          isTrue,
+          reason: '$count recordings must be immediately submittable (no +20 lock)',
+        );
+      }
+      expect(
+        ContributionPriorityEngine.batchReadyHelperText(
+          acceptedCount: 23,
+          requiredMin: 20,
+        ),
+        equals('23 words ready • Minimum 20 met — submit anytime or keep adding!'),
+      );
+      // Preserves <20 remaining exception
+      expect(
+        ContributionPriorityEngine.isBatchReady(
+          acceptedCount: 12,
+          remainingUncoveredPrompts: 12,
+        ),
+        isTrue,
+      );
+
+      // 2. End-to-end CommunitySubmissionService.submitBatch for 20, 21, and 27 clips
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_flex_batch_');
+      try {
+        final submission = CommunitySubmissionService(
+          directoryResolver: () async => tmpDir,
+        );
+        final session = await submission.registerContributor(
+          name: 'FlexibleTester',
+          email: 'flex@example.com',
+          languageId: 'ne',
+          dialectId: 'ne-NP',
+        );
+        const consent = ContributorConsent(
+          publicPlayback: true,
+          packRedistribution: true,
+          offlineDownload: true,
+          noAiTrainingAcknowledged: true,
+          offlineCopyDisclosureAcknowledged: true,
+        );
+
+        List<DraftBatchRecording> makeDistinctDrafts(int count, String prefix) {
+          const sampleRate = 16000;
+          const numSamples = 6400; // 0.4s
+          const dataSize = numSamples * 2;
+          final list = <DraftBatchRecording>[];
+          for (int k = 0; k < count; k++) {
+            final bd = ByteData(44 + dataSize);
+            void ascii(int o, String s) {
+              for (int i = 0; i < s.length; i++) {
+                bd.setUint8(o + i, s.codeUnitAt(i));
+              }
+            }
+            ascii(0, 'RIFF');
+            bd.setUint32(4, 36 + dataSize, Endian.little);
+            ascii(8, 'WAVE');
+            ascii(12, 'fmt ');
+            bd.setUint32(16, 16, Endian.little);
+            bd.setUint16(20, 1, Endian.little);
+            bd.setUint16(22, 1, Endian.little);
+            bd.setUint32(24, sampleRate, Endian.little);
+            bd.setUint32(28, sampleRate * 2, Endian.little);
+            bd.setUint16(32, 2, Endian.little);
+            bd.setUint16(34, 16, Endian.little);
+            ascii(36, 'data');
+            bd.setUint32(40, dataSize, Endian.little);
+            final freq = 300.0 + (k * 17);
+            for (int i = 0; i < numSamples; i++) {
+              final v = (math.sin(2 * math.pi * freq * i / sampleRate) * 0.35 * 32767).round();
+              bd.setInt16(44 + i * 2, v, Endian.little);
+            }
+            final bytes = bd.buffer.asUint8List();
+            final f = File('${tmpDir.path}/${prefix}_$k.wav')..writeAsBytesSync(bytes);
+            list.add(DraftBatchRecording(
+              wordId: 'ne_v_${k + 1}',
+              itemType: 'vocabulary',
+              text: 'शब्द_$k',
+              translation: 'Word $k',
+              localAudioPath: f.path,
+              sha256: sha256.convert(bytes).toString(),
+              durationSec: 0.4,
+              sizeBytes: bytes.length,
+              recordedAtMs: 1700000000000 + k,
+            ));
+          }
+          return list;
+        }
+
+        // 19 recordings blocked when 50 remain
+        await expectLater(
+          submission.submitBatch(
+            session: session,
+            batch: SavedRecordingBatch(
+              languageId: 'ne',
+              dialectId: 'ne-NP',
+              contributorId: session.contributorId,
+              recordings: makeDistinctDrafts(19, 'b19'),
+              updatedAtMs: 1,
+            ),
+            remainingUncoveredPrompts: 50,
+            consent: consent,
+          ),
+          throwsStateError,
+        );
+
+        // 20, 21, and 27 recordings ALL accepted cleanly!
+        for (final n in [20, 21, 27]) {
+          final res = await submission.submitBatch(
+            session: session,
+            batch: SavedRecordingBatch(
+              languageId: 'ne',
+              dialectId: 'ne-NP',
+              contributorId: session.contributorId,
+              recordings: makeDistinctDrafts(n, 'b$n'),
+              updatedAtMs: n,
+            ),
+            remainingUncoveredPrompts: 50,
+            consent: consent,
+          );
+          expect(res.acceptedCount, equals(n));
+          expect(res.publishedEntries.length, equals(n));
+        }
+
+        // 3. Verify zero-cost Render deployment files & .gitignore
+        final rootRender = File('render.yaml').readAsStringSync();
+        expect(rootRender, contains('runtime: python'));
+        expect(rootRender, contains('plan: free'));
+        expect(rootRender, contains('rootDir: community_submission_backend'));
+        expect(rootRender, contains('startCommand: python3 server.py'));
+        expect(rootRender, contains('healthCheckPath: /api/v1/health'));
+        expect(rootRender, contains('value: siwakotiutsav/lilon'));
+        expect(File('community_submission_backend/Dockerfile').existsSync(), isTrue);
+        expect(File('community_submission_backend/DEPLOY.md').existsSync(), isTrue);
+        expect(File('.gitignore').readAsStringSync(), contains('private_submissions/'));
+      } finally {
+        if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
+      }
+    });
   });
 }
 

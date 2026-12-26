@@ -1,17 +1,18 @@
 services:
   - type: web
     name: lilon-submission-backend
-    runtime: docker
+    runtime: python
     plan: free
     rootDir: community_submission_backend
+    buildCommand: ""
+    startCommand: python3 server.py
+    healthCheckPath: /api/v1/health
     envVars:
-      - key: LILON_GITHUB_OWNER
-        value: siwakotiutsav
-      - key: LILON_INVITE_CODES
+      - key: LILON_GITHUB_REPO
+        value: siwakotiutsav/lilon
+      - key: GITHUB_LILON_CONTRIB_TOKEN
         sync: false
       - key: LILON_SESSION_SECRET
-        generateValue: true
+        sync: false
       - key: LILON_ADMIN_SECRET
-        generateValue: true
-      - key: GITHUB_LILON_CONTRIB_TOKEN
         sync: false
