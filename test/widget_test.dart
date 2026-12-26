@@ -3320,8 +3320,43 @@ void main() {
         );
         expect(afterFlag?.contributorId, 'contrib_A');
 
-        // Backend & snapshot artifacts exist cleanly
+        // 5. Remove/flag ALL voices by a specific contributor NAME ("Speaker A"), then restore!
+        final summariesBefore = await catalogSvc.listAllContributorsWithStatus('tamang');
+        expect(summariesBefore.map((s) => s.pseudonym), containsAll(['Speaker A', 'Speaker B']));
+
+        final modRes = await catalogSvc.flagOrRemoveContributorVoice(
+          languageId: 'tamang',
+          contributorIdOrName: 'Speaker A',
+        );
+        expect(modRes.affectedRecordings, 1);
+        expect(modRes.removedLocally, isTrue);
+
+        // Both speakers are now removed/flagged -> playback returns null cleanly (no wrong-language fallback)
+        final noneLeft = await catalogSvc.selectCommunityRecording(
+          languageId: 'tamang',
+          dialectId: 'tamang_western',
+          wordId: 'tamang_v1',
+          mode: CommunityVoiceMode.consistent,
+        );
+        expect(noneLeft, isNull);
+
+        // Restoring Speaker A brings back Speaker A's voice immediately!
+        await catalogSvc.restoreContributorVoice(
+          languageId: 'tamang',
+          contributorIdOrName: 'Speaker A',
+        );
+        final restored = await catalogSvc.selectCommunityRecording(
+          languageId: 'tamang',
+          dialectId: 'tamang_western',
+          wordId: 'tamang_v1',
+          mode: CommunityVoiceMode.consistent,
+        );
+        expect(restored?.contributorId, 'contrib_A');
+
+        // Backend, Dockerfile, render.yaml & snapshot artifacts exist cleanly
         expect(File('community_submission_backend/server.py').existsSync(), isTrue);
+        expect(File('community_submission_backend/Dockerfile').existsSync(), isTrue);
+        expect(File('community_submission_backend/render.yaml').existsSync(), isTrue);
         expect(File('assets/community_catalog_snapshot.json').existsSync(), isTrue);
       } finally {
         if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);

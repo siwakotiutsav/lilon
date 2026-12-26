@@ -28,6 +28,36 @@ class IncrementalSyncResult {
   });
 }
 
+class ContributorModerationResult {
+  final String contributorQuery;
+  final int affectedRecordings;
+  final bool removedLocally;
+  final bool removedOnGitHub;
+
+  const ContributorModerationResult({
+    required this.contributorQuery,
+    required this.affectedRecordings,
+    required this.removedLocally,
+    required this.removedOnGitHub,
+  });
+}
+
+class ContributorVoiceSummary {
+  final String contributorId;
+  final String pseudonym;
+  final int totalCount;
+  final int activeCount;
+  final bool isFlaggedOrRemoved;
+
+  const ContributorVoiceSummary({
+    required this.contributorId,
+    required this.pseudonym,
+    required this.totalCount,
+    required this.activeCount,
+    required this.isFlaggedOrRemoved,
+  });
+}
+
 class PronunciationReportResult {
   final String recordingId;
   final int localReportCount;
@@ -67,6 +97,7 @@ class CommunityCatalogService {
   final Map<String, String> _consistentSpeakerByLesson = {};
   final Map<String, int> _localReportCounts = {};
   final Set<String> _flaggedRecordingIds = {};
+  final Set<String> _flaggedContributorIds = {};
 
   CommunityCatalogService({
     this.masterCatalogUrl = defaultMasterCatalogUrl,
@@ -115,13 +146,20 @@ class CommunityCatalogService {
   }
 
   Future<void> _loadFlagsIfNeeded() async {
-    if (_flaggedRecordingIds.isNotEmpty || _localReportCounts.isNotEmpty) return;
+    if (_flaggedRecordingIds.isNotEmpty ||
+        _flaggedContributorIds.isNotEmpty ||
+        _localReportCounts.isNotEmpty) {
+      return;
+    }
     final f = await _flagsFile();
     if (!await f.exists()) return;
     try {
       final decoded = jsonDecode(await f.readAsString()) as Map<String, dynamic>;
       for (final id in (decoded['flagged'] as List? ?? const [])) {
         _flaggedRecordingIds.add(id.toString());
+      }
+      for (final cid in (decoded['flagged_contributors'] as List? ?? const [])) {
+        _flaggedContributorIds.add(cid.toString().toLowerCase());
       }
       final counts = decoded['counts'] as Map<String, dynamic>? ?? const {};
       counts.forEach((k, v) {
@@ -135,6 +173,7 @@ class CommunityCatalogService {
     await f.writeAsString(
       jsonEncode({
         'flagged': _flaggedRecordingIds.toList(),
+        'flagged_contributors': _flaggedContributorIds.toList(),
         'counts': _localReportCounts,
       }),
       flush: true,
@@ -228,13 +267,13 @@ class CommunityCatalogService {
   List<CommunityRecordingEntry> _applyLocalFlags(
     List<CommunityRecordingEntry> list,
   ) {
-    return list
-        .map(
-          (r) => _flaggedRecordingIds.contains(r.recordingId)
-              ? r.copyWith(flagged: true)
-              : r,
-        )
-        .toList();
+    return list.map((r) {
+      final byRec = _flaggedRecordingIds.contains(r.recordingId);
+      final byContrib =
+          _flaggedContributorIds.contains(r.contributorId.toLowerCase()) ||
+          _flaggedContributorIds.contains(r.contributorPseudonym.toLowerCase());
+      return (byRec || byContrib) ? r.copyWith(flagged: true) : r;
+    }).toList();
   }
 
   /// Registers locally validated/published recordings immediately (e.g. right
@@ -544,6 +583,158 @@ class CommunityCatalogService {
       localReportCount: count,
       flaggedLocally: flagged,
       sentToBackend: sent,
+    );
+  }
+
+  /// Lists every contributor present in [languageId] along with active vs.
+  /// flagged/removed counts so admins & learners can hide or restore a voice by name.
+  Future<List<ContributorVoiceSummary>> listAllContributorsWithStatus(
+    String languageId,
+  ) async {
+    final all = await loadLocalRecordings(languageId);
+    final total = <String, int>{};
+    final active = <String, int>{};
+    final names = <String, String>{};
+    for (final rec in all) {
+      total[rec.contributorId] = (total[rec.contributorId] ?? 0) + 1;
+      names[rec.contributorId] = rec.contributorPseudonym;
+      if (rec.isEligibleForPlayback) {
+        active[rec.contributorId] = (active[rec.contributorId] ?? 0) + 1;
+      }
+    }
+    final summaries = total.entries.map((e) {
+      final cid = e.key;
+      final name = names[cid] ?? cid;
+      final act = active[cid] ?? 0;
+      final isFlagged = act == 0 ||
+          _flaggedContributorIds.contains(cid.toLowerCase()) ||
+          _flaggedContributorIds.contains(name.toLowerCase());
+      return ContributorVoiceSummary(
+        contributorId: cid,
+        pseudonym: name,
+        totalCount: e.value,
+        activeCount: act,
+        isFlaggedOrRemoved: isFlagged,
+      );
+    }).toList();
+    summaries.sort((a, b) => b.totalCount.compareTo(a.totalCount));
+    return summaries;
+  }
+
+  /// Flags/removes ALL recordings by a specific contributor (matched by display
+  /// name/pseudonym OR contributorId) from active playback immediately, and
+  /// optionally withdraws them on GitHub via the submission backend's admin API.
+  Future<ContributorModerationResult> flagOrRemoveContributorVoice({
+    required String languageId,
+    required String contributorIdOrName,
+    String? backendBaseUrl,
+    String? adminSecret,
+  }) async {
+    await _loadFlagsIfNeeded();
+    final q = contributorIdOrName.trim().toLowerCase();
+    final all = await loadLocalRecordings(languageId);
+    int affected = 0;
+    for (final rec in all) {
+      if (rec.contributorId.toLowerCase() == q ||
+          rec.contributorPseudonym.toLowerCase() == q) {
+        _flaggedContributorIds.add(rec.contributorId.toLowerCase());
+        _flaggedContributorIds.add(rec.contributorPseudonym.toLowerCase());
+        _flaggedRecordingIds.add(rec.recordingId);
+        affected++;
+      }
+    }
+    if (q.isNotEmpty) {
+      _flaggedContributorIds.add(q);
+    }
+    await _saveFlags();
+
+    bool removedOnGitHub = false;
+    if (backendBaseUrl != null &&
+        backendBaseUrl.trim().isNotEmpty &&
+        adminSecret != null &&
+        adminSecret.trim().isNotEmpty) {
+      try {
+        final base = backendBaseUrl.trim().replaceAll(RegExp(r'/+$'), '');
+        final resp = await _http
+            .post(
+              Uri.parse('$base/api/v1/admin/withdraw-contributor'),
+              headers: {
+                'Content-Type': 'application/json',
+                'X-Admin-Secret': adminSecret.trim(),
+              },
+              body: jsonEncode({
+                'language_id': languageId,
+                'contributor': contributorIdOrName.trim(),
+                'restore': false,
+              }),
+            )
+            .timeout(const Duration(seconds: 15));
+        removedOnGitHub = resp.statusCode == 200;
+      } catch (_) {}
+    }
+
+    return ContributorModerationResult(
+      contributorQuery: contributorIdOrName.trim(),
+      affectedRecordings: affected,
+      removedLocally: true,
+      removedOnGitHub: removedOnGitHub,
+    );
+  }
+
+  /// Restores a previously flagged/hidden contributor's recordings locally
+  /// (and optionally on GitHub if admin credentials are provided).
+  Future<ContributorModerationResult> restoreContributorVoice({
+    required String languageId,
+    required String contributorIdOrName,
+    String? backendBaseUrl,
+    String? adminSecret,
+  }) async {
+    await _loadFlagsIfNeeded();
+    final q = contributorIdOrName.trim().toLowerCase();
+    final all = await loadLocalRecordings(languageId);
+    int affected = 0;
+    for (final rec in all) {
+      if (rec.contributorId.toLowerCase() == q ||
+          rec.contributorPseudonym.toLowerCase() == q) {
+        _flaggedContributorIds.remove(rec.contributorId.toLowerCase());
+        _flaggedContributorIds.remove(rec.contributorPseudonym.toLowerCase());
+        _flaggedRecordingIds.remove(rec.recordingId);
+        affected++;
+      }
+    }
+    _flaggedContributorIds.remove(q);
+    await _saveFlags();
+
+    bool restoredOnGitHub = false;
+    if (backendBaseUrl != null &&
+        backendBaseUrl.trim().isNotEmpty &&
+        adminSecret != null &&
+        adminSecret.trim().isNotEmpty) {
+      try {
+        final base = backendBaseUrl.trim().replaceAll(RegExp(r'/+$'), '');
+        final resp = await _http
+            .post(
+              Uri.parse('$base/api/v1/admin/withdraw-contributor'),
+              headers: {
+                'Content-Type': 'application/json',
+                'X-Admin-Secret': adminSecret.trim(),
+              },
+              body: jsonEncode({
+                'language_id': languageId,
+                'contributor': contributorIdOrName.trim(),
+                'restore': true,
+              }),
+            )
+            .timeout(const Duration(seconds: 15));
+        restoredOnGitHub = resp.statusCode == 200;
+      } catch (_) {}
+    }
+
+    return ContributorModerationResult(
+      contributorQuery: contributorIdOrName.trim(),
+      affectedRecordings: affected,
+      removedLocally: false,
+      removedOnGitHub: restoredOnGitHub,
     );
   }
 

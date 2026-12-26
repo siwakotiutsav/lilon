@@ -531,6 +531,7 @@ class CommunitySubmissionService {
         recPayload.add({
           'word_id': r.wordId,
           'item_type': r.itemType,
+          'text': r.text,
           'audio_base64': base64Encode(bytes),
         });
       }
@@ -544,12 +545,13 @@ class CommunitySubmissionService {
             body: jsonEncode({
               'language_id': batch.languageId,
               'dialect_id': batch.dialectId,
+              'preferred_mascot_id': session.preferredMascotId,
               'remaining_uncovered_count': remainingUncoveredPrompts,
               'consent': consent.toJson(),
               'recordings': recPayload,
             }),
           )
-          .timeout(const Duration(seconds: 30));
+          .timeout(const Duration(seconds: 45));
 
       if (resp.statusCode != 200) {
         throw StateError('Submission server rejected batch (HTTP ${resp.statusCode}).');

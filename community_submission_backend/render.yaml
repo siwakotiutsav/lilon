@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: lilon-submission-backend
+    runtime: docker
+    plan: free
+    rootDir: community_submission_backend
+    envVars:
+      - key: LILON_GITHUB_OWNER
+        value: siwakotiutsav
+      - key: LILON_INVITE_CODES
+        sync: false
+      - key: LILON_SESSION_SECRET
+        generateValue: true
+      - key: LILON_ADMIN_SECRET
+        generateValue: true
+      - key: GITHUB_LILON_CONTRIB_TOKEN
+        sync: false

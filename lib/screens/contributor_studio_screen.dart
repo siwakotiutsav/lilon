@@ -69,6 +69,7 @@ class _ContributorStudioScreenState extends State<ContributorStudioScreen>
   List<CommunityPromptItem> _allLanguagePrompts = [];
   List<CommunityPromptItem> _queue = [];
   List<CommunityRecordingEntry> _publishedRecordings = [];
+  List<ContributorVoiceSummary> _contributorSummaries = [];
   SavedRecordingBatch? _draftBatch;
   List<ContributionHistoryRecord> _history = [];
   List<NativeRecordingSubmission> _legacyReviewQueue = [];
@@ -174,6 +175,8 @@ class _ContributorStudioScreenState extends State<ContributorStudioScreen>
 
   Future<void> _loadLanguageWorkspace() async {
     final published = await _catalog.loadLocalRecordings(_selectedLangId);
+    final contributorSummaries =
+        await _catalog.listAllContributorsWithStatus(_selectedLangId);
     final draft = await _submission.loadDraftBatch(
       _selectedLangId,
       _selectedDialectId,
@@ -207,6 +210,7 @@ class _ContributorStudioScreenState extends State<ContributorStudioScreen>
     if (!mounted) return;
     setState(() {
       _publishedRecordings = published;
+      _contributorSummaries = contributorSummaries;
       _draftBatch = draft;
       _allLanguagePrompts = prompts;
       _queue = prioritized;
@@ -501,6 +505,81 @@ class _ContributorStudioScreenState extends State<ContributorStudioScreen>
     }
   }
 
+  Future<void> _moderateContributorVoice(
+    ContributorVoiceSummary summary, {
+    required bool restore,
+  }) async {
+    final adminCtrl = TextEditingController();
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(
+          restore
+              ? 'Restore ${summary.pseudonym}\'s Voice?'
+              : 'Flag / Remove ${summary.pseudonym}\'s Voice?',
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              restore
+                  ? 'Re-enables all ${summary.totalCount} recordings by "${summary.pseudonym}" (${summary.contributorId}) for playback.'
+                  : 'Hides all ${summary.totalCount} recordings by "${summary.pseudonym}" (${summary.contributorId}) from playback immediately.',
+              style: const TextStyle(fontSize: 13),
+            ),
+            if ((_session?.backendUrl ?? '').isNotEmpty) ...[
+              const SizedBox(height: 10),
+              TextField(
+                controller: adminCtrl,
+                obscureText: true,
+                decoration: const InputDecoration(
+                  labelText: 'Admin Secret (Optional — also withdraw on GitHub)',
+                  isDense: true,
+                  border: OutlineInputBorder(),
+                ),
+              ),
+            ],
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(restore ? 'Restore Voice' : 'Flag / Remove Voice'),
+          ),
+        ],
+      ),
+    );
+    if (confirm == true) {
+      final res = restore
+          ? await _catalog.restoreContributorVoice(
+              languageId: _selectedLangId,
+              contributorIdOrName: summary.contributorId,
+              backendBaseUrl: _session?.backendUrl,
+              adminSecret: adminCtrl.text.trim(),
+            )
+          : await _catalog.flagOrRemoveContributorVoice(
+              languageId: _selectedLangId,
+              contributorIdOrName: summary.contributorId,
+              backendBaseUrl: _session?.backendUrl,
+              adminSecret: adminCtrl.text.trim(),
+            );
+      await _loadLanguageWorkspace();
+      if (mounted) {
+        setState(() {
+          _statusMsg = restore
+              ? 'Restored ${res.affectedRecordings} recordings by ${summary.pseudonym}${res.removedOnGitHub ? " (synced to GitHub)" : ""}.'
+              : 'Removed ${res.affectedRecordings} recordings by ${summary.pseudonym} from active playback${res.removedOnGitHub ? " & withdrawn on GitHub!" : "."}';
+        });
+      }
+    }
+    adminCtrl.dispose();
+  }
+
   Future<void> _openReportDialog(CommunityRecordingEntry rec) async {
     PronunciationErrorReason chosen =
         PronunciationErrorReason.incorrectPronunciation;
@@ -667,6 +746,17 @@ class _ContributorStudioScreenState extends State<ContributorStudioScreen>
                           decoration: const InputDecoration(
                             labelText: 'Pseudonym / Display Alias (Optional)',
                             hintText: 'e.g. Tamang Speaker Ktm',
+                            isDense: true,
+                            border: OutlineInputBorder(),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        TextField(
+                          key: const ValueKey('contrib_backend_url_field'),
+                          controller: _backendUrlCtrl,
+                          decoration: const InputDecoration(
+                            labelText: 'Submission Server URL (Optional — pushes to GitHub)',
+                            hintText: 'https://your-lilon-backend.onrender.com',
                             isDense: true,
                             border: OutlineInputBorder(),
                           ),
@@ -1198,6 +1288,65 @@ class _ContributorStudioScreenState extends State<ContributorStudioScreen>
                               : 'Check for New ${_course.name} Pronunciations',
                         ),
                       ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              // Manage Contributors (Flag / Remove Specific Contributor Voice by Name)
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Manage Contributors (Flag / Remove Voice)',
+                        style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15),
+                      ),
+                      const SizedBox(height: 4),
+                      const Text(
+                        'Select a contributor by name to hide or withdraw all of their recordings from active playback (or restore them later).',
+                        style: TextStyle(fontSize: 12),
+                      ),
+                      const SizedBox(height: 8),
+                      if (_contributorSummaries.isEmpty)
+                        const Text(
+                          'No contributors cached for this language yet.',
+                          style: TextStyle(fontSize: 12.5, fontStyle: FontStyle.italic),
+                        )
+                      else
+                        ..._contributorSummaries.map(
+                          (c) => ListTile(
+                            contentPadding: EdgeInsets.zero,
+                            leading: Icon(
+                              c.isFlaggedOrRemoved
+                                  ? Icons.voice_over_off_rounded
+                                  : Icons.record_voice_over_rounded,
+                              color: c.isFlaggedOrRemoved
+                                  ? AppColors.coral
+                                  : AppColors.emerald,
+                            ),
+                            title: Text(
+                              c.pseudonym,
+                              style: const TextStyle(fontWeight: FontWeight.w800),
+                            ),
+                            subtitle: Text(
+                              '${c.contributorId} • ${c.activeCount}/${c.totalCount} active clips',
+                              style: const TextStyle(fontSize: 11.5),
+                            ),
+                            trailing: OutlinedButton(
+                              key: ValueKey('moderate_contrib_${c.contributorId}'),
+                              onPressed: () => _moderateContributorVoice(
+                                c,
+                                restore: c.isFlaggedOrRemoved,
+                              ),
+                              child: Text(
+                                c.isFlaggedOrRemoved ? 'Restore' : 'Remove Voice',
+                              ),
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                 ),
