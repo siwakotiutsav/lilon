@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "catalog_version": 4,
+  "catalog_version": 5,
   "architecture": "single_repository",
   "project": "LILON — Learn Indigenous Languages of Nepal",
   "repository": "siwakotiutsav/lilon",
-  "updated_at_utc": "2026-12-26T21:52:07.379223+00:00",
+  "updated_at_utc": "2026-12-26T21:53:41.395833+00:00",
   "policy": {
     "coverage_metric": "unique_vocabulary_ids_per_language_and_dialect",
     "no_ai_voice_training": true,
@@ -32,7 +32,7 @@
         }
       ],
       "latest_content_version": "2.0.0",
-      "latest_audio_version": "1.0.1",
+      "latest_audio_version": "1.0.2",
       "vocabulary_count": 286,
       "lesson_count": 120,
       "published_recording_count": 100,
@@ -43,12 +43,12 @@
         "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon/releases/latest"
       },
       "checksums": {
-        "pronunciations_json_sha256": "5e10a4d08bca0b8d0b2c613baed050acb3a1cb988c193abf1d556c59cb6e11d6",
+        "pronunciations_json_sha256": "4e805662b8d24f9a44a9b3b59e1258a02fc7c74cca8fa4f9a7d33ea9da6b4193",
         "pack_sha256": "57fa3a4c3b0e68cf10227bce986a82dd8b75e9af99a7e06152bfd20de1434dd9",
         "pack_size_bytes": 978533,
         "vocabulary_json_sha256": "518d1487183183e384609206c15a64cebe9e02fffee39838e2265d011ca25cc1"
       },
-      "updated_at_utc": "2026-12-26T21:52:07.379208+00:00",
+      "updated_at_utc": "2026-12-26T21:53:41.395815+00:00",
       "unit_count": 29,
       "expansion_status": "DRAFT_NEEDS_REVIEW"
     },
