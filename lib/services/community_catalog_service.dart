@@ -9,6 +9,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../models/community_pronunciation_models.dart';
+import '../utils/wav_audio_inspector.dart';
 
 class IncrementalSyncResult {
   final String languageId;
@@ -258,6 +259,82 @@ class CommunityCatalogService {
     final map = await _readSyncStateMap();
     map['auto_check_voices_daily'] = enabled;
     await _writeSyncStateMap(map);
+  }
+
+  Future<bool> isVoiceBannerDismissed(String languageId) async {
+    final map = await _readSyncStateMap();
+    final dismissed =
+        (map['dismissed_voice_banners'] as List<dynamic>? ?? const [])
+            .map((e) => e.toString())
+            .toSet();
+    return dismissed.contains(languageId);
+  }
+
+  Future<void> dismissVoiceBanner(String languageId) async {
+    final map = await _readSyncStateMap();
+    final dismissed =
+        (map['dismissed_voice_banners'] as List<dynamic>? ?? const [])
+            .map((e) => e.toString())
+            .toSet();
+    dismissed.add(languageId);
+    map['dismissed_voice_banners'] = dismissed.toList();
+    await _writeSyncStateMap(map);
+  }
+
+  bool hasCommunityVoicesAvailableFor(String languageId) {
+    final cached = _recordingsByLang[languageId];
+    if (cached != null && cached.any((r) => r.isEligibleForPlayback)) {
+      return true;
+    }
+    final summary = _cachedCatalog?.byLanguageId(languageId);
+    return (summary?.publishedRecordingCount ?? 0) > 0;
+  }
+
+  /// Verifies a cached community `.wav` clip's RIFF/WAVE header and optional
+  /// SHA-256 digest right before playback. If the cached file is truncated or
+  /// corrupted, deletes it and attempts an automatic clean re-download.
+  Future<String?> verifyOrRepairCachedClip(CommunityRecordingEntry rec) async {
+    final localPath = rec.localPath;
+    if (localPath == null || localPath.isEmpty) return null;
+    final file = File(localPath);
+
+    bool valid = false;
+    if (await file.exists()) {
+      try {
+        final bytes = await file.readAsBytes();
+        WavAudioInspector.inspectBytes(bytes, path: localPath);
+        if (rec.sha256.isEmpty || sha256.convert(bytes).toString() == rec.sha256) {
+          valid = true;
+        }
+      } catch (_) {
+        valid = false;
+      }
+    }
+    if (valid) return localPath;
+
+    // Delete corrupt cached file and re-download cleanly if audioUrl is available
+    try {
+      if (await file.exists()) await file.delete();
+    } catch (_) {}
+
+    if (rec.audioUrl.isEmpty) return null;
+    try {
+      final resp = await _http
+          .get(Uri.parse(rec.audioUrl))
+          .timeout(const Duration(seconds: 15));
+      if (resp.statusCode != 200) return null;
+      final bytes = resp.bodyBytes;
+      WavAudioInspector.inspectBytes(bytes, path: localPath);
+      if (rec.sha256.isNotEmpty &&
+          sha256.convert(bytes).toString() != rec.sha256) {
+        return null;
+      }
+      await file.parent.create(recursive: true);
+      await file.writeAsBytes(bytes, flush: true);
+      return localPath;
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<DateTime?> getLastDailyVoiceCheckAt() async {
@@ -902,7 +979,13 @@ class CommunityCatalogService {
       if (await localClip.exists()) {
         final existingBytes = await localClip.readAsBytes();
         final existingSha = sha256.convert(existingBytes).toString();
-        if (rec.sha256.isEmpty || existingSha == rec.sha256) {
+        bool headerOk = true;
+        try {
+          WavAudioInspector.inspectBytes(existingBytes, path: localClip.path);
+        } catch (_) {
+          headerOk = false;
+        }
+        if (headerOk && (rec.sha256.isEmpty || existingSha == rec.sha256)) {
           skipped++;
           hydrated.add(rec.copyWith(localPath: localClip.path));
           continue;
@@ -923,6 +1006,12 @@ class CommunityCatalogService {
           continue;
         }
         final bytes = clipResp.bodyBytes;
+        try {
+          WavAudioInspector.inspectBytes(bytes, path: localClip.path);
+        } catch (_) {
+          failed++;
+          continue;
+        }
         if (rec.sha256.isNotEmpty) {
           final actualSha = sha256.convert(bytes).toString();
           if (actualSha != rec.sha256) {
@@ -986,10 +1075,13 @@ class CommunityCatalogService {
 
   /// Instant in-memory selection for low-latency lesson playback (zero disk
   /// I/O on speaker tap when recordings are already loaded into memory).
+  /// Supports both exact `wordId` matching and normalized `targetText` fallback
+  /// so quizzes, listening prompts, and flashcards also use community voices.
   CommunityRecordingEntry? selectCommunityRecordingFromMemory({
     required String languageId,
     required String dialectId,
-    required String wordId,
+    String? wordId,
+    String? targetText,
     required CommunityVoiceMode mode,
     String? preferredContributorId,
     String lessonScopeKey = 'default',
@@ -997,15 +1089,50 @@ class CommunityCatalogService {
     final loaded = _recordingsByLang[languageId];
     if (loaded == null || loaded.isEmpty) return null;
     final all = _applyLocalFlags(loaded);
-    return _pickEligibleRecording(
-      all: all,
-      languageId: languageId,
-      dialectId: dialectId,
-      wordId: wordId,
-      mode: mode,
-      preferredContributorId: preferredContributorId,
-      lessonScopeKey: lessonScopeKey,
-    );
+    if (wordId != null && wordId.isNotEmpty) {
+      final byId = _pickEligibleRecording(
+        all: all,
+        languageId: languageId,
+        dialectId: dialectId,
+        wordId: wordId,
+        mode: mode,
+        preferredContributorId: preferredContributorId,
+        lessonScopeKey: lessonScopeKey,
+      );
+      if (byId != null) return byId;
+    }
+    if (targetText != null && targetText.trim().isNotEmpty) {
+      final normTarget = _normalizeMatchText(targetText);
+      if (normTarget.isNotEmpty) {
+        for (final rec in all) {
+          if (rec.languageId == languageId &&
+              rec.dialectId == dialectId &&
+              rec.isEligibleForPlayback &&
+              rec.text.isNotEmpty &&
+              _normalizeMatchText(rec.text) == normTarget) {
+            final picked = _pickEligibleRecording(
+              all: all,
+              languageId: languageId,
+              dialectId: dialectId,
+              wordId: rec.wordId,
+              mode: mode,
+              preferredContributorId: preferredContributorId,
+              lessonScopeKey: lessonScopeKey,
+            );
+            if (picked != null) return picked;
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  static String _normalizeMatchText(String raw) {
+    return raw
+        .trim()
+        .toLowerCase()
+        .replaceAll(RegExp(r'[.,!?।¿¡"“”]+'), '')
+        .replaceAll(RegExp(r'\s+'), ' ');
   }
 
   /// Selects an eligible community human recording strictly for

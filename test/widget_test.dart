@@ -51,6 +51,7 @@ import 'package:spanish_lingo_offline/widgets/community_attribution_bar.dart';
 import 'package:spanish_lingo_offline/utils/nepali_phonemizer.dart';
 import 'package:spanish_lingo_offline/utils/speech_grader.dart';
 import 'package:spanish_lingo_offline/utils/vad_state_machine.dart';
+import 'package:spanish_lingo_offline/utils/wav_audio_inspector.dart';
 import 'package:spanish_lingo_offline/widgets/hintable_spanish_text.dart';
 import 'package:spanish_lingo_offline/widgets/mascot_avatar.dart';
 import 'package:spanish_lingo_offline/widgets/pulsing_audio_button.dart';
@@ -4577,7 +4578,22 @@ void main() {
             );
           }
           if (req.url.toString() == 'https://example.com/ne_clip_1.wav') {
-            return http.Response.bytes(Uint8List.fromList([82, 73, 70, 70, 0, 0, 0, 0]), 200);
+            final wavBuf = Uint8List(44 + 3200);
+            final bd = ByteData.sublistView(wavBuf);
+            wavBuf.setRange(0, 4, 'RIFF'.codeUnits);
+            bd.setUint32(4, 36 + 3200, Endian.little);
+            wavBuf.setRange(8, 12, 'WAVE'.codeUnits);
+            wavBuf.setRange(12, 16, 'fmt '.codeUnits);
+            bd.setUint32(16, 16, Endian.little);
+            bd.setUint16(20, 1, Endian.little);
+            bd.setUint16(22, 1, Endian.little);
+            bd.setUint32(24, 16000, Endian.little);
+            bd.setUint32(28, 32000, Endian.little);
+            bd.setUint16(32, 2, Endian.little);
+            bd.setUint16(34, 16, Endian.little);
+            wavBuf.setRange(36, 40, 'data'.codeUnits);
+            bd.setUint32(40, 3200, Endian.little);
+            return http.Response.bytes(wavBuf, 200);
           }
           return http.Response('Not found', 404);
         });
@@ -4820,6 +4836,182 @@ void main() {
       // Linux .desktop & window title
       final linuxCpp = File('linux/runner/my_application.cc').readAsStringSync();
       expect(linuxCpp, contains('LILON'));
+    });
+  });
+
+  group('LILON v4.5.0 Full-Duration WAV Fix, Win32 DIB ICO, PC-First Desktop UI & Best Community Voice Default', () {
+    Uint8List buildPcm16Wav({
+      int sampleRate = 16000,
+      double durationSec = 2.4,
+      double speechStartSec = 0.85,
+    }) {
+      final totalSamples = (sampleRate * durationSec).round();
+      final dataSize = totalSamples * 2;
+      final out = Uint8List(44 + dataSize);
+      final bd = ByteData.sublistView(out);
+      out.setRange(0, 4, 'RIFF'.codeUnits);
+      bd.setUint32(4, 36 + dataSize, Endian.little);
+      out.setRange(8, 12, 'WAVE'.codeUnits);
+      out.setRange(12, 16, 'fmt '.codeUnits);
+      bd.setUint32(16, 16, Endian.little);
+      bd.setUint16(20, 1, Endian.little); // PCM
+      bd.setUint16(22, 1, Endian.little); // mono
+      bd.setUint32(24, sampleRate, Endian.little);
+      bd.setUint32(28, sampleRate * 2, Endian.little);
+      bd.setUint16(32, 2, Endian.little);
+      bd.setUint16(34, 16, Endian.little);
+      out.setRange(36, 40, 'data'.codeUnits);
+      bd.setUint32(40, dataSize, Endian.little);
+      final speechStart = (sampleRate * speechStartSec).round();
+      for (int i = 0; i < totalSamples; i++) {
+        final amp = i >= speechStart ? 8000.0 : 40.0;
+        final sample = (math.sin(2 * math.pi * 440 * i / sampleRate) * amp)
+            .round()
+            .clamp(-32768, 32767);
+        bd.setInt16(44 + i * 2, sample, Endian.little);
+      }
+      return out;
+    }
+
+    test('Multi-second 16kHz community WAV validates cleanly & normalizes to 44.1kHz + 350ms tail without truncation', () async {
+      final rawBytes = buildPcm16Wav(sampleRate: 16000, durationSec: 2.4);
+      final info = WavAudioInspector.inspectBytes(rawBytes, path: 'nepali_sample.wav');
+      expect(info.isValidPcm, isTrue);
+      expect(info.riffHeader, equals('RIFF'));
+      expect(info.waveHeader, equals('WAVE'));
+      expect(info.sampleRate, equals(16000));
+      expect(info.channels, equals(1));
+      expect(info.bitsPerSample, equals(16));
+      expect(info.durationSeconds, closeTo(2.4, 0.02));
+
+      // Normalized desktop WAV upgrades cleanly to 44.1kHz + 350ms silence tail (~2.75s)
+      final normBytes = WavAudioInspector.buildNormalizedPlaybackWavBytes(
+        rawBytes,
+        info: info,
+      );
+      final normInfo = WavAudioInspector.inspectBytes(normBytes, path: 'norm.wav');
+      expect(normInfo.isValidPcm, isTrue);
+      expect(normInfo.sampleRate, equals(44100));
+      expect(normInfo.durationSeconds, closeTo(2.75, 0.03));
+
+      // Corrupt/non-RIFF bytes are rejected loudly
+      expect(
+        () => WavAudioInspector.inspectBytes(Uint8List.fromList(List.filled(100, 0xFF))),
+        throwsA(isA<WavValidationException>()),
+      );
+
+      // Corrupt cached clip auto-repairs via verifyOrRepairCachedClip
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_v45_wav_repair_');
+      try {
+        final goodSha = sha256.convert(rawBytes).toString();
+        final cachedFile = File('${tmpDir.path}/rec_1.wav')
+          ..writeAsBytesSync(Uint8List.fromList([1, 2, 3, 4, 5, 6]));
+        final mockHttp = MockClient((req) async => http.Response.bytes(rawBytes, 200));
+        final catalog = CommunityCatalogService(
+          httpClient: mockHttp,
+          directoryResolver: () async => tmpDir,
+        );
+        final rec = CommunityRecordingEntry(
+          recordingId: 'rec_1',
+          contributorId: 'contrib_1',
+          languageId: 'ne',
+          dialectId: 'ne-NP',
+          wordId: 'a1_u1_v1',
+          text: 'नमस्कार',
+          audioUrl: 'https://github.com/siwakotiutsav/lilon/releases/download/audio-nepali-v1.0.2/rec_1.wav',
+          localPath: cachedFile.path,
+          sha256: goodSha,
+        );
+        final repairedPath = await catalog.verifyOrRepairCachedClip(rec);
+        expect(repairedPath, equals(cachedFile.path));
+        final repairedInfo = WavAudioInspector.inspectFile(repairedPath!);
+        expect(repairedInfo.durationSeconds, closeTo(2.4, 0.02));
+      } finally {
+        if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
+      }
+    });
+
+    test('Windows icon uses classic 32-bit BGRA DIB frames (16-128px) + WM_SETICON + Inno Setup explicit shortcut icon', () {
+      final icoBytes = File('windows/runner/resources/app_icon.ico').readAsBytesSync();
+      expect(icoBytes.length, greaterThan(80000)); // Uncompressed DIB frames
+      final bd = ByteData.sublistView(icoBytes);
+      expect(bd.getUint16(0, Endian.little), equals(0));
+      expect(bd.getUint16(2, Endian.little), equals(1)); // ICO
+      expect(bd.getUint16(4, Endian.little), equals(7)); // 16..256
+      // First entry (16px) payload starts with BITMAPINFOHEADER biSize == 40
+      final firstOffset = bd.getUint32(6 + 12, Endian.little);
+      expect(bd.getUint32(firstOffset, Endian.little), equals(40));
+
+      final win32Cpp = File('windows/runner/win32_window.cpp').readAsStringSync();
+      expect(win32Cpp, contains('WM_SETICON'));
+      expect(win32Cpp, contains('ICON_BIG'));
+      expect(win32Cpp, contains('ICON_SMALL'));
+
+      final iss = File('installers/windows/lilon_setup.iss').readAsStringSync();
+      expect(iss, contains('SetupIconFile=..\\..\\windows\\runner\\resources\\app_icon.ico'));
+      expect(iss, contains('IconFilename: "{app}\\lilon_app_icon.ico"'));
+      expect(iss, contains('UninstallDisplayIcon={app}\\lilon_app_icon.ico'));
+    });
+
+    testWidgets('PC-first Desktop UI (>=900px) renders Top Utility Bar, Voice Source Pill, 2-col Learn Grid & Switch Voice Banner', (tester) async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_v45_ui_');
+      try {
+        final wavBytes = buildPcm16Wav(durationSec: 1.8);
+        final wavFile = File('${tmpDir.path}/ne_clip.wav')..writeAsBytesSync(wavBytes);
+        final catalog = CommunityCatalogService(directoryResolver: () async => tmpDir);
+        await catalog.mergeLocalRecordings('es', [
+          CommunityRecordingEntry(
+            recordingId: 'es_best_1',
+            contributorId: 'contrib_sita',
+            contributorPseudonym: 'LILON-Sita',
+            languageId: 'es',
+            dialectId: 'es-MX',
+            wordId: 'a1_u1_v1',
+            text: 'Hola',
+            localPath: wavFile.path,
+            publicationStatus: PublicationStatus.nativeSpeakerVerified,
+            upvotes: 5,
+          ),
+        ]);
+
+        final repo = CurriculumRepository();
+        await tester.runAsync(() => repo.loadAll());
+        final appState = AppState(
+          db: _InMemoryDatabaseService(),
+          curriculum: repo,
+          audio: _RecordingAudioService(),
+          communityCatalog: catalog,
+        );
+        expect(appState.preferCommunityVoice, isTrue);
+        expect(appState.hasActiveLanguageCommunityVoices, isTrue);
+        expect(appState.shouldShowCommunityVoiceBanner, isTrue);
+
+        tester.view.physicalSize = const Size(1100, 820);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(
+          MaterialApp(theme: AppTheme.light(), home: HomeShell(appState: appState)),
+        );
+        await tester.pump(const Duration(milliseconds: 200));
+
+        // PC-first desktop chrome + utility bar + voice pill + 2-col learn grid + banner
+        expect(find.byKey(const ValueKey('home_shell_desktop')), findsOneWidget);
+        expect(find.byKey(const ValueKey('desktop_top_utility_bar')), findsOneWidget);
+        expect(find.byKey(const ValueKey('desktop_voice_source_pill')), findsOneWidget);
+        expect(find.byKey(const ValueKey('desktop_quick_search_btn')), findsOneWidget);
+        expect(find.byKey(const ValueKey('desktop_learn_unit_grid')), findsOneWidget);
+        expect(find.byKey(const ValueKey('community_voice_info_banner')), findsOneWidget);
+        expect(find.byKey(const ValueKey('banner_switch_voice_btn')), findsOneWidget);
+
+        // Dismiss banner via "Got it"
+        await tester.tap(find.byKey(const ValueKey('banner_got_it_btn')));
+        await tester.pump(const Duration(milliseconds: 150));
+        expect(appState.shouldShowCommunityVoiceBanner, isFalse);
+      } finally {
+        if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
+      }
     });
   });
 }

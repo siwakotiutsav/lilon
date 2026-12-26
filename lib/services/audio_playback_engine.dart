@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 
 import '../utils/platform_support.dart';
+import '../utils/wav_audio_inspector.dart';
 
 /// Injectable backend interface for local & bundled audio file playback
 /// (separate from TTS and ASR engines).
@@ -18,20 +19,36 @@ abstract class AudioPlayerBackend {
 
 /// Production cross-platform implementation powered by `audioplayers`.
 ///
-/// Desktop safety guarantees (Windows WinRT/MediaFoundation, macOS, Linux):
+/// Reliability & full-duration guarantees (Windows MediaFoundation, macOS
+/// AVFoundation, Linux GStreamer, Android MediaPlayer):
 /// - Strictly async and non-blocking on the UI isolate.
 /// - Serializes playback requests with a monotonic token so rapid double-taps
 ///   or switching words mid-playback never deadlock native audio threads.
-/// - Validates & normalizes file paths (Windows `\` separators & spaces) and
-///   rejects missing/empty/corrupt audio files before touching native codecs.
-/// - Safely resets wedged native handles on timeout/error instead of crashing.
+/// - Validates & logs every `.wav` file's `RIFF`/`WAVE` header, PCM format,
+///   sample rate, channels, bits-per-sample, and duration before touching the
+///   OS media engine.
+/// - Uses `ReleaseMode.stop` (never `ReleaseMode.release`) so Windows
+///   `audioplayers_windows` does NOT tear down `IMFMediaSource` mid-buffer.
+/// - Normalizes low-rate (<44.1 kHz) community PCM WAV clips on desktop to
+///   44.1 kHz with 350ms trailing silence padding so WASAPI/MediaFoundation
+///   never clips the spoken word after ~1 second or introduces resampler hiss.
 class DeviceAudioPlayerBackend implements AudioPlayerBackend {
   AudioPlayer? _player;
   bool _isActive = false;
   int _playEpoch = 0;
 
-  AudioPlayer _ensurePlayer() {
-    return _player ??= AudioPlayer();
+  Future<AudioPlayer> _ensurePlayer() async {
+    if (_player != null) return _player!;
+    final created = AudioPlayer();
+    try {
+      await created
+          .setReleaseMode(ReleaseMode.stop)
+          .timeout(const Duration(seconds: 2));
+    } catch (e) {
+      debugPrint('Audio setReleaseMode notice: $e');
+    }
+    _player = created;
+    return created;
   }
 
   Future<void> _safeStopInternal() async {
@@ -70,20 +87,49 @@ class DeviceAudioPlayerBackend implements AudioPlayerBackend {
     }
     final size = await file.length();
     if (size < 44) {
-      throw FileSystemException('Audio file is empty or corrupted', normalizedPath);
+      throw FileSystemException(
+        'Audio file is empty or corrupted ($size bytes)',
+        normalizedPath,
+      );
     }
 
+    String effectivePlayPath = normalizedPath;
+    final isWav = normalizedPath.toLowerCase().endsWith('.wav');
+    if (isWav) {
+      final prepared = await WavAudioInspector.preparePlaybackFile(
+        normalizedPath,
+        normalizeForDesktopSink: PlatformSupport.isDesktop,
+      );
+      effectivePlayPath = prepared.playbackPath;
+    }
+
+    if (token != _playEpoch) return;
     await _safeStopInternal();
     if (token != _playEpoch) return;
 
     final clampedRate = playbackRate.clamp(0.5, 1.5);
     try {
-      final player = _ensurePlayer();
-      _isActive = true;
-      await player
-          .play(DeviceFileSource(normalizedPath))
-          .timeout(const Duration(seconds: 5));
+      final player = await _ensurePlayer();
       if (token != _playEpoch) return;
+      _isActive = true;
+
+      final source = DeviceFileSource(
+        effectivePlayPath,
+        mimeType: isWav ? 'audio/wav' : null,
+      );
+      await player.setSource(source).timeout(const Duration(seconds: 5));
+      if (token != _playEpoch) return;
+
+      // Reset position to 0 so repeated taps on the same clip always play from start
+      try {
+        await player.seek(Duration.zero).timeout(const Duration(seconds: 2));
+      } catch (_) {}
+      if (token != _playEpoch) return;
+
+      await player.resume().timeout(const Duration(seconds: 5));
+      if (token != _playEpoch) return;
+
+      // Keep 1.0x default completely untouched to avoid distorting sample rate
       if ((clampedRate - 1.0).abs() > 0.02) {
         try {
           await player
@@ -114,10 +160,18 @@ class DeviceAudioPlayerBackend implements AudioPlayerBackend {
 
     final clampedRate = playbackRate.clamp(0.5, 1.5);
     try {
-      final player = _ensurePlayer();
+      final player = await _ensurePlayer();
+      if (token != _playEpoch) return;
       _isActive = true;
       await player
-          .play(AssetSource(normalized))
+          .play(
+            AssetSource(
+              normalized,
+              mimeType: normalized.toLowerCase().endsWith('.wav')
+                  ? 'audio/wav'
+                  : null,
+            ),
+          )
           .timeout(const Duration(seconds: 5));
       if (token != _playEpoch) return;
       if ((clampedRate - 1.0).abs() > 0.02) {

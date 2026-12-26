@@ -144,6 +144,22 @@ bool Win32Window::Create(const std::wstring& title,
     return false;
   }
 
+  // Explicitly bind crisp small (16px titlebar) & big (32px taskbar) LILON icons
+  HINSTANCE hInst = GetModuleHandle(nullptr);
+  HANDLE bigIcon = LoadImage(hInst, MAKEINTRESOURCE(IDI_APP_ICON), IMAGE_ICON,
+                             GetSystemMetrics(SM_CXICON),
+                             GetSystemMetrics(SM_CYICON), LR_DEFAULTCOLOR);
+  HANDLE smallIcon = LoadImage(hInst, MAKEINTRESOURCE(IDI_APP_ICON), IMAGE_ICON,
+                               GetSystemMetrics(SM_CXSMICON),
+                               GetSystemMetrics(SM_CYSMICON), LR_DEFAULTCOLOR);
+  if (bigIcon) {
+    SendMessage(window, WM_SETICON, ICON_BIG, reinterpret_cast<LPARAM>(bigIcon));
+  }
+  if (smallIcon) {
+    SendMessage(window, WM_SETICON, ICON_SMALL,
+                reinterpret_cast<LPARAM>(smallIcon));
+  }
+
   UpdateTheme(window);
 
   return OnCreate();

@@ -34,10 +34,12 @@ class AppState extends ChangeNotifier {
   final WordHintLookup wordHints = WordHintLookup();
 
   CommunityVoiceMode _communityVoiceMode = CommunityVoiceMode.consistent;
+  bool _preferCommunityVoice = true;
   String? _preferredCommunityContributorId;
   String? _learnerMascotOverrideId;
   CommunityRecordingEntry? _lastPlayedCommunityRecording;
   bool _autoCheckVoicesDaily = false;
+  final Set<String> _dismissedVoiceBanners = {};
   final ValueNotifier<bool> isPlayingPronunciationNotifier =
       ValueNotifier<bool>(false);
 
@@ -74,12 +76,46 @@ class AppState extends ChangeNotifier {
         tutor = tutor ?? AiTutorService();
 
   CommunityVoiceMode get communityVoiceMode => _communityVoiceMode;
+  bool get preferCommunityVoice => _preferCommunityVoice;
   String? get preferredCommunityContributorId =>
       _preferredCommunityContributorId;
   String? get learnerMascotOverrideId => _learnerMascotOverrideId;
   CommunityRecordingEntry? get lastPlayedCommunityRecording =>
       _lastPlayedCommunityRecording;
   bool get autoCheckVoicesDaily => _autoCheckVoicesDaily;
+
+  bool get hasActiveLanguageCommunityVoices =>
+      communityCatalog.hasCommunityVoicesAvailableFor(activeLanguageId);
+
+  bool get shouldShowCommunityVoiceBanner =>
+      hasActiveLanguageCommunityVoices &&
+      !_dismissedVoiceBanners.contains(activeLanguageId);
+
+  String get activeVoiceSourcePillLabel {
+    if (!preferCommunityVoice) return 'Voice: Device / TTS';
+    if (!hasActiveLanguageCommunityVoices) {
+      return isActiveLanguageTtsSupported ? 'Voice: Device TTS' : 'Voice: Offline';
+    }
+    if (_communityVoiceMode == CommunityVoiceMode.preferredContributor &&
+        _preferredCommunityContributorId != null) {
+      return 'Voice: Preferred';
+    }
+    if (_communityVoiceMode == CommunityVoiceMode.randomCommunity) {
+      return 'Voice: Random Human';
+    }
+    return 'Voice: Best Human';
+  }
+
+  void setPreferCommunityVoice(bool prefer) {
+    _preferCommunityVoice = prefer;
+    notifyListeners();
+  }
+
+  Future<void> dismissCommunityVoiceBannerForActiveLanguage() async {
+    _dismissedVoiceBanners.add(activeLanguageId);
+    await communityCatalog.dismissVoiceBanner(activeLanguageId);
+    notifyListeners();
+  }
 
   Future<void> setAutoCheckVoicesDaily(bool enabled) async {
     _autoCheckVoicesDaily = enabled;
@@ -273,6 +309,9 @@ class AppState extends ChangeNotifier {
       await refreshAudioPacks();
       await refreshCommunityCatalog();
       _autoCheckVoicesDaily = await communityCatalog.getAutoCheckVoicesDaily();
+      if (await communityCatalog.isVoiceBannerDismissed(activeLanguageId)) {
+        _dismissedVoiceBanners.add(activeLanguageId);
+      }
       // Optional daily ETag voice check (runs ONLY when user toggled it ON)
       if (_autoCheckVoicesDaily) {
         try {
@@ -305,35 +344,43 @@ class AppState extends ChangeNotifier {
     isPlayingPronunciationNotifier.value = true;
     try {
       final resolvedWordId = wordId ?? audioClip?.wordId;
-      if (resolvedWordId != null && resolvedWordId.isNotEmpty) {
+      if (_preferCommunityVoice &&
+          ((resolvedWordId != null && resolvedWordId.isNotEmpty) ||
+              text.trim().isNotEmpty)) {
         final communityRec = communityCatalog.selectCommunityRecordingFromMemory(
           languageId: activeLanguageId,
           dialectId: activeDialect.dialectId,
           wordId: resolvedWordId,
+          targetText: text,
           mode: _communityVoiceMode,
           preferredContributorId: _preferredCommunityContributorId,
           lessonScopeKey: lessonScopeKey,
         );
         if (communityRec != null && communityRec.localPath != null) {
-          try {
-            _lastPlayedCommunityRecording = communityRec;
-            final effectiveSpeed = slow ? 0.75 : (speed ?? playbackSpeed);
-            await audio.stopSpeaking();
-            await audio.playbackEngine.playLocalFile(
-              communityRec.localPath!,
-              speed: effectiveSpeed,
-            );
-            notifyListeners();
-            return AudioPlaybackResult(
-              played: true,
-              source: AudioPlaybackSource.nativeRecording,
-              providerType: AudioVoiceProvider.humanRecording,
-              voiceIdentifier: communityRec.recordingId,
-              message:
-                  'Community voice (${communityRec.displayAttributionName} • ${communityRec.publicationStatus.wire})',
-            );
-          } catch (e) {
-            debugPrint('Community voice playback fallback notice: $e');
+          final verifiedPath =
+              await communityCatalog.verifyOrRepairCachedClip(communityRec);
+          if (verifiedPath != null) {
+            try {
+              _lastPlayedCommunityRecording =
+                  communityRec.copyWith(localPath: verifiedPath);
+              final effectiveSpeed = slow ? 0.75 : (speed ?? playbackSpeed);
+              await audio.stopSpeaking();
+              await audio.playbackEngine.playLocalFile(
+                verifiedPath,
+                speed: effectiveSpeed,
+              );
+              notifyListeners();
+              return AudioPlaybackResult(
+                played: true,
+                source: AudioPlaybackSource.nativeRecording,
+                providerType: AudioVoiceProvider.humanRecording,
+                voiceIdentifier: communityRec.recordingId,
+                message:
+                    'Community voice (${communityRec.displayAttributionName} • ${communityRec.publicationStatus.wire})',
+              );
+            } catch (e) {
+              debugPrint('Community voice playback fallback notice: $e');
+            }
           }
         }
       }
@@ -615,6 +662,12 @@ class AppState extends ChangeNotifier {
 
     await _reloadLanguageScopedProgress(languageId);
     await _loadActiveLanguageCurriculum();
+    try {
+      await communityCatalog.loadLocalRecordings(languageId);
+      if (await communityCatalog.isVoiceBannerDismissed(languageId)) {
+        _dismissedVoiceBanners.add(languageId);
+      }
+    } catch (_) {}
     audio.setActiveCapabilities(activeSpeechCapabilities);
 
     if (activeSpeechCapabilities.androidTtsAvailable &&

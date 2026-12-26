@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../utils/responsive_layout.dart';
+import '../widgets/community_voice_banner.dart';
 import '../widgets/sticky_top_bar.dart';
 import '../widgets/voice_updates_panel.dart';
 import 'dictionary_screen.dart';
@@ -44,11 +45,11 @@ class _HomeShellState extends State<HomeShell> {
       context: context,
       builder: (ctx) => Dialog(
         insetPadding: const EdgeInsets.all(24),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(18),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -139,7 +140,7 @@ class _HomeShellState extends State<HomeShell> {
 
   Widget _buildBrandLogo({double size = 36}) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(size * 0.24),
+      borderRadius: BorderRadius.circular(size * 0.22),
       child: Image.asset(
         'assets/branding/lilon_icon_192.png',
         width: size,
@@ -150,7 +151,7 @@ class _HomeShellState extends State<HomeShell> {
           height: size,
           decoration: BoxDecoration(
             color: AppColors.nepalCrimsonSoft,
-            borderRadius: BorderRadius.circular(size * 0.24),
+            borderRadius: BorderRadius.circular(size * 0.22),
           ),
           alignment: Alignment.center,
           child: const Icon(
@@ -236,7 +237,7 @@ class _HomeShellState extends State<HomeShell> {
     );
   }
 
-  // 2. TABLET (600–1024px, including Android tablets): Compact NavigationRail
+  // 2. TABLET (600–899px, including Android tablets): Compact NavigationRail
   Widget _buildTabletShell(
     BuildContext context,
     bool isDark,
@@ -341,7 +342,7 @@ class _HomeShellState extends State<HomeShell> {
                   ),
                   Expanded(
                     child: ResponsiveCenterContainer(
-                      maxWidth: 980,
+                      maxWidth: 880,
                       child: _buildTabBody(),
                     ),
                   ),
@@ -354,8 +355,9 @@ class _HomeShellState extends State<HomeShell> {
     );
   }
 
-  // 3. DESKTOP (> 1024px — Windows, macOS, Linux): Persistent left sidebar +
-  // constrained centered workspace (maxWidth: 1180)
+  // 3. PC-FIRST DESKTOP (>= 900px — Windows, macOS, Linux):
+  // Fixed left sidebar + desktop top utility bar (breadcrumbs, quick search,
+  // interactive Voice Source pill, compact stats) + crisp centered workspace.
   Widget _buildDesktopShell(
     BuildContext context,
     bool isDark,
@@ -363,23 +365,25 @@ class _HomeShellState extends State<HomeShell> {
   ) {
     final activeLang = widget.appState.activeCourse;
     final activeLangId = widget.appState.activeLanguageId;
-    final cachedCount =
-        widget.appState.communityCatalog.cachedRecordingsFor(activeLangId).length;
+    final cachedCount = widget.appState.communityCatalog
+        .cachedRecordingsFor(activeLangId)
+        .length;
+    final currentItem = items[_tabIndex.clamp(0, items.length - 1)];
 
     return Scaffold(
       key: const ValueKey('home_shell_desktop'),
       body: Row(
         children: [
-          // Persistent Left Sidebar
+          // Fixed Left Navigation Sidebar
           Container(
             key: const ValueKey('desktop_sidebar'),
-            width: 262,
+            width: 248,
             decoration: BoxDecoration(
               color: isDark ? AppColors.darkSurface : Colors.white,
               border: Border(
                 right: BorderSide(
                   color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-                  width: 1.5,
+                  width: 1.2,
                 ),
               ),
             ),
@@ -387,13 +391,13 @@ class _HomeShellState extends State<HomeShell> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _buildPrayerFlagHairline(),
-                // LILON Brand Header
+                // LILON Logo + Wordmark
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(18, 18, 18, 12),
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 10),
                   child: Row(
                     children: [
-                      _buildBrandLogo(size: 42),
-                      const SizedBox(width: 12),
+                      _buildBrandLogo(size: 38),
+                      const SizedBox(width: 10),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -402,8 +406,8 @@ class _HomeShellState extends State<HomeShell> {
                               'LILON',
                               style: TextStyle(
                                 fontWeight: FontWeight.w900,
-                                fontSize: 19,
-                                letterSpacing: 0.8,
+                                fontSize: 18,
+                                letterSpacing: 0.7,
                               ),
                             ),
                             Text(
@@ -412,7 +416,7 @@ class _HomeShellState extends State<HomeShell> {
                                   .textTheme
                                   .bodyMedium
                                   ?.copyWith(
-                                    fontSize: 11.5,
+                                    fontSize: 11,
                                     fontWeight: FontWeight.w700,
                                   ),
                             ),
@@ -423,39 +427,39 @@ class _HomeShellState extends State<HomeShell> {
                   ),
                 ),
 
-                // Active Language Switcher Card
+                // Compact Active Language Pill
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 2, 14, 14),
+                  padding: const EdgeInsets.fromLTRB(12, 2, 12, 12),
                   child: Material(
                     color: isDark
                         ? AppColors.darkBg
-                        : AppColors.himalayanBlueTint.withValues(alpha: 0.45),
-                    borderRadius: BorderRadius.circular(14),
+                        : AppColors.himalayanBlueTint.withValues(alpha: 0.42),
+                    borderRadius: BorderRadius.circular(12),
                     child: InkWell(
                       key: const ValueKey('desktop_language_switcher'),
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(12),
                       onTap: _openLanguageCatalog,
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 10,
+                          horizontal: 11,
+                          vertical: 9,
                         ),
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                           border: Border.all(
                             color: (isDark
                                     ? AppColors.himalayanBlueLight
                                     : AppColors.himalayanBlue)
-                                .withValues(alpha: 0.35),
+                                .withValues(alpha: 0.32),
                           ),
                         ),
                         child: Row(
                           children: [
                             Text(
                               activeLang.isNepalLanguage ? '🇳🇵' : '🌐',
-                              style: const TextStyle(fontSize: 18),
+                              style: const TextStyle(fontSize: 16),
                             ),
-                            const SizedBox(width: 10),
+                            const SizedBox(width: 9),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -466,7 +470,7 @@ class _HomeShellState extends State<HomeShell> {
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
                                       fontWeight: FontWeight.w900,
-                                      fontSize: 13.5,
+                                      fontSize: 13,
                                     ),
                                   ),
                                   Text(
@@ -476,14 +480,14 @@ class _HomeShellState extends State<HomeShell> {
                                     style: Theme.of(context)
                                         .textTheme
                                         .bodyMedium
-                                        ?.copyWith(fontSize: 11),
+                                        ?.copyWith(fontSize: 10.5),
                                   ),
                                 ],
                               ),
                             ),
                             const Icon(
                               Icons.swap_horiz_rounded,
-                              size: 18,
+                              size: 16,
                               color: AppColors.himalayanBlue,
                             ),
                           ],
@@ -496,35 +500,35 @@ class _HomeShellState extends State<HomeShell> {
                 // Sidebar Navigation Items
                 Expanded(
                   child: ListView(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
                     children: items.map((item) {
                       final selected = _tabIndex == item.index;
                       return Padding(
-                        padding: const EdgeInsets.only(bottom: 4),
+                        padding: const EdgeInsets.only(bottom: 3),
                         child: Material(
                           color: selected
-                              ? item.selectedColor.withValues(alpha: 0.13)
+                              ? item.selectedColor.withValues(alpha: 0.12)
                               : Colors.transparent,
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(11),
                           child: InkWell(
                             key: item.key,
-                            borderRadius: BorderRadius.circular(14),
+                            borderRadius: BorderRadius.circular(11),
                             hoverColor: item.selectedColor
                                 .withValues(alpha: 0.08),
                             onTap: () => _selectTab(item.index),
                             child: Container(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 14,
-                                vertical: 12,
+                                horizontal: 12,
+                                vertical: 10,
                               ),
                               decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(14),
+                                borderRadius: BorderRadius.circular(11),
                                 border: Border.all(
                                   color: selected
                                       ? item.selectedColor
-                                          .withValues(alpha: 0.45)
+                                          .withValues(alpha: 0.42)
                                       : Colors.transparent,
-                                  width: 1.5,
+                                  width: 1.2,
                                 ),
                               ),
                               child: Row(
@@ -536,9 +540,9 @@ class _HomeShellState extends State<HomeShell> {
                                         : (isDark
                                             ? AppColors.darkSubtext
                                             : AppColors.lightSubtext),
-                                    size: 22,
+                                    size: 20,
                                   ),
-                                  const SizedBox(width: 12),
+                                  const SizedBox(width: 11),
                                   Expanded(
                                     child: Text(
                                       item.label,
@@ -546,7 +550,7 @@ class _HomeShellState extends State<HomeShell> {
                                         fontWeight: selected
                                             ? FontWeight.w900
                                             : FontWeight.w700,
-                                        fontSize: 14,
+                                        fontSize: 13.5,
                                         color: selected
                                             ? item.selectedColor
                                             : null,
@@ -556,19 +560,19 @@ class _HomeShellState extends State<HomeShell> {
                                   if (item.badgeCount > 0)
                                     Container(
                                       padding: const EdgeInsets.symmetric(
-                                        horizontal: 7,
+                                        horizontal: 6,
                                         vertical: 2,
                                       ),
                                       decoration: BoxDecoration(
                                         color: AppColors.nepalCrimsonSoft,
-                                        borderRadius: BorderRadius.circular(10),
+                                        borderRadius: BorderRadius.circular(8),
                                       ),
                                       child: Text(
                                         '${item.badgeCount}',
                                         style: const TextStyle(
                                           color: Colors.white,
                                           fontWeight: FontWeight.w900,
-                                          fontSize: 11,
+                                          fontSize: 10.5,
                                         ),
                                       ),
                                     ),
@@ -582,20 +586,23 @@ class _HomeShellState extends State<HomeShell> {
                   ),
                 ),
 
-                // Voice Updates Status Badge in Sidebar Footer
+                // Voice Packs & Updates Shortcut Card + Subtle Version Footer
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
+                  padding: const EdgeInsets.fromLTRB(10, 6, 10, 8),
                   child: Material(
                     color: AppColors.prayerTeal.withValues(alpha: 0.10),
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                     child: InkWell(
                       key: const ValueKey('desktop_voice_updates_badge'),
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(12),
                       onTap: _openVoiceUpdatesDialog,
                       child: Container(
-                        padding: const EdgeInsets.all(12),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 9,
+                        ),
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(12),
                           border: Border.all(
                             color: AppColors.prayerTeal.withValues(alpha: 0.35),
                           ),
@@ -603,47 +610,47 @@ class _HomeShellState extends State<HomeShell> {
                         child: Row(
                           children: [
                             Container(
-                              width: 34,
-                              height: 34,
+                              width: 30,
+                              height: 30,
                               decoration: BoxDecoration(
                                 color: AppColors.prayerTeal,
-                                borderRadius: BorderRadius.circular(10),
+                                borderRadius: BorderRadius.circular(8),
                               ),
                               child: const Icon(
                                 Icons.graphic_eq_rounded,
                                 color: Colors.white,
-                                size: 18,
+                                size: 16,
                               ),
                             ),
-                            const SizedBox(width: 10),
+                            const SizedBox(width: 9),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   const Text(
-                                    'Voice Updates',
+                                    'Voice Packs',
                                     style: TextStyle(
                                       fontWeight: FontWeight.w900,
-                                      fontSize: 12.5,
+                                      fontSize: 12,
                                     ),
                                   ),
                                   Text(
                                     cachedCount > 0
-                                        ? '$cachedCount clips ready'
+                                        ? '$cachedCount clips offline'
                                         : (widget.appState.autoCheckVoicesDaily
-                                            ? 'Daily check ON'
-                                            : 'Check for voices'),
+                                            ? 'Daily sync ON'
+                                            : 'Update voices'),
                                     style: Theme.of(context)
                                         .textTheme
                                         .bodyMedium
-                                        ?.copyWith(fontSize: 11),
+                                        ?.copyWith(fontSize: 10.5),
                                   ),
                                 ],
                               ),
                             ),
                             const Icon(
                               Icons.chevron_right_rounded,
-                              size: 18,
+                              size: 16,
                               color: AppColors.prayerTeal,
                             ),
                           ],
@@ -652,17 +659,32 @@ class _HomeShellState extends State<HomeShell> {
                     ),
                   ),
                 ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+                  child: Text(
+                    'LILON Desktop v4.5.0 • Offline-First',
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontSize: 10.5,
+                          color: (isDark
+                                  ? AppColors.darkSubtext
+                                  : AppColors.lightSubtext)
+                              .withValues(alpha: 0.78),
+                        ),
+                  ),
+                ),
               ],
             ),
           ),
 
-          // Main Constrained Centered Workspace
+          // Main PC Workspace Area: Top Utility Bar + Centered Workspace
           Expanded(
             child: Column(
               children: [
-                StickyTopBar(
-                  appState: widget.appState,
-                  onTapGoal: () => _selectTab(4),
+                _buildDesktopTopUtilityBar(
+                  context,
+                  isDark: isDark,
+                  sectionLabel: currentItem.label,
+                  courseName: activeLang.name,
                 ),
                 Expanded(
                   child: ResponsiveCenterContainer(
@@ -671,6 +693,151 @@ class _HomeShellState extends State<HomeShell> {
                   ),
                 ),
               ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDesktopTopUtilityBar(
+    BuildContext context, {
+    required bool isDark,
+    required String sectionLabel,
+    required String courseName,
+  }) {
+    final profile = widget.appState.profile;
+    return Container(
+      key: const ValueKey('desktop_top_utility_bar'),
+      height: 54,
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkSurface : Colors.white,
+        border: Border(
+          bottom: BorderSide(
+            color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+            width: 1.2,
+          ),
+        ),
+      ),
+      child: Row(
+        children: [
+          // Breadcrumb / Active Page Title
+          Flexible(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(
+                  child: Text(
+                    courseName,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12.5,
+                        ),
+                  ),
+                ),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 5),
+                  child: Icon(Icons.chevron_right_rounded, size: 15),
+                ),
+                Flexible(
+                  child: Text(
+                    sectionLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w900,
+                      fontSize: 13.5,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+
+          // Quick Search jump button -> opens Dictionary tab
+          if (_tabIndex != 3)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: OutlinedButton.icon(
+                key: const ValueKey('desktop_quick_search_btn'),
+                style: OutlinedButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                onPressed: () => _selectTab(3),
+                icon: const Icon(Icons.search_rounded, size: 15),
+                label: const Text(
+                  'Search',
+                  style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700),
+                ),
+              ),
+            ),
+
+          // Interactive Voice Source Pill (switches between Best Human / Contributor / TTS)
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: ActionChip(
+              key: const ValueKey('desktop_voice_source_pill'),
+              visualDensity: VisualDensity.compact,
+              avatar: const Icon(
+                Icons.record_voice_over_rounded,
+                size: 15,
+                color: AppColors.prayerTeal,
+              ),
+              label: Text(
+                widget.appState.activeVoiceSourcePillLabel,
+                style: const TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              onPressed: () =>
+                  showQuickVoiceSwitcherSheet(context, widget.appState),
+            ),
+          ),
+
+          // Compact Streak / XP / Daily Goal indicators
+          _DesktopStatChip(
+            icon: Icons.local_fire_department_rounded,
+            color: profile.currentStreak > 0
+                ? AppColors.streakOrange
+                : AppColors.lightSubtext,
+            label: '${profile.currentStreak}d',
+          ),
+          const SizedBox(width: 6),
+          _DesktopStatChip(
+            icon: Icons.bolt_rounded,
+            color: AppColors.gold,
+            label: '${profile.totalXp} XP',
+          ),
+          const SizedBox(width: 6),
+          InkWell(
+            borderRadius: BorderRadius.circular(10),
+            onTap: () => _selectTab(4),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.emerald.withValues(alpha: 0.13),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text(
+                '${widget.appState.todayXp}/${profile.dailyGoalXp}',
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 11.5,
+                  color: AppColors.emeraldDark,
+                ),
+              ),
             ),
           ),
         ],
@@ -690,6 +857,40 @@ class _HomeShellState extends State<HomeShell> {
             AppColors.prayerTeal,
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _DesktopStatChip extends StatelessWidget {
+  final IconData icon;
+  final Color color;
+  final String label;
+
+  const _DesktopStatChip({
+    required this.icon,
+    required this.color,
+    required this.label,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 15, color: color),
+          const SizedBox(width: 4),
+          Text(
+            label,
+            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 11.5),
+          ),
+        ],
       ),
     );
   }

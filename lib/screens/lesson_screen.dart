@@ -13,6 +13,7 @@ import '../utils/lesson_vocab_helper.dart';
 import '../utils/responsive_layout.dart';
 import '../utils/word_hint_lookup.dart';
 import '../widgets/community_attribution_bar.dart';
+import '../widgets/community_voice_banner.dart';
 import '../widgets/confetti_overlay.dart';
 import '../widgets/hintable_spanish_text.dart';
 import '../widgets/mascot_avatar.dart';
@@ -141,7 +142,9 @@ class _LessonScreenState extends State<LessonScreen>
               widget.appState.isActiveLanguageTtsSupported) {
             widget.appState.speakTargetText(
               _teachCards.first.vocab.spanish,
+              wordId: _teachCards.first.vocab.id,
               audioClip: _teachCards.first.vocab.audio,
+              lessonScopeKey: widget.lesson.id,
             );
           }
         });
@@ -636,7 +639,12 @@ class _LessonScreenState extends State<LessonScreen>
       _autoSpeakTimer?.cancel();
       _autoSpeakTimer = Timer(const Duration(milliseconds: 280), () {
         if (mounted && _phase == _LessonPhase.quiz) {
-          widget.appState.audio.speak(ex.audioText);
+          widget.appState.speakTargetText(
+            ex.audioText,
+            wordId: ex.vocabId,
+            audioClip: _audioClipForText(ex.audioText),
+            lessonScopeKey: widget.lesson.id,
+          );
         }
       });
     }
@@ -686,7 +694,11 @@ class _LessonScreenState extends State<LessonScreen>
     if (_checked) return;
     if (spanish != null) {
       if (_matchedSpanish.contains(spanish)) return;
-      widget.appState.audio.speak(spanish);
+      widget.appState.speakTargetText(
+        spanish,
+        audioClip: _audioClipForText(spanish),
+        lessonScopeKey: widget.lesson.id,
+      );
       setState(() {
         _selectedSpanish = spanish;
         _wrongSpanish = null;
@@ -831,7 +843,12 @@ class _LessonScreenState extends State<LessonScreen>
       widget.appState.hapticMedium();
       SystemSound.play(SystemSoundType.click);
       if (phraseToSpeak.isNotEmpty) {
-        widget.appState.audio.speak(phraseToSpeak);
+        widget.appState.speakTargetText(
+          phraseToSpeak,
+          wordId: ex.vocabId,
+          audioClip: _audioClipForText(phraseToSpeak),
+          lessonScopeKey: widget.lesson.id,
+        );
       }
     } else {
       _answeredIncorrectly.add(ex.id);
@@ -960,6 +977,10 @@ class _LessonScreenState extends State<LessonScreen>
             _handleKeyboardOptionDigit(2),
         const SingleActivator(LogicalKeyboardKey.digit4): () =>
             _handleKeyboardOptionDigit(3),
+        const SingleActivator(LogicalKeyboardKey.escape): () async {
+          await _saveCheckpoint();
+          if (context.mounted) Navigator.of(context).maybePop();
+        },
       },
       child: Focus(
         autofocus: true,
@@ -1153,7 +1174,9 @@ class _LessonScreenState extends State<LessonScreen>
                   if (widget.appState.isActiveLanguageTtsSupported) {
                     widget.appState.speakTargetText(
                       _teachCards[idx].vocab.spanish,
+                      wordId: _teachCards[idx].vocab.id,
                       audioClip: _teachCards[idx].vocab.audio,
+                      lessonScopeKey: widget.lesson.id,
                     );
                   }
                 },
@@ -1493,11 +1516,18 @@ class _LessonScreenState extends State<LessonScreen>
 
             Padding(
               padding: const EdgeInsets.fromLTRB(18, 4, 18, 16),
-              child: TactileButton(
-                color: isLastCard ? AppColors.emerald : AppColors.sky,
-                onPressed: _advanceTeachCard,
-                child: Text(
-                  isLastCard ? 'START QUIZ! →' : 'GOT IT → NEXT',
+              child: ResponsiveCenterContainer(
+                maxWidth: ResponsiveLayout.isDesktopWidth(
+                  MediaQuery.sizeOf(context).width,
+                )
+                    ? 360
+                    : double.infinity,
+                child: TactileButton(
+                  color: isLastCard ? AppColors.emerald : AppColors.sky,
+                  onPressed: _advanceTeachCard,
+                  child: Text(
+                    isLastCard ? 'START QUIZ! →' : 'GOT IT → NEXT',
+                  ),
                 ),
               ),
             ),
@@ -1618,13 +1648,23 @@ class _LessonScreenState extends State<LessonScreen>
               ),
 
             _buildResumeChip(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              child: ResponsiveCenterContainer(
+                maxWidth: ResponsiveLayout.maxLessonWidth,
+                child: CommunityVoiceBanner(
+                  appState: widget.appState,
+                  margin: const EdgeInsets.only(bottom: 6),
+                ),
+              ),
+            ),
 
             // Subtle desktop keyboard shortcuts legend on wide viewports
             if (ResponsiveLayout.isDesktopWidth(MediaQuery.sizeOf(context).width))
               Padding(
                 padding: const EdgeInsets.only(bottom: 4),
                 child: Text(
-                  'Shortcuts: Space / R = Play audio • 1–4 = Pick option • Enter = Check / Continue',
+                  'Shortcuts: Space / R = Play audio • 1–4 = Pick option • Enter = Check / Continue • Esc = Exit',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w600,
@@ -2249,14 +2289,24 @@ class _LessonScreenState extends State<LessonScreen>
             PulsingAudioButton(
               large: true,
               label: 'NORMAL 1.0x',
-              onPressed: () => widget.appState.audio.speak(ex.audioText),
+              onPressed: () => widget.appState.speakTargetText(
+                ex.audioText,
+                wordId: ex.vocabId,
+                audioClip: _audioClipForText(ex.audioText),
+                lessonScopeKey: widget.lesson.id,
+              ),
             ),
             PulsingAudioButton(
               large: true,
               slow: true,
               label: 'SLOW 0.65x',
-              onPressed: () =>
-                  widget.appState.audio.speak(ex.audioText, slow: true),
+              onPressed: () => widget.appState.speakTargetText(
+                ex.audioText,
+                slow: true,
+                wordId: ex.vocabId,
+                audioClip: _audioClipForText(ex.audioText),
+                lessonScopeKey: widget.lesson.id,
+              ),
             ),
           ],
         ),
@@ -2757,10 +2807,17 @@ class _LessonScreenState extends State<LessonScreen>
     return Container(
       key: const ValueKey('check_bar'),
       padding: const EdgeInsets.fromLTRB(18, 10, 18, 16),
-      child: TactileButton(
-        color: AppColors.emerald,
-        onPressed: _canCheck ? _checkAnswer : null,
-        child: const Text('CHECK'),
+      child: ResponsiveCenterContainer(
+        maxWidth: ResponsiveLayout.isDesktopWidth(
+          MediaQuery.sizeOf(context).width,
+        )
+            ? 360
+            : double.infinity,
+        child: TactileButton(
+          color: AppColors.emerald,
+          onPressed: _canCheck ? _checkAnswer : null,
+          child: const Text('CHECK'),
+        ),
       ),
     );
   }
@@ -2809,13 +2866,23 @@ class _LessonScreenState extends State<LessonScreen>
               if (audioPhrase.isNotEmpty) ...[
                 IconButton(
                   tooltip: 'Replay 1.0x',
-                  onPressed: () => widget.appState.audio.speak(audioPhrase),
+                  onPressed: () => widget.appState.speakTargetText(
+                    audioPhrase,
+                    wordId: _exercise.vocabId,
+                    audioClip: _audioClipForText(audioPhrase),
+                    lessonScopeKey: widget.lesson.id,
+                  ),
                   icon: Icon(Icons.volume_up_rounded, color: accent),
                 ),
                 IconButton(
                   tooltip: 'Replay slow 0.65x',
-                  onPressed: () =>
-                      widget.appState.audio.speak(audioPhrase, slow: true),
+                  onPressed: () => widget.appState.speakTargetText(
+                    audioPhrase,
+                    slow: true,
+                    wordId: _exercise.vocabId,
+                    audioClip: _audioClipForText(audioPhrase),
+                    lessonScopeKey: widget.lesson.id,
+                  ),
                   icon: const Text('🐢', style: TextStyle(fontSize: 18)),
                 ),
               ],
@@ -2840,10 +2907,17 @@ class _LessonScreenState extends State<LessonScreen>
             ),
           ],
           const SizedBox(height: 14),
-          TactileButton(
-            color: accent,
-            onPressed: _continueNext,
-            child: const Text('CONTINUE'),
+          ResponsiveCenterContainer(
+            maxWidth: ResponsiveLayout.isDesktopWidth(
+              MediaQuery.sizeOf(context).width,
+            )
+                ? 360
+                : double.infinity,
+            child: TactileButton(
+              color: accent,
+              onPressed: _continueNext,
+              child: const Text('CONTINUE'),
+            ),
           ),
         ],
       ),

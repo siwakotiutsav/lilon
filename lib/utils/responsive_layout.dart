@@ -1,28 +1,29 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Adaptive viewport breakpoints for LILON across mobile, tablet, and desktop.
+/// Adaptive viewport breakpoints for LILON across mobile, tablet, and PC desktop.
 enum LilonScreenSize {
   /// Phones and narrow windows (< 600 px) -> Bottom NavigationBar.
   mobile,
 
-  /// Tablets (including Android tablets) and medium windows (600..1024 px) ->
+  /// Tablets (including Android tablets, 600..899 px) ->
   /// Compact NavigationRail + 2-column content grids.
   tablet,
 
-  /// Windows, macOS, Linux desktops and large tablets (> 1024 px) ->
-  /// Persistent left sidebar + constrained centered workspace (maxWidth 1180).
+  /// Windows, macOS, Linux PCs & large landscape tablets (>= 900 px) ->
+  /// True PC-first desktop workspace with fixed left sidebar, top utility bar,
+  /// multi-column grids, and split master-detail panes.
   desktop,
 }
 
 class ResponsiveLayout {
   static const double mobileBreakpoint = 600.0;
-  static const double desktopBreakpoint = 1024.0;
-  static const double maxWorkspaceWidth = 1180.0;
-  static const double maxLearnPathWidth = 920.0;
-  static const double maxLessonWidth = 760.0;
+  static const double desktopBreakpoint = 900.0;
+  static const double maxWorkspaceWidth = 1280.0;
+  static const double maxLearnPathWidth = 1160.0;
+  static const double maxLessonWidth = 780.0;
 
   static LilonScreenSize ofWidth(double width) {
-    if (width > desktopBreakpoint) return LilonScreenSize.desktop;
+    if (width >= desktopBreakpoint) return LilonScreenSize.desktop;
     if (width >= mobileBreakpoint) return LilonScreenSize.tablet;
     return LilonScreenSize.mobile;
   }
@@ -31,14 +32,14 @@ class ResponsiveLayout {
     return ofWidth(MediaQuery.sizeOf(context).width);
   }
 
-  static bool isDesktopWidth(double width) => width > desktopBreakpoint;
+  static bool isDesktopWidth(double width) => width >= desktopBreakpoint;
   static bool isTabletWidth(double width) =>
-      width >= mobileBreakpoint && width <= desktopBreakpoint;
+      width >= mobileBreakpoint && width < desktopBreakpoint;
   static bool isMobileWidth(double width) => width < mobileBreakpoint;
 
   /// Returns ideal card grid column count for the available width.
   static int gridColumnsForWidth(double width, {int maxColumns = 3}) {
-    if (width >= 1020) return maxColumns.clamp(1, 3);
+    if (width >= 1060) return maxColumns.clamp(1, 3);
     if (width >= 640) return 2.clamp(1, maxColumns);
     return 1;
   }

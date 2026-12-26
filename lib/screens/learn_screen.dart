@@ -8,6 +8,7 @@ import '../theme/app_theme.dart';
 import '../utils/lesson_vocab_helper.dart';
 import '../utils/responsive_layout.dart';
 import '../widgets/community_attribution_bar.dart';
+import '../widgets/community_voice_banner.dart';
 import '../widgets/mascot_avatar.dart';
 import '../widgets/tactile_button.dart';
 import 'guidebook_screen.dart';
@@ -572,6 +573,221 @@ class _LearnScreenState extends State<LearnScreen> {
     );
   }
 
+  Widget _buildDesktopUnitGrid(
+    BuildContext context,
+    CefrSection section,
+    String? nextLessonId,
+  ) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final units = section.units;
+    final rows = (units.length / 2).ceil();
+
+    return Column(
+      key: const ValueKey('desktop_learn_unit_grid'),
+      children: List.generate(rows, (rIdx) {
+        final left = units[rIdx * 2];
+        final rightIdx = rIdx * 2 + 1;
+        final right = rightIdx < units.length ? units[rightIdx] : null;
+        return Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: _buildDesktopUnitCard(
+                  context,
+                  section,
+                  left,
+                  nextLessonId,
+                  isDark,
+                ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: right != null
+                    ? _buildDesktopUnitCard(
+                        context,
+                        section,
+                        right,
+                        nextLessonId,
+                        isDark,
+                      )
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ),
+        );
+      }),
+    );
+  }
+
+  Widget _buildDesktopUnitCard(
+    BuildContext context,
+    CefrSection section,
+    CurriculumUnit unit,
+    String? nextLessonId,
+    bool isDark,
+  ) {
+    final unitColor = AppColors.fromHex(unit.colorHex);
+    final ratio = appState.unitCompletionRatio(unit);
+    final unitKey = _unitKeys.putIfAbsent(unit.id, GlobalKey.new);
+
+    return Card(
+      key: unitKey,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(
+          color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
+          width: 1.4,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+            decoration: BoxDecoration(
+              color: unitColor,
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(15),
+              ),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${section.code} • UNIT ${unit.order}',
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.9),
+                          fontWeight: FontWeight.w800,
+                          fontSize: 10.5,
+                          letterSpacing: 0.6,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        unit.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w900,
+                          fontSize: 15.5,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    side: BorderSide(
+                      color: Colors.white.withValues(alpha: 0.5),
+                    ),
+                    visualDensity: VisualDensity.compact,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 9,
+                      vertical: 4,
+                    ),
+                  ),
+                  onPressed: () {
+                    appState.hapticLight();
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => GuidebookScreen(
+                          appState: appState,
+                          unit: unit,
+                        ),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.menu_book_rounded, size: 14),
+                  label: const Text(
+                    'Guide',
+                    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  unit.description,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyMedium
+                      ?.copyWith(fontSize: 12),
+                ),
+                const SizedBox(height: 8),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: LinearProgressIndicator(
+                    value: ratio,
+                    minHeight: 6,
+                    backgroundColor: unitColor.withValues(alpha: 0.16),
+                    valueColor: AlwaysStoppedAnimation(unitColor),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: unit.lessons.map((lesson) {
+                    final done = appState.isLessonCompleted(lesson.id);
+                    final inProg = appState.isLessonInProgress(lesson.id);
+                    final isNext = lesson.id == nextLessonId;
+                    return ActionChip(
+                      avatar: Icon(
+                        done
+                            ? Icons.check_circle_rounded
+                            : (inProg || isNext
+                                ? Icons.play_circle_fill_rounded
+                                : Icons.circle_outlined),
+                        size: 16,
+                        color: done
+                            ? AppColors.emerald
+                            : (inProg || isNext ? unitColor : null),
+                      ),
+                      label: Text(
+                        'L${lesson.order}: ${lesson.title}',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: (inProg || isNext)
+                              ? FontWeight.w900
+                              : FontWeight.w700,
+                        ),
+                      ),
+                      side: BorderSide(
+                        color: (inProg || isNext)
+                            ? unitColor
+                            : (isDark
+                                ? AppColors.darkBorder
+                                : AppColors.lightBorder),
+                        width: (inProg || isNext) ? 1.6 : 1,
+                      ),
+                      onPressed: () => _openLesson(context, unit, lesson),
+                    );
+                  }).toList(),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final section = appState.currentSection;
@@ -719,10 +935,19 @@ class _LearnScreenState extends State<LearnScreen> {
                   ),
                 ),
 
+              CommunityVoiceBanner(
+                appState: appState,
+                margin: const EdgeInsets.only(bottom: 10),
+              ),
               _buildContinueCard(context),
               _buildWeakWordsShortcut(context),
 
-              ...List.generate(section.units.length, (uIdx) {
+              if (ResponsiveLayout.isDesktopWidth(
+                MediaQuery.sizeOf(context).width,
+              ))
+                _buildDesktopUnitGrid(context, section, nextLessonId)
+              else
+                ...List.generate(section.units.length, (uIdx) {
                 final unit = section.units[uIdx];
                 final unitColor = AppColors.fromHex(unit.colorHex);
                 final ratio = appState.unitCompletionRatio(unit);

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/curriculum_models.dart';
@@ -8,6 +9,7 @@ import '../theme/app_theme.dart';
 import '../utils/answer_checker.dart';
 import '../utils/responsive_layout.dart';
 import '../widgets/community_attribution_bar.dart';
+import '../widgets/community_voice_banner.dart';
 import '../widgets/mascot_avatar.dart';
 import '../widgets/pulsing_audio_button.dart';
 import '../widgets/spanish_accent_bar.dart';
@@ -161,22 +163,31 @@ class PracticeScreen extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns =
-            ResponsiveLayout.gridColumnsForWidth(constraints.maxWidth, maxColumns: 2);
+        final columns = ResponsiveLayout.gridColumnsForWidth(
+          constraints.maxWidth,
+          maxColumns: 3,
+        );
+        final isDesktop = ResponsiveLayout.isDesktopWidth(constraints.maxWidth);
 
         return ListView(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
+          padding: EdgeInsets.fromLTRB(
+            isDesktop ? 24 : 16,
+            isDesktop ? 16 : 14,
+            isDesktop ? 24 : 16,
+            28,
+          ),
           children: [
-            // Hero Banner
+            CommunityVoiceBanner(appState: appState),
+            // Hero Banner (compact & crisp on desktop)
             Container(
-              padding: const EdgeInsets.all(18),
+              padding: EdgeInsets.all(isDesktop ? 16 : 18),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
                   colors: [AppColors.sky, Color(0xFF0E88D3)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: BorderRadius.circular(isDesktop ? 16 : 22),
               ),
               child: Row(
                 children: [
@@ -184,27 +195,27 @@ class PracticeScreen extends StatelessWidget {
                     avatarId: appState.profile.avatarId,
                     clothingPack: appState.activeClothingPack,
                     mood: MascotMood.happy,
-                    size: 78,
+                    size: isDesktop ? 62 : 78,
                   ),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           'Practice Hub',
                           style: TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w900,
-                            fontSize: 22,
+                            fontSize: isDesktop ? 19 : 22,
                           ),
                         ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: 3),
                         Text(
-                          '100% offline drills powered by SM-2 Spaced Repetition, device voices, community audio, and optional on-device speech.',
+                          '100% offline drills powered by SM-2 Spaced Repetition, community human voices, device TTS, and optional on-device speech.',
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.92),
-                            fontSize: 13,
+                            fontSize: isDesktop ? 12.5 : 13,
                             height: 1.35,
                           ),
                         ),
@@ -214,24 +225,25 @@ class PracticeScreen extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 16),
             if (columns == 1)
               for (int i = 0; i < cards.length; i++) ...[
                 cards[i],
                 if (i < cards.length - 1) const SizedBox(height: 12),
               ]
             else
-              for (int row = 0; row < (cards.length / 2).ceil(); row++) ...[
+              for (int row = 0; row < (cards.length / columns).ceil(); row++) ...[
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(child: cards[row * 2]),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: (row * 2 + 1) < cards.length
-                          ? cards[row * 2 + 1]
-                          : const SizedBox.shrink(),
-                    ),
+                    for (int col = 0; col < columns; col++) ...[
+                      if (col > 0) const SizedBox(width: 12),
+                      Expanded(
+                        child: (row * columns + col) < cards.length
+                            ? cards[row * columns + col]
+                            : const SizedBox.shrink(),
+                      ),
+                    ],
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -1029,15 +1041,46 @@ class _FlashcardScreenState extends State<_FlashcardScreen> {
     final card = _cards[_index];
     final mastery = widget.appState.masteryLevelFor(card.id);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('Flashcards • $_reviewed reviewed'),
-      ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            children: [
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.space): () {
+          widget.appState.speakTargetText(
+            card.spanish,
+            wordId: card.id,
+            audioClip: card.audio,
+          );
+        },
+        const SingleActivator(LogicalKeyboardKey.keyR): () {
+          widget.appState.speakTargetText(
+            card.spanish,
+            wordId: card.id,
+            audioClip: card.audio,
+          );
+        },
+        const SingleActivator(LogicalKeyboardKey.enter): () {
+          if (!_flipped) {
+            setState(() => _flipped = true);
+          } else {
+            _rate(4);
+          }
+        },
+        const SingleActivator(LogicalKeyboardKey.escape): () {
+          Navigator.of(context).maybePop();
+        },
+      },
+      child: Focus(
+        autofocus: true,
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text('Flashcards • $_reviewed reviewed'),
+          ),
+          body: SafeArea(
+            child: ResponsiveCenterContainer(
+              maxWidth: 640,
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  children: [
               Row(
                 children: [
                   Chip(label: Text(card.cefr)),
@@ -1153,6 +1196,9 @@ class _FlashcardScreenState extends State<_FlashcardScreen> {
             ],
           ),
         ),
+      ),
+      ),
+      ),
       ),
     );
   }

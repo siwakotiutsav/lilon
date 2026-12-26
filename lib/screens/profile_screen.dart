@@ -12,6 +12,7 @@ import '../services/update_service.dart';
 import '../services/whisper_model_manager.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/community_voice_banner.dart';
 import '../widgets/mascot_avatar.dart';
 import '../widgets/pulsing_audio_button.dart';
 import '../widgets/tactile_button.dart';
@@ -36,7 +37,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   late final UpdateService _updateService;
 
-  String _installedVersion = '4.4.0';
+  String _installedVersion = '4.5.0';
   bool _checkingUpdates = false;
   UpdateCheckResult? _updateResult;
   bool _downloadingApk = false;
@@ -2050,7 +2051,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
               }
             },
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 10),
+          CommunityVoiceBanner(
+            appState: appState,
+            margin: const EdgeInsets.only(bottom: 10),
+          ),
+          SwitchListTile(
+            key: const ValueKey('profile_prefer_community_voice_switch'),
+            contentPadding: EdgeInsets.zero,
+            dense: true,
+            title: const Text(
+              'Default to Best Community Voice',
+              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
+            ),
+            subtitle: const Text(
+              'Automatically plays highest-rated human recordings when available before device TTS.',
+              style: TextStyle(fontSize: 11.5),
+            ),
+            value: appState.preferCommunityVoice,
+            onChanged: (v) {
+              appState.setPreferCommunityVoice(v);
+              setState(() {});
+            },
+          ),
+          const SizedBox(height: 6),
           VoiceUpdatesPanel(appState: appState),
           const SizedBox(height: 10),
           Wrap(

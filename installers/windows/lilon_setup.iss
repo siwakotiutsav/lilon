@@ -3,7 +3,7 @@
 ; Strictly GitHub-only, non-commercial distribution: https://github.com/siwakotiutsav/lilon
 
 #ifndef MyAppVersion
-  #define MyAppVersion "4.2.0"
+  #define MyAppVersion "4.5.0"
 #endif
 
 #define MyAppName "LILON"
@@ -34,7 +34,7 @@ LicenseFile=..\..\LICENSE
 OutputDir=..\..\release_assets
 OutputBaseFilename=lilon-v{#MyAppVersion}-windows-x64-setup
 SetupIconFile=..\..\windows\runner\resources\app_icon.ico
-UninstallDisplayIcon={app}\{#MyAppExeName}
+UninstallDisplayIcon={app}\lilon_app_icon.ico
 UninstallDisplayName={#MyAppFullName}
 Compression=lzma2/ultra64
 SolidCompression=yes
@@ -52,11 +52,12 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 Source: "..\..\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\..\windows\runner\resources\app_icon.ico"; DestDir: "{app}"; DestName: "lilon_app_icon.ico"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Comment: "Learn Indigenous Languages of Nepal — Speak Your Roots."
-Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon; Comment: "Learn Indigenous Languages of Nepal — Speak Your Roots."
+Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\lilon_app_icon.ico"; Comment: "Learn Indigenous Languages of Nepal — Speak Your Roots."
+Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"; IconFilename: "{app}\lilon_app_icon.ico"
+Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\lilon_app_icon.ico"; Tasks: desktopicon; Comment: "Learn Indigenous Languages of Nepal — Speak Your Roots."
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
