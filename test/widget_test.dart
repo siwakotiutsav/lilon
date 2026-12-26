@@ -12,6 +12,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:spanish_lingo_offline/models/curriculum_models.dart';
 import 'package:spanish_lingo_offline/models/language_models.dart';
 import 'package:spanish_lingo_offline/models/user_progress_models.dart';
+import 'package:spanish_lingo_offline/screens/contributor_studio_screen.dart';
 import 'package:spanish_lingo_offline/screens/language_catalog_screen.dart';
 import 'package:spanish_lingo_offline/screens/lesson_screen.dart';
 import 'package:spanish_lingo_offline/screens/onboarding_screen.dart';
@@ -22,6 +23,7 @@ import 'package:spanish_lingo_offline/services/audio_service.dart';
 import 'package:spanish_lingo_offline/services/curriculum_repository.dart';
 import 'package:spanish_lingo_offline/services/database_service.dart';
 import 'package:spanish_lingo_offline/services/language_pack_manager.dart';
+import 'package:spanish_lingo_offline/services/native_recording_store.dart';
 import 'package:spanish_lingo_offline/services/sherpa_tts_engine.dart';
 import 'package:spanish_lingo_offline/services/speaking_session_controller.dart';
 import 'package:spanish_lingo_offline/services/tts_model_manager.dart';
@@ -2232,6 +2234,211 @@ void main() {
               reason: 'Indigenous language ${course.name} must not silently use Android TTS',
             );
           }
+        }
+      }
+    });
+  });
+
+  group('LILON v3.4.0 Real Nepali Audio Pack, 20-Language audio_packs/, Registry & Native Recording Studio', () {
+    test('All 20 Nepal audio_packs/ exist, 32 real Nepali WAV files have valid RIFF headers, and 19 unsupported packs have zero fake audio', () {
+      const all20Folders = [
+        'nepali', 'tamang', 'nepal_bhasa', 'maithili', 'bhojpuri',
+        'awadhi', 'tharu', 'limbu', 'gurung', 'magar',
+        'sherpa', 'doteli', 'santali', 'rajbanshi', 'bantawa',
+        'sunuwar', 'chepang', 'dhimal', 'thakali', 'sanskrit',
+      ];
+      expect(all20Folders.length, 20);
+
+      // Registry & training pipeline exist
+      final registry = jsonDecode(
+        File('docs/speech_resource_registry.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      expect((registry['language_summary_20_nepal'] as List).length, 20);
+      expect(File('tool/train_tts_pipeline.py').existsSync(), isTrue);
+
+      for (final folder in all20Folders) {
+        final manifestFile = File('audio_packs/$folder/manifest.json');
+        expect(manifestFile.existsSync(), isTrue, reason: 'Missing audio_packs/$folder/manifest.json');
+        final m = jsonDecode(manifestFile.readAsStringSync()) as Map<String, dynamic>;
+        if (folder == 'nepali') {
+          expect(m['word_audio_count'], 16);
+          expect(m['sentence_audio_count'], 16);
+          expect(m['audio_file_count'], 32);
+          expect(m['is_synthetic'], isTrue);
+          expect(m['verification_status'], 'AWAITING_NATIVE_REVIEW');
+          for (final w in (m['words'] as List)) {
+            final wavPath = w['audio_path'] as String;
+            final wavFile = File(wavPath);
+            expect(wavFile.existsSync(), isTrue, reason: 'Missing $wavPath');
+            final bytes = wavFile.readAsBytesSync();
+            expect(bytes.length, greaterThan(1000));
+            expect(String.fromCharCodes(bytes.sublist(0, 4)), 'RIFF');
+            expect(String.fromCharCodes(bytes.sublist(8, 12)), 'WAVE');
+          }
+          for (final s in (m['sentences'] as List)) {
+            final wavPath = s['audio_path'] as String;
+            expect(File(wavPath).existsSync(), isTrue, reason: 'Missing $wavPath');
+          }
+        } else {
+          // Strict anti-fabrication: zero fake audio files for unsupported languages!
+          expect(m['audio_file_count'], 0);
+        }
+      }
+    });
+
+    test('Nepali bundled WAV audio pack plays offline at Priority 1b with zero Android TTS & AI Tutor cites audio', () async {
+      final neJson = jsonDecode(
+        File('assets/language_packs/ne_np_beginner_v1.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final repo = CurriculumRepository()
+        ..loadFromPackJson(languageId: 'ne', payload: neJson);
+
+      final firstWord = repo.allVocab.first;
+      expect(firstWord.audio?.audioAvailable, isTrue);
+      expect(firstWord.audio?.isSynthetic, isTrue);
+      expect(firstWord.audio?.audioPath, 'assets/audio_packs/nepali/words/ne_v1.wav');
+      expect(firstWord.sentenceAudio?.audioPath, 'assets/audio_packs/nepali/sentences/ne_v1_ex.wav');
+
+      final fakePlayer = _FakeAudioPlayerBackend();
+      final emptySysTts = _FakeSystemTtsBackend(const {});
+      final tmpDir = await Directory.systemTemp.createTemp('lilon_ne_wav_play_');
+      try {
+        final svc = AudioService(
+          systemTts: emptySysTts,
+          playbackEngine: AudioPlaybackEngine(backend: fakePlayer),
+          ttsModels: TtsModelManager(directoryResolver: () async => tmpDir),
+          sherpaTts: _FakeOfflineTtsSynthesizer(''),
+          whisperModels: _FakeWhisperModelManager(),
+          whisperEngine: _FakeWhisperTranscriber(),
+        );
+        final neCaps = LilonLanguageCatalog.byId('ne').dialectById('ne-NP').capabilities;
+
+        final wordRes = await svc.speakUniversal(
+          text: firstWord.spanish,
+          languageId: 'ne',
+          capabilities: neCaps,
+          audioClip: firstWord.audio,
+          speed: 0.75,
+        );
+        expect(wordRes.played, isTrue);
+        expect(wordRes.source, AudioPlaybackSource.audioPackClip);
+        expect(fakePlayer.playedAssets.last, 'assets/audio_packs/nepali/words/ne_v1.wav');
+        expect(fakePlayer.playedRates.last, 0.75);
+
+        final sentRes = await svc.speakUniversal(
+          text: firstWord.exampleEs,
+          languageId: 'ne',
+          capabilities: neCaps,
+          audioClip: firstWord.sentenceAudio,
+          speed: 1.0,
+        );
+        expect(sentRes.played, isTrue);
+        expect(fakePlayer.playedAssets.last, 'assets/audio_packs/nepali/sentences/ne_v1_ex.wav');
+
+        // AI Tutor knows about available audio metadata!
+        final tutor = AiTutorService();
+        final reply = tutor.answerQuestion(
+          query: 'नमस्ते',
+          course: LilonLanguageCatalog.byId('ne'),
+          dialect: LilonLanguageCatalog.byId('ne').dialectById('ne-NP'),
+          explanationLanguageCode: 'en',
+          verifiedVocab: repo.allVocab,
+          verifiedUnits: repo.allUnits,
+        );
+        expect(reply.groundedInVerifiedResource, isTrue);
+        expect(reply.answer, contains('Offline synthetic audio'));
+      } finally {
+        if (await tmpDir.exists()) {
+          await tmpDir.delete(recursive: true);
+        }
+      }
+    });
+
+    test('NativeRecordingStore enforces consent, PENDING_REVIEW queue & Reviewer Approval', () async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_contrib_store_');
+      try {
+        final recWav = File('${tmpDir.path}/sample_contrib.wav')
+          ..writeAsBytesSync(List<int>.filled(128, 9));
+        final store = NativeRecordingStore(directoryResolver: () async => tmpDir);
+
+        // 1. Consent is strictly required
+        await expectLater(
+          store.submitRecording(
+            languageId: 'tamang',
+            dialectId: 'tamang_western',
+            wordId: 'tamang_v1',
+            text: 'ngā',
+            translation: 'I',
+            tempAudioPath: recWav.path,
+            contributorAlias: 'Sahu Speaker',
+            license: 'CC-BY-4.0',
+            consentConfirmed: false,
+          ),
+          throwsA(isA<StateError>()),
+        );
+
+        // 2. Consented submission enters PENDING_REVIEW (never auto-published)
+        final sub = await store.submitRecording(
+          languageId: 'tamang',
+          dialectId: 'tamang_western',
+          wordId: 'tamang_v1',
+          text: 'ngā',
+          translation: 'I',
+          tempAudioPath: recWav.path,
+          contributorAlias: 'Sahu Speaker',
+          license: 'CC-BY-4.0',
+          consentConfirmed: true,
+        );
+        expect(sub.reviewStatus, RecordingReviewStatus.pendingReview);
+        expect(File(sub.audioPath).existsSync(), isTrue);
+
+        // 3. Reviewer explicitly approves -> appears in exported approved manifest
+        final approved = await store.reviewSubmission(
+          submissionId: sub.submissionId,
+          decision: RecordingReviewStatus.approved,
+          reviewerNotes: 'Accurate Western Tamang pronunciation',
+        );
+        expect(approved.reviewStatus, RecordingReviewStatus.approved);
+        final manifestStr = await store.exportApprovedManifestJson('tamang');
+        expect(manifestStr, contains('"approved_count": 1'));
+      } finally {
+        if (tmpDir.existsSync()) {
+          tmpDir.deleteSync(recursive: true);
+        }
+      }
+    });
+
+    testWidgets('ContributorStudioScreen renders cleanly with Contribute & Review tabs', (tester) async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_contrib_ui_');
+      try {
+        final recWav = File('${tmpDir.path}/sample_ui.wav')
+          ..writeAsBytesSync(List<int>.filled(64, 9));
+        final store = NativeRecordingStore(directoryResolver: () async => tmpDir);
+        final appState = AppState(
+          db: _InMemoryDatabaseService(),
+          curriculum: CurriculumRepository(),
+          audio: _RecordingAudioService(
+            comparisonRecorder: _FakeComparisonRecorder(recWav.path),
+          ),
+        );
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light(),
+            home: ContributorStudioScreen(
+              appState: appState,
+              storeOverride: store,
+            ),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 200));
+        expect(find.text('Native Recording Studio'), findsOneWidget);
+        expect(find.byKey(const ValueKey('studio_record_btn')), findsOneWidget);
+        await tester.drag(find.byType(ListView).first, const Offset(0, -450));
+        await tester.pump();
+        expect(find.byKey(const ValueKey('studio_submit_btn')), findsOneWidget);
+      } finally {
+        if (tmpDir.existsSync()) {
+          tmpDir.deleteSync(recursive: true);
         }
       }
     });

@@ -13,7 +13,9 @@
     "status": "verified",
     "reviewer": "LILON Editorial & Standard Nepali Reference",
     "license": "Project Original (Noncommercial)",
-    "sources": ["lilon_ne_beginner"],
+    "sources": [
+      "lilon_ne_beginner"
+    ],
     "attribution": "LILON Verified Beginner Nepali Foundations Pack (Standard Kathmandu-register Nepali)"
   },
   "capabilities": {
@@ -70,16 +72,36 @@
                 "meaning": "to be (identity)",
                 "tense": "Present",
                 "rows": [
-                  {"pronoun": "म (ma — I)", "form": "हुँ (hũ)"},
-                  {"pronoun": "तिमी (timī — you, informal)", "form": "हौ (hau)"},
-                  {"pronoun": "तपाईं (tapāī̃ — you, polite)", "form": "हुनुहुन्छ (hunuhuncha)"},
-                  {"pronoun": "यो / ऊ (this / he, she)", "form": "हो (ho)"}
+                  {
+                    "pronoun": "म (ma — I)",
+                    "form": "हुँ (hũ)"
+                  },
+                  {
+                    "pronoun": "तिमी (timī — you, informal)",
+                    "form": "हौ (hau)"
+                  },
+                  {
+                    "pronoun": "तपाईं (tapāī̃ — you, polite)",
+                    "form": "हुनुहुन्छ (hunuhuncha)"
+                  },
+                  {
+                    "pronoun": "यो / ऊ (this / he, she)",
+                    "form": "हो (ho)"
+                  }
                 ]
               }
             ],
             "key_phrases": [
-              {"es": "नमस्ते", "en": "Hello / Respectful greeting", "note": "Used at any time of day"},
-              {"es": "धेरै धन्यवाद", "en": "Thank you very much", "note": "Polite gratitude"}
+              {
+                "es": "नमस्ते",
+                "en": "Hello / Respectful greeting",
+                "note": "Used at any time of day"
+              },
+              {
+                "es": "धेरै धन्यवाद",
+                "en": "Thank you very much",
+                "note": "Polite gratitude"
+              }
             ],
             "tips": [
               "Adding जी (jī) after a name or title shows warm respect.",
@@ -94,7 +116,52 @@
               "phonetic": "na-mas-te",
               "pos": "greeting",
               "example_es": "नमस्ते, तपाईंलाई कस्तो छ?",
-              "example_en": "Hello, how are you? (polite)"
+              "example_en": "Hello, how are you? (polite)",
+              "audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v1",
+                "unit_id": "ne_u1",
+                "text": "नमस्ते",
+                "ipa": "nʌmʌst̪e",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/words/ne_v1.wav",
+                "pack_relative_path": "words/ne_v1.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 274,
+                "rms_dbfs": -9.27,
+                "size_bytes": 12122,
+                "sha256": "7343e9fc448b9e0b37c41afce298972d9f24db97dd85269de08991fb13979071",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              },
+              "sentence_audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v1_ex",
+                "parent_vocab_id": "ne_v1",
+                "unit_id": "ne_u1",
+                "text": "नमस्ते, तपाईंलाई कस्तो छ?",
+                "ipa": "nʌmʌst̪e, t̪ʌpaiː̃laiː kʌst̪o tʃʰʌ?",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/sentences/ne_v1_ex.wav",
+                "pack_relative_path": "sentences/ne_v1_ex.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 952,
+                "rms_dbfs": -10.88,
+                "size_bytes": 42012,
+                "sha256": "8a4a11ce44e6ea509ed173a5353bce0a8a7d020c8c01489a5afa11438d8c7a6f",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "ne_v2",
@@ -103,7 +170,52 @@
               "phonetic": "dhan-ya-baad",
               "pos": "expression",
               "example_es": "धेरै धन्यवाद।",
-              "example_en": "Thank you very much."
+              "example_en": "Thank you very much.",
+              "audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v2",
+                "unit_id": "ne_u1",
+                "text": "धन्यवाद",
+                "ipa": "d̪ɦʌnjʌwad̪",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/words/ne_v2.wav",
+                "pack_relative_path": "words/ne_v2.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 464,
+                "rms_dbfs": -18.65,
+                "size_bytes": 20520,
+                "sha256": "53557b637ba4adee1cba6acbcb1d161600095665c8b933e327cb4390b6d9d365",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              },
+              "sentence_audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v2_ex",
+                "parent_vocab_id": "ne_v2",
+                "unit_id": "ne_u1",
+                "text": "धेरै धन्यवाद।",
+                "ipa": "d̪ɦeɾʌi d̪ɦʌnjʌwad̪.",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/sentences/ne_v2_ex.wav",
+                "pack_relative_path": "sentences/ne_v2_ex.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 534,
+                "rms_dbfs": -15.89,
+                "size_bytes": 23584,
+                "sha256": "5042550d0797e6ad8bf51834bc815f0259270babb463a7c667f80c6edc0e9c18",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "ne_v3",
@@ -112,7 +224,52 @@
               "phonetic": "san-chai cha",
               "pos": "phrase",
               "example_es": "मलाई सन्चै छ।",
-              "example_en": "I am well."
+              "example_en": "I am well.",
+              "audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v3",
+                "unit_id": "ne_u1",
+                "text": "सन्चै छ",
+                "ipa": "sʌntʃʌi tʃʰʌ",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/words/ne_v3.wav",
+                "pack_relative_path": "words/ne_v3.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 276,
+                "rms_dbfs": -16.29,
+                "size_bytes": 12228,
+                "sha256": "ccfbea262273cf084ccbfa981310a0f26970ecf209330843a5ddeb273c25bcdd",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              },
+              "sentence_audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v3_ex",
+                "parent_vocab_id": "ne_v3",
+                "unit_id": "ne_u1",
+                "text": "मलाई सन्चै छ।",
+                "ipa": "mʌlaiː sʌntʃʌi tʃʰʌ.",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/sentences/ne_v3_ex.wav",
+                "pack_relative_path": "sentences/ne_v3_ex.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 515,
+                "rms_dbfs": -10.95,
+                "size_bytes": 22772,
+                "sha256": "301c1327af59feb6697a5a6f7078bffbbf9fb6b4954fed641c63b6377a7565df",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "ne_v4",
@@ -121,7 +278,52 @@
               "phonetic": "maaf gar-nu-hos",
               "pos": "expression",
               "example_es": "माफ गर्नुहोस्, यो के हो?",
-              "example_en": "Excuse me, what is this?"
+              "example_en": "Excuse me, what is this?",
+              "audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v4",
+                "unit_id": "ne_u1",
+                "text": "माफ गर्नुहोस्",
+                "ipa": "mapʰ ɡʌɾnuɦos",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/words/ne_v4.wav",
+                "pack_relative_path": "words/ne_v4.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 550,
+                "rms_dbfs": -16.55,
+                "size_bytes": 24306,
+                "sha256": "c2b2abaae4ae497c3acfba3b3197588e5da856318dee31eed663caa3f6844b10",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              },
+              "sentence_audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v4_ex",
+                "parent_vocab_id": "ne_v4",
+                "unit_id": "ne_u1",
+                "text": "माफ गर्नुहोस्, यो के हो?",
+                "ipa": "mapʰ ɡʌɾnuɦos, jo ke ɦo?",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/sentences/ne_v4_ex.wav",
+                "pack_relative_path": "sentences/ne_v4_ex.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 878,
+                "rms_dbfs": -20.65,
+                "size_bytes": 38744,
+                "sha256": "9020249490b9d52bb6b26440cebc6bd6b4407b7894dba7dcdf457c3a7c496ee2",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "ne_v5",
@@ -130,7 +332,52 @@
               "phonetic": "ho",
               "pos": "verb",
               "example_es": "हो, मेरो घर यहाँ छ।",
-              "example_en": "Yes, my home is here."
+              "example_en": "Yes, my home is here.",
+              "audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v5",
+                "unit_id": "ne_u1",
+                "text": "हो",
+                "ipa": "ɦo",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/words/ne_v5.wav",
+                "pack_relative_path": "words/ne_v5.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 91,
+                "rms_dbfs": -9.17,
+                "size_bytes": 4036,
+                "sha256": "06e8e112c903cb60d2b805cf7b6f741d1c17102f6f51d8cb2a5bde016aaefbf8",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              },
+              "sentence_audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v5_ex",
+                "parent_vocab_id": "ne_v5",
+                "unit_id": "ne_u1",
+                "text": "हो, मेरो घर यहाँ छ।",
+                "ipa": "ɦo, meɾo ɡɦʌɾ jʌɦã tʃʰʌ.",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/sentences/ne_v5_ex.wav",
+                "pack_relative_path": "sentences/ne_v5_ex.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 929,
+                "rms_dbfs": -12.47,
+                "size_bytes": 40992,
+                "sha256": "6c68139e5fd9180a3185a2f16de3085cbcb2e7a90b397b0ca84562d7618350b7",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "ne_v6",
@@ -139,7 +386,52 @@
               "phonetic": "ho-i-na",
               "pos": "verb",
               "example_es": "होइन, धन्यवाद।",
-              "example_en": "No, thank you."
+              "example_en": "No, thank you.",
+              "audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v6",
+                "unit_id": "ne_u1",
+                "text": "होइन",
+                "ipa": "ɦoin",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/words/ne_v6.wav",
+                "pack_relative_path": "words/ne_v6.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 176,
+                "rms_dbfs": -15.76,
+                "size_bytes": 7822,
+                "sha256": "236d0836a8b5562b60a376069d16d8c02aa0c1993d8b3063073a7b87b6e902ce",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              },
+              "sentence_audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v6_ex",
+                "parent_vocab_id": "ne_v6",
+                "unit_id": "ne_u1",
+                "text": "होइन, धन्यवाद।",
+                "ipa": "ɦoin, d̪ɦʌnjʌwad̪.",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/sentences/ne_v6_ex.wav",
+                "pack_relative_path": "sentences/ne_v6_ex.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 548,
+                "rms_dbfs": -10.95,
+                "size_bytes": 24200,
+                "sha256": "5dfbe4adadab0fbf1e0ab5cce27c2fcd8e45ba402a31734e234a6346796d044f",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "ne_v7",
@@ -148,7 +440,52 @@
               "phonetic": "me-ro naam",
               "pos": "phrase",
               "example_es": "मेरो नाम विक्रम हो।",
-              "example_en": "My name is Bikram."
+              "example_en": "My name is Bikram.",
+              "audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v7",
+                "unit_id": "ne_u1",
+                "text": "मेरो नाम",
+                "ipa": "meɾo nam",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/words/ne_v7.wav",
+                "pack_relative_path": "words/ne_v7.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 318,
+                "rms_dbfs": -10.93,
+                "size_bytes": 14068,
+                "sha256": "44fc3be6b89154b4e04784ada927d8f4292919f6c4b358e525bd8d5c7b1a53a7",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              },
+              "sentence_audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v7_ex",
+                "parent_vocab_id": "ne_v7",
+                "unit_id": "ne_u1",
+                "text": "मेरो नाम विक्रम हो।",
+                "ipa": "meɾo nam wikɾʌm ɦo.",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/sentences/ne_v7_ex.wav",
+                "pack_relative_path": "sentences/ne_v7_ex.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 722,
+                "rms_dbfs": -15.59,
+                "size_bytes": 31880,
+                "sha256": "f36f864095413bedc0c36fdfa344748dbc2204616cf5ad13cf99c88aedf0be36",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "ne_v8",
@@ -157,7 +494,52 @@
               "phonetic": "phe-ri bhe-taun-la",
               "pos": "greeting",
               "example_es": "नमस्ते, फेरि भेटौंला!",
-              "example_en": "Goodbye, see you again!"
+              "example_en": "Goodbye, see you again!",
+              "audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v8",
+                "unit_id": "ne_u1",
+                "text": "फेरि भेटौंला",
+                "ipa": "pʰeɾi bɦeʈʌũla",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/words/ne_v8.wav",
+                "pack_relative_path": "words/ne_v8.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 494,
+                "rms_dbfs": -19.36,
+                "size_bytes": 21844,
+                "sha256": "0235060d3b3f962812dbdc96edc18482ede4fa367946afe10bfb5d8856e6ec3b",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              },
+              "sentence_audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v8_ex",
+                "parent_vocab_id": "ne_v8",
+                "unit_id": "ne_u1",
+                "text": "नमस्ते, फेरि भेटौंला!",
+                "ipa": "nʌmʌst̪e, pʰeɾi bɦeʈʌũla!",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/sentences/ne_v8_ex.wav",
+                "pack_relative_path": "sentences/ne_v8_ex.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 798,
+                "rms_dbfs": -10.88,
+                "size_bytes": 35252,
+                "sha256": "0f1036abe695600938b4b0fe090ed201ee6e1721c4a7647884f0813163633bf3",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             }
           ],
           "lessons": [
@@ -173,7 +555,12 @@
                   "type": "multiple_choice",
                   "vocab_id": "ne_v1",
                   "prompt": "नमस्ते (na-mas-te)",
-                  "options": ["Hello / Respectful greeting", "Goodbye forever", "Water", "House"],
+                  "options": [
+                    "Hello / Respectful greeting",
+                    "Goodbye forever",
+                    "Water",
+                    "House"
+                  ],
                   "correct_index": 0,
                   "explanation": "नमस्ते (namaste) is the universal respectful Nepali greeting."
                 },
@@ -182,7 +569,12 @@
                   "type": "multiple_choice",
                   "vocab_id": "ne_v2",
                   "prompt": "धन्यवाद (dhan-ya-baad)",
-                  "options": ["Excuse me", "Thank you", "My name", "No"],
+                  "options": [
+                    "Excuse me",
+                    "Thank you",
+                    "My name",
+                    "No"
+                  ],
                   "correct_index": 1,
                   "explanation": "धन्यवाद (dhanyabād) means 'Thank you'."
                 },
@@ -193,7 +585,13 @@
                   "prompt": "I am well.",
                   "prompt_lang": "en",
                   "answer": "मलाई सन्चै छ",
-                  "word_bank": ["मलाई", "सन्चै", "छ", "होइन", "धन्यवाद"],
+                  "word_bank": [
+                    "मलाई",
+                    "सन्चै",
+                    "छ",
+                    "होइन",
+                    "धन्यवाद"
+                  ],
                   "explanation": "मलाई सन्चै छ (malāī sanchai cha) is the standard polite reply meaning 'I am well'."
                 },
                 {
@@ -202,10 +600,22 @@
                   "vocab_id": "ne_v1",
                   "prompt": "Match the Nepali greetings and expressions",
                   "pairs": [
-                    {"es": "नमस्ते", "en": "Hello"},
-                    {"es": "धन्यवाद", "en": "Thank you"},
-                    {"es": "हो", "en": "Yes"},
-                    {"es": "होइन", "en": "No"}
+                    {
+                      "es": "नमस्ते",
+                      "en": "Hello"
+                    },
+                    {
+                      "es": "धन्यवाद",
+                      "en": "Thank you"
+                    },
+                    {
+                      "es": "हो",
+                      "en": "Yes"
+                    },
+                    {
+                      "es": "होइन",
+                      "en": "No"
+                    }
                   ],
                   "explanation": "Great match of core Nepali expressions!"
                 },
@@ -217,7 +627,12 @@
                   "sentence_after": "।",
                   "translation": "Thank you very much.",
                   "answer": "धन्यवाद",
-                  "options": ["धन्यवाद", "होइन", "नाम", "घर"],
+                  "options": [
+                    "धन्यवाद",
+                    "होइन",
+                    "नाम",
+                    "घर"
+                  ],
                   "explanation": "धेरै धन्यवाद (dherai dhanyabād) means 'Thank you very much'."
                 }
               ]
@@ -234,7 +649,12 @@
                   "type": "multiple_choice",
                   "vocab_id": "ne_v4",
                   "prompt": "माफ गर्नुहोस् (maaf gar-nu-hos)",
-                  "options": ["Excuse me / Sorry", "Good morning", "See you again", "Yes"],
+                  "options": [
+                    "Excuse me / Sorry",
+                    "Good morning",
+                    "See you again",
+                    "Yes"
+                  ],
                   "correct_index": 0,
                   "explanation": "माफ गर्नुहोस् is the polite way to say 'Excuse me' or 'I am sorry'."
                 },
@@ -245,7 +665,14 @@
                   "prompt": "My name is Maya.",
                   "prompt_lang": "en",
                   "answer": "मेरो नाम माया हो",
-                  "word_bank": ["मेरो", "नाम", "माया", "हो", "होइन", "सन्चै"],
+                  "word_bank": [
+                    "मेरो",
+                    "नाम",
+                    "माया",
+                    "हो",
+                    "होइन",
+                    "सन्चै"
+                  ],
                   "explanation": "Nepali puts the verb हो (is) at the end: मेरो नाम माया हो."
                 },
                 {
@@ -253,7 +680,12 @@
                   "type": "multiple_choice",
                   "vocab_id": "ne_v8",
                   "prompt": "फेरि भेटौंला (phe-ri bhe-taun-la)",
-                  "options": ["Thank you", "See you again", "Water", "How are you?"],
+                  "options": [
+                    "Thank you",
+                    "See you again",
+                    "Water",
+                    "How are you?"
+                  ],
                   "correct_index": 1,
                   "explanation": "फेरि भेटौंला literally means 'We shall meet again'."
                 },
@@ -265,7 +697,12 @@
                   "sentence_after": " विक्रम हो।",
                   "translation": "My name is Bikram.",
                   "answer": "नाम",
-                  "options": ["नाम", "होइन", "धन्यवाद", "फेरि"],
+                  "options": [
+                    "नाम",
+                    "होइन",
+                    "धन्यवाद",
+                    "फेरि"
+                  ],
                   "explanation": "नाम (nām) means 'name'."
                 },
                 {
@@ -274,10 +711,22 @@
                   "vocab_id": "ne_v4",
                   "prompt": "Match these polite phrases",
                   "pairs": [
-                    {"es": "माफ गर्नुहोस्", "en": "Excuse me"},
-                    {"es": "मेरो नाम", "en": "My name"},
-                    {"es": "सन्चै छ", "en": "I am well"},
-                    {"es": "फेरि भेटौंला", "en": "See you again"}
+                    {
+                      "es": "माफ गर्नुहोस्",
+                      "en": "Excuse me"
+                    },
+                    {
+                      "es": "मेरो नाम",
+                      "en": "My name"
+                    },
+                    {
+                      "es": "सन्चै छ",
+                      "en": "I am well"
+                    },
+                    {
+                      "es": "फेरि भेटौंला",
+                      "en": "See you again"
+                    }
                   ],
                   "explanation": "You have mastered polite Nepali introductions!"
                 }
@@ -308,13 +757,23 @@
                 "meaning": "to need / want",
                 "tense": "Polite Request",
                 "rows": [
-                  {"pronoun": "मलाई पानी (I … water)", "form": "चाहिन्छ (chāhincha)"},
-                  {"pronoun": "मलाई चिया (I … tea)", "form": "चाहिन्छ (chāhincha)"}
+                  {
+                    "pronoun": "मलाई पानी (I … water)",
+                    "form": "चाहिन्छ (chāhincha)"
+                  },
+                  {
+                    "pronoun": "मलाई चिया (I … tea)",
+                    "form": "चाहिन्छ (chāhincha)"
+                  }
                 ]
               }
             ],
             "key_phrases": [
-              {"es": "खाना मिठो छ", "en": "The food is delicious", "note": "Warm compliment to a host"}
+              {
+                "es": "खाना मिठो छ",
+                "en": "The food is delicious",
+                "note": "Warm compliment to a host"
+              }
             ],
             "tips": [
               "In Devanagari numerals: १ (1), २ (2), ३ (3), ४ (4), ५ (5)."
@@ -328,7 +787,52 @@
               "phonetic": "paa-nee",
               "pos": "noun",
               "example_es": "मलाई पानी चाहिन्छ।",
-              "example_en": "I need water."
+              "example_en": "I need water.",
+              "audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v9",
+                "unit_id": "ne_u2",
+                "text": "पानी",
+                "ipa": "paniː",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/words/ne_v9.wav",
+                "pack_relative_path": "words/ne_v9.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 179,
+                "rms_dbfs": -13.59,
+                "size_bytes": 7926,
+                "sha256": "3b296eb485ca53d2ca40ec64980ec48adffdfa5dd5c8b4dd622d9fab006abaac",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              },
+              "sentence_audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v9_ex",
+                "parent_vocab_id": "ne_v9",
+                "unit_id": "ne_u2",
+                "text": "मलाई पानी चाहिन्छ।",
+                "ipa": "mʌlaiː paniː tʃaɦintʃʰʌ.",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/sentences/ne_v9_ex.wav",
+                "pack_relative_path": "sentences/ne_v9_ex.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 875,
+                "rms_dbfs": -15.53,
+                "size_bytes": 38638,
+                "sha256": "0a0f12fb0d7001322f591f2cef266d5ec06b63de02474855d1eef4a0e48603d7",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "ne_v10",
@@ -337,7 +841,52 @@
               "phonetic": "chi-yaa",
               "pos": "noun",
               "example_es": "चिया मिठो छ।",
-              "example_en": "The tea is delicious."
+              "example_en": "The tea is delicious.",
+              "audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v10",
+                "unit_id": "ne_u2",
+                "text": "चिया",
+                "ipa": "tʃija",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/words/ne_v10.wav",
+                "pack_relative_path": "words/ne_v10.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 183,
+                "rms_dbfs": -9.15,
+                "size_bytes": 8130,
+                "sha256": "255c6c921762f9f6af3856594be67c1b297aea4d1bf57339bb5447b76f6cce0e",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              },
+              "sentence_audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v10_ex",
+                "parent_vocab_id": "ne_v10",
+                "unit_id": "ne_u2",
+                "text": "चिया मिठो छ।",
+                "ipa": "tʃija miʈʰo tʃʰʌ.",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/sentences/ne_v10_ex.wav",
+                "pack_relative_path": "sentences/ne_v10_ex.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 457,
+                "rms_dbfs": -9.12,
+                "size_bytes": 20210,
+                "sha256": "b612cc9464ccd60e861b96db45863c6dc5d2708778faf0874d6cb9c05cce87db",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "ne_v11",
@@ -346,7 +895,52 @@
               "phonetic": "khaa-naa",
               "pos": "noun",
               "example_es": "खाना मिठो छ।",
-              "example_en": "The food is delicious."
+              "example_en": "The food is delicious.",
+              "audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v11",
+                "unit_id": "ne_u2",
+                "text": "खाना",
+                "ipa": "kʰana",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/words/ne_v11.wav",
+                "pack_relative_path": "words/ne_v11.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 181,
+                "rms_dbfs": -6.98,
+                "size_bytes": 8028,
+                "sha256": "bd1122ff086b90e81644ce81f186af6af25b26749344df0fd22b4f03182d7b7c",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              },
+              "sentence_audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v11_ex",
+                "parent_vocab_id": "ne_v11",
+                "unit_id": "ne_u2",
+                "text": "खाना मिठो छ।",
+                "ipa": "kʰana miʈʰo tʃʰʌ.",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/sentences/ne_v11_ex.wav",
+                "pack_relative_path": "sentences/ne_v11_ex.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 606,
+                "rms_dbfs": -13.71,
+                "size_bytes": 26764,
+                "sha256": "af438118778f82f402f6e39cd0b26619963b1afa3dc9ab9ddef909371f477bfd",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "ne_v12",
@@ -355,7 +949,52 @@
               "phonetic": "ghar",
               "pos": "noun",
               "example_es": "मेरो घर नेपालमा छ।",
-              "example_en": "My home is in Nepal."
+              "example_en": "My home is in Nepal.",
+              "audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v12",
+                "unit_id": "ne_u2",
+                "text": "घर",
+                "ipa": "ɡɦʌɾ",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/words/ne_v12.wav",
+                "pack_relative_path": "words/ne_v12.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 91,
+                "rms_dbfs": -9.68,
+                "size_bytes": 4036,
+                "sha256": "fcc95dc05df034e8614bd2187058c72218177bdeb22196df03fd687e405a3731",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              },
+              "sentence_audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v12_ex",
+                "parent_vocab_id": "ne_v12",
+                "unit_id": "ne_u2",
+                "text": "मेरो घर नेपालमा छ।",
+                "ipa": "meɾo ɡɦʌɾ nepalʌma tʃʰʌ.",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/sentences/ne_v12_ex.wav",
+                "pack_relative_path": "sentences/ne_v12_ex.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 826,
+                "rms_dbfs": -10.85,
+                "size_bytes": 36488,
+                "sha256": "2c6df37273716c9e6811cdee72b3acd0de5555c81389e9fd285ca66991b96e69",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "ne_v13",
@@ -364,7 +1003,52 @@
               "phonetic": "ek",
               "pos": "number",
               "example_es": "एक कप चिया।",
-              "example_en": "One cup of tea."
+              "example_en": "One cup of tea.",
+              "audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v13",
+                "unit_id": "ne_u2",
+                "text": "एक",
+                "ipa": "ekʌ",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/words/ne_v13.wav",
+                "pack_relative_path": "words/ne_v13.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 93,
+                "rms_dbfs": -7.83,
+                "size_bytes": 4138,
+                "sha256": "acb0e96ecd58a990cfdccff291fb22ea6285261504716c7697dd301fa7002a0d",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              },
+              "sentence_audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v13_ex",
+                "parent_vocab_id": "ne_v13",
+                "unit_id": "ne_u2",
+                "text": "एक कप चिया।",
+                "ipa": "ekʌ kʌp tʃija.",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/sentences/ne_v13_ex.wav",
+                "pack_relative_path": "sentences/ne_v13_ex.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 408,
+                "rms_dbfs": -15.43,
+                "size_bytes": 18058,
+                "sha256": "46cbc862fd74e68a7e38fd1697892654cfbd83726e5eb2278ffe7693aff17db8",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "ne_v14",
@@ -373,7 +1057,52 @@
               "phonetic": "du-ee",
               "pos": "number",
               "example_es": "दुई गिलास पानी।",
-              "example_en": "Two glasses of water."
+              "example_en": "Two glasses of water.",
+              "audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v14",
+                "unit_id": "ne_u2",
+                "text": "दुई",
+                "ipa": "d̪uiː",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/words/ne_v14.wav",
+                "pack_relative_path": "words/ne_v14.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 135,
+                "rms_dbfs": -12.45,
+                "size_bytes": 5980,
+                "sha256": "8d328640dfc37af5f5f3dfd8eeba284ab0593617760aa521ee9534872afb09b8",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              },
+              "sentence_audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v14_ex",
+                "parent_vocab_id": "ne_v14",
+                "unit_id": "ne_u2",
+                "text": "दुई गिलास पानी।",
+                "ipa": "d̪uiː ɡilas paniː.",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/sentences/ne_v14_ex.wav",
+                "pack_relative_path": "sentences/ne_v14_ex.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 597,
+                "rms_dbfs": -9.07,
+                "size_bytes": 26356,
+                "sha256": "562e08006d2e1478330d55546d49fba3ed0df3c25e70668ac28a2bd75739d103",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "ne_v15",
@@ -382,7 +1111,52 @@
               "phonetic": "teen",
               "pos": "number",
               "example_es": "तीन साथी।",
-              "example_en": "Three friends."
+              "example_en": "Three friends.",
+              "audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v15",
+                "unit_id": "ne_u2",
+                "text": "तीन",
+                "ipa": "t̪iːn",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/words/ne_v15.wav",
+                "pack_relative_path": "words/ne_v15.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 142,
+                "rms_dbfs": -13.83,
+                "size_bytes": 6290,
+                "sha256": "78f27990ed8e936abe1acc6552707bfd26b5a2ba686ef0966e6f73e7f5d3e78f",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              },
+              "sentence_audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v15_ex",
+                "parent_vocab_id": "ne_v15",
+                "unit_id": "ne_u2",
+                "text": "तीन साथी।",
+                "ipa": "t̪iːn sat̪ʰiː.",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/sentences/ne_v15_ex.wav",
+                "pack_relative_path": "sentences/ne_v15_ex.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 513,
+                "rms_dbfs": -9.08,
+                "size_bytes": 22670,
+                "sha256": "69883df4b17819c50414aaf176eed760ef65fbf5f0ceeb4995eced207d92accb",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             },
             {
               "id": "ne_v16",
@@ -391,7 +1165,52 @@
               "phonetic": "mi-tho",
               "pos": "adjective",
               "example_es": "यो खाना धेरै मिठो छ।",
-              "example_en": "This food is very delicious."
+              "example_en": "This food is very delicious.",
+              "audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v16",
+                "unit_id": "ne_u2",
+                "text": "मिठो",
+                "ipa": "miʈʰo",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/words/ne_v16.wav",
+                "pack_relative_path": "words/ne_v16.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 176,
+                "rms_dbfs": -13.48,
+                "size_bytes": 7822,
+                "sha256": "721fcd306fbab9f3868a12d434a5a9bd4f99fd45db4596a899b1d4b10aa28fd2",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              },
+              "sentence_audio": {
+                "language_id": "ne",
+                "dialect": "ne-NP",
+                "word_id": "ne_v16_ex",
+                "parent_vocab_id": "ne_v16",
+                "unit_id": "ne_u2",
+                "text": "यो खाना धेरै मिठो छ।",
+                "ipa": "jo kʰana d̪ɦeɾʌi miʈʰo tʃʰʌ.",
+                "audio_source": "synthetic_tts_piper_ne_np_chitwan_int8",
+                "audio_path": "assets/audio_packs/nepali/sentences/ne_v16_ex.wav",
+                "pack_relative_path": "sentences/ne_v16_ex.wav",
+                "tts_model": "vits-piper-ne_NP-chitwan-medium-int8",
+                "is_synthetic": true,
+                "voice_verified": false,
+                "audio_available": true,
+                "sample_rate_hz": 22050,
+                "duration_ms": 875,
+                "rms_dbfs": -18.5,
+                "size_bytes": 38638,
+                "sha256": "8b77dfe299156c352aea34743d1750a8b9d5d1b276a78a3977a8c14fd46e1421",
+                "license": "CC0-1.0",
+                "verification_status": "AWAITING_NATIVE_REVIEW"
+              }
             }
           ],
           "lessons": [
@@ -407,7 +1226,12 @@
                   "type": "multiple_choice",
                   "vocab_id": "ne_v9",
                   "prompt": "पानी (paa-nee)",
-                  "options": ["Tea", "Water", "House", "Three"],
+                  "options": [
+                    "Tea",
+                    "Water",
+                    "House",
+                    "Three"
+                  ],
                   "correct_index": 1,
                   "explanation": "पानी (pānī) means 'water'."
                 },
@@ -416,7 +1240,12 @@
                   "type": "multiple_choice",
                   "vocab_id": "ne_v10",
                   "prompt": "चिया (chi-yaa)",
-                  "options": ["Tea", "Food", "Name", "Hello"],
+                  "options": [
+                    "Tea",
+                    "Food",
+                    "Name",
+                    "Hello"
+                  ],
                   "correct_index": 0,
                   "explanation": "चिया (chiyā) means 'tea'."
                 },
@@ -427,7 +1256,13 @@
                   "prompt": "The food is delicious.",
                   "prompt_lang": "en",
                   "answer": "खाना मिठो छ",
-                  "word_bank": ["खाना", "मिठो", "छ", "पानी", "एक"],
+                  "word_bank": [
+                    "खाना",
+                    "मिठो",
+                    "छ",
+                    "पानी",
+                    "एक"
+                  ],
                   "explanation": "खाना मिठो छ (khānā miṭho cha) means 'The food is delicious'."
                 },
                 {
@@ -436,10 +1271,22 @@
                   "vocab_id": "ne_v9",
                   "prompt": "Match the everyday Nepali words",
                   "pairs": [
-                    {"es": "पानी", "en": "Water"},
-                    {"es": "चिया", "en": "Tea"},
-                    {"es": "खाना", "en": "Food"},
-                    {"es": "घर", "en": "Home"}
+                    {
+                      "es": "पानी",
+                      "en": "Water"
+                    },
+                    {
+                      "es": "चिया",
+                      "en": "Tea"
+                    },
+                    {
+                      "es": "खाना",
+                      "en": "Food"
+                    },
+                    {
+                      "es": "घर",
+                      "en": "Home"
+                    }
                   ],
                   "explanation": "Excellent!"
                 },
@@ -451,7 +1298,12 @@
                   "sentence_after": " छ।",
                   "translation": "The tea is delicious.",
                   "answer": "मिठो",
-                  "options": ["मिठो", "घर", "दुई", "होइन"],
+                  "options": [
+                    "मिठो",
+                    "घर",
+                    "दुई",
+                    "होइन"
+                  ],
                   "explanation": "मिठो (miṭho) means 'delicious' or 'sweet'."
                 }
               ]
@@ -469,10 +1321,22 @@
                   "vocab_id": "ne_v13",
                   "prompt": "Match the Nepali numbers",
                   "pairs": [
-                    {"es": "एक", "en": "One (१)"},
-                    {"es": "दुई", "en": "Two (२)"},
-                    {"es": "तीन", "en": "Three (३)"},
-                    {"es": "घर", "en": "Home"}
+                    {
+                      "es": "एक",
+                      "en": "One (१)"
+                    },
+                    {
+                      "es": "दुई",
+                      "en": "Two (२)"
+                    },
+                    {
+                      "es": "तीन",
+                      "en": "Three (३)"
+                    },
+                    {
+                      "es": "घर",
+                      "en": "Home"
+                    }
                   ],
                   "explanation": "एक (1), दुई (2), तीन (3)!"
                 },
@@ -483,7 +1347,13 @@
                   "prompt": "One cup of tea.",
                   "prompt_lang": "en",
                   "answer": "एक कप चिया",
-                  "word_bank": ["एक", "कप", "चिया", "तीन", "घर"],
+                  "word_bank": [
+                    "एक",
+                    "कप",
+                    "चिया",
+                    "तीन",
+                    "घर"
+                  ],
                   "explanation": "एक कप चिया (ek kap chiyā) means 'One cup of tea'."
                 },
                 {
@@ -494,7 +1364,12 @@
                   "sentence_after": " नेपालमा छ।",
                   "translation": "My home is in Nepal.",
                   "answer": "घर",
-                  "options": ["घर", "पानी", "एक", "मिठो"],
+                  "options": [
+                    "घर",
+                    "पानी",
+                    "एक",
+                    "मिठो"
+                  ],
                   "explanation": "घर (ghar) means 'home' or 'house'."
                 },
                 {
@@ -502,7 +1377,12 @@
                   "type": "multiple_choice",
                   "vocab_id": "ne_v15",
                   "prompt": "तीन (teen)",
-                  "options": ["One", "Two", "Three", "Water"],
+                  "options": [
+                    "One",
+                    "Two",
+                    "Three",
+                    "Water"
+                  ],
                   "correct_index": 2,
                   "explanation": "तीन (tīn) means 'three'."
                 }

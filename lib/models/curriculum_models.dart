@@ -257,6 +257,7 @@ class VocabItem {
   final String source;
   final String verificationStatus;
   final AudioClipMetadata? audio;
+  final AudioClipMetadata? sentenceAudio;
 
   const VocabItem({
     required this.id,
@@ -272,6 +273,7 @@ class VocabItem {
     this.source = '',
     this.verificationStatus = '',
     this.audio,
+    this.sentenceAudio,
   });
 
   factory VocabItem.fromJson(
@@ -280,6 +282,7 @@ class VocabItem {
     required String cefr,
   }) {
     final rawAudio = json['audio'];
+    final rawSentAudio = json['sentence_audio'];
     return VocabItem(
       id: json['id'] as String,
       spanish: json['es'] as String,
@@ -295,6 +298,9 @@ class VocabItem {
       verificationStatus: json['verification_status'] as String? ?? '',
       audio: rawAudio is Map<String, dynamic>
           ? AudioClipMetadata.fromJson(rawAudio)
+          : null,
+      sentenceAudio: rawSentAudio is Map<String, dynamic>
+          ? AudioClipMetadata.fromJson(rawSentAudio)
           : null,
     );
   }

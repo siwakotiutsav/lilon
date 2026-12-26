@@ -1,0 +1,5 @@
+{
+  "language_id": "ne",
+  "license": "CC0-1.0",
+  "synthetic_notice": "All 32 WAV clips were synthesized via sherpa-onnx Piper Chitwan int8 (CC0-1.0) and await native Nepali speaker review."
+}

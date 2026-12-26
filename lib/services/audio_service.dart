@@ -16,6 +16,7 @@ import 'whisper_model_manager.dart';
 
 enum AudioPlaybackSource {
   nativeRecording,
+  audioPackClip,
   offlineSherpaTts,
   androidSystemTts,
   onlineTts,
@@ -378,13 +379,13 @@ class AudioService {
 
     try {
       // -----------------------------------------------------------------------
-      // PRIORITY 1: Verified native-speaker recording (local file or asset)
+      // PRIORITY 1: Verified native-speaker recording OR pre-generated audio pack clip
       // -----------------------------------------------------------------------
       if (audioClip != null &&
           audioClip.audioAvailable &&
-          audioClip.voiceVerified &&
           audioClip.audioPath != null &&
-          audioClip.audioPath!.isNotEmpty) {
+          audioClip.audioPath!.isNotEmpty &&
+          (audioClip.voiceVerified || audioClip.isSynthetic)) {
         final path = audioClip.audioPath!;
         try {
           if (path.startsWith('assets/')) {
@@ -394,13 +395,21 @@ class AudioService {
           } else {
             throw FileSystemException('Missing audio clip', path);
           }
-          return const AudioPlaybackResult(
+          if (audioClip.voiceVerified && !audioClip.isSynthetic) {
+            return const AudioPlaybackResult(
+              played: true,
+              source: AudioPlaybackSource.nativeRecording,
+              message: 'Playing verified native recording',
+            );
+          }
+          return AudioPlaybackResult(
             played: true,
-            source: AudioPlaybackSource.nativeRecording,
-            message: 'Playing verified native recording',
+            source: AudioPlaybackSource.audioPackClip,
+            message:
+                'Playing offline audio pack (${audioClip.ttsModel ?? "synthetic"} • awaiting native review)',
           );
         } catch (e) {
-          debugPrint('Native clip playback fallback notice: $e');
+          debugPrint('Audio pack clip playback fallback notice: $e');
         }
       }
 

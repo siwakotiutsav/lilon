@@ -10,16 +10,16 @@ LILON (*working brand name pending final trademark clearance*) is a **noncommerc
 
 ---
 
-## Universal Multilingual Audio & Speech Architecture (v3.3.0)
-- **Nepali Audio Fixed (`ne-NP`):** Nepali lessons now speak words and sentences aloud via a 5-tier universal audio router:
-  1. Verified native-speaker recordings (local/bundled audio clips)
-  2. On-demand offline **`sherpa-onnx` Piper neural TTS** (`vits-piper-ne_NP-chitwan-medium-int8`, **20.2 MB**, `CC0-1.0` — using `NepaliDevanagariPhonemizer` with `OfflineTtsGenerationConfig.phonemeCodepoints` so it works 100% offline on `sherpa_onnx` v2.0+ without GPL `espeak-ng`)
-  3. Strictly validated Android system TTS (`ne-NP` only — **never** substitutes Hindi or Spanish!)
-  4. Optional online TTS (disabled by default)
-  5. Honest unavailable message (`"Pronunciation audio is not available for this lesson yet."`)
-- **Tap-to-Hear, Replay & Speed Controls (`0.75x` / `1.0x` / `1.25x`):** Integrated across Lesson Cards, Dictionary, Guidebooks, and Practice Hub with loading states and non-overlapping playback.
-- **Gopi the Parrot Speaking & Comparison Companion:** Learners can hear reference audio, record their own voice, and replay to compare side-by-side without fabricated pronunciation percentages.
-- **24-Language Capability Matrix:** See [`docs/LANGUAGE_SPEECH_CAPABILITIES.md`](docs/LANGUAGE_SPEECH_CAPABILITIES.md) for verified model availability, licenses, download sizes, and `WORKING` / `EXPERIMENTAL` / `NATIVE REVIEW REQUIRED` / `UNAVAILABLE` status across all 20 Nepal + 4 core languages.
+## Universal Multilingual Audio, Real Nepali Audio Pack & Recording Studio (v3.4.0)
+- **Real Synthesized Offline Nepali Audio Pack (`audio_packs/nepali/` + `assets/audio_packs/nepali/`):** **32 real, silence-trimmed, `-1.5 dBFS` normalized 22.05 kHz WAV clips** (16 words + 16 example sentences) synthesized via `sherpa-onnx` v2.0.4 (`vits-piper-ne_NP-chitwan-medium-int8`, `CC0-1.0`) using `NepaliDevanagariPhonemizer`. Plays immediately offline out of the box (honestly marked `is_synthetic: true`, `AWAITING_NATIVE_REVIEW`).
+- **20-Language Extensible `audio_packs/` Structure:** Every one of LILON's 20 Nepal languages has a clean `audio_packs/<language>/` manifest, source/license record, and real native-speaker recording prompts (`recording_prompts.json`) with **zero fake audio** in unsupported languages.
+- **Native-Speaker Recording & Community Review Studio:** Built directly into **Practice Hub → Native Speaker Recording Studio** (`ContributorStudioScreen` + `NativeRecordingStore`): select language & dialect, record & replay, confirm explicit speaker consent & license (`CC0-1.0` / `CC-BY-4.0`), submit into `PENDING_REVIEW`, and review/approve/export manifests without ever auto-publishing.
+- **Reproducible Pipelines & Discovery Registry:**
+  - Speech dataset discovery registry: [`docs/speech_resource_registry.json`](docs/speech_resource_registry.json) (auditing OpenSLR 143/54/43, Mozilla Data Collective Nwāchā Munā, FLEURS, Common Voice, AI4Bharat IndicVoices, and Meta MMS-TTS)
+  - Audio generation & DSP pipeline: [`tool/generate_audio_packs.dart`](tool/generate_audio_packs.dart)
+  - Language-specific TTS training & export pipeline: [`tool/train_tts_pipeline.py`](tool/train_tts_pipeline.py)
+  - 24-Language Capability Matrix: [`docs/LANGUAGE_SPEECH_CAPABILITIES.md`](docs/LANGUAGE_SPEECH_CAPABILITIES.md)
+- **5-Tier Universal Audio Router & Speeds (`0.75x` / `1.0x` / `1.25x`):** Verified Native Recording → Pre-Generated Language Audio Pack → Live Offline `sherpa-onnx` TTS → Strictly Validated Android System TTS (zero wrong-language fallback!) → Honest unavailable notice, plus Gopi the Parrot Listen → Record → Replay → Compare.
 
 ## Downloadable Language Courses (v3.2.0–v3.3.0)
 

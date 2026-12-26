@@ -1,0 +1,232 @@
+{
+  "language_id": "maithili",
+  "dialect_id": "mai_nepal_standard",
+  "prompt_count": 25,
+  "prompts": [
+    {
+      "word_id": "maithili_v1",
+      "text": "हँ",
+      "transliteration": "",
+      "english": "Yes",
+      "nepali": "",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v2",
+      "text": "धन्यवाद",
+      "transliteration": "",
+      "english": "Thank you",
+      "nepali": "",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v3",
+      "text": "बधाई",
+      "transliteration": "",
+      "english": "Congratulations",
+      "nepali": "",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v4",
+      "text": "प्रणाम",
+      "transliteration": "",
+      "english": "Hello",
+      "nepali": "",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v5",
+      "text": "केना छी अहाँ",
+      "transliteration": "",
+      "english": "How are you",
+      "nepali": "",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v6",
+      "text": "हमर नाम टॉम छी",
+      "transliteration": "",
+      "english": "My name is Tom",
+      "nepali": "",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v7",
+      "text": "हम ठीक छी, धन्यवाद",
+      "transliteration": "",
+      "english": "I'm fine, thank you",
+      "nepali": "",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v8",
+      "text": "nahī̃",
+      "transliteration": "n̪ʌhĩː",
+      "english": "No",
+      "nepali": "hōina",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v9",
+      "text": "ई",
+      "transliteration": "",
+      "english": "(proximal) this one; he; she; it",
+      "nepali": "",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v10",
+      "text": "ऊ",
+      "transliteration": "",
+      "english": "(distal) that one; he; she; that",
+      "nepali": "",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v11",
+      "text": "ए",
+      "transliteration": "",
+      "english": "(proximal, honorific) this one; he; she; this",
+      "nepali": "",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v12",
+      "text": "ओ",
+      "transliteration": "",
+      "english": "(distal, honorific) that one; he; she; that",
+      "nepali": "",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v13",
+      "text": "अहाँ",
+      "transliteration": "",
+      "english": "(honorific) you",
+      "nepali": "",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v14",
+      "text": "तोह",
+      "transliteration": "",
+      "english": "(nonhonorific) you",
+      "nepali": "",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v15",
+      "text": "k’assī",
+      "transliteration": "kʰʌssiː",
+      "english": "He goat",
+      "nepali": "bōkō",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v16",
+      "text": "kē",
+      "transliteration": "keː",
+      "english": "Who?",
+      "nepali": "kun",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v17",
+      "text": "kōn",
+      "transliteration": "koːn̪",
+      "english": "What?",
+      "nepali": "kyā",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v18",
+      "text": "kiaik",
+      "transliteration": "kiaik",
+      "english": "Why?",
+      "nepali": "kyena",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v19",
+      "text": "mē̃",
+      "transliteration": "mẽː",
+      "english": "I",
+      "nepali": "ma",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v20",
+      "text": "mōr",
+      "transliteration": "moːr",
+      "english": "My",
+      "nepali": "mērō",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v21",
+      "text": "ham sab’",
+      "transliteration": "hʌmsʌbʰ",
+      "english": "We",
+      "nepali": "hāmi",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v22",
+      "text": "hamarā sabahik",
+      "transliteration": "hʌmʌrʌːsʌbʌhik",
+      "english": "Our",
+      "nepali": "hāmrō",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v23",
+      "text": "tō̃h sab’",
+      "transliteration": "t̪õːhsʌbʰ",
+      "english": "You",
+      "nepali": "timi",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v24",
+      "text": "ham t’ikáh^ü",
+      "transliteration": "hʌmt̪ʰikáhy",
+      "english": "I am",
+      "nepali": "ma ch’u",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "maithili_v25",
+      "text": "ō t’īk",
+      "transliteration": "oːt̪ʰiːk",
+      "english": "He is",
+      "nepali": "tyō ch’a",
+      "dialect_id": "mai_nepal_standard",
+      "recording_status": "NEEDED"
+    }
+  ]
+}

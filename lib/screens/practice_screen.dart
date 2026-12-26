@@ -11,6 +11,7 @@ import '../widgets/pulsing_audio_button.dart';
 import '../widgets/spanish_accent_bar.dart';
 import '../widgets/speaking_exercise_panel.dart';
 import '../widgets/tactile_button.dart';
+import 'contributor_studio_screen.dart';
 import 'tutor_screen.dart';
 
 class PracticeScreen extends StatelessWidget {
@@ -172,6 +173,22 @@ class PracticeScreen extends StatelessWidget {
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
               builder: (_) => _FlashcardScreen(appState: appState),
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+
+        // 5. Native-Speaker Pronunciation Recording & Review Studio
+        _PracticeCard(
+          title: 'Native Speaker Recording Studio',
+          subtitle:
+              'Contribute or review authentic native-speaker pronunciation recordings across all 20 Nepal languages (consent & review gated).',
+          badge: 'COMMUNITY AUDIO',
+          color: AppColors.emeraldDark,
+          icon: Icons.record_voice_over_rounded,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => ContributorStudioScreen(appState: appState),
             ),
           ),
         ),

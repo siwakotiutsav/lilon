@@ -269,8 +269,20 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
                             if (v.exampleEs.isNotEmpty) ...[
                               const Divider(height: 16),
                               InkWell(
-                                onTap: () =>
-                                    widget.appState.audio.speak(v.exampleEs),
+                                onTap: () async {
+                                  final res =
+                                      await widget.appState.speakTargetText(
+                                    v.exampleEs,
+                                    audioClip: v.sentenceAudio,
+                                  );
+                                  if (!res.played && context.mounted) {
+                                    ScaffoldMessenger.of(context)
+                                      ..hideCurrentSnackBar()
+                                      ..showSnackBar(
+                                        SnackBar(content: Text(res.message)),
+                                      );
+                                  }
+                                },
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [

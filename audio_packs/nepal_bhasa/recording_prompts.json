@@ -1,0 +1,232 @@
+{
+  "language_id": "nepal_bhasa",
+  "dialect_id": "new_kathmandu_patan",
+  "prompt_count": 25,
+  "prompts": [
+    {
+      "word_id": "nepal_bhasa_v1",
+      "text": "थ्व",
+      "transliteration": "thva",
+      "english": "This",
+      "nepali": "",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v2",
+      "text": "ji",
+      "transliteration": "dʒi",
+      "english": "I",
+      "nepali": "ma",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v3",
+      "text": "cha",
+      "transliteration": "tʃʰa",
+      "english": "Thou",
+      "nepali": "ta̩",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v4",
+      "text": "jhi:",
+      "transliteration": "dʒʱiː",
+      "english": "We (incl)",
+      "nepali": "hāmi",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v5",
+      "text": "wa",
+      "transliteration": "wa",
+      "english": "That",
+      "nepali": "tio",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v6",
+      "text": "ma-",
+      "transliteration": "ma",
+      "english": "Not",
+      "nepali": "nāi̩",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v7",
+      "text": "misā",
+      "transliteration": "misaː",
+      "english": "Woman",
+      "nepali": "swāsni mānche",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v8",
+      "text": "manu",
+      "transliteration": "manu",
+      "english": "Person",
+      "nepali": "mānis",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v9",
+      "text": "nā",
+      "transliteration": "naː",
+      "english": "Name",
+      "nepali": "io",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v10",
+      "text": "wo",
+      "transliteration": "wo",
+      "english": "He or she [third person singular]",
+      "nepali": "",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v11",
+      "text": "dʑi",
+      "transliteration": "dʑi",
+      "english": "I [first person singular]",
+      "nepali": "",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v12",
+      "text": "nã",
+      "transliteration": "nã",
+      "english": "The name",
+      "nepali": "",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v13",
+      "text": "अजा",
+      "transliteration": "",
+      "english": "Paternal grandfather",
+      "nepali": "",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v14",
+      "text": "अबु",
+      "transliteration": "",
+      "english": "Father",
+      "nepali": "",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v15",
+      "text": "जुजु",
+      "transliteration": "",
+      "english": "King, monarch",
+      "nepali": "",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v16",
+      "text": "माँ",
+      "transliteration": "",
+      "english": "Mother",
+      "nepali": "",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v17",
+      "text": "मचा",
+      "transliteration": "",
+      "english": "Child",
+      "nepali": "",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v18",
+      "text": "मिजंमचा",
+      "transliteration": "",
+      "english": "Boy, male child",
+      "nepali": "",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v19",
+      "text": "मिसामचा",
+      "transliteration": "",
+      "english": "Girl, female child",
+      "nepali": "",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v20",
+      "text": "म्ह्याय्",
+      "transliteration": "",
+      "english": "Daughter",
+      "nepali": "",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v21",
+      "text": "simsim",
+      "transliteration": "simsim",
+      "english": "Old (of person)",
+      "nepali": "",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v22",
+      "text": "tɕʰɔ",
+      "transliteration": "tɕʰɔ",
+      "english": "Thou [second person singular]",
+      "nepali": "",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v23",
+      "text": "misa",
+      "transliteration": "misa",
+      "english": "The woman",
+      "nepali": "",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v24",
+      "text": "kaj",
+      "transliteration": "kaj",
+      "english": "The son",
+      "nepali": "",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "nepal_bhasa_v25",
+      "text": "ख्वबि",
+      "transliteration": "",
+      "english": "Tear (from one's eyes)",
+      "nepali": "",
+      "dialect_id": "new_kathmandu_patan",
+      "recording_status": "NEEDED"
+    }
+  ]
+}

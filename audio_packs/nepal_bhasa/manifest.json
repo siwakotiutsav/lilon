@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "language_id": "nepal_bhasa",
+  "folder": "nepal_bhasa",
+  "language_name": "Nepal Bhasa (Newari)",
+  "native_name": "नेपाल भाषा",
+  "dialect_id": "new_kathmandu_patan",
+  "dialect_name": "Kathmandu–Patan (Yen–Yala, new)",
+  "version": "0.1.0",
+  "status": "AWAITING_NATIVE_REVIEW",
+  "verification_status": "AWAITING_NATIVE_REVIEW",
+  "is_synthetic": false,
+  "native_recordings_count": 0,
+  "synthetic_recordings_count": 0,
+  "audio_file_count": 0,
+  "total_size_bytes": 0,
+  "candidate_resources": "Mozilla Data Collective Nwacha Muna (ASR, CC-BY-NC-4.0) & facebook/mms-tts-new (CC-BY-NC-4.0)",
+  "words": [],
+  "sentences": [],
+  "policy_note": "No fabricated or wrong-language audio is populated. Use LILON Native-Speaker Recording Studio to contribute verified recordings."
+}

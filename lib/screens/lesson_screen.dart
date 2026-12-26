@@ -1231,7 +1231,10 @@ class _LessonScreenState extends State<LessonScreen>
                             if (v.exampleEs.isNotEmpty) ...[
                               const SizedBox(height: 20),
                               InkWell(
-                                onTap: () => _playTeachAudio(v.exampleEs),
+                                onTap: () => _playTeachAudio(
+                                  v.exampleEs,
+                                  audioClip: v.sentenceAudio,
+                                ),
                                 borderRadius: BorderRadius.circular(16),
                                 child: Container(
                                   width: double.infinity,

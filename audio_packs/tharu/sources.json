@@ -1,0 +1,6 @@
+{
+  "language_id": "tharu",
+  "dialect_id": "tharu_kathoriya",
+  "candidate_speech_resources": "facebook/mms-tts-thl (Dangaura thl only — NOT compatible with Kathoriya tkt)",
+  "active_audio_sources": []
+}

@@ -150,10 +150,11 @@ class AudioClipMetadata {
   final String? audioSource;
   final String? audioPath;
   final String? ttsModel;
+  final bool isSynthetic;
   final bool voiceVerified;
   final bool audioAvailable;
   final String license;
-  final String verificationStatus; // 'verified' | 'experimental' | 'pending' | 'unavailable'
+  final String verificationStatus; // 'verified' | 'experimental' | 'AWAITING_NATIVE_REVIEW' | 'pending' | 'unavailable'
 
   const AudioClipMetadata({
     required this.languageId,
@@ -163,6 +164,7 @@ class AudioClipMetadata {
     this.audioSource,
     this.audioPath,
     this.ttsModel,
+    this.isSynthetic = false,
     this.voiceVerified = false,
     this.audioAvailable = false,
     this.license = '',
@@ -177,6 +179,7 @@ class AudioClipMetadata {
         'audio_source': audioSource,
         'audio_path': audioPath,
         'tts_model': ttsModel,
+        'is_synthetic': isSynthetic,
         'voice_verified': voiceVerified,
         'audio_available': audioAvailable,
         'license': license,
@@ -192,6 +195,7 @@ class AudioClipMetadata {
       audioSource: json['audio_source'] as String?,
       audioPath: json['audio_path'] as String?,
       ttsModel: json['tts_model'] as String?,
+      isSynthetic: (json['is_synthetic'] as bool?) ?? false,
       voiceVerified: (json['voice_verified'] as bool?) ?? false,
       audioAvailable: (json['audio_available'] as bool?) ?? false,
       license: (json['license'] as String?) ?? '',

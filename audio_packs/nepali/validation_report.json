@@ -1,0 +1,10 @@
+{
+  "language_id": "ne",
+  "validated_at_utc": "2026-12-26T00:20:29.302532Z",
+  "all_wav_headers_valid": true,
+  "all_clips_non_silent": true,
+  "audio_files_verified": 32,
+  "total_size_bytes": 656554,
+  "native_speaker_verified": false,
+  "verification_status": "AWAITING_NATIVE_REVIEW"
+}

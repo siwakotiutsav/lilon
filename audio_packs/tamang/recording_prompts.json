@@ -1,0 +1,232 @@
+{
+  "language_id": "tamang",
+  "dialect_id": "tamang_western",
+  "prompt_count": 25,
+  "prompts": [
+    {
+      "word_id": "tamang_v1",
+      "text": "ngā",
+      "transliteration": "ŋaː",
+      "english": "I",
+      "nepali": "ma",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v2",
+      "text": "'ē",
+      "transliteration": "eː",
+      "english": "Thou",
+      "nepali": "ta̩",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v3",
+      "text": "nyii",
+      "transliteration": "njiː",
+      "english": "We (incl)",
+      "nepali": "hāmi",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v4",
+      "text": "'cu",
+      "transliteration": "ˈ/tʃu",
+      "english": "This",
+      "nepali": "",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v5",
+      "text": "kyucu",
+      "transliteration": "kjucu",
+      "english": "That",
+      "nepali": "tio",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v6",
+      "text": "'khālā",
+      "transliteration": "'/kʰaːlaː",
+      "english": "Who",
+      "nepali": "ko",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v7",
+      "text": "'tā:",
+      "transliteration": "ˈ/taː",
+      "english": "What",
+      "nepali": "ke",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v8",
+      "text": "'ā-yihn",
+      "transliteration": "ˈ/aːjihn",
+      "english": "Not",
+      "nepali": "nāi̩",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v9",
+      "text": "āmāmā:",
+      "transliteration": "aːmaːmaː",
+      "english": "Woman",
+      "nepali": "swāsni mānche",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v10",
+      "text": "āpāmā:",
+      "transliteration": "aːpaːmaː",
+      "english": "Man",
+      "nepali": "logne mānche",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v11",
+      "text": "mi:h",
+      "transliteration": "miːh",
+      "english": "Person",
+      "nepali": "mānis",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v12",
+      "text": "min",
+      "transliteration": "min",
+      "english": "Name",
+      "nepali": "io",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v13",
+      "text": "'som",
+      "transliteration": "ˈ/som",
+      "english": "Three",
+      "nepali": "tin",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v14",
+      "text": "'plih",
+      "transliteration": "ˈ/plih",
+      "english": "Four",
+      "nepali": "cār",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v15",
+      "text": "'ngāh",
+      "transliteration": "ˈ/nga̤ː",
+      "english": "Five",
+      "nepali": "pānc",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v16",
+      "text": "'Tu:h",
+      "transliteration": "ˈ/ʈuːh",
+      "english": "Six",
+      "nepali": "cha",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v17",
+      "text": "'nyis",
+      "transliteration": "ˈ/njis",
+      "english": "Seven",
+      "nepali": "sāTh",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v18",
+      "text": "'preht",
+      "transliteration": "ˈ/preht",
+      "english": "Eight",
+      "nepali": "āTh",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v19",
+      "text": "'ku",
+      "transliteration": "ˈ/ku",
+      "english": "Nine",
+      "nepali": "nau",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v20",
+      "text": "'ci",
+      "transliteration": "ˈ/tʃi",
+      "english": "Ten",
+      "nepali": "das",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v21",
+      "text": "'ter:rā",
+      "transliteration": "ˈ/terraː",
+      "english": "Thirteen",
+      "nepali": "tera",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v22",
+      "text": "'unnāis",
+      "transliteration": "ˈ/unnaːis",
+      "english": "Nineteen",
+      "nepali": "unnāis",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v23",
+      "text": "khāl 'ki:h",
+      "transliteration": "kʰaːlˈ/kiːh",
+      "english": "Twenty",
+      "nepali": "bis",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v24",
+      "text": "khāl 'ki:h syi 'nyi:h",
+      "transliteration": "kʰaːlˈ/kiːhsjiˈ/njiːh",
+      "english": "Twenty-two",
+      "nepali": "bāis",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tamang_v25",
+      "text": "khāl 'ki:h syi 'ku",
+      "transliteration": "kʰaːlˈ/kiːhsjiˈ/ku",
+      "english": "Twenty-nine",
+      "nepali": "unnantis",
+      "dialect_id": "tamang_western",
+      "recording_status": "NEEDED"
+    }
+  ]
+}

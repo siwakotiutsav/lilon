@@ -175,6 +175,12 @@ class AiTutorService {
         if (v.exampleEs.isNotEmpty) {
           buf.writeln('  Example: "${v.exampleEs}" — ${v.exampleEn}');
         }
+        if (v.audio != null && v.audio!.audioAvailable) {
+          final kind = v.audio!.voiceVerified && !v.audio!.isSynthetic
+              ? 'Verified native audio'
+              : 'Offline synthetic audio (${v.audio!.ttsModel ?? 'TTS'} • awaiting native review)';
+          buf.writeln('  Audio: $kind');
+        }
         final srcLabel = v.source.isNotEmpty ? ' • ${v.source}' : '';
         final revLabel = v.verificationStatus == 'LINGUIST_REVIEW_REQUIRED'
             ? ' [Awaiting Native Review]'

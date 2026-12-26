@@ -1,0 +1,232 @@
+{
+  "language_id": "tharu",
+  "dialect_id": "tharu_kathoriya",
+  "prompt_count": 25,
+  "prompts": [
+    {
+      "word_id": "tharu_v1",
+      "text": "maĩ",
+      "transliteration": "məĩ",
+      "english": "I",
+      "nepali": "ma",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v2",
+      "text": "taĩ",
+      "transliteration": "təĩ",
+      "english": "You",
+      "nepali": "ta̩",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v3",
+      "text": "hamre",
+      "transliteration": "həmre",
+      "english": "We",
+      "nepali": "",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v4",
+      "text": "io",
+      "transliteration": "io",
+      "english": "This",
+      "nepali": "",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v5",
+      "text": "u",
+      "transliteration": "u",
+      "english": "That",
+      "nepali": "tio",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v6",
+      "text": "kon",
+      "transliteration": "kon",
+      "english": "Who",
+      "nepali": "ko",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v7",
+      "text": "ka",
+      "transliteration": "kɐ",
+      "english": "What",
+      "nepali": "ke",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v8",
+      "text": "nam",
+      "transliteration": "nɐm",
+      "english": "Name",
+      "nepali": "io",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v9",
+      "text": "sab",
+      "transliteration": "səb",
+      "english": "All",
+      "nepali": "harek",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v10",
+      "text": "dher",
+      "transliteration": "dʰer",
+      "english": "Many",
+      "nepali": "dherai",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v11",
+      "text": "ek",
+      "transliteration": "ek",
+      "english": "One",
+      "nepali": "ek",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v12",
+      "text": "dui",
+      "transliteration": "dui",
+      "english": "Two",
+      "nepali": "dui",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v13",
+      "text": "bhari",
+      "transliteration": "bʰɐri",
+      "english": "Big",
+      "nepali": "Thulo",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v14",
+      "text": "lamma",
+      "transliteration": "ləmmɐ",
+      "english": "Long",
+      "nepali": "lāmo",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v15",
+      "text": "chhhot",
+      "transliteration": "cʰot",
+      "english": "Small",
+      "nepali": "sāno",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v16",
+      "text": "lal",
+      "transliteration": "lɐl",
+      "english": "Red",
+      "nepali": "rāto",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v17",
+      "text": "set",
+      "transliteration": "set",
+      "english": "White",
+      "nepali": "seto",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v18",
+      "text": "karia",
+      "transliteration": "kəriɐ",
+      "english": "Black",
+      "nepali": "kālo",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v19",
+      "text": "nama",
+      "transliteration": "nəmɐ",
+      "english": "New",
+      "nepali": "naiā̩",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v20",
+      "text": "barhia",
+      "transliteration": "bərhiɐ",
+      "english": "Good",
+      "nepali": "asal",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v21",
+      "text": "machhari",
+      "transliteration": "məchəri",
+      "english": "Fish",
+      "nepali": "māchā",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v22",
+      "text": "anda",
+      "transliteration": "əndɐ",
+      "english": "Egg",
+      "nepali": "",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v23",
+      "text": "pial",
+      "transliteration": "piəl",
+      "english": "Drink",
+      "nepali": "piunu",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v24",
+      "text": "khaina",
+      "transliteration": "kʰəinɐ",
+      "english": "Eat",
+      "nepali": "khānu",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    },
+    {
+      "word_id": "tharu_v25",
+      "text": "pani",
+      "transliteration": "pɐni",
+      "english": "Water",
+      "nepali": "pāni",
+      "dialect_id": "tharu_kathoriya",
+      "recording_status": "NEEDED"
+    }
+  ]
+}
