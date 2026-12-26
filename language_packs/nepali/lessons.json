@@ -6,10 +6,13 @@
       "unit_id": "ne_u1",
       "lesson_id": "ne_u1_l1",
       "title": "Warm Greetings",
+      "status": "VERIFIED",
+      "origin": "verified_curriculum",
       "vocabulary_ids": [
         "ne_v1",
         "ne_v2",
-        "ne_v3"
+        "ne_v3",
+        "ne_v4"
       ],
       "exercise_count": 6
     },
@@ -17,10 +20,13 @@
       "unit_id": "ne_u1",
       "lesson_id": "ne_u1_l2",
       "title": "Polite Introductions",
+      "status": "VERIFIED",
+      "origin": "verified_curriculum",
       "vocabulary_ids": [
-        "ne_v4",
-        "ne_v7",
-        "ne_v8"
+        "ne_v1",
+        "ne_v2",
+        "ne_v3",
+        "ne_v4"
       ],
       "exercise_count": 5
     },
@@ -28,11 +34,13 @@
       "unit_id": "ne_u2",
       "lesson_id": "ne_u2_l1",
       "title": "Water, Tea & Food",
+      "status": "VERIFIED",
+      "origin": "verified_curriculum",
       "vocabulary_ids": [
         "ne_v9",
         "ne_v10",
-        "ne_v16",
-        "ne_v11"
+        "ne_v11",
+        "ne_v12"
       ],
       "exercise_count": 6
     },
@@ -40,12 +48,1639 @@
       "unit_id": "ne_u2",
       "lesson_id": "ne_u2_l2",
       "title": "Numbers 1–3 & Home",
+      "status": "VERIFIED",
+      "origin": "verified_curriculum",
       "vocabulary_ids": [
-        "ne_v13",
-        "ne_v12",
-        "ne_v15"
+        "ne_v9",
+        "ne_v10",
+        "ne_v11",
+        "ne_v12"
       ],
       "exercise_count": 4
+    },
+    {
+      "unit_id": "a1_u1",
+      "lesson_id": "a1_u1_l1",
+      "title": "Hello & Goodbye",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u1_v1",
+        "a1_u1_v2",
+        "a1_u1_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u1",
+      "lesson_id": "a1_u1_l2",
+      "title": "Time-of-Day Greetings",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u1_v3",
+        "a1_u1_v4",
+        "a1_u1_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u1",
+      "lesson_id": "a1_u1_l3",
+      "title": "Polite Essentials",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u1_v5",
+        "a1_u1_v6",
+        "a1_u1_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u1",
+      "lesson_id": "a1_u1_l4",
+      "title": "How Are You?",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u1_v7",
+        "a1_u1_v8",
+        "a1_u1_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u1",
+      "lesson_id": "a1_u1_l5",
+      "title": "Unit 1 Review",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u1_v9",
+        "a1_u1_v10",
+        "a1_u1_v1"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u2",
+      "lesson_id": "a1_u2_l1",
+      "title": "Saying Your Name",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u2_v1",
+        "a1_u2_v2",
+        "a1_u2_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u2",
+      "lesson_id": "a1_u2_l2",
+      "title": "Origins & Countries",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u2_v3",
+        "a1_u2_v4",
+        "a1_u2_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u2",
+      "lesson_id": "a1_u2_l3",
+      "title": "Using SER for Identity",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u2_v5",
+        "a1_u2_v6",
+        "a1_u2_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u2",
+      "lesson_id": "a1_u2_l4",
+      "title": "Using ESTAR for Location",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u2_v7",
+        "a1_u2_v8",
+        "a1_u2_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u2",
+      "lesson_id": "a1_u2_l5",
+      "title": "Ser vs. Estar Challenge",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u2_v9",
+        "a1_u2_v10",
+        "a1_u2_v1"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u3",
+      "lesson_id": "a1_u3_l1",
+      "title": "Numbers & Counting",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u3_v1",
+        "a1_u3_v2",
+        "a1_u3_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u3",
+      "lesson_id": "a1_u3_l2",
+      "title": "Telling Time",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u3_v3",
+        "a1_u3_v4",
+        "a1_u3_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u3",
+      "lesson_id": "a1_u3_l3",
+      "title": "Days & Schedules",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u3_v5",
+        "a1_u3_v6",
+        "a1_u3_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u3",
+      "lesson_id": "a1_u3_l4",
+      "title": "Dates & Birthdays",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u3_v7",
+        "a1_u3_v8",
+        "a1_u3_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u4",
+      "lesson_id": "a1_u4_l1",
+      "title": "Food & Drinks",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u4_v1",
+        "a1_u4_v2",
+        "a1_u4_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u4",
+      "lesson_id": "a1_u4_l2",
+      "title": "At the Café",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u4_v3",
+        "a1_u4_v4",
+        "a1_u4_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u4",
+      "lesson_id": "a1_u4_l3",
+      "title": "Ordering a Meal",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u4_v5",
+        "a1_u4_v6",
+        "a1_u4_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u4",
+      "lesson_id": "a1_u4_l4",
+      "title": "Likes with Gustar",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u4_v7",
+        "a1_u4_v8",
+        "a1_u4_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u4",
+      "lesson_id": "a1_u4_l5",
+      "title": "Restaurant Review",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u4_v9",
+        "a1_u4_v10",
+        "a1_u4_v1"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u5",
+      "lesson_id": "a1_u5_l1",
+      "title": "Meet the Family",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u5_v1",
+        "a1_u5_v2",
+        "a1_u5_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u5",
+      "lesson_id": "a1_u5_l2",
+      "title": "Possessives (Mi/Tu/Su)",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u5_v3",
+        "a1_u5_v4",
+        "a1_u5_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u5",
+      "lesson_id": "a1_u5_l3",
+      "title": "Describing People",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u5_v5",
+        "a1_u5_v6",
+        "a1_u5_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u5",
+      "lesson_id": "a1_u5_l4",
+      "title": "Family & Pets Review",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u5_v7",
+        "a1_u5_v8",
+        "a1_u5_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u6",
+      "lesson_id": "a1_u6_l1",
+      "title": "Morning Routine",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u6_v1",
+        "a1_u6_v2",
+        "a1_u6_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u6",
+      "lesson_id": "a1_u6_l2",
+      "title": "Regular Present Verbs",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u6_v3",
+        "a1_u6_v4",
+        "a1_u6_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u6",
+      "lesson_id": "a1_u6_l3",
+      "title": "Going Places with Ir",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u6_v5",
+        "a1_u6_v6",
+        "a1_u6_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u6",
+      "lesson_id": "a1_u6_l4",
+      "title": "Habits & Frequency",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u6_v7",
+        "a1_u6_v8",
+        "a1_u6_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a1_u6",
+      "lesson_id": "a1_u6_l5",
+      "title": "A1 Section Finale",
+      "cefr": "A1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a1_u6_v9",
+        "a1_u6_v10",
+        "a1_u6_v1"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u1",
+      "lesson_id": "a2_u1_l1",
+      "title": "Prices & Numbers",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u1_v1",
+        "a2_u1_v2",
+        "a2_u1_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u1",
+      "lesson_id": "a2_u1_l2",
+      "title": "At the Market",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u1_v3",
+        "a2_u1_v4",
+        "a2_u1_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u1",
+      "lesson_id": "a2_u1_l3",
+      "title": "Sizes & Comparisons",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u1_v5",
+        "a2_u1_v6",
+        "a2_u1_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u1",
+      "lesson_id": "a2_u1_l4",
+      "title": "Paying & Receipts",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u1_v7",
+        "a2_u1_v8",
+        "a2_u1_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u2",
+      "lesson_id": "a2_u2_l1",
+      "title": "Around the City",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u2_v1",
+        "a2_u2_v2",
+        "a2_u2_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u2",
+      "lesson_id": "a2_u2_l2",
+      "title": "Giving Directions",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u2_v3",
+        "a2_u2_v4",
+        "a2_u2_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u2",
+      "lesson_id": "a2_u2_l3",
+      "title": "Public Transit",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u2_v5",
+        "a2_u2_v6",
+        "a2_u2_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u2",
+      "lesson_id": "a2_u2_l4",
+      "title": "At the Airport",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u2_v7",
+        "a2_u2_v8",
+        "a2_u2_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u3",
+      "lesson_id": "a2_u3_l1",
+      "title": "Forecast & Seasons",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u3_v1",
+        "a2_u3_v2",
+        "a2_u3_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u3",
+      "lesson_id": "a2_u3_l2",
+      "title": "Dressing for Weather",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u3_v3",
+        "a2_u3_v4",
+        "a2_u3_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u3",
+      "lesson_id": "a2_u3_l3",
+      "title": "Hacer vs. Tener",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u3_v5",
+        "a2_u3_v6",
+        "a2_u3_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u3",
+      "lesson_id": "a2_u3_l4",
+      "title": "Weather & Outfit Review",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u3_v7",
+        "a2_u3_v8",
+        "a2_u3_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u4",
+      "lesson_id": "a2_u4_l1",
+      "title": "Body Parts",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u4_v1",
+        "a2_u4_v2",
+        "a2_u4_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u4",
+      "lesson_id": "a2_u4_l2",
+      "title": "What Hurts? (Doler)",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u4_v3",
+        "a2_u4_v4",
+        "a2_u4_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u4",
+      "lesson_id": "a2_u4_l3",
+      "title": "At the Doctor",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u4_v5",
+        "a2_u4_v6",
+        "a2_u4_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u4",
+      "lesson_id": "a2_u4_l4",
+      "title": "Healthy Habits",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u4_v7",
+        "a2_u4_v8",
+        "a2_u4_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u5",
+      "lesson_id": "a2_u5_l1",
+      "title": "Rooms & Furniture",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u5_v1",
+        "a2_u5_v2",
+        "a2_u5_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u5",
+      "lesson_id": "a2_u5_l2",
+      "title": "Using Hay vs. Estar",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u5_v3",
+        "a2_u5_v4",
+        "a2_u5_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u5",
+      "lesson_id": "a2_u5_l3",
+      "title": "Chores with Tener Que",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u5_v5",
+        "a2_u5_v6",
+        "a2_u5_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u5",
+      "lesson_id": "a2_u5_l4",
+      "title": "Home Life Review",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u5_v7",
+        "a2_u5_v8",
+        "a2_u5_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u6",
+      "lesson_id": "a2_u6_l1",
+      "title": "Hobbies & Sports",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u6_v1",
+        "a2_u6_v2",
+        "a2_u6_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u6",
+      "lesson_id": "a2_u6_l2",
+      "title": "Regular Preterite",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u6_v3",
+        "a2_u6_v4",
+        "a2_u6_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u6",
+      "lesson_id": "a2_u6_l3",
+      "title": "Ir & Ser in the Past",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u6_v5",
+        "a2_u6_v6",
+        "a2_u6_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u6",
+      "lesson_id": "a2_u6_l4",
+      "title": "Weekend Stories",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u6_v7",
+        "a2_u6_v8",
+        "a2_u6_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "a2_u6",
+      "lesson_id": "a2_u6_l5",
+      "title": "A2 Section Finale",
+      "cefr": "A2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "a2_u6_v9",
+        "a2_u6_v10",
+        "a2_u6_v1"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u1",
+      "lesson_id": "b1_u1_l1",
+      "title": "Childhood Memories",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u1_v1",
+        "b1_u1_v2",
+        "b1_u1_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u1",
+      "lesson_id": "b1_u1_l2",
+      "title": "Imperfect Forms",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u1_v3",
+        "b1_u1_v4",
+        "b1_u1_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u1",
+      "lesson_id": "b1_u1_l3",
+      "title": "Interrupted Actions",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u1_v5",
+        "b1_u1_v6",
+        "b1_u1_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u1",
+      "lesson_id": "b1_u1_l4",
+      "title": "Storytelling Mastery",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u1_v7",
+        "b1_u1_v8",
+        "b1_u1_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u2",
+      "lesson_id": "b1_u2_l1",
+      "title": "Future Predictions",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u2_v1",
+        "b1_u2_v2",
+        "b1_u2_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u2",
+      "lesson_id": "b1_u2_l2",
+      "title": "Irregular Future Stems",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u2_v3",
+        "b1_u2_v4",
+        "b1_u2_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u2",
+      "lesson_id": "b1_u2_l3",
+      "title": "Polite Conditional",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u2_v5",
+        "b1_u2_v6",
+        "b1_u2_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u2",
+      "lesson_id": "b1_u2_l4",
+      "title": "Dreams & Advice",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u2_v7",
+        "b1_u2_v8",
+        "b1_u2_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u3",
+      "lesson_id": "b1_u3_l1",
+      "title": "Direct Pronouns (Lo/La)",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u3_v1",
+        "b1_u3_v2",
+        "b1_u3_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u3",
+      "lesson_id": "b1_u3_l2",
+      "title": "Indirect Pronouns (Me/Le)",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u3_v3",
+        "b1_u3_v4",
+        "b1_u3_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u3",
+      "lesson_id": "b1_u3_l3",
+      "title": "Double Pronouns (Se Lo)",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u3_v5",
+        "b1_u3_v6",
+        "b1_u3_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u3",
+      "lesson_id": "b1_u3_l4",
+      "title": "Pronoun Placement Mastery",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u3_v7",
+        "b1_u3_v8",
+        "b1_u3_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u4",
+      "lesson_id": "b1_u4_l1",
+      "title": "Office & Interviews",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u4_v1",
+        "b1_u4_v2",
+        "b1_u4_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u4",
+      "lesson_id": "b1_u4_l2",
+      "title": "Present Perfect",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u4_v3",
+        "b1_u4_v4",
+        "b1_u4_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u4",
+      "lesson_id": "b1_u4_l3",
+      "title": "Digital & Tech Talk",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u4_v5",
+        "b1_u4_v6",
+        "b1_u4_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u4",
+      "lesson_id": "b1_u4_l4",
+      "title": "Remote Teamwork",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u4_v7",
+        "b1_u4_v8",
+        "b1_u4_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u5",
+      "lesson_id": "b1_u5_l1",
+      "title": "Flight Delays",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u5_v1",
+        "b1_u5_v2",
+        "b1_u5_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u5",
+      "lesson_id": "b1_u5_l2",
+      "title": "Accidental Se",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u5_v3",
+        "b1_u5_v4",
+        "b1_u5_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u5",
+      "lesson_id": "b1_u5_l3",
+      "title": "Hotel Issues",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u5_v5",
+        "b1_u5_v6",
+        "b1_u5_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u5",
+      "lesson_id": "b1_u5_l4",
+      "title": "Refunds & Emergencies",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u5_v7",
+        "b1_u5_v8",
+        "b1_u5_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u6",
+      "lesson_id": "b1_u6_l1",
+      "title": "Sharing Your View",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u6_v1",
+        "b1_u6_v2",
+        "b1_u6_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u6",
+      "lesson_id": "b1_u6_l2",
+      "title": "Agreeing & Disagreeing",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u6_v3",
+        "b1_u6_v4",
+        "b1_u6_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u6",
+      "lesson_id": "b1_u6_l3",
+      "title": "Weighing Pros & Cons",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u6_v5",
+        "b1_u6_v6",
+        "b1_u6_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u6",
+      "lesson_id": "b1_u6_l4",
+      "title": "Connectors & Doubt",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u6_v7",
+        "b1_u6_v8",
+        "b1_u6_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b1_u6",
+      "lesson_id": "b1_u6_l5",
+      "title": "B1 Section Finale",
+      "cefr": "B1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b1_u6_v9",
+        "b1_u6_v10",
+        "b1_u6_v1"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u1",
+      "lesson_id": "b2_u1_l1",
+      "title": "Wishes & Emotions",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u1_v1",
+        "b2_u1_v2",
+        "b2_u1_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u1",
+      "lesson_id": "b2_u1_l2",
+      "title": "Subjunctive Triggers",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u1_v3",
+        "b2_u1_v4",
+        "b2_u1_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u1",
+      "lesson_id": "b2_u1_l3",
+      "title": "Past Subjunctive (Si)",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u1_v5",
+        "b2_u1_v6",
+        "b2_u1_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u1",
+      "lesson_id": "b2_u1_l4",
+      "title": "Advanced Clauses",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u1_v7",
+        "b2_u1_v8",
+        "b2_u1_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u1",
+      "lesson_id": "b2_u1_l5",
+      "title": "Subjunctive Mastery",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u1_v9",
+        "b2_u1_v10",
+        "b2_u1_v1"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u2",
+      "lesson_id": "b2_u2_l1",
+      "title": "Para: Goals & Deadlines",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u2_v1",
+        "b2_u2_v2",
+        "b2_u2_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u2",
+      "lesson_id": "b2_u2_l2",
+      "title": "Por: Cause & Duration",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u2_v3",
+        "b2_u2_v4",
+        "b2_u2_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u2",
+      "lesson_id": "b2_u2_l3",
+      "title": "Por Idioms",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u2_v5",
+        "b2_u2_v6",
+        "b2_u2_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u2",
+      "lesson_id": "b2_u2_l4",
+      "title": "Por vs. Para Duel",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u2_v7",
+        "b2_u2_v8",
+        "b2_u2_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u3",
+      "lesson_id": "b2_u3_l1",
+      "title": "Everyday Idioms",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u3_v1",
+        "b2_u3_v2",
+        "b2_u3_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u3",
+      "lesson_id": "b2_u3_l2",
+      "title": "Mexico & LatAm Slang",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u3_v3",
+        "b2_u3_v4",
+        "b2_u3_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u3",
+      "lesson_id": "b2_u3_l3",
+      "title": "Spain Expressions",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u3_v5",
+        "b2_u3_v6",
+        "b2_u3_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u3",
+      "lesson_id": "b2_u3_l4",
+      "title": "Sound Like a Native",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u3_v7",
+        "b2_u3_v8",
+        "b2_u3_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u4",
+      "lesson_id": "b2_u4_l1",
+      "title": "Headlines & Passive Se",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u4_v1",
+        "b2_u4_v2",
+        "b2_u4_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u4",
+      "lesson_id": "b2_u4_l2",
+      "title": "Environment & Society",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u4_v3",
+        "b2_u4_v4",
+        "b2_u4_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u4",
+      "lesson_id": "b2_u4_l3",
+      "title": "Culture & Arts",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u4_v5",
+        "b2_u4_v6",
+        "b2_u4_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u4",
+      "lesson_id": "b2_u4_l4",
+      "title": "Structured Debate",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u4_v7",
+        "b2_u4_v8",
+        "b2_u4_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u5",
+      "lesson_id": "b2_u5_l1",
+      "title": "Tú Commands",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u5_v1",
+        "b2_u5_v2",
+        "b2_u5_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u5",
+      "lesson_id": "b2_u5_l2",
+      "title": "Formal Commands (Ud.)",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u5_v3",
+        "b2_u5_v4",
+        "b2_u5_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u5",
+      "lesson_id": "b2_u5_l3",
+      "title": "Business Emails",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u5_v5",
+        "b2_u5_v6",
+        "b2_u5_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u5",
+      "lesson_id": "b2_u5_l4",
+      "title": "Polite Requests",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u5_v7",
+        "b2_u5_v8",
+        "b2_u5_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "b2_u5",
+      "lesson_id": "b2_u5_l5",
+      "title": "B2 Section Finale",
+      "cefr": "B2",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "b2_u5_v9",
+        "b2_u5_v10",
+        "b2_u5_v1"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "c1_u1",
+      "lesson_id": "c1_u1_l1",
+      "title": "Verbs of Becoming",
+      "cefr": "C1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "c1_u1_v1",
+        "c1_u1_v2",
+        "c1_u1_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "c1_u1",
+      "lesson_id": "c1_u1_l2",
+      "title": "False Friends Demystified",
+      "cefr": "C1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "c1_u1_v3",
+        "c1_u1_v4",
+        "c1_u1_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "c1_u1",
+      "lesson_id": "c1_u1_l3",
+      "title": "Precision Collocations",
+      "cefr": "C1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "c1_u1_v5",
+        "c1_u1_v6",
+        "c1_u1_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "c1_u1",
+      "lesson_id": "c1_u1_l4",
+      "title": "Nuance Challenge",
+      "cefr": "C1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "c1_u1_v7",
+        "c1_u1_v8",
+        "c1_u1_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "c1_u2",
+      "lesson_id": "c1_u2_l1",
+      "title": "The Pluperfect Tense",
+      "cefr": "C1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "c1_u2_v1",
+        "c1_u2_v2",
+        "c1_u2_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "c1_u2",
+      "lesson_id": "c1_u2_l2",
+      "title": "Literary Imagery",
+      "cefr": "C1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "c1_u2_v3",
+        "c1_u2_v4",
+        "c1_u2_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "c1_u2",
+      "lesson_id": "c1_u2_l3",
+      "title": "Executive Prose",
+      "cefr": "C1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "c1_u2_v5",
+        "c1_u2_v6",
+        "c1_u2_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "c1_u2",
+      "lesson_id": "c1_u2_l4",
+      "title": "Register Mastery",
+      "cefr": "C1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "c1_u2_v7",
+        "c1_u2_v8",
+        "c1_u2_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "c1_u3",
+      "lesson_id": "c1_u3_l1",
+      "title": "Aunque: Fact vs. Hypothetical",
+      "cefr": "C1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "c1_u3_v1",
+        "c1_u3_v2",
+        "c1_u3_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "c1_u3",
+      "lesson_id": "c1_u3_l2",
+      "title": "Pluperfect Subjunctive",
+      "cefr": "C1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "c1_u3_v3",
+        "c1_u3_v4",
+        "c1_u3_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "c1_u3",
+      "lesson_id": "c1_u3_l3",
+      "title": "Cause & Consequence",
+      "cefr": "C1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "c1_u3_v5",
+        "c1_u3_v6",
+        "c1_u3_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "c1_u3",
+      "lesson_id": "c1_u3_l4",
+      "title": "Connector Mastery",
+      "cefr": "C1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "c1_u3_v7",
+        "c1_u3_v8",
+        "c1_u3_v9"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "c1_u4",
+      "lesson_id": "c1_u4_l1",
+      "title": "Discourse Fillers",
+      "cefr": "C1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "c1_u4_v1",
+        "c1_u4_v2",
+        "c1_u4_v3"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "c1_u4",
+      "lesson_id": "c1_u4_l2",
+      "title": "Native Interjections",
+      "cefr": "C1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "c1_u4_v3",
+        "c1_u4_v4",
+        "c1_u4_v5"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "c1_u4",
+      "lesson_id": "c1_u4_l3",
+      "title": "Rapid Comprehension",
+      "cefr": "C1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "c1_u4_v5",
+        "c1_u4_v6",
+        "c1_u4_v7"
+      ],
+      "exercise_count": 7
+    },
+    {
+      "unit_id": "c1_u4",
+      "lesson_id": "c1_u4_l4",
+      "title": "C1 Mastery Finale",
+      "cefr": "C1",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "vocabulary_ids": [
+        "c1_u4_v7",
+        "c1_u4_v8",
+        "c1_u4_v9"
+      ],
+      "exercise_count": 7
     }
   ]
 }

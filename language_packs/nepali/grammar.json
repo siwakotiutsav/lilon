@@ -3,22 +3,301 @@
   "dialect_id": "ne-NP",
   "topics": [
     {
+      "unit_id": "ne_u1",
       "title": "Respect Levels (तपाईं vs तिमी)",
       "explanation": "Use तपाईं (tapāī̃) for elders, strangers, and polite conversation. Use तिमी (timī) with close friends or younger people.",
-      "example_es": "तपाईंलाई कस्तो छ? — मलाई सन्चै छ।",
-      "example_en": "How are you? (polite) — I am well."
+      "example_target": "तपाईंलाई कस्तो छ? — मलाई सन्चै छ।",
+      "example_english": "How are you? (polite) — I am well.",
+      "status": "VERIFIED",
+      "source": "lilon_ne_beginner"
     },
     {
+      "unit_id": "ne_u1",
       "title": "Subject–Object–Verb (SOV) Order",
       "explanation": "Unlike English (SVO), Nepali places the verb at the end of the sentence.",
-      "example_es": "मेरो नाम माया हो।",
-      "example_en": "My name is Maya (lit. My name Maya is)."
+      "example_target": "मेरो नाम माया हो।",
+      "example_english": "My name is Maya (lit. My name Maya is).",
+      "status": "VERIFIED",
+      "source": "lilon_ne_beginner"
     },
     {
+      "unit_id": "ne_u2",
       "title": "Hospitality & Food (खाना खानुभयो?)",
       "explanation": "Asking 'खाना खानुभयो?' (Have you eaten a meal?) is a classic warm Nepali greeting.",
-      "example_es": "तातो चिया मिठो छ।",
-      "example_en": "Hot tea is delicious."
+      "example_target": "तातो चिया मिठो छ।",
+      "example_english": "Hot tea is delicious.",
+      "status": "VERIFIED",
+      "source": "lilon_ne_beginner"
+    },
+    {
+      "unit_id": "a1_u1",
+      "title": "Greetings & Essentials — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (A1) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "नमस्कार, स्वागत छ।",
+      "example_english": "Hello, welcome.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "a1_u2",
+      "title": "Introductions & Being & Identity (हुनु / छ) — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (A1) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "मेरो नाम सिता हो।",
+      "example_english": "My name is Sita.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "a1_u3",
+      "title": "Numbers, Time & Dates — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (A1) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "अहिले कति समय भयो?",
+      "example_english": "What time is it now?",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "a1_u4",
+      "title": "Food & Ordering — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (A1) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "एक गिलास पिउने पानी दिनुहोस्।",
+      "example_english": "Please give me a glass of drinking water.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "a1_u5",
+      "title": "Family & Descriptions — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (A1) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "मेरी आमा घरमा हुनुहुन्छ।",
+      "example_english": "My mother is at home.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "a1_u6",
+      "title": "Daily Routines & Present Tense — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (A1) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "म बिहान छ बजे उठ्छु।",
+      "example_english": "I get up at six in the morning.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "a2_u1",
+      "title": "Shopping & Money — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (A2) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "यो पसल बिहान आठ बजे खुल्छ।",
+      "example_english": "This shop opens at eight in the morning.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "a2_u2",
+      "title": "Directions & Travel — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (A2) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "यो सडक ठमेलतिर जान्छ।",
+      "example_english": "This street goes toward Thamel.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "a2_u3",
+      "title": "Weather & Clothing — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (A2) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "आज काठमाडौंको मौसम सफा छ।",
+      "example_english": "Today Kathmandu's weather is clear.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "a2_u4",
+      "title": "Health & Body — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (A2) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "आज मेरो टाउको दुखिरहेको छ।",
+      "example_english": "My head is aching today.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "a2_u5",
+      "title": "Home & Chores — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (A2) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "आमा भान्सामा चिया पकाउँदै हुनुहुन्छ।",
+      "example_english": "Mother is making tea in the kitchen.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "a2_u6",
+      "title": "Hobbies & Past Tense (Preterite) — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (A2) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "हिजो हामी पाटन गयौं।",
+      "example_english": "Yesterday we went to Patan.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "b1_u1",
+      "title": "Past Habits & Completed Events — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (B1) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "जतिबेला पानी पर्‍यो, हामी घरमै थियौं।",
+      "example_english": "While it rained, we were at home.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "b1_u2",
+      "title": "Future & Conditional — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (B1) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "भविष्यको लागि राम्रो योजना बनाऊँ।",
+      "example_english": "Let us make a good plan for the future.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "b1_u3",
+      "title": "Direct, Indirect & Reflexive Pronouns — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (B1) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "मैले तपाईंलाई सन्देश पठाएँ।",
+      "example_english": "I sent you a message.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "b1_u4",
+      "title": "Work & Technology — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (B1) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "यो प्रविधि कम्पनी काठमाडौंमा छ।",
+      "example_english": "This tech company is in Kathmandu.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "b1_u5",
+      "title": "Travel Problems — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (B1) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "हाम्रो उडान बिहान सात बजे छ।",
+      "example_english": "Our flight is at seven in the morning.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "b1_u6",
+      "title": "Expressing Opinions — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (B1) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "तपाईंको विचार मलाई मन पर्‍यो।",
+      "example_english": "I liked your opinion.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "b2_u1",
+      "title": "Present & Past Subjunctive — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (B2) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "आशा छ भोलि घाम लाग्नेछ।",
+      "example_english": "Hopefully it will be sunny tomorrow.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "b2_u2",
+      "title": "Postpositions & Purpose (लागि / द्वारा) — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (B2) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "अवश्य, म तपाईंलाई मद्दत गर्छु।",
+      "example_english": "Of course, I will help you.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "b2_u3",
+      "title": "Nepali Idioms & Everyday Expressions — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (B2) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "साथीले मलाई रमाइलोमा जिस्क्यायो।",
+      "example_english": "My friend pulled my leg playfully.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "b2_u4",
+      "title": "News, Culture & Debate — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (B2) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "आजको शीर्ष समाचार के छ?",
+      "example_english": "What is today's headline?",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "b2_u5",
+      "title": "Formal Writing & Commands — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (B2) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "आदरणीय गुरुज्यू, नमस्कार।",
+      "example_english": "Dear esteemed teacher, greetings.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "c1_u1",
+      "title": "Nuanced Synonyms — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (C1) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "मैले आफ्नो गल्ती महसुस गरें।",
+      "example_english": "I realized my mistake.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "c1_u2",
+      "title": "Literature & Professional Register — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (C1) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "अध्ययनको मुख्य निष्कर्ष स्पष्ट छ।",
+      "example_english": "The main finding of the study is clear.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "c1_u3",
+      "title": "Complex Clauses & Connectors — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (C1) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "चुनौती धेरै थिए, तथापि काम रोकिएन।",
+      "example_english": "Challenges were many; nevertheless, work did not stop.",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
+    },
+    {
+      "unit_id": "c1_u4",
+      "title": "Fast Colloquial Dialogue — Honorific & Review Guide",
+      "explanation": "Draft Nepali expansion (C1) aligned to the canonical LILON curriculum. Native speakers can confirm phrasing, refine honorifics (तँ / तिमी / तपाईं), and add voice recordings.",
+      "example_target": "भन्नाले, तपाईं भोलि आउनुहुन्छ?",
+      "example_english": "I mean, are you coming tomorrow?",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "source": "lilon_ne_draft_expansion"
     }
   ]
 }

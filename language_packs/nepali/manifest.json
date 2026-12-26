@@ -8,13 +8,19 @@
   "dialect_name": "Standard Nepali (Kathmandu)",
   "playable_lessons": true,
   "verification_status": "VERIFIED",
+  "expansion_status": "DRAFT_NEEDS_REVIEW",
+  "expansion_origin": "community_draft",
   "bundled_pack_asset": "assets/language_packs/ne_np_beginner_v1.json",
-  "pack_size_bytes": 60810,
-  "pack_sha256": "1edf10e43d319a78a160be88bc131a1cf3268645b41d67d800eca1b63de6787f",
+  "pack_size_bytes": 978533,
+  "pack_sha256": "57fa3a4c3b0e68cf10227bce986a82dd8b75e9af99a7e06152bfd20de1434dd9",
   "counts": {
-    "vocabulary": 16,
-    "lessons": 4,
-    "exercises": 21
+    "sections": 5,
+    "units": 29,
+    "vocabulary": 286,
+    "verified_vocabulary": 16,
+    "draft_vocabulary": 270,
+    "lessons": 120,
+    "exercises": 833
   },
   "capabilities": {
     "language_id": "ne",
@@ -25,5 +31,5 @@
     "asr_supported": true,
     "pronunciation_scoring": false
   },
-  "updated_at_utc": "2026-12-26T14:58:24.753283Z"
+  "updated_at_utc": "2026-12-26T17:56:15.666355Z"
 }

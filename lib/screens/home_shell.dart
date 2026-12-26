@@ -49,67 +49,81 @@ class _HomeShellState extends State<HomeShell> {
           ],
         ),
       ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          border: Border(
-            top: BorderSide(
-              color: isDark ? AppColors.darkBorder : AppColors.lightBorder,
-              width: 1.5,
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Subtle Nepal prayer-flag hairline accent (2px, restrained)
+          Container(
+            height: 2,
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  AppColors.himalayanBlue,
+                  AppColors.nepalCrimsonSoft,
+                  AppColors.marigold,
+                  AppColors.prayerTeal,
+                ],
+              ),
             ),
           ),
-        ),
-        child: NavigationBar(
-          selectedIndex: _tabIndex,
-          height: 68,
-          onDestinationSelected: (idx) {
-            widget.appState.hapticLight();
-            setState(() => _tabIndex = idx);
-          },
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(Icons.home_outlined),
-              selectedIcon: const Icon(Icons.home_rounded, color: AppColors.emerald),
-              label: widget.appState.strings.t('tab_learn'),
-            ),
-            NavigationDestination(
-              icon: Badge(
-                isLabelVisible: widget.appState.dueSrsCount > 0,
-                label: Text('${widget.appState.dueSrsCount}'),
-                child: const Icon(Icons.fitness_center_outlined),
+          NavigationBar(
+            selectedIndex: _tabIndex,
+            height: 68,
+            onDestinationSelected: (idx) {
+              widget.appState.hapticLight();
+              setState(() => _tabIndex = idx);
+            },
+            destinations: [
+              NavigationDestination(
+                icon: const Icon(Icons.home_outlined),
+                selectedIcon: const Icon(
+                  Icons.home_rounded,
+                  color: AppColors.nepalCrimsonSoft,
+                ),
+                label: widget.appState.strings.t('tab_learn'),
               ),
-              selectedIcon: const Icon(
-                Icons.fitness_center_rounded,
-                color: AppColors.sky,
+              NavigationDestination(
+                icon: Badge(
+                  isLabelVisible: widget.appState.dueSrsCount > 0,
+                  label: Text('${widget.appState.dueSrsCount}'),
+                  child: const Icon(Icons.fitness_center_outlined),
+                ),
+                selectedIcon: Icon(
+                  Icons.fitness_center_rounded,
+                  color: isDark
+                      ? AppColors.himalayanBlueLight
+                      : AppColors.himalayanBlue,
+                ),
+                label: widget.appState.strings.t('tab_practice'),
               ),
-              label: widget.appState.strings.t('tab_practice'),
-            ),
-            const NavigationDestination(
-              key: ValueKey('nav_tab_train_voice'),
-              icon: Icon(Icons.mic_none_rounded),
-              selectedIcon: Icon(
-                Icons.mic_rounded,
-                color: AppColors.teal,
+              const NavigationDestination(
+                key: ValueKey('nav_tab_train_voice'),
+                icon: Icon(Icons.mic_none_rounded),
+                selectedIcon: Icon(
+                  Icons.mic_rounded,
+                  color: AppColors.prayerTeal,
+                ),
+                label: 'Train Voice',
               ),
-              label: 'Train Voice',
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.menu_book_outlined),
-              selectedIcon: const Icon(
-                Icons.menu_book_rounded,
-                color: AppColors.purple,
+              NavigationDestination(
+                icon: const Icon(Icons.menu_book_outlined),
+                selectedIcon: const Icon(
+                  Icons.menu_book_rounded,
+                  color: AppColors.rhododendron,
+                ),
+                label: widget.appState.strings.t('tab_vocab'),
               ),
-              label: widget.appState.strings.t('tab_vocab'),
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.person_outline_rounded),
-              selectedIcon: const Icon(
-                Icons.person_rounded,
-                color: AppColors.streakOrange,
+              NavigationDestination(
+                icon: const Icon(Icons.person_outline_rounded),
+                selectedIcon: const Icon(
+                  Icons.person_rounded,
+                  color: AppColors.marigold,
+                ),
+                label: widget.appState.strings.t('tab_profile'),
               ),
-              label: widget.appState.strings.t('tab_profile'),
-            ),
-          ],
-        ),
+            ],
+          ),
+        ],
       ),
     );
   }

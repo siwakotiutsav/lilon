@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
-  "catalog_version": 2,
+  "catalog_version": 3,
   "architecture": "single_repository",
   "project": "LILON — Learn Indigenous Languages of Nepal",
   "repository": "siwakotiutsav/lilon",
-  "updated_at_utc": "2026-12-26T14:58:24.753283Z",
+  "updated_at_utc": "2026-12-26T17:56:15.666355Z",
   "policy": {
     "coverage_metric": "unique_vocabulary_ids_per_language_and_dialect",
     "no_ai_voice_training": true,
@@ -31,10 +31,10 @@
           "pronunciation_coverage_percent": 0.0
         }
       ],
-      "latest_content_version": "1.0.0",
+      "latest_content_version": "2.0.0",
       "latest_audio_version": "1.0.0",
-      "vocabulary_count": 16,
-      "lesson_count": 4,
+      "vocabulary_count": 286,
+      "lesson_count": 120,
       "published_recording_count": 0,
       "covered_unique_word_count": 0,
       "pronunciation_coverage_percent": 0.0,
@@ -43,9 +43,14 @@
         "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon/releases/latest"
       },
       "checksums": {
-        "pronunciations_json_sha256": "335a3d01b21be41134af945b1f38c399a0cd35f0c8e4ba74571665b23c836e33"
+        "pronunciations_json_sha256": "335a3d01b21be41134af945b1f38c399a0cd35f0c8e4ba74571665b23c836e33",
+        "pack_sha256": "57fa3a4c3b0e68cf10227bce986a82dd8b75e9af99a7e06152bfd20de1434dd9",
+        "pack_size_bytes": 978533,
+        "vocabulary_json_sha256": "518d1487183183e384609206c15a64cebe9e02fffee39838e2265d011ca25cc1"
       },
-      "updated_at_utc": "2026-12-26T14:58:24.753283Z"
+      "updated_at_utc": "2026-12-26T17:56:15.666355Z",
+      "unit_count": 29,
+      "expansion_status": "DRAFT_NEEDS_REVIEW"
     },
     {
       "language_id": "tamang",

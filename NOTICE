@@ -1,0 +1,41 @@
+LILON — Learn Indigenous Languages of Nepal ("Speak Your Roots.")
+Official Repository: https://github.com/siwakotiutsav/lilon
+
+===============================================================================
+DISTRIBUTION, NON-COMMERCIAL & VOLUNTARY COMMUNITY POLICY
+===============================================================================
+
+1. Strictly GitHub-Only Distribution
+   LILON is distributed exclusively via GitHub (siwakotiutsav/lilon). It is NOT
+   available on Google Play, the Apple App Store, F-Droid, or any third-party
+   app store. Any listing of LILON on an external app store is unauthorized.
+
+2. No App Store Re-Uploading or Repackaging
+   No person or entity may download, repackage, mirror, or upload LILON
+   binaries, source code, or community language packs to Google Play, the Apple
+   App Store, or any other free or paid app store/marketplace without explicit
+   written permission from the maintainer.
+
+3. 100% Unpaid, Freewill, Voluntary Community Collaboration
+   LILON is a strictly noncommercial, zero-revenue hobby/educational initiative:
+   - No ads, no subscriptions, no paywalls, no sponsorships, no donations
+   - No financial compensation of any kind
+   - Every contributor participates voluntarily out of free will to preserve
+     and teach Nepal's indigenous and regional languages.
+
+4. Zero AI Voice Training
+   Community-contributed human pronunciation recordings are used strictly as
+   human-facing playback examples inside lessons and flashcards. They are NEVER
+   used to train AI/TTS voice synthesis or voice-cloning models.
+
+===============================================================================
+THIRD-PARTY DATASET ATTRIBUTIONS
+===============================================================================
+- Austin Hale (1973), lexibank/halenepal (CC-BY-4.0)
+- Liu et al. (2023), lexibank/liunewari (CC-BY-4.0)
+- English Wiktionary Newar & Maithili lemmas (CC-BY-SA-4.0)
+- Grierson (1928), lexibank/lsi (CC-BY-4.0)
+- Tatoeba Maithili sentences (CC-BY-2.0 FR)
+- ASJP Database v20, lexibank/asjp (CC-BY-4.0)
+- OHF-Voice / Piper Nepali voice model (CC0-1.0)
+- Meta MMS-TTS Maithili & Nepal Bhasa experimental clips (CC-BY-NC-4.0)

@@ -1380,9 +1380,9 @@ void main() {
       ) as Map<String, dynamic>;
       final repo = CurriculumRepository();
       repo.loadFromPackJson(languageId: 'ne', payload: neJson);
-      expect(repo.allUnits.length, 2);
-      expect(repo.allLessons.length, 4);
-      expect(repo.allVocab.length, 16);
+      expect(repo.allUnits.length, 29);
+      expect(repo.allLessons.length, 120);
+      expect(repo.allVocab.length, 286);
     });
 
     test(
@@ -1427,7 +1427,7 @@ void main() {
         await state.switchLearningLanguage('ne', dialectId: 'ne-NP');
         expect(state.activeLanguageId, 'ne');
         expect(state.curriculum.activeLanguageId, 'ne');
-        expect(state.curriculum.allLessons.length, 4);
+        expect(state.curriculum.allLessons.length, 120);
         // Nepali now supports validated ne-NP TTS & offline Piper voice alongside experimental Whisper ASR
         expect(state.isActiveLanguageTtsSupported, isTrue);
         expect(state.isActiveLanguageAsrSupported, isTrue);
@@ -4240,6 +4240,67 @@ void main() {
       } finally {
         if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
       }
+    });
+
+    test('v4.1.0 GitHub-only non-commercial policy, full Nepali A1-C1 expansion & Nepal-inspired UI theme', () {
+      // 1. Strict GitHub-only, no app-store redistribution, unpaid voluntary policy
+      final license = File('LICENSE').readAsStringSync();
+      final notice = File('NOTICE').readAsStringSync();
+      final readme = File('README.md').readAsStringSync();
+      for (final doc in [license, notice, readme]) {
+        expect(doc, contains('siwakotiutsav/lilon'));
+        expect(doc, contains('Google Play'));
+        expect(doc, contains('Apple App Store'));
+        expect(doc.toLowerCase(), contains('noncommercial'));
+        expect(doc.toLowerCase(), contains('voluntary'));
+      }
+
+      // 2. Full Nepali (ne-NP) curriculum expansion preserving verified ne_v1..ne_v16 untouched
+      final neVocabDoc = jsonDecode(
+        File('language_packs/nepali/vocabulary.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final neEntries = (neVocabDoc['entries'] as List<dynamic>)
+          .cast<Map<String, dynamic>>();
+      final byId = {for (final e in neEntries) e['word_id'] as String: e};
+      expect(neEntries.length, equals(286)); // 16 verified + 270 canonical A1-C1
+      expect(byId['ne_v1']?['original_word'], equals('नमस्ते'));
+      expect(byId['ne_v1']?['status'], equals('VERIFIED'));
+      expect(byId['ne_v16']?['status'], equals('VERIFIED'));
+      // Spot-check newly mapped A1..C1 canonical entries tagged honestly as DRAFT_NEEDS_REVIEW
+      for (final cid in ['a1_u1_v1', 'a2_u3_v1', 'b1_u4_v1', 'b2_u2_v8', 'c1_u4_v10']) {
+        expect(byId.containsKey(cid), isTrue, reason: 'Missing canonical $cid in ne-NP');
+        expect(byId[cid]?['status'], equals('DRAFT_NEEDS_REVIEW'));
+        expect(byId[cid]?['origin'], equals('community_draft'));
+        expect((byId[cid]?['transliteration'] as String? ?? '').isNotEmpty, isTrue);
+      }
+
+      final neLessonsDoc = jsonDecode(
+        File('language_packs/nepali/lessons.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      expect((neLessonsDoc['lessons'] as List).length, equals(120)); // 4 verified + 116 A1-C1
+
+      // Verify catalog.json counts & checksums updated for ne-NP
+      final catDoc = jsonDecode(
+        File('language_packs/catalog.json').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final neCat = (catDoc['languages'] as List<dynamic>)
+          .cast<Map<String, dynamic>>()
+          .firstWhere((l) => l['language_id'] == 'ne');
+      expect(neCat['vocabulary_count'], equals(286));
+      expect(neCat['lesson_count'], equals(120));
+      expect((neCat['checksums'] as Map)['pack_sha256'], isNotEmpty);
+
+      // 3. Subtle Nepal-inspired multicolor theme tokens & high-contrast light/dark modes
+      final light = AppTheme.light();
+      final dark = AppTheme.dark();
+      expect(AppColors.nepalCrimson, equals(const Color(0xFFDC143C)));
+      expect(AppColors.himalayanBlue, equals(const Color(0xFF003893)));
+      expect(light.colorScheme.primary, equals(AppColors.nepalCrimsonSoft));
+      expect(light.colorScheme.secondary, equals(AppColors.himalayanBlue));
+      expect(light.colorScheme.tertiary, equals(AppColors.marigold));
+      expect(dark.colorScheme.secondary, equals(AppColors.himalayanBlueLight));
+      expect(light.scaffoldBackgroundColor, equals(AppColors.lightBg));
+      expect(dark.scaffoldBackgroundColor, equals(AppColors.darkBg));
     });
   });
 }

@@ -1,0 +1,43 @@
+LILON — Non-Commercial, GitHub-Only Distribution License & Policy
+Copyright (c) 2026 Utsav Siwakoti (https://github.com/siwakotiutsav/lilon)
+
+1. STRICTLY NON-COMMERCIAL, ZERO-REVENUE PROJECT
+LILON ("Learn Indigenous Languages of Nepal — Speak Your Roots.") is a strictly
+noncommercial, unpaid, hobby and educational project. There are no ads, no
+subscriptions, no paid tiers, no sponsorships, no donations, and no financial
+compensation of any kind. All contributors participate voluntarily out of free
+will for language preservation and open community education.
+
+2. STRICTLY GITHUB-ONLY DISTRIBUTION — NO APP STORE REDISTRIBUTION
+Official LILON source code, compiled binaries (Android APK, Windows, Linux,
+macOS), and community language packs are distributed EXCLUSIVELY on GitHub at:
+  https://github.com/siwakotiutsav/lilon
+
+LILON is NOT published on Google Play, the Apple App Store, F-Droid, or any
+third-party app store or software marketplace.
+
+Without explicit prior written permission from the maintainer, NO individual,
+organization, or automated service is permitted to:
+  (a) Download, repackage, re-sign, mirror, or upload LILON binaries, source
+      code, or community language packs to Google Play, the Apple App Store,
+      F-Droid, or any other free or paid app store or marketplace;
+  (b) Monetize, sell, bundle with advertisements/trackers, or offer LILON or
+      its community packs as part of a commercial product or paid service;
+  (c) Use community-contributed human voice recordings for AI voice cloning,
+      TTS model training, or speech-synthesis model training.
+
+3. PERMITTED PERSONAL, EDUCATIONAL & COMMUNITY USE
+Individuals, families, educators, and community language-preservation groups may
+freely download LILON directly from https://github.com/siwakotiutsav/lilon,
+inspect the source code, learn offline, and contribute voluntary translations or
+human voice recordings back to the project for noncommercial educational use.
+
+4. THIRD-PARTY LINGUISTIC DATASETS & OPEN-SOURCE COMPONENTS
+Third-party linguistic corpora and open-source libraries referenced or bundled
+by LILON remain governed by their respective original licenses (including
+CC-BY-4.0, CC-BY-SA-4.0, CC-BY-2.0 FR, CC0-1.0, BSD, and MIT). See NOTICE and
+each language pack's `licenses.json` and `sources.json` for full attribution.
+
+5. WARRANTY DISCLAIMER
+THIS SOFTWARE AND ITS LANGUAGE PACKS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED.

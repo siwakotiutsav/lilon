@@ -19,8 +19,10 @@ class CommunityCourseDisclaimerBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final text = customMessage ??
         'Community-Contributed • Verified by learners, not yet linguist-reviewed';
+    final accent = isDark ? AppColors.marigold : AppColors.nepalCrimsonSoft;
     return Container(
       key: const ValueKey('community_disclaimer_banner'),
       padding: EdgeInsets.symmetric(
@@ -28,28 +30,30 @@ class CommunityCourseDisclaimerBanner extends StatelessWidget {
         vertical: compact ? 6 : 8,
       ),
       decoration: BoxDecoration(
-        color: AppColors.purple.withValues(alpha: 0.11),
+        color: isDark
+            ? AppColors.marigold.withValues(alpha: 0.12)
+            : AppColors.nepalCrimsonTint.withValues(alpha: 0.85),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: AppColors.purple.withValues(alpha: 0.35),
+          color: accent.withValues(alpha: 0.35),
         ),
       ),
       child: Row(
         mainAxisSize: compact ? MainAxisSize.min : MainAxisSize.max,
         children: [
-          const Icon(
+          Icon(
             Icons.groups_rounded,
             size: 16,
-            color: AppColors.purpleDark,
+            color: accent,
           ),
           const SizedBox(width: 8),
           Flexible(
             child: Text(
               text,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w700,
-                color: AppColors.purpleDark,
+                color: isDark ? AppColors.marigoldSoft : AppColors.nepalCrimsonDark,
               ),
             ),
           ),

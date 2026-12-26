@@ -51,11 +51,16 @@ class StickyTopBar extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
                 decoration: BoxDecoration(
-                  color: isDark ? AppColors.darkSurface : AppColors.lightSurface,
+                  color: isDark
+                      ? AppColors.darkSurface
+                      : AppColors.himalayanBlueTint.withValues(alpha: 0.55),
                   borderRadius: BorderRadius.circular(11),
                   border: Border.all(
-                    color: AppColors.emerald.withValues(alpha: 0.65),
-                    width: 1.6,
+                    color: (isDark
+                            ? AppColors.himalayanBlueLight
+                            : AppColors.himalayanBlue)
+                        .withValues(alpha: 0.55),
+                    width: 1.5,
                   ),
                 ),
                 child: Row(

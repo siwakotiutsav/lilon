@@ -1,45 +1,63 @@
 import 'package:material_ui/material_ui.dart';
 
 class AppColors {
-  // Duolingo-inspired vibrant palette
-  static const Color emerald = Color(0xFF58CC02);
-  static const Color emeraldDark = Color(0xFF46A302);
-  static const Color emeraldSoft = Color(0xFFD7FFB8);
+  // Subtle Nepal-inspired multicolor palette (v4.1.0)
+  // Restrained crimson & deep Himalayan blue anchors + muted prayer-flag accents
+  static const Color nepalCrimson = Color(0xFFDC143C);
+  static const Color nepalCrimsonSoft = Color(0xFFC81E45);
+  static const Color nepalCrimsonDark = Color(0xFF9F1239);
+  static const Color nepalCrimsonTint = Color(0xFFFDECEF);
 
-  static const Color sky = Color(0xFF1CB0F6);
-  static const Color skyDark = Color(0xFF1899D6);
-  static const Color skySoft = Color(0xFFDDF4FF);
+  static const Color himalayanBlue = Color(0xFF003893);
+  static const Color himalayanBlueLight = Color(0xFF4F83E8);
+  static const Color himalayanBlueTint = Color(0xFFE8EFFB);
 
-  static const Color gold = Color(0xFFFFC800);
-  static const Color goldDark = Color(0xFFE5A400);
-  static const Color goldSoft = Color(0xFFFFF5CC);
+  static const Color marigold = Color(0xFFE59A00);
+  static const Color marigoldSoft = Color(0xFFFFF4D6);
+  static const Color saffron = Color(0xFFD97706);
+  static const Color rhododendron = Color(0xFFB8336A);
+  static const Color prayerTeal = Color(0xFF0D9488);
 
-  static const Color streakOrange = Color(0xFFFF9600);
-  static const Color streakOrangeDark = Color(0xFFCC7700);
+  // Semantic learning feedback & progression palette (harmonized with Nepal accents)
+  static const Color emerald = Color(0xFF16A34A);
+  static const Color emeraldDark = Color(0xFF15803D);
+  static const Color emeraldSoft = Color(0xFFDCFCE7);
 
-  static const Color coral = Color(0xFFFF4B4B);
-  static const Color coralDark = Color(0xFFEA2B2B);
-  static const Color coralSoft = Color(0xFFFFDFE0);
+  static const Color sky = Color(0xFF0284C7);
+  static const Color skyDark = Color(0xFF0369A1);
+  static const Color skySoft = Color(0xFFE0F2FE);
 
-  static const Color purple = Color(0xFFCE82FF);
-  static const Color purpleDark = Color(0xFFA568CC);
+  static const Color gold = Color(0xFFE59A00);
+  static const Color goldDark = Color(0xFFB47200);
+  static const Color goldSoft = Color(0xFFFFF4D6);
 
-  static const Color teal = Color(0xFF00CD9C);
-  static const Color tealDark = Color(0xFF00A880);
+  static const Color streakOrange = Color(0xFFD97706);
+  static const Color streakOrangeDark = Color(0xFFB45309);
 
-  // Light surfaces
-  static const Color lightBg = Color(0xFFFFFFFF);
-  static const Color lightSurface = Color(0xFFF7F7F7);
-  static const Color lightBorder = Color(0xFFE5E5E5);
-  static const Color lightText = Color(0xFF3C3C3C);
-  static const Color lightSubtext = Color(0xFF777777);
+  static const Color coral = Color(0xFFDC2626);
+  static const Color coralDark = Color(0xFFB91C1C);
+  static const Color coralSoft = Color(0xFFFEE2E2);
 
-  // Dark surfaces
-  static const Color darkBg = Color(0xFF131F24);
-  static const Color darkSurface = Color(0xFF1F2D36);
-  static const Color darkBorder = Color(0xFF37464F);
-  static const Color darkText = Color(0xFFF1F7FB);
-  static const Color darkSubtext = Color(0xFFA3B5C0);
+  static const Color purple = Color(0xFF9333EA);
+  static const Color purpleDark = Color(0xFF7E22CE);
+
+  static const Color teal = Color(0xFF0D9488);
+  static const Color tealDark = Color(0xFF0F766E);
+
+  // Clean high-contrast neutral surfaces (crisp Devanagari & Latin readability)
+  static const Color lightBg = Color(0xFFFAF9F6);
+  static const Color lightCard = Color(0xFFFFFFFF);
+  static const Color lightSurface = Color(0xFFF2EFE9);
+  static const Color lightBorder = Color(0xFFE4E0D8);
+  static const Color lightText = Color(0xFF1F2937);
+  static const Color lightSubtext = Color(0xFF5F6B7A);
+
+  // Dark Himalayan night slate surfaces
+  static const Color darkBg = Color(0xFF0F172A);
+  static const Color darkSurface = Color(0xFF1A2538);
+  static const Color darkBorder = Color(0xFF30415C);
+  static const Color darkText = Color(0xFFF4F7FB);
+  static const Color darkSubtext = Color(0xFFA7B7CB);
 
   static Color fromHex(String hex) {
     final cleaned = hex.replaceAll('#', '');
@@ -47,7 +65,7 @@ class AppColors {
           cleaned.length == 6 ? 'FF$cleaned' : cleaned,
           radix: 16,
         ) ??
-        0xFF58CC02;
+        0xFFC81E45;
     return Color(value);
   }
 
@@ -62,14 +80,20 @@ class AppColors {
 class AppTheme {
   static ThemeData light() {
     const colorScheme = ColorScheme.light(
-      primary: AppColors.emerald,
+      primary: AppColors.nepalCrimsonSoft,
       onPrimary: Colors.white,
-      secondary: AppColors.sky,
+      primaryContainer: AppColors.nepalCrimsonTint,
+      onPrimaryContainer: AppColors.nepalCrimsonDark,
+      secondary: AppColors.himalayanBlue,
       onSecondary: Colors.white,
-      tertiary: AppColors.gold,
+      secondaryContainer: AppColors.himalayanBlueTint,
+      onSecondaryContainer: AppColors.himalayanBlue,
+      tertiary: AppColors.marigold,
+      onTertiary: Colors.white,
+      tertiaryContainer: AppColors.marigoldSoft,
       error: AppColors.coral,
       onError: Colors.white,
-      surface: AppColors.lightBg,
+      surface: AppColors.lightCard,
       onSurface: AppColors.lightText,
       surfaceContainerHighest: AppColors.lightSurface,
       outline: AppColors.lightBorder,
@@ -81,11 +105,11 @@ class AppTheme {
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.lightBg,
       cardTheme: CardThemeData(
-        color: AppColors.lightBg,
+        color: AppColors.lightCard,
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
-          side: const BorderSide(color: AppColors.lightBorder, width: 2),
+          side: const BorderSide(color: AppColors.lightBorder, width: 1.5),
         ),
       ),
       appBarTheme: const AppBarTheme(
@@ -95,11 +119,38 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
       ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: AppColors.lightCard,
+        indicatorColor: AppColors.himalayanBlueTint,
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return TextStyle(
+            fontSize: 11.5,
+            fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+            color: selected ? AppColors.himalayanBlue : AppColors.lightSubtext,
+          );
+        }),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: AppColors.lightSurface,
+        selectedColor: AppColors.himalayanBlueTint,
+        side: const BorderSide(color: AppColors.lightBorder),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        labelStyle: const TextStyle(
+          color: AppColors.lightText,
+          fontWeight: FontWeight.w700,
+          fontSize: 12,
+        ),
+      ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: AppColors.himalayanBlue,
+        linearTrackColor: AppColors.lightSurface,
+      ),
       textTheme: const TextTheme(
         headlineMedium: TextStyle(
           fontWeight: FontWeight.w800,
           color: AppColors.lightText,
-          letterSpacing: -0.5,
+          letterSpacing: -0.4,
         ),
         titleLarge: TextStyle(
           fontWeight: FontWeight.w800,
@@ -112,25 +163,27 @@ class AppTheme {
         bodyLarge: TextStyle(
           fontWeight: FontWeight.w500,
           color: AppColors.lightText,
+          height: 1.4,
         ),
         bodyMedium: TextStyle(
           color: AppColors.lightSubtext,
+          height: 1.38,
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.lightSurface,
+        fillColor: AppColors.lightCard,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: AppColors.lightBorder, width: 2),
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: AppColors.lightBorder, width: 1.5),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: AppColors.lightBorder, width: 2),
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: AppColors.lightBorder, width: 1.5),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: AppColors.sky, width: 2.5),
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: AppColors.himalayanBlue, width: 2.2),
         ),
       ),
     );
@@ -138,11 +191,17 @@ class AppTheme {
 
   static ThemeData dark() {
     const colorScheme = ColorScheme.dark(
-      primary: AppColors.emerald,
+      primary: Color(0xFFE54D6C),
       onPrimary: Colors.white,
-      secondary: AppColors.sky,
+      primaryContainer: Color(0xFF4A1926),
+      onPrimaryContainer: Color(0xFFFFD9E0),
+      secondary: AppColors.himalayanBlueLight,
       onSecondary: Colors.white,
-      tertiary: AppColors.gold,
+      secondaryContainer: Color(0xFF172C54),
+      onSecondaryContainer: Color(0xFFD8E5FF),
+      tertiary: AppColors.marigold,
+      onTertiary: Color(0xFF1E1400),
+      tertiaryContainer: Color(0xFF3E2D08),
       error: AppColors.coral,
       onError: Colors.white,
       surface: AppColors.darkBg,
@@ -161,7 +220,7 @@ class AppTheme {
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
-          side: const BorderSide(color: AppColors.darkBorder, width: 2),
+          side: const BorderSide(color: AppColors.darkBorder, width: 1.5),
         ),
       ),
       appBarTheme: const AppBarTheme(
@@ -171,11 +230,40 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
       ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: AppColors.darkSurface,
+        indicatorColor: const Color(0xFF1E345E),
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final selected = states.contains(WidgetState.selected);
+          return TextStyle(
+            fontSize: 11.5,
+            fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+            color: selected
+                ? AppColors.himalayanBlueLight
+                : AppColors.darkSubtext,
+          );
+        }),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: AppColors.darkSurface,
+        selectedColor: const Color(0xFF1E345E),
+        side: const BorderSide(color: AppColors.darkBorder),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        labelStyle: const TextStyle(
+          color: AppColors.darkText,
+          fontWeight: FontWeight.w700,
+          fontSize: 12,
+        ),
+      ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: AppColors.himalayanBlueLight,
+        linearTrackColor: AppColors.darkBorder,
+      ),
       textTheme: const TextTheme(
         headlineMedium: TextStyle(
           fontWeight: FontWeight.w800,
           color: AppColors.darkText,
-          letterSpacing: -0.5,
+          letterSpacing: -0.4,
         ),
         titleLarge: TextStyle(
           fontWeight: FontWeight.w800,
@@ -188,25 +276,30 @@ class AppTheme {
         bodyLarge: TextStyle(
           fontWeight: FontWeight.w500,
           color: AppColors.darkText,
+          height: 1.4,
         ),
         bodyMedium: TextStyle(
           color: AppColors.darkSubtext,
+          height: 1.38,
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.darkSurface,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: AppColors.darkBorder, width: 2),
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: AppColors.darkBorder, width: 1.5),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: AppColors.darkBorder, width: 2),
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: AppColors.darkBorder, width: 1.5),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: AppColors.sky, width: 2.5),
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(
+            color: AppColors.himalayanBlueLight,
+            width: 2.2,
+          ),
         ),
       ),
     );

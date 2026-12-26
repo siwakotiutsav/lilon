@@ -77,7 +77,7 @@ class UpdateService {
       final info = await PackageInfo.fromPlatform();
       return info.version;
     } catch (_) {
-      return '4.0.0';
+      return '4.1.0';
     }
   }
 
@@ -92,7 +92,7 @@ class UpdateService {
             Uri.parse(latestReleaseEndpoint),
             headers: const {
               'Accept': 'application/vnd.github+json',
-              'User-Agent': 'LILON-Android/3.9.1',
+              'User-Agent': 'LILON-Android/4.1.0',
             },
           )
           .timeout(const Duration(seconds: 12));
@@ -231,7 +231,7 @@ class UpdateService {
     final client = _injectedClient ?? http.Client();
     try {
       final request = http.Request('GET', Uri.parse(release.apkDownloadUrl));
-      request.headers['User-Agent'] = 'LILON-Android/3.9.1';
+      request.headers['User-Agent'] = 'LILON-Android/4.1.0';
       final response = await client.send(request).timeout(
             const Duration(seconds: 30),
           );

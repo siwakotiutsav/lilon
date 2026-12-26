@@ -4,7 +4,8 @@
   "licenses": [
     {
       "license_id": "CC-BY-4.0",
-      "name": "Creative Commons Attribution 4.0"
+      "spdx": "CC-BY-4.0",
+      "scope": "Nepali curriculum text, translations, and voluntary community contributions (noncommercial GitHub-only distribution)."
     }
   ]
 }

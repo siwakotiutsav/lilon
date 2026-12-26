@@ -1,16 +1,16 @@
 {
   "language_id": "ne",
   "dialect_id": "ne-NP",
-  "validated_at_utc": "2026-12-26T14:58:31.456934Z",
+  "validated_at_utc": "2026-12-26T17:58:12.295267Z",
   "automated_checks_passed": true,
   "automated_validation_is_not_linguistic_verification": true,
   "verification_status": "VERIFIED",
   "native_speaker_verified": false,
   "counts_checked": {
-    "vocabulary": 16,
-    "lessons": 4,
-    "exercises": 21,
-    "sources": 1,
+    "vocabulary": 286,
+    "lessons": 120,
+    "exercises": 833,
+    "sources": 2,
     "licenses": 1
   },
   "error_count": 0,

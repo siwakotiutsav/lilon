@@ -2,13 +2,24 @@
 
 **"Speak Your Roots."**
 
-**Public Repository:** https://github.com/siwakotiutsav/lilon
+**Official & Exclusive Distribution:** https://github.com/siwakotiutsav/lilon
 
-LILON (*working brand name pending final trademark clearance*) is a **noncommercial, offline-first multilingual language-learning Android platform** built on our verified Spanish learning engine and expanded to preserve and teach Nepal's indigenous and regional languages.
+LILON (*working brand name pending final trademark clearance*) is a **noncommercial, offline-first multilingual language-learning platform** (Android, Windows, Linux, macOS) built on our verified Spanish learning engine and expanded to preserve and teach Nepal's indigenous and regional languages.
 
-> **Licensing & Scholarly Transparency:** LILON is developed publicly as a noncommercial hobby and educational initiative. Every vocabulary item, lesson, and exercise in LILON's downloadable Nepal language packs is traceable to openly licensed linguistic corpora (`CC-BY-4.0`, `CC-BY-SA-4.0`, `CC-BY-2.0 FR`). Automated validation checks structure, Unicode, distractor safety, and attribution — **it is NOT native-speaker verification**. Courses generated from open linguistic corpora are clearly labeled `LINGUIST_REVIEW_REQUIRED` (*Source-Checked • Awaiting Native Review*) until reviewed by native speakers and linguists.
+> ### Strict GitHub-Only, Non-Commercial & Voluntary Community Policy
+> - **Strictly GitHub-Only Distribution:** LILON is published **exclusively on GitHub** (`siwakotiutsav/lilon`). It is **not** published on Google Play, the Apple App Store, F-Droid, or any third-party app store.
+> - **No Redistribution / Re-Uploading to App Stores:** Nobody is permitted to download, repackage, mirror, or upload LILON binaries, source code, or community language packs to Google Play, the Apple App Store, or any other free or paid app store/marketplace without explicit written permission from the maintainer. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+> - **100% Unpaid, Freewill, Voluntary Community Collaboration:** LILON is a strictly **noncommercial, zero-revenue, hobby/educational project**. There are no ads, no subscriptions, no paid tiers, no sponsorships, no donations, and no compensation of any kind. Every contributor participates voluntarily out of free will for language preservation and learning.
+> - **Zero AI Voice Training:** Community-contributed human voice recordings are played directly for human learners and are **never** used for AI/TTS model training or voice cloning.
+
+> **Licensing & Scholarly Transparency:** Every vocabulary item, lesson, and exercise in LILON's downloadable Nepal language packs is traceable to openly licensed linguistic corpora (`CC-BY-4.0`, `CC-BY-SA-4.0`, `CC-BY-2.0 FR`) or explicitly tagged as `DRAFT_NEEDS_REVIEW` / `COMMUNITY_CREATED`. Automated validation checks structure, Unicode, distractor safety, and attribution — **it is NOT native-speaker verification**.
 
 ---
+
+## Non-Commercial Policy, Full Nepali A1–C1 Curriculum Expansion & Nepal-Inspired UI Polish (v4.1.0)
+- **Strict GitHub-Only Policy (`LICENSE`, `NOTICE`, `README.md`):** Explicitly prohibits unauthorized app-store re-uploads/repackaging and reaffirms 100% unpaid, freewill, voluntary noncommercial collaboration with zero AI voice training.
+- **Full Nepali (`ne-NP`) A1–C1 Curriculum Expansion:** Preserves all 16 existing verified Nepali Foundations entries (`ne_v1`..`ne_v16`), 4 verified lessons, and 32 bundled offline WAV clips completely untouched, while expanding `language_packs/nepali/` and `assets/language_packs/ne_np_beginner_v1.json` across the **full 5 CEFR sections (A1–C1), all 27 canonical units, all 116 canonical lessons, and all 270 canonical `vocab_id`s** matching the English/Spanish skeleton — with natural Nepali (Devanagari) + Romanized pronunciation and honest `DRAFT_NEEDS_REVIEW` / `origin: "community_draft"` tags so native speakers can confirm, refine honorifics (*तँ / तिमी / तपाईं*), or voice words via **Train Voice** & 👍/👎 feedback.
+- **Subtle Nepal-Inspired Multicolor UI Polish:** Refines light and dark themes with restrained **Nepal Crimson** (`#DC143C` / softened `#C81E45`), **Deep Himalayan Blue** (`#003893`), and muted **Marigold / Prayer-Flag / Rhododendron** accents over crisp off-white and deep slate surfaces so Devanagari and Latin scripts stay clean and readable on mobile and desktop.
 
 ## Community Course Builder, Feedback Curation, Attribution & Desktop Support (v4.0.0)
 - **Single-Repository Community Languages (`siwakotiutsav/lilon`):** All community-built languages and voice recordings live inside `language_packs/<lang>/` and `audio_packs/<lang>/` tagged with `origin: "community_created"` and `status: "COMMUNITY_CREATED"` / `"PENDING_REVIEW"` — sharing one `catalog.json` and one validation pipeline.

@@ -4,8 +4,18 @@
   "sources": [
     {
       "source_id": "lilon_ne_beginner",
-      "name": "LILON Nepali Beginner Foundations",
-      "license": "CC-BY-4.0"
+      "name": "LILON Verified Beginner Nepali Foundations",
+      "status": "VERIFIED",
+      "license": "CC-BY-4.0",
+      "notes": "Original 16 verified Nepali Foundations entries & 4 lessons preserved untouched."
+    },
+    {
+      "source_id": "lilon_ne_draft_expansion",
+      "name": "LILON Full A1–C1 Nepali Draft Expansion",
+      "status": "DRAFT_NEEDS_REVIEW",
+      "origin": "community_draft",
+      "license": "CC-BY-4.0",
+      "notes": "Canonical A1–C1 skeleton expansion awaiting native-speaker review for honorifics (तँ / तिमी / तपाईं) and voice recordings."
     }
   ]
 }
