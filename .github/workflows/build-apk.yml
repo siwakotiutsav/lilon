@@ -74,8 +74,31 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Configure persistent Android release signing (if keystore secrets are set)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/lilon-release.jks
+            printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=%s\nstoreFile=lilon-release.jks\n' \
+              "$ANDROID_KEYSTORE_PASSWORD" "$ANDROID_KEY_PASSWORD" "$ANDROID_KEY_ALIAS" > android/key.properties
+            echo "Persistent Android release keystore configured cleanly for in-place APK upgrades."
+            echo "### Android Release Signing: Persistent Keystore Active" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::ANDROID_KEYSTORE_* secrets not configured yet. Building with ephemeral debug signing key — set the 4 secrets documented in docs/RELEASE_SIGNING.md to enable seamless in-place Android APK updates without uninstalling."
+            echo "### Warning: Android Release Signing Using Ephemeral Debug Key" >> "$GITHUB_STEP_SUMMARY"
+            echo "Configure \`ANDROID_KEYSTORE_BASE64\`, \`ANDROID_KEYSTORE_PASSWORD\`, \`ANDROID_KEY_ALIAS\`, and \`ANDROID_KEY_PASSWORD\` (see \`docs/RELEASE_SIGNING.md\`) so every future APK shares the same persistent signature." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Build release Android APK
         run: flutter build apk --release
+
+      - name: Clean up transient keystore files
+        if: always()
+        run: rm -f android/app/lilon-release.jks android/key.properties
 
       - name: Prepare Android release assets
         run: |
@@ -269,10 +292,11 @@ jobs:
             - **macOS (Installer):** `lilon-${{ needs.validate-and-test.outputs.tag }}-macos.dmg` *(ad-hoc signed for Apple Silicon: right-click → **Open** or `xattr -dr com.apple.quarantine /Applications/LILON.app` — see `INSTALL.md`)*
             - **Integrity Verification:** `SHA256SUMS.txt` *(verify every installer is authentic from `siwakotiutsav/lilon`)*
 
-            ### What's New in v4.2.0
-            - **Live Render Backend Wired by Default:** Connects directly to `https://lilon-submission-backend.onrender.com` (overridable via `--dart-define=LILON_BACKEND_URL=...`) with 90-second cold-start wake-up timeouts and clear *"Waking up community server (may take up to 60s)..."* feedback.
-            - **Installer Trust, Optional Paid-Cert Signing & Linux Runtime Fixes:** Optional Authenticode / Apple notarization CI hooks, Apple Silicon ad-hoc signing + DMG mount verification, complete Linux GTK3/SQLite3/GStreamer `.deb` runtime dependencies verified via live `apt-get install` & `ldd` in CI, `SHA256SUMS.txt`, and `INSTALL.md`.
-            - **Complete Nepali (`ne-NP`) A1–C1 Curriculum Verified:** All 5 CEFR sections, 29 units (2 verified Foundations + 27 canonical A1–C1), 120 lessons, 286 vocabulary items (16 verified untouched + 270 `DRAFT_NEEDS_REVIEW`), and 833 exercises verified cleanly offline.
+            ### What's New in v4.3.0
+            - **Render Backend Multithreading & 502 Fix (`server.py`):** Switched to `ThreadingHTTPServer` so `/api/v1/health` never blocks during batch uploads, added redacted upstream GitHub error logging + descriptive JSON 502 errors, and freed base64/WAV buffers promptly for Render Free Tier's 512 MB RAM budget.
+            - **Voice Updates Toggle & Manual Sync:** Added optional **"Auto-check for new voices daily"** toggle (OFF by default — zero background downloads when off) + one-tap **"Update Voices"** button that refreshes community voices immediately without restarting or reinstalling.
+            - **Platform-Aware App Update Downloads:** Windows downloads `.exe`, macOS downloads `.dmg`, Linux downloads `.deb`, and Android downloads `.apk` — desktop OSes never download `.apk`.
+            - **Persistent Android Release Signing Ready:** Gradle & CI wired to `ANDROID_KEYSTORE_*` secrets + monotonic `versionCode` (`4.3.0+20`) with step-by-step setup in `docs/RELEASE_SIGNING.md`.
             - Built from commit `${{ github.sha }}`
           files: dist/*
           make_latest: true

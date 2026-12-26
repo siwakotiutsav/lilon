@@ -37,6 +37,7 @@ class AppState extends ChangeNotifier {
   String? _preferredCommunityContributorId;
   String? _learnerMascotOverrideId;
   CommunityRecordingEntry? _lastPlayedCommunityRecording;
+  bool _autoCheckVoicesDaily = false;
   final ValueNotifier<bool> isPlayingPronunciationNotifier =
       ValueNotifier<bool>(false);
 
@@ -78,6 +79,28 @@ class AppState extends ChangeNotifier {
   String? get learnerMascotOverrideId => _learnerMascotOverrideId;
   CommunityRecordingEntry? get lastPlayedCommunityRecording =>
       _lastPlayedCommunityRecording;
+  bool get autoCheckVoicesDaily => _autoCheckVoicesDaily;
+
+  Future<void> setAutoCheckVoicesDaily(bool enabled) async {
+    _autoCheckVoicesDaily = enabled;
+    await communityCatalog.setAutoCheckVoicesDaily(enabled);
+    notifyListeners();
+  }
+
+  Future<ManualVoiceUpdateResult> updateVoicesNow({
+    void Function(String status)? onStatus,
+  }) async {
+    final langIds = <String>{
+      activeLanguageId,
+      ..._enrolledLanguages.keys,
+    }.toList();
+    final res = await communityCatalog.updateVoicesNow(
+      languageIds: langIds,
+      onStatus: onStatus,
+    );
+    notifyListeners();
+    return res;
+  }
 
   /// Resolves which mascot animates during pronunciation playback (Section 19):
   /// 1. Learner's explicit mascot override (if set)
@@ -249,12 +272,15 @@ class AppState extends ChangeNotifier {
       await audio.init(locale: ttsLocale);
       await refreshAudioPacks();
       await refreshCommunityCatalog();
-      // Weekly automatic conditional ETag database sync (once every 7 days)
-      try {
-        await communityCatalog.checkWeeklySyncIfDue(
-          activeLanguageId: activeLanguageId,
-        );
-      } catch (_) {}
+      _autoCheckVoicesDaily = await communityCatalog.getAutoCheckVoicesDaily();
+      // Optional daily ETag voice check (runs ONLY when user toggled it ON)
+      if (_autoCheckVoicesDaily) {
+        try {
+          await communityCatalog.checkDailyVoicesIfEnabled(
+            activeLanguageIds: [activeLanguageId, ..._enrolledLanguages.keys],
+          );
+        } catch (_) {}
+      }
       _isLoaded = true;
       _loadError = null;
     } catch (e) {

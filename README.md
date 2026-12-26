@@ -16,6 +16,12 @@ LILON (*working brand name pending final trademark clearance*) is a **noncommerc
 
 ---
 
+## Render 502/Multithreading Fix, Voice Update Toggle, Platform-Aware Updates & Android In-Place Signing (v4.3.0)
+- **Render Backend Multithreading & 502 Fix ([`community_submission_backend/server.py`](community_submission_backend/server.py)):** Upgraded from single-threaded `HTTPServer` to `ThreadingHTTPServer` so `/api/v1/health` always responds immediately during WAV validation and GitHub uploads, added redacted upstream GitHub error diagnostics (`stderr`, `flush=True`) + safe descriptive JSON 502 messages, and freed base64/WAV buffers promptly for Render Free Tier's 512 MB RAM budget.
+- **Manual `"Update Voices"` + Optional Daily Auto-Check Toggle:** Added `"Auto-check for new voices daily"` (OFF by default — zero background downloads when off; lightweight 24h ETag check when on) and a one-tap `"Update Voices"` button in **Profile → Voice Settings** and **Train Voice** that incrementally fetches new SHA-256-verified clips with zero app restart needed.
+- **Platform-Aware App Update Downloads (`UpdateService`):** Strictly matches each OS to its native installer (Windows → `.exe`, macOS → `.dmg`, Linux → `.deb`, Android → `.apk`) and never falls back to `.apk` on desktop.
+- **Persistent Android Release Signing Ready:** Configured Gradle (`android/app/build.gradle.kts`) and GitHub Actions (`ANDROID_KEYSTORE_*` secrets + monotonic `versionCode`, `4.3.0+20`) with one-time setup instructions in [`docs/RELEASE_SIGNING.md`](docs/RELEASE_SIGNING.md) so future Android updates install in-place without uninstalling.
+
 ## Live Render Backend, Installer Trust/Fixes & Verified Full Nepali Catalogue (v4.2.0)
 - **Live Render Backend Wired by Default (`https://lilon-submission-backend.onrender.com`):** Flutter contribution flows (`Train Voice`, `Contributor Studio`, `Community Course Builder`) now connect directly to the live Render backend out of the box (overridable via `--dart-define=LILON_BACKEND_URL=...`), with **90-second cold-start wake-up timeouts**, a live *"Waking up community server (may take up to 60s)..."* status notice, and a 1-tap server health check.
 - **Cross-Platform Installers, Optional Paid-Cert Signing, Linux Fixes & `INSTALL.md`:**

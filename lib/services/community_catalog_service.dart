@@ -93,12 +93,27 @@ class WeeklySyncReport {
   });
 }
 
+class ManualVoiceUpdateResult {
+  final int newlyDownloadedCount;
+  final int alreadyCachedCount;
+  final int failedCount;
+  final String message;
+
+  const ManualVoiceUpdateResult({
+    required this.newlyDownloadedCount,
+    required this.alreadyCachedCount,
+    required this.failedCount,
+    required this.message,
+  });
+}
+
 class CommunityCatalogService {
   static const String defaultMasterCatalogUrl =
       'https://raw.githubusercontent.com/siwakotiutsav/lilon/main/language_packs/catalog.json';
   static const String bundledSnapshotAsset =
       'assets/community_catalog_snapshot.json';
   static const Duration weeklySyncInterval = Duration(days: 7);
+  static const Duration dailySyncInterval = Duration(hours: 24);
 
   final String masterCatalogUrl;
   final http.Client _http;
@@ -180,27 +195,157 @@ class CommunityCatalogService {
     return File(p.join(root.path, 'single_word_corrections.json'));
   }
 
-  Future<DateTime?> getLastCatalogCheckAt() async {
+  Future<Map<String, dynamic>> _readSyncStateMap() async {
     final f = await _syncStateFile();
-    if (!f.existsSync()) return null;
+    if (!f.existsSync()) return <String, dynamic>{};
     try {
-      final decoded = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
-      final iso = decoded['last_catalog_check_at'] as String?;
-      if (iso == null || iso.isEmpty) return null;
-      return DateTime.tryParse(iso)?.toUtc();
+      return Map<String, dynamic>.from(
+        jsonDecode(f.readAsStringSync()) as Map<String, dynamic>,
+      );
     } catch (_) {
-      return null;
+      return <String, dynamic>{};
     }
   }
 
-  Future<void> setLastCatalogCheckAt(DateTime timestampUtc) async {
+  Future<void> _writeSyncStateMap(Map<String, dynamic> map) async {
     final f = await _syncStateFile();
-    f.writeAsStringSync(
-      jsonEncode({
-        'last_catalog_check_at': timestampUtc.toUtc().toIso8601String(),
-        'last_catalog_check_ms': timestampUtc.toUtc().millisecondsSinceEpoch,
-      }),
-      flush: true,
+    f.writeAsStringSync(jsonEncode(map), flush: true);
+  }
+
+  Future<DateTime?> getLastCatalogCheckAt() async {
+    final decoded = await _readSyncStateMap();
+    final iso = decoded['last_catalog_check_at'] as String?;
+    if (iso == null || iso.isEmpty) return null;
+    return DateTime.tryParse(iso)?.toUtc();
+  }
+
+  Future<void> setLastCatalogCheckAt(DateTime timestampUtc) async {
+    final map = await _readSyncStateMap();
+    map['last_catalog_check_at'] = timestampUtc.toUtc().toIso8601String();
+    map['last_catalog_check_ms'] = timestampUtc.toUtc().millisecondsSinceEpoch;
+    await _writeSyncStateMap(map);
+  }
+
+  /// Optional daily voice check preference (defaults to `false` so zero
+  /// automatic daily voice downloads occur unless explicitly turned ON).
+  Future<bool> getAutoCheckVoicesDaily() async {
+    final map = await _readSyncStateMap();
+    return (map['auto_check_voices_daily'] as bool?) ?? false;
+  }
+
+  Future<void> setAutoCheckVoicesDaily(bool enabled) async {
+    final map = await _readSyncStateMap();
+    map['auto_check_voices_daily'] = enabled;
+    await _writeSyncStateMap(map);
+  }
+
+  Future<DateTime?> getLastDailyVoiceCheckAt() async {
+    final map = await _readSyncStateMap();
+    final iso = map['last_daily_voice_check_at'] as String?;
+    if (iso == null || iso.isEmpty) return null;
+    return DateTime.tryParse(iso)?.toUtc();
+  }
+
+  /// Returns `true` ONLY when `"Auto-check for new voices daily"` is ON and
+  /// >= 24 hours have passed since the last daily check.
+  Future<bool> shouldRunDailyVoiceCheck({DateTime? now}) async {
+    if (!await getAutoCheckVoicesDaily()) return false;
+    final last = await getLastDailyVoiceCheckAt();
+    if (last == null) return true;
+    final current = (now ?? _clock()).toUtc();
+    return current.difference(last) >= dailySyncInterval;
+  }
+
+  /// Runs a lightweight conditional ETag check once every 24h ONLY when
+  /// `"Auto-check for new voices daily"` is enabled. When OFF, makes zero
+  /// network requests.
+  Future<WeeklySyncReport> checkDailyVoicesIfEnabled({
+    required List<String> activeLanguageIds,
+  }) async {
+    final now = _clock().toUtc();
+    if (!await shouldRunDailyVoiceCheck(now: now)) {
+      return WeeklySyncReport(
+        ranCheck: false,
+        catalogChanged: false,
+        lastCheckedAtUtc: await getLastDailyVoiceCheckAt(),
+      );
+    }
+
+    _lastFetchReturnedFresh200 = false;
+    await fetchMasterCatalog(forceRefresh: false);
+
+    final map = await _readSyncStateMap();
+    map['last_daily_voice_check_at'] = now.toIso8601String();
+    map['last_catalog_check_at'] = now.toIso8601String();
+    map['last_catalog_check_ms'] = now.millisecondsSinceEpoch;
+    await _writeSyncStateMap(map);
+
+    IncrementalSyncResult? lastAudioRes;
+    if (_lastFetchReturnedFresh200) {
+      for (final langId in activeLanguageIds.toSet()) {
+        if (langId.isEmpty) continue;
+        try {
+          lastAudioRes = await syncLanguageAudioIncremental(langId);
+        } catch (_) {}
+      }
+    }
+
+    return WeeklySyncReport(
+      ranCheck: true,
+      catalogChanged: _lastFetchReturnedFresh200,
+      lastCheckedAtUtc: now,
+      audioSyncResult: lastAudioRes,
+    );
+  }
+
+  /// Explicit one-tap `"Update Voices"` action: ignores ETag cooldown, fetches
+  /// the latest `language_packs/catalog.json`, incrementally downloads new
+  /// SHA-256-verified clips, and refreshes in-memory playback immediately.
+  Future<ManualVoiceUpdateResult> updateVoicesNow({
+    required List<String> languageIds,
+    void Function(String status)? onStatus,
+  }) async {
+    onStatus?.call('Checking community voice catalog...');
+    final now = _clock().toUtc();
+    await fetchMasterCatalog(forceRefresh: true);
+    await setLastCatalogCheckAt(now);
+
+    int totalNew = 0;
+    int totalCached = 0;
+    int totalFailed = 0;
+
+    final targets = languageIds.where((id) => id.isNotEmpty).toSet().toList();
+    for (final langId in targets) {
+      onStatus?.call('Checking new clips for $langId...');
+      try {
+        final res = await syncLanguageAudioIncremental(langId);
+        totalNew += res.newlyDownloadedCount;
+        totalCached += res.skippedAlreadyCachedCount;
+        totalFailed += res.failedCount;
+        if (res.newlyDownloadedCount > 0) {
+          onStatus?.call('Downloading ${res.newlyDownloadedCount} new clip(s)...');
+        }
+        // Reload into memory immediately so lessons pick up new audio with no restart
+        await loadLocalRecordings(langId);
+      } catch (_) {
+        totalFailed++;
+      }
+    }
+
+    final String msg;
+    if (totalNew > 0) {
+      msg = 'Updated $totalNew voice clip${totalNew == 1 ? '' : 's'}!';
+    } else if (totalFailed > 0 && totalCached == 0) {
+      msg = 'Could not reach voice catalog right now. Offline voices remain ready.';
+    } else {
+      msg = 'Up to date ($totalCached cached clip${totalCached == 1 ? '' : 's'}).';
+    }
+    onStatus?.call(msg);
+    return ManualVoiceUpdateResult(
+      newlyDownloadedCount: totalNew,
+      alreadyCachedCount: totalCached,
+      failedCount: totalFailed,
+      message: msg,
     );
   }
 

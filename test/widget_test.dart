@@ -4422,6 +4422,216 @@ void main() {
         }
       }
     });
+
+    test('v4.3.0 Platform-aware updater picks exact OS installer (.exe/.dmg/.deb/.apk) and NEVER falls back to .apk on desktop', () async {
+      final allAssets = [
+        {
+          'name': 'app-release.apk',
+          'browser_download_url': 'https://example.com/app-release.apk',
+          'size': 150000000,
+        },
+        {
+          'name': 'lilon-v4.3.0-android.apk',
+          'browser_download_url': 'https://example.com/lilon-v4.3.0-android.apk',
+          'size': 150000000,
+        },
+        {
+          'name': 'lilon-v4.3.0-windows-x64-setup.exe',
+          'browser_download_url': 'https://example.com/lilon-v4.3.0-windows-x64-setup.exe',
+          'size': 20000000,
+        },
+        {
+          'name': 'lilon-v4.3.0-macos.dmg',
+          'browser_download_url': 'https://example.com/lilon-v4.3.0-macos.dmg',
+          'size': 52000000,
+        },
+        {
+          'name': 'lilon-v4.3.0-linux-x64.deb',
+          'browser_download_url': 'https://example.com/lilon-v4.3.0-linux-x64.deb',
+          'size': 22000000,
+        },
+      ];
+
+      final apkOnlyAssets = [
+        {
+          'name': 'lilon-v4.3.0-android.apk',
+          'browser_download_url': 'https://example.com/lilon-v4.3.0-android.apk',
+          'size': 150000000,
+        },
+      ];
+
+      Future<UpdateCheckResult> runCheck(List<Map<String, dynamic>> assets) {
+        final mock = MockClient((req) async {
+          return http.Response(
+            jsonEncode({
+              'tag_name': 'v4.3.0',
+              'body': 'Release notes',
+              'html_url': 'https://github.com/siwakotiutsav/lilon/releases/tag/v4.3.0',
+              'assets': assets,
+            }),
+            200,
+          );
+        });
+        return UpdateService(
+          client: mock,
+          versionProvider: () async => '4.2.0',
+        ).checkForUpdates();
+      }
+
+      try {
+        // Windows -> .exe, and NEVER falls back to .apk when only .apk exists
+        PlatformSupport.overrideForTest(isWindows: true, isAndroid: false, isLinux: false, isMacOS: false);
+        final winRes = await runCheck(allAssets);
+        expect(winRes.status, equals(UpdateCheckStatus.updateAvailable));
+        expect(winRes.release?.apkFileName, equals('lilon-v4.3.0-windows-x64-setup.exe'));
+        final winNoExe = await runCheck(apkOnlyAssets);
+        expect(winNoExe.status, equals(UpdateCheckStatus.offlineOrError));
+        expect(winNoExe.message, contains('.exe'));
+        expect(winNoExe.message, contains('github.com/siwakotiutsav/lilon/releases'));
+
+        // macOS -> .dmg, NEVER .apk
+        PlatformSupport.overrideForTest(isMacOS: true, isAndroid: false, isWindows: false, isLinux: false);
+        final macRes = await runCheck(allAssets);
+        expect(macRes.status, equals(UpdateCheckStatus.updateAvailable));
+        expect(macRes.release?.apkFileName, equals('lilon-v4.3.0-macos.dmg'));
+        final macNoDmg = await runCheck(apkOnlyAssets);
+        expect(macNoDmg.status, equals(UpdateCheckStatus.offlineOrError));
+        expect(macNoDmg.message, contains('.dmg'));
+
+        // Linux -> .deb, NEVER .apk
+        PlatformSupport.overrideForTest(isLinux: true, isAndroid: false, isWindows: false, isMacOS: false);
+        final linRes = await runCheck(allAssets);
+        expect(linRes.status, equals(UpdateCheckStatus.updateAvailable));
+        expect(linRes.release?.apkFileName, equals('lilon-v4.3.0-linux-x64.deb'));
+        final linNoDeb = await runCheck(apkOnlyAssets);
+        expect(linNoDeb.status, equals(UpdateCheckStatus.offlineOrError));
+        expect(linNoDeb.message, contains('.deb'));
+
+        // Android -> .apk
+        PlatformSupport.overrideForTest(isAndroid: true, isWindows: false, isLinux: false, isMacOS: false);
+        final andRes = await runCheck(allAssets);
+        expect(andRes.status, equals(UpdateCheckStatus.updateAvailable));
+        expect(andRes.release?.apkFileName, equals('lilon-v4.3.0-android.apk'));
+      } finally {
+        PlatformSupport.resetTestOverride();
+      }
+    });
+
+    test('v4.3.0 Daily voice auto-check toggle (OFF=0 calls, ON=24h ETag), one-tap Update Voices, ThreadingHTTPServer & Android signing', () async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_v43_sync_');
+      try {
+        DateTime fakeNow = DateTime.utc(2026, 12, 26, 12, 0, 0);
+        int catalogHits = 0;
+        final mockHttp = MockClient((req) async {
+          if (req.url.toString().endsWith('catalog.json')) {
+            catalogHits++;
+            if (req.headers['If-None-Match'] == '"etag-43"') {
+              return http.Response('', 304);
+            }
+            return http.Response.bytes(
+              utf8.encode(jsonEncode({
+                'catalog_version': 5,
+                'updated_at_utc': fakeNow.toIso8601String(),
+                'languages': [
+                  {
+                    'language_id': 'ne',
+                    'language_name': 'Nepali',
+                    'native_name': 'नेपाली',
+                    'repository': 'siwakotiutsav/lilon',
+                    'latest_content_version': '2.0.0',
+                    'latest_audio_version': '1.0.1',
+                    'vocabulary_count': 286,
+                    'lesson_count': 120,
+                    'download': {
+                      'pronunciations_manifest_url': 'https://example.com/ne/pronunciations.json',
+                    },
+                  },
+                ],
+              })),
+              200,
+              headers: {
+                'etag': '"etag-43"',
+                'content-type': 'application/json; charset=utf-8',
+              },
+            );
+          }
+          if (req.url.toString() == 'https://example.com/ne/pronunciations.json') {
+            return http.Response(
+              jsonEncode({
+                'audio_pack_version': '1.0.1',
+                'recordings': [
+                  {
+                    'recording_id': 'ne_clip_1',
+                    'contributor_id': 'c1',
+                    'contributor_pseudonym': 'LILON-Utsav',
+                    'language_id': 'ne',
+                    'dialect_id': 'ne-NP',
+                    'word_id': 'ne_v1',
+                    'download_url': 'https://example.com/ne_clip_1.wav',
+                    'publication_status': 'COMMUNITY_CONTRIBUTED',
+                  },
+                ],
+              }),
+              200,
+            );
+          }
+          if (req.url.toString() == 'https://example.com/ne_clip_1.wav') {
+            return http.Response.bytes(Uint8List.fromList([82, 73, 70, 70, 0, 0, 0, 0]), 200);
+          }
+          return http.Response('Not found', 404);
+        });
+
+        final catalog = CommunityCatalogService(
+          httpClient: mockHttp,
+          directoryResolver: () async => tmpDir,
+          clock: () => fakeNow,
+        );
+
+        // 1. Default OFF -> zero automatic daily downloads!
+        expect(await catalog.getAutoCheckVoicesDaily(), isFalse);
+        final offRes = await catalog.checkDailyVoicesIfEnabled(activeLanguageIds: const ['ne']);
+        expect(offRes.ranCheck, isFalse);
+        expect(catalogHits, equals(0));
+
+        // 2. Toggle ON -> runs 24h ETag check once, skips at +12h, runs again at +24h
+        await catalog.setAutoCheckVoicesDaily(true);
+        expect(await catalog.getAutoCheckVoicesDaily(), isTrue);
+        final day0 = await catalog.checkDailyVoicesIfEnabled(activeLanguageIds: const ['ne']);
+        expect(day0.ranCheck, isTrue);
+        expect(catalogHits, equals(1));
+
+        fakeNow = fakeNow.add(const Duration(hours: 12));
+        final hour12 = await catalog.checkDailyVoicesIfEnabled(activeLanguageIds: const ['ne']);
+        expect(hour12.ranCheck, isFalse);
+        expect(catalogHits, equals(1));
+
+        fakeNow = fakeNow.add(const Duration(hours: 13));
+        final hour25 = await catalog.checkDailyVoicesIfEnabled(activeLanguageIds: const ['ne']);
+        expect(hour25.ranCheck, isTrue);
+        expect(catalogHits, equals(2));
+
+        // 3. Explicit one-tap Update Voices ignores cooldown and refreshes immediately!
+        final manual = await catalog.updateVoicesNow(languageIds: const ['ne']);
+        expect(catalogHits, equals(3));
+        expect(manual.alreadyCachedCount + manual.newlyDownloadedCount, greaterThanOrEqualTo(1));
+
+        // 4. Verify server.py multithreading & Android persistent signing docs/workflow
+        final serverPy = File('community_submission_backend/server.py').readAsStringSync();
+        expect(serverPy, contains('ThreadingHTTPServer'));
+        expect(serverPy, contains('_redact_secrets'));
+        expect(serverPy, contains('gc.collect()'));
+
+        expect(File('docs/RELEASE_SIGNING.md').existsSync(), isTrue);
+        final wf = File('.github/workflows/build-apk.yml').readAsStringSync();
+        expect(wf, contains('ANDROID_KEYSTORE_BASE64'));
+        expect(wf, contains('ANDROID_KEY_ALIAS'));
+        final gradle = File('android/app/build.gradle.kts').readAsStringSync();
+        expect(gradle, contains('flutter.versionCode'));
+        expect(gradle, contains('hasReleaseKeystore'));
+      } finally {
+        if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
+      }
+    });
   });
 }
 

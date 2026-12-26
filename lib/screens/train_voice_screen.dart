@@ -731,6 +731,30 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
         ),
         const SizedBox(height: 8),
         OutlinedButton.icon(
+          key: const ValueKey('train_voice_update_voices_btn'),
+          onPressed: _serverBusy
+              ? null
+              : () async {
+                  setState(() {
+                    _serverBusy = true;
+                    _serverHealthMessage = 'Checking community voice catalog...';
+                  });
+                  final res = await appState.updateVoicesNow(
+                    onStatus: (s) {
+                      if (mounted) setState(() => _serverHealthMessage = s);
+                    },
+                  );
+                  if (!mounted) return;
+                  setState(() {
+                    _serverBusy = false;
+                    _serverHealthMessage = res.message;
+                  });
+                },
+          icon: const Icon(Icons.sync_rounded),
+          label: const Text('Update Voices'),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
           key: const ValueKey('train_voice_check_server_btn'),
           onPressed: _serverBusy ? null : _checkCommunityServerHealth,
           icon: _serverBusy

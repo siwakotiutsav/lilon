@@ -721,7 +721,17 @@ class CommunitySubmissionService {
           .timeout(coldStartTimeout);
 
       if (resp.statusCode != 200) {
-        throw StateError('Submission server rejected batch (HTTP ${resp.statusCode}).');
+        String detail = '';
+        try {
+          final errJson = jsonDecode(resp.body) as Map<String, dynamic>;
+          detail = (errJson['message'] as String?) ??
+              (errJson['error'] as String?) ??
+              '';
+        } catch (_) {}
+        final suffix = detail.isNotEmpty ? ' — $detail' : '';
+        throw StateError(
+          'Submission server rejected batch (HTTP ${resp.statusCode})$suffix',
+        );
       }
       final decoded = jsonDecode(resp.body) as Map<String, dynamic>;
       batchId = (decoded['batch_id'] as String?) ?? batchId;

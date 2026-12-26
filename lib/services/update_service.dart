@@ -69,6 +69,47 @@ class UpdateService {
   })  : _injectedClient = client,
         _versionProvider = versionProvider;
 
+  /// Returns the expected native installer extension for the current OS.
+  static String expectedAssetExtensionForCurrentPlatform() {
+    if (PlatformSupport.isWindows) return '.exe';
+    if (PlatformSupport.isMacOS) return '.dmg';
+    if (PlatformSupport.isLinux) return '.deb';
+    if (PlatformSupport.isAndroid) return '.apk';
+    return '';
+  }
+
+  /// Selects the exact native installer asset for the current OS.
+  /// NEVER falls back to `.apk` on Windows, macOS, or Linux!
+  static Map<String, dynamic>? selectAssetForCurrentPlatform(
+    List<dynamic> assets,
+  ) {
+    final ext = expectedAssetExtensionForCurrentPlatform();
+    if (ext.isEmpty) return null;
+
+    final matches = <Map<String, dynamic>>[];
+    for (final rawAsset in assets) {
+      if (rawAsset is! Map<String, dynamic>) continue;
+      final name = (rawAsset['name'] as String? ?? '').toLowerCase();
+      if (name.endsWith(ext)) {
+        matches.add(rawAsset);
+      }
+    }
+    if (matches.isEmpty) return null;
+
+    if (PlatformSupport.isWindows) {
+      for (final m in matches) {
+        final n = (m['name'] as String? ?? '').toLowerCase();
+        if (n.contains('windows-x64-setup') || n.contains('setup')) return m;
+      }
+    } else if (PlatformSupport.isAndroid) {
+      for (final m in matches) {
+        final n = (m['name'] as String? ?? '').toLowerCase();
+        if (n.contains('android.apk')) return m;
+      }
+    }
+    return matches.first;
+  }
+
   Future<String> getInstalledVersion() async {
     if (_versionProvider != null) {
       return _versionProvider();
@@ -77,7 +118,7 @@ class UpdateService {
       final info = await PackageInfo.fromPlatform();
       return info.version;
     } catch (_) {
-      return '4.2.0';
+      return '4.3.0';
     }
   }
 
@@ -92,7 +133,7 @@ class UpdateService {
             Uri.parse(latestReleaseEndpoint),
             headers: const {
               'Accept': 'application/vnd.github+json',
-              'User-Agent': 'LILON-Android/4.2.0',
+              'User-Agent': 'LILON-Client/4.3.0',
             },
           )
           .timeout(const Duration(seconds: 12));
@@ -136,16 +177,6 @@ class UpdateService {
       final htmlUrl = (data['html_url'] as String? ?? '').trim();
       final assets = (data['assets'] as List<dynamic>? ?? []);
 
-      Map<String, dynamic>? apkAsset;
-      for (final rawAsset in assets) {
-        final asset = rawAsset as Map<String, dynamic>;
-        final name = (asset['name'] as String? ?? '').toLowerCase();
-        if (name.endsWith('.apk')) {
-          apkAsset = asset;
-          break;
-        }
-      }
-
       final cleanRemoteVersion = _normalizeVersion(tagName);
       final isNewer = isVersionNewer(
         remoteVersion: cleanRemoteVersion,
@@ -160,13 +191,19 @@ class UpdateService {
         );
       }
 
-      if (apkAsset == null ||
-          (apkAsset['browser_download_url'] as String? ?? '').isEmpty) {
+      final matchedAsset = selectAssetForCurrentPlatform(assets);
+      final expectedExt = expectedAssetExtensionForCurrentPlatform();
+      final releasesLink = htmlUrl.isNotEmpty
+          ? htmlUrl
+          : 'https://github.com/$publicReleasesRepo/releases';
+
+      if (matchedAsset == null ||
+          (matchedAsset['browser_download_url'] as String? ?? '').isEmpty) {
         return UpdateCheckResult(
           status: UpdateCheckStatus.offlineOrError,
           currentVersion: currentVersion,
           message:
-              'Release $tagName was found, but no downloadable .apk asset is attached yet.',
+              'Release $tagName is available, but no ${PlatformSupport.platformDisplayName} installer ($expectedExt) is attached yet. Download directly from $releasesLink',
         );
       }
 
@@ -175,10 +212,11 @@ class UpdateService {
         version: cleanRemoteVersion,
         releaseNotes:
             body.isEmpty ? 'Bug fixes and curriculum improvements.' : body,
-        apkDownloadUrl: apkAsset['browser_download_url'] as String,
-        apkFileName: (apkAsset['name'] as String?) ?? 'lilon-update.apk',
-        apkSizeBytes: (apkAsset['size'] as int?) ?? 0,
-        htmlUrl: htmlUrl,
+        apkDownloadUrl: matchedAsset['browser_download_url'] as String,
+        apkFileName:
+            (matchedAsset['name'] as String?) ?? 'lilon-update$expectedExt',
+        apkSizeBytes: (matchedAsset['size'] as int?) ?? 0,
+        htmlUrl: releasesLink,
       );
 
       return UpdateCheckResult(
@@ -231,7 +269,7 @@ class UpdateService {
     final client = _injectedClient ?? http.Client();
     try {
       final request = http.Request('GET', Uri.parse(release.apkDownloadUrl));
-      request.headers['User-Agent'] = 'LILON-Android/4.2.0';
+      request.headers['User-Agent'] = 'LILON-Client/4.3.0';
       final response = await client.send(request).timeout(
             const Duration(seconds: 30),
           );

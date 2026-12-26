@@ -35,7 +35,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   late final UpdateService _updateService;
 
-  String _installedVersion = '4.2.0';
+  String _installedVersion = '4.3.0';
   bool _checkingUpdates = false;
   UpdateCheckResult? _updateResult;
   bool _downloadingApk = false;
@@ -56,6 +56,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   String? _audioPackStatusText;
 
   String? _voiceTestStatus;
+  bool _updatingVoices = false;
+  String? _voiceUpdateStatus;
   final TextEditingController _cloudProxyController = TextEditingController();
 
   AppState get appState => widget.appState;
@@ -85,6 +87,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
       _voiceTestStatus = res.played
           ? 'Played via: ${res.message}'
           : res.message;
+    });
+  }
+
+  Future<void> _updateVoicesNow() async {
+    appState.hapticLight();
+    setState(() {
+      _updatingVoices = true;
+      _voiceUpdateStatus = 'Checking community voice catalog...';
+    });
+    final res = await appState.updateVoicesNow(
+      onStatus: (msg) {
+        if (mounted) setState(() => _voiceUpdateStatus = msg);
+      },
+    );
+    if (!mounted) return;
+    setState(() {
+      _updatingVoices = false;
+      _voiceUpdateStatus = res.message;
     });
   }
 
@@ -2030,10 +2050,44 @@ class _ProfileScreenState extends State<ProfileScreen> {
             },
           ),
           const SizedBox(height: 10),
+          SwitchListTile(
+            key: const ValueKey('auto_check_voices_daily_switch'),
+            contentPadding: EdgeInsets.zero,
+            dense: true,
+            title: const Text(
+              'Auto-check for new voices daily',
+              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
+            ),
+            subtitle: const Text(
+              'When ON, runs a lightweight ETag check once every 24h for your active languages.',
+              style: TextStyle(fontSize: 11.5),
+            ),
+            value: appState.autoCheckVoicesDaily,
+            onChanged: (val) => appState.setAutoCheckVoicesDaily(val),
+          ),
+          const SizedBox(height: 8),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
+              FilledButton.icon(
+                key: const ValueKey('update_voices_now_btn'),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.prayerTeal,
+                ),
+                onPressed: _updatingVoices ? null : _updateVoicesNow,
+                icon: _updatingVoices
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
+                    : const Icon(Icons.sync_rounded, size: 18),
+                label: Text(_updatingVoices ? 'Updating...' : 'Update Voices'),
+              ),
               FilledButton.tonalIcon(
                 key: const ValueKey('voice_settings_test_btn'),
                 onPressed: _testActiveVoice,
@@ -2073,6 +2127,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
             ],
           ),
+          if (_voiceUpdateStatus != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              _voiceUpdateStatus!,
+              key: const ValueKey('voice_update_status_text'),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.prayerTeal,
+                  ),
+            ),
+          ],
           if (_voiceTestStatus != null) ...[
             const SizedBox(height: 8),
             Text(

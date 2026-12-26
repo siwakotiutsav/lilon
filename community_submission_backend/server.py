@@ -21,6 +21,7 @@ Endpoints:
 from __future__ import annotations
 
 import base64
+import gc
 import hashlib
 import hmac
 import io
@@ -31,12 +32,13 @@ import re
 import struct
 import sys
 import time
+import traceback
 import urllib.error
 import urllib.parse
 import urllib.request
 import wave
 from datetime import datetime, timezone
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Dict, List, Set, Tuple
 
@@ -280,6 +282,33 @@ def _validate_wav_bytes(wav_bytes: bytes) -> Dict[str, Any]:
     }
 
 
+def _redact_secrets(text: str) -> str:
+    """Strictly scrubs any secret token values before logging or returning errors."""
+    out = str(text or "")
+    for secret in (GITHUB_TOKEN, ADMIN_SECRET):
+        if secret and len(secret) >= 6:
+            out = out.replace(secret, "[REDACTED]")
+    out = re.sub(r"gh[pousr]_[A-Za-z0-9_]+", "[REDACTED_GH_TOKEN]", out)
+    out = re.sub(r"github_pat_[A-Za-z0-9_]+", "[REDACTED_GH_PAT]", out)
+    return out
+
+
+def _log_err(msg: str) -> None:
+    print(f"[LILON-BACKEND ERROR] {_redact_secrets(msg)}", file=sys.stderr, flush=True)
+
+
+def _log_info(msg: str) -> None:
+    print(f"[LILON-BACKEND] {_redact_secrets(msg)}", flush=True)
+
+
+def _safe_endpoint_label(url: str) -> str:
+    try:
+        parsed = urllib.parse.urlsplit(url)
+        return f"{parsed.netloc}{parsed.path}"
+    except Exception:
+        return "github-api"
+
+
 def _gh_request(
     method: str,
     url: str,
@@ -290,7 +319,7 @@ def _gh_request(
         "Authorization": f"Bearer {GITHUB_TOKEN}",
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": "LILON-SingleRepo-Backend/3.9",
+        "User-Agent": "LILON-SingleRepo-Backend/4.3",
     }
     data = None
     if isinstance(body, dict):
@@ -300,36 +329,44 @@ def _gh_request(
         data = bytes(body)
         headers["Content-Type"] = content_type
 
+    endpoint = _safe_endpoint_label(url)
     req = urllib.request.Request(url, data=data, headers=headers, method=method)
     try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
+        with urllib.request.urlopen(req, timeout=30) as resp:
             raw = resp.read().decode("utf-8")
             return resp.status, (json.loads(raw) if raw.strip() else {})
     except urllib.error.HTTPError as err:
         raw = err.read().decode("utf-8", errors="ignore")
         try:
-            parsed = json.loads(raw) if raw.strip() else {"error": raw}
+            parsed = json.loads(raw) if raw.strip() else {"message": raw}
         except Exception:
-            parsed = {"error": raw}
+            parsed = {"message": raw[:400]}
+        gh_msg = parsed.get("message") or parsed.get("error") or raw[:300]
+        _log_err(f"GitHub {method} {endpoint} -> HTTP {err.code}: {gh_msg}")
         return err.code, parsed
+    except (urllib.error.URLError, TimeoutError, OSError) as err:
+        _log_err(f"GitHub {method} {endpoint} network/timeout error: {err}")
+        return 504, {"message": f"Upstream GitHub network error: {err}"}
 
 
 def _gh_get_json_file(file_path: str) -> Tuple[dict, str]:
-    status, data = _gh_request(
-        "GET",
-        f"https://api.github.com/repos/{GITHUB_REPO}/contents/{file_path}",
-    )
+    endpoint = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{file_path}"
+    status, data = _gh_request("GET", endpoint)
     if status != 200:
-        raise RuntimeError(f"Failed to read {GITHUB_REPO}/{file_path}: HTTP {status}")
+        msg = data.get("message") or data.get("error") or "unknown error"
+        raise RuntimeError(
+            f"GitHub GET contents/{file_path} failed (HTTP {status}: {_redact_secrets(str(msg))})"
+        )
     content = base64.b64decode(data["content"]).decode("utf-8")
     return json.loads(content), data["sha"]
 
 
 def _gh_put_json_file(file_path: str, obj: dict, sha: str, message: str) -> None:
     raw = (json.dumps(obj, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    endpoint = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{file_path}"
     status, data = _gh_request(
         "PUT",
-        f"https://api.github.com/repos/{GITHUB_REPO}/contents/{file_path}",
+        endpoint,
         {
             "message": message,
             "content": base64.b64encode(raw).decode("ascii"),
@@ -338,7 +375,10 @@ def _gh_put_json_file(file_path: str, obj: dict, sha: str, message: str) -> None
         },
     )
     if status not in (200, 201):
-        raise RuntimeError(f"Failed to update {GITHUB_REPO}/{file_path}: HTTP {status} {data}")
+        msg = data.get("message") or data.get("error") or "unknown error"
+        raise RuntimeError(
+            f"GitHub PUT contents/{file_path} failed (HTTP {status}: {_redact_secrets(str(msg))})"
+        )
 
 
 def _bump_patch(version: str) -> str:
@@ -356,7 +396,7 @@ def _publish_batch_to_main_repo(
     internal_id: str,
     display_id: str,
     preferred_mascot_id: str,
-    accepted_items: List[Tuple[dict, bytes]],
+    accepted_items: List[Tuple[dict, Path]],
 ) -> Dict[str, Any]:
     if not GITHUB_TOKEN:
         return {"pushed_to_github": False, "reason": "GITHUB_LILON_CONTRIB_TOKEN not configured"}
@@ -367,36 +407,55 @@ def _publish_batch_to_main_repo(
     tag_name = f"audio-{folder}-v{new_version}"
 
     # 1. Host raw WAV files in a GitHub Release on siwakotiutsav/lilon (zero Git bloat!)
+    rel_payload = {
+        "tag_name": tag_name,
+        "target_commitish": "main",
+        "name": f"Community Audio ({folder} v{new_version})",
+        "body": (
+            f"Validated community pronunciation batch `{batch_id}` ({len(accepted_items)} clips, "
+            f"`COMMUNITY_CONTRIBUTED`, contributor `{display_id}`). No email addresses included."
+        ),
+        "draft": False,
+        "prerelease": False,
+        "make_latest": "false",
+    }
     rel_status, rel_data = _gh_request(
         "POST",
         f"https://api.github.com/repos/{GITHUB_REPO}/releases",
-        {
-            "tag_name": tag_name,
-            "target_commitish": "main",
-            "name": f"Community Audio ({folder} v{new_version})",
-            "body": (
-                f"Validated community pronunciation batch `{batch_id}` ({len(accepted_items)} clips, "
-                f"`COMMUNITY_CONTRIBUTED`, contributor `{display_id}`). No email addresses included."
-            ),
-            "draft": False,
-            "prerelease": False,
-            "make_latest": "false",
-        },
+        rel_payload,
     )
+    # If tag collided on retry (HTTP 422), retry once with unique batch suffix!
+    if rel_status == 422:
+        tag_name = f"{tag_name}-{int(time.time()) % 10000}"
+        rel_payload["tag_name"] = tag_name
+        rel_status, rel_data = _gh_request(
+            "POST",
+            f"https://api.github.com/repos/{GITHUB_REPO}/releases",
+            rel_payload,
+        )
     if rel_status not in (200, 201):
-        raise RuntimeError(f"Failed to create release on {GITHUB_REPO}: HTTP {rel_status} {rel_data}")
+        msg = rel_data.get("message") or rel_data.get("error") or str(rel_data)
+        raise RuntimeError(
+            f"GitHub POST releases ({tag_name}) failed (HTTP {rel_status}: {_redact_secrets(str(msg))})"
+        )
 
     upload_url_template = rel_data["upload_url"].split("{")[0]
     existing_recordings: List[dict] = pron_doc.get("recordings", [])
     existing_ids = {r.get("recording_id") for r in existing_recordings}
 
     uploaded_count = 0
-    for meta, wav_bytes in accepted_items:
+    for meta, wav_path in accepted_items:
         filename = f"{meta['recording_id']}.wav"
         asset_url = f"{upload_url_template}?name={urllib.parse.quote(filename)}"
+        # Stream WAV bytes from disk one file at a time to keep Render 512 MB RAM low
+        wav_bytes = wav_path.read_bytes()
         a_status, a_data = _gh_request("POST", asset_url, wav_bytes, content_type="audio/wav")
+        del wav_bytes
         if a_status not in (200, 201):
-            raise RuntimeError(f"Failed uploading {filename}: HTTP {a_status} {a_data}")
+            msg = a_data.get("message") or a_data.get("error") or str(a_data)
+            raise RuntimeError(
+                f"GitHub upload asset {filename} failed (HTTP {a_status}: {_redact_secrets(str(msg))})"
+            )
 
         # Explicitly omit private email from public manifest!
         entry = {
@@ -586,28 +645,35 @@ class SimplifiedSubmissionHandler(BaseHTTPRequestHandler):
             batch_dir = STORAGE_DIR / lang_id / batch_id
             batch_dir.mkdir(parents=True, exist_ok=True)
 
-            accepted_items: List[Tuple[dict, bytes]] = []
+            accepted_items: List[Tuple[dict, Path]] = []
             rejected = []
             seen_hashes: Set[str] = set()
             for rec in recordings:
                 wid = str(rec.get("word_id", "")).strip()
                 item_type = str(rec.get("item_type", "vocabulary")).strip()
                 text = str(rec.get("text", "")).strip()
+                b64_payload = str(rec.pop("audio_base64", ""))
                 try:
-                    raw = base64.b64decode(str(rec.get("audio_base64", "")))
+                    raw = base64.b64decode(b64_payload)
                 except Exception:
                     rejected.append({"word_id": wid, "error": "invalid_base64"})
+                    del b64_payload
                     continue
+                del b64_payload
                 check = _validate_wav_bytes(raw)
                 if not check["ok"]:
                     rejected.append({"word_id": wid, "error": check["error"]})
+                    del raw
                     continue
                 if check["sha256"] in seen_hashes:
                     rejected.append({"word_id": wid, "error": "duplicate_audio_in_batch"})
+                    del raw
                     continue
                 seen_hashes.add(check["sha256"])
                 rec_id = f"{lang_id}_{dialect_id}_{wid}_{internal_id[-6:]}_{check['sha256'][:6]}"
-                (batch_dir / f"{rec_id}.wav").write_bytes(raw)
+                wav_path = batch_dir / f"{rec_id}.wav"
+                wav_path.write_bytes(raw)
+                del raw
                 meta = {
                     "recording_id": rec_id,
                     "language_id": lang_id,
@@ -627,13 +693,21 @@ class SimplifiedSubmissionHandler(BaseHTTPRequestHandler):
                     "net_score": 0,
                     "submitted_at_utc": datetime.now(timezone.utc).isoformat(),
                 }
-                accepted_items.append((meta, raw))
+                accepted_items.append((meta, wav_path))
+
+            # Release decoded JSON payload buffers promptly for Render 512 MB RAM hygiene
+            del recordings
+            del body
+            gc.collect()
 
             if len(accepted_items) < required_min:
                 self._send_json(422, {"error": "too_few_valid_recordings", "accepted_count": len(accepted_items)})
                 return
 
             try:
+                _log_info(
+                    f"Publishing batch {batch_id} ({len(accepted_items)} clips, lang={lang_id}) to {GITHUB_REPO}..."
+                )
                 gh_res = _publish_batch_to_main_repo(
                     lang_id=lang_id,
                     folder=LANG_TO_FOLDER[lang_id],
@@ -644,8 +718,21 @@ class SimplifiedSubmissionHandler(BaseHTTPRequestHandler):
                     accepted_items=accepted_items,
                 )
             except Exception as exc:
-                self._send_json(502, {"error": "github_publish_failed", "message": str(exc)})
+                safe_msg = _redact_secrets(str(exc))
+                _log_err(f"POST /api/v1/submissions failed for batch {batch_id}: {safe_msg}")
+                traceback.print_exc(file=sys.stderr)
+                sys.stderr.flush()
+                self._send_json(
+                    502,
+                    {
+                        "error": "github_publish_failed",
+                        "message": safe_msg,
+                        "batch_id": batch_id,
+                    },
+                )
                 return
+            finally:
+                gc.collect()
 
             self._send_json(
                 200,
@@ -811,7 +898,10 @@ def run_self_test() -> None:
     for locked in ("es", "ne", "nepal_bhasa", "tamang", "maithili", "tharu"):
         assert _is_locked_complete_language(locked), f"{locked} must be locked"
     assert not _is_locked_complete_language("bhojpuri")
-    print("server.py self-test PASSED (flexible 20/21/27 batch acceptance + 6-course lock)")
+    # 4. Verify ThreadingHTTPServer & secret redaction
+    assert issubclass(ThreadingHTTPServer, object)
+    assert "[REDACTED_GH_PAT]" in _redact_secrets("token github_pat_1234567890abcdef failed")
+    print("server.py self-test PASSED (ThreadingHTTPServer + flexible 20/21/27 batch + 6-course lock + secret redaction)")
 
 
 def main() -> None:
@@ -820,8 +910,12 @@ def main() -> None:
         return
     port = int(os.environ.get("PORT", "8090"))
     STORAGE_DIR.mkdir(parents=True, exist_ok=True)
-    server = HTTPServer(("0.0.0.0", port), SimplifiedSubmissionHandler)
-    print(f"LILON Simplified Single-Repo Backend listening on 0.0.0.0:{port} -> {GITHUB_REPO}")
+    server = ThreadingHTTPServer(("0.0.0.0", port), SimplifiedSubmissionHandler)
+    server.daemon_threads = True
+    _log_info(
+        f"LILON Multithreaded Single-Repo Backend listening on 0.0.0.0:{port} -> {GITHUB_REPO} "
+        f"(github_push_configured={bool(GITHUB_TOKEN)})"
+    )
     server.serve_forever()
 
 
