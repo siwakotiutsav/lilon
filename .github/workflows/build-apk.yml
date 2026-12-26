@@ -101,11 +101,10 @@ jobs:
           body: |
             ## LILON — Learn Indigenous Languages of Nepal (${{ steps.version.outputs.tag }})
             *"Speak Your Roots."*
-            - **Google-Preferred Android `TextToSpeech` Native Bridge:** Explicitly detects & prefers Google Speech Services (`com.google.android.tts`), enumerates real device voices via `TextToSpeech.getVoices()`, prioritizes official `ne-NP`, `es-MX`/`es-ES`, `en-US`, `hi-IN`, `zh-CN` voices with strict zero-wrong-language protection, and adds one-tap **Install Voice Data** (`ACTION_INSTALL_TTS_DATA`)
-            - **Optional Google Cloud TTS Proxy & Cost Guardrails:** Disabled by default (`$0` cost), zero embedded keys, strict official voice allowlist (`ne-NP` Gemini-TTS Preview, Neural2/WaveNet/Chirp 3 HD for Spanish/English/Hindi/Mandarin), daily/monthly char quotas, and local MP3 caching
-            - **Configurable 5-Tier Speech Priority & Minimal Voice Settings:** `HUMAN_RECORDING` → `GOOGLE_ANDROID_TTS` → `GOOGLE_CLOUD_TTS` → `OPEN_SOURCE_TTS` (82 offline Nepali/Maithili/Nepal Bhasa WAV clips + `sherpa-onnx` Piper) → honest `UNAVAILABLE`, with **Voice Mode**, available device voice picker, and **Test Voice** in Profile Settings
-            - **Voice Quality Evaluation Suite & 20-Language Google Voice Audit:** `docs/GOOGLE_TTS_VOICE_AUDIT.md` & `docs/voice_evaluation_samples.json`
-            - Preserves 100% of Spanish A1–C1, Nepali Foundations, Tamang, Maithili, Tharu, Nepal Bhasa, 6 mascots, `sherpa-onnx` Whisper ASR, Native Recording Studio, and independent SQLite v4 progress
+            - **GitHub-Based Community Pronunciation System (21 Repositories):** Master catalog `siwakotiutsav/lilon-languages` + 20 dedicated `siwakotiutsav/lilon-lang-*` repos with automated `validate.yml` & `publish.yml` workflows
+            - **Contribute Your Voice Studio:** Trusted invite-code auth (pseudonymous, zero GitHub tokens in app), missing-pronunciation priority queue (`P1..P5`), minimum 20-recording batch rule (with `<20` exception & unlimited `30/50/100+` continuation), local unfinished batch resume, 8-button recorder toolbar, explicit no-AI-training consent, and Contributor Progress dashboard
+            - **Incremental Offline Community Audio & 3 Voice Modes:** ETag catalog updates (no new APK required), SHA-256 incremental clip downloads, **Consistent / Random / Preferred Contributor** voice playback modes strictly within the same dialect, mascot animation sync, and learner error reporting
+            - Preserves 100% of Spanish A1–C1, Nepali Foundations, Tamang, Maithili, Tharu, Nepal Bhasa, Google Android TTS + optional Cloud TTS proxy, 6 mascots, `sherpa-onnx` Whisper ASR, and independent SQLite v4 progress
             - Built from public repo commit `${{ github.sha }}` (binary APK only)
           files: build/app/outputs/flutter-apk/app-release.apk
           make_latest: true

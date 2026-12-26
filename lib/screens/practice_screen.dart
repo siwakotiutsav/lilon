@@ -178,12 +178,12 @@ class PracticeScreen extends StatelessWidget {
         ),
         const SizedBox(height: 12),
 
-        // 5. Native-Speaker Pronunciation Recording & Review Studio
+        // 5. Contribute Your Voice — Community Pronunciation Studio
         _PracticeCard(
-          title: 'Native Speaker Recording Studio',
+          title: 'Contribute Your Voice',
           subtitle:
-              'Contribute or review authentic native-speaker pronunciation recordings across all 20 Nepal languages (consent & review gated).',
-          badge: 'COMMUNITY AUDIO',
+              'Record 20+ authentic human pronunciations for missing words across all 20 Nepal languages, track coverage, and manage community voices.',
+          badge: 'COMMUNITY VOICE',
           color: AppColors.emeraldDark,
           icon: Icons.record_voice_over_rounded,
           onTap: () => Navigator.of(context).push(

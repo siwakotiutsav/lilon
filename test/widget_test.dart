@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
@@ -9,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:spanish_lingo_offline/models/community_pronunciation_models.dart';
 import 'package:spanish_lingo_offline/models/curriculum_models.dart';
 import 'package:spanish_lingo_offline/models/language_models.dart';
 import 'package:spanish_lingo_offline/models/user_progress_models.dart';
@@ -21,6 +23,8 @@ import 'package:spanish_lingo_offline/services/ai_tutor_service.dart';
 import 'package:spanish_lingo_offline/services/audio_pack_manager.dart';
 import 'package:spanish_lingo_offline/services/audio_playback_engine.dart';
 import 'package:spanish_lingo_offline/services/audio_service.dart';
+import 'package:spanish_lingo_offline/services/community_catalog_service.dart';
+import 'package:spanish_lingo_offline/services/community_submission_service.dart';
 import 'package:spanish_lingo_offline/services/curriculum_repository.dart';
 import 'package:spanish_lingo_offline/services/database_service.dart';
 import 'package:spanish_lingo_offline/services/google_android_tts_service.dart';
@@ -2447,14 +2451,44 @@ void main() {
             home: ContributorStudioScreen(
               appState: appState,
               storeOverride: store,
+              catalogOverride: CommunityCatalogService(
+                directoryResolver: () async => tmpDir,
+                assetStringLoader: (p) async => File(p).readAsStringSync(),
+              ),
+              submissionOverride: CommunitySubmissionService(
+                directoryResolver: () async => tmpDir,
+              ),
+              promptsOverride: const [
+                CommunityPromptItem(
+                  wordId: 'ne_v1',
+                  languageId: 'ne',
+                  dialectId: 'ne-NP',
+                  category: 'Greetings',
+                  itemType: 'vocabulary',
+                  text: 'नमस्ते',
+                  translation: 'Hello',
+                ),
+              ],
             ),
           ),
         );
         await tester.pump(const Duration(milliseconds: 200));
         expect(find.text('Native Recording Studio'), findsOneWidget);
+        final listScrollable = find.descendant(
+          of: find.byType(ListView).first,
+          matching: find.byType(Scrollable),
+        ).first;
+        await tester.scrollUntilVisible(
+          find.byKey(const ValueKey('studio_record_btn')),
+          300,
+          scrollable: listScrollable,
+        );
         expect(find.byKey(const ValueKey('studio_record_btn')), findsOneWidget);
-        await tester.drag(find.byType(ListView).first, const Offset(0, -450));
-        await tester.pump();
+        await tester.scrollUntilVisible(
+          find.byKey(const ValueKey('studio_submit_btn')),
+          300,
+          scrollable: listScrollable,
+        );
         expect(find.byKey(const ValueKey('studio_submit_btn')), findsOneWidget);
       } finally {
         if (tmpDir.existsSync()) {
@@ -2953,6 +2987,345 @@ void main() {
       await tester.pump();
       expect(find.byKey(const ValueKey('voice_test_status_text')), findsOneWidget);
       expect(fakeAndroidBackend.spokenHistory, isNotEmpty);
+    });
+  });
+
+  group('LILON v3.7.0 GitHub Community Pronunciation System (Contributor, Automation & Regression)', () {
+    Uint8List buildValidTestWav({double freqHz = 440.0, double amp = 0.35, double seconds = 0.6}) {
+      const sampleRate = 16000;
+      final numSamples = (sampleRate * seconds).round();
+      final dataSize = numSamples * 2;
+      final bytes = ByteData(44 + dataSize);
+      void writeAscii(int off, String s) {
+        for (int i = 0; i < s.length; i++) {
+          bytes.setUint8(off + i, s.codeUnitAt(i));
+        }
+      }
+      writeAscii(0, 'RIFF');
+      bytes.setUint32(4, 36 + dataSize, Endian.little);
+      writeAscii(8, 'WAVE');
+      writeAscii(12, 'fmt ');
+      bytes.setUint32(16, 16, Endian.little);
+      bytes.setUint16(20, 1, Endian.little); // PCM
+      bytes.setUint16(22, 1, Endian.little); // mono
+      bytes.setUint32(24, sampleRate, Endian.little);
+      bytes.setUint32(28, sampleRate * 2, Endian.little);
+      bytes.setUint16(32, 2, Endian.little);
+      bytes.setUint16(34, 16, Endian.little);
+      writeAscii(36, 'data');
+      bytes.setUint32(40, dataSize, Endian.little);
+      for (int i = 0; i < numSamples; i++) {
+        final v = (math.sin(2 * math.pi * freqHz * i / sampleRate) * amp * 32767).round().clamp(-32768, 32767);
+        bytes.setInt16(44 + i * 2, v, Endian.little);
+      }
+      return bytes.buffer.asUint8List();
+    }
+
+    test('Missing-pronunciation prioritization (P1..P5), dialect isolation, unique-ID coverage & min-20 exception work accurately', () {
+      final prompts = [
+        const CommunityPromptItem(wordId: 'w_multi', languageId: 'tamang', dialectId: 'tamang_western', category: 'Core', itemType: 'vocabulary', text: 'w1', translation: 'm1'),
+        const CommunityPromptItem(wordId: 'w_one', languageId: 'tamang', dialectId: 'tamang_western', category: 'Core', itemType: 'vocabulary', text: 'w2', translation: 'm2'),
+        const CommunityPromptItem(wordId: 's_one', languageId: 'tamang', dialectId: 'tamang_western', category: 'Core', itemType: 'sentence', text: 's1', translation: 'ms1'),
+        const CommunityPromptItem(wordId: 's_zero', languageId: 'tamang', dialectId: 'tamang_western', category: 'Core', itemType: 'sentence', text: 's0', translation: 'ms0'),
+        const CommunityPromptItem(wordId: 'w_zero', languageId: 'tamang', dialectId: 'tamang_western', category: 'Core', itemType: 'vocabulary', text: 'w0', translation: 'm0'),
+      ];
+
+      final published = [
+        // Multiple contributors on w_multi -> MUST count as 1 unique covered word, not 2!
+        const CommunityRecordingEntry(recordingId: 'r1', contributorId: 'cA', languageId: 'tamang', dialectId: 'tamang_western', wordId: 'w_multi'),
+        const CommunityRecordingEntry(recordingId: 'r2', contributorId: 'cB', languageId: 'tamang', dialectId: 'tamang_western', wordId: 'w_multi'),
+        const CommunityRecordingEntry(recordingId: 'r3', contributorId: 'cA', languageId: 'tamang', dialectId: 'tamang_western', wordId: 'w_one'),
+        const CommunityRecordingEntry(recordingId: 'r4', contributorId: 'cA', languageId: 'tamang', dialectId: 'tamang_western', wordId: 's_one', itemType: 'sentence'),
+        // Eastern dialect recording for w_zero MUST NOT count as Western dialect coverage!
+        const CommunityRecordingEntry(recordingId: 'r_east', contributorId: 'cE', languageId: 'tamang', dialectId: 'tamang_eastern', wordId: 'w_zero'),
+      ];
+
+      final ordered = ContributionPriorityEngine.prioritizePrompts(
+        prompts: prompts,
+        publishedRecordings: published,
+        dialectId: 'tamang_western',
+      );
+      expect(ordered.map((e) => e.wordId).toList(), [
+        'w_zero', // P1: 0-rec vocab
+        's_zero', // P2: 0-rec sentence
+        'w_one',  // P3: 1-rec vocab
+        's_one',  // P4: 1-rec sentence
+        'w_multi', // P5: 2+ rec (still available for alt voices!)
+      ]);
+      expect(ordered.map((e) => e.priorityTier).toList(), [1, 2, 3, 4, 5]);
+
+      // Unique-ID coverage: 3 unique words covered out of 5 = 60.0% (not 4/5 = 80%!)
+      final cov = ContributionPriorityEngine.computeUniqueCoverage(
+        verifiedWordIds: prompts.map((e) => e.wordId).toSet(),
+        recordings: published,
+        dialectId: 'tamang_western',
+      );
+      expect(cov.coveredUniqueWords, 3);
+      expect(cov.totalRecordings, 4);
+      expect(cov.coveragePercent, closeTo(60.0, 0.01));
+
+      // Minimum 20-recording rule & <20 remaining exception
+      expect(ContributionPriorityEngine.minimumBatchSize(remainingUncoveredPrompts: 500), 20);
+      expect(ContributionPriorityEngine.minimumBatchSize(remainingUncoveredPrompts: 20), 20);
+      expect(ContributionPriorityEngine.minimumBatchSize(remainingUncoveredPrompts: 12), 12);
+    });
+
+    test('Invite auth, WAV acoustic validation, unfinished batch resume, min-20 enforcement & >20 unlimited submission work', () async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_contrib_batch_');
+      try {
+        final svc = CommunitySubmissionService(directoryResolver: () async => tmpDir);
+
+        // 1. Invite verification (rejects bad code, accepts LILON- pilot code with pseudonymous ID)
+        await expectLater(
+          svc.verifyInviteCode(inviteCode: 'BADCODE', pseudonym: 'Test'),
+          throwsA(isA<StateError>()),
+        );
+        final session = await svc.verifyInviteCode(
+          inviteCode: 'LILON-PILOT-2026',
+          pseudonym: 'Sahu Voice',
+          preferredMascotId: 'ram',
+        );
+        expect(session.inviteVerified, isTrue);
+        expect(session.contributorId, startsWith('contrib_'));
+
+        // 2. WAV validator rejects silent & clipped audio, accepts clean audio
+        final silentWav = buildValidTestWav(amp: 0.0001);
+        final clippedWav = buildValidTestWav(amp: 2.0);
+        final goodWav = buildValidTestWav(freqHz: 330.0, amp: 0.35);
+        expect(CommunitySubmissionService.validateWavBytes(silentWav).isValid, isFalse);
+        expect(CommunitySubmissionService.validateWavBytes(clippedWav).isValid, isFalse);
+        final okCheck = CommunitySubmissionService.validateWavBytes(goodWav);
+        expect(okCheck.isValid, isTrue);
+
+        // 3. Save 19 recordings -> unfinished batch resumes cleanly, submit blocked (<20)
+        for (int i = 0; i < 19; i++) {
+          final wavBytes = buildValidTestWav(freqHz: 260.0 + i * 15, amp: 0.35);
+          final tmpWav = File('${tmpDir.path}/raw_$i.wav')..writeAsBytesSync(wavBytes);
+          final val = CommunitySubmissionService.validateWavBytes(wavBytes);
+          await svc.saveRecordingToDraftBatch(
+            session: session,
+            languageId: 'tamang',
+            dialectId: 'tamang_western',
+            prompt: CommunityPromptItem(
+              wordId: 'tamang_v${i + 1}',
+              languageId: 'tamang',
+              dialectId: 'tamang_western',
+              category: 'Core',
+              itemType: 'vocabulary',
+              text: 'w$i',
+              translation: 'm$i',
+            ),
+            tempAudioPath: tmpWav.path,
+            validation: val,
+          );
+        }
+        final resumed = await svc.loadDraftBatch('tamang', 'tamang_western');
+        expect(resumed?.recordings.length, 19);
+
+        const fullConsent = ContributorConsent(
+          publicPlayback: true,
+          packRedistribution: true,
+          offlineDownload: true,
+          noAiTrainingAcknowledged: true,
+          offlineCopyDisclosureAcknowledged: true,
+        );
+
+        await expectLater(
+          svc.submitBatch(
+            session: session,
+            batch: resumed!,
+            remainingUncoveredPrompts: 100,
+            consent: fullConsent,
+          ),
+          throwsA(isA<StateError>()),
+        );
+
+        // 4. Add 3 more recordings (22 total > 20 unlimited!) -> submission succeeds as COMMUNITY_CONTRIBUTED
+        SavedRecordingBatch? batch22;
+        for (int i = 19; i < 22; i++) {
+          final wavBytes = buildValidTestWav(freqHz: 260.0 + i * 15, amp: 0.35);
+          final tmpWav = File('${tmpDir.path}/raw_$i.wav')..writeAsBytesSync(wavBytes);
+          final val = CommunitySubmissionService.validateWavBytes(wavBytes);
+          batch22 = await svc.saveRecordingToDraftBatch(
+            session: session,
+            languageId: 'tamang',
+            dialectId: 'tamang_western',
+            prompt: CommunityPromptItem(
+              wordId: 'tamang_v${i + 1}',
+              languageId: 'tamang',
+              dialectId: 'tamang_western',
+              category: 'Core',
+              itemType: 'vocabulary',
+              text: 'w$i',
+              translation: 'm$i',
+            ),
+            tempAudioPath: tmpWav.path,
+            validation: val,
+          );
+        }
+        final result = await svc.submitBatch(
+          session: session,
+          batch: batch22!,
+          remainingUncoveredPrompts: 100,
+          consent: fullConsent,
+        );
+        expect(result.acceptedCount, 22);
+        expect(result.publicationStatus, 'COMMUNITY_CONTRIBUTED');
+        expect((await svc.loadHistory()).first.publishedCount, 22);
+        expect(await svc.loadDraftBatch('tamang', 'tamang_western'), isNull);
+      } finally {
+        if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
+      }
+    });
+
+    test('Master catalog ETag updates, incremental audio download, 3 voice modes, multi-contributor preservation & error reporting work', () async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_catalog_sync_');
+      try {
+        final clipA = buildValidTestWav(freqHz: 300.0);
+        final clipB = buildValidTestWav(freqHz: 520.0);
+        final shaA = sha256.convert(clipA).toString();
+        final shaB = sha256.convert(clipB).toString();
+
+        int clipDownloads = 0;
+        final mockHttp = MockClient((req) async {
+          if (req.url.path.endsWith('/catalog.json')) {
+            if (req.headers['If-None-Match'] == '"etag-v1"') {
+              return http.Response('', 304);
+            }
+            return http.Response(
+              File('assets/community_catalog_snapshot.json').readAsStringSync(),
+              200,
+              headers: {'etag': '"etag-v1"'},
+            );
+          }
+          if (req.url.path.endsWith('/pronunciations.json')) {
+            return http.Response(
+              jsonEncode({
+                'audio_pack_version': '1.0.2',
+                'recordings': [
+                  {
+                    'recording_id': 'rec_speaker_a',
+                    'contributor_id': 'contrib_A',
+                    'contributor_pseudonym': 'Speaker A',
+                    'preferred_mascot_id': 'bikram',
+                    'language_id': 'tamang',
+                    'dialect_id': 'tamang_western',
+                    'word_id': 'tamang_v1',
+                    'download_url': 'https://example.com/rec_speaker_a.wav',
+                    'sha256': shaA,
+                    'publication_status': 'COMMUNITY_CONTRIBUTED',
+                  },
+                  {
+                    'recording_id': 'rec_speaker_b',
+                    'contributor_id': 'contrib_B',
+                    'contributor_pseudonym': 'Speaker B',
+                    'preferred_mascot_id': 'maya',
+                    'language_id': 'tamang',
+                    'dialect_id': 'tamang_western',
+                    'word_id': 'tamang_v1',
+                    'download_url': 'https://example.com/rec_speaker_b.wav',
+                    'sha256': shaB,
+                    'publication_status': 'COMMUNITY_CONTRIBUTED',
+                  },
+                ],
+              }),
+              200,
+            );
+          }
+          if (req.url.path.endsWith('/rec_speaker_a.wav')) {
+            clipDownloads++;
+            return http.Response.bytes(clipA, 200);
+          }
+          if (req.url.path.endsWith('/rec_speaker_b.wav')) {
+            clipDownloads++;
+            return http.Response.bytes(clipB, 200);
+          }
+          return http.Response('not found', 404);
+        });
+
+        final catalogSvc = CommunityCatalogService(
+          httpClient: mockHttp,
+          directoryResolver: () async => tmpDir,
+          assetStringLoader: (p) async => File(p).readAsStringSync(),
+        );
+
+        // 1. Master catalog fetch + ETag 304 conditional check
+        final cat1 = await catalogSvc.fetchMasterCatalog();
+        expect(cat1.languages.length, 20);
+        final cat2 = await catalogSvc.fetchMasterCatalog();
+        expect(cat2.languages.length, 20);
+
+        // 2. First incremental sync downloads 2 recordings; second sync skips both (0 new downloads!)
+        final sync1 = await catalogSvc.syncLanguageAudioIncremental('tamang');
+        expect(sync1.newlyDownloadedCount, 2);
+        expect(sync1.skippedAlreadyCachedCount, 0);
+        expect(clipDownloads, 2);
+
+        final sync2 = await catalogSvc.syncLanguageAudioIncremental('tamang');
+        expect(sync2.newlyDownloadedCount, 0);
+        expect(sync2.skippedAlreadyCachedCount, 2);
+        expect(clipDownloads, 2);
+
+        // 3. Both contributors preserved for same word! Test all 3 playback modes:
+        final consistent1 = await catalogSvc.selectCommunityRecording(
+          languageId: 'tamang',
+          dialectId: 'tamang_western',
+          wordId: 'tamang_v1',
+          mode: CommunityVoiceMode.consistent,
+        );
+        final consistent2 = await catalogSvc.selectCommunityRecording(
+          languageId: 'tamang',
+          dialectId: 'tamang_western',
+          wordId: 'tamang_v1',
+          mode: CommunityVoiceMode.consistent,
+        );
+        expect(consistent1?.contributorId, consistent2?.contributorId);
+
+        final prefB = await catalogSvc.selectCommunityRecording(
+          languageId: 'tamang',
+          dialectId: 'tamang_western',
+          wordId: 'tamang_v1',
+          mode: CommunityVoiceMode.preferredContributor,
+          preferredContributorId: 'contrib_B',
+        );
+        expect(prefB?.contributorId, 'contrib_B');
+
+        final randPick = await catalogSvc.selectCommunityRecording(
+          languageId: 'tamang',
+          dialectId: 'tamang_western',
+          wordId: 'tamang_v1',
+          mode: CommunityVoiceMode.randomCommunity,
+        );
+        expect(randPick, isNotNull);
+
+        // 4. Error reporting: 1 report logs without hiding; 2nd report flags cleanly out of active playback!
+        final r1 = await catalogSvc.reportRecording(
+          recordingId: 'rec_speaker_b',
+          reason: PronunciationErrorReason.poorAudioQuality,
+        );
+        expect(r1.flaggedLocally, isFalse);
+        final r2 = await catalogSvc.reportRecording(
+          recordingId: 'rec_speaker_b',
+          reason: PronunciationErrorReason.incorrectPronunciation,
+        );
+        expect(r2.flaggedLocally, isTrue);
+
+        // Flagged speaker B is excluded; falls back to eligible speaker A in same dialect!
+        final afterFlag = await catalogSvc.selectCommunityRecording(
+          languageId: 'tamang',
+          dialectId: 'tamang_western',
+          wordId: 'tamang_v1',
+          mode: CommunityVoiceMode.preferredContributor,
+          preferredContributorId: 'contrib_B',
+        );
+        expect(afterFlag?.contributorId, 'contrib_A');
+
+        // Backend & snapshot artifacts exist cleanly
+        expect(File('community_submission_backend/server.py').existsSync(), isTrue);
+        expect(File('assets/community_catalog_snapshot.json').existsSync(), isTrue);
+      } finally {
+        if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
+      }
     });
   });
 }

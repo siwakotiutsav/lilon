@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../models/community_pronunciation_models.dart';
 import '../models/language_models.dart';
 import '../services/audio_pack_manager.dart';
 import '../services/audio_service.dart';
@@ -33,7 +34,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   late final UpdateService _updateService;
 
-  String _installedVersion = '3.6.0';
+  String _installedVersion = '3.7.0';
   bool _checkingUpdates = false;
   UpdateCheckResult? _updateResult;
   bool _downloadingApk = false;
@@ -1992,6 +1993,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
               },
             ),
           ],
+          const SizedBox(height: 10),
+          DropdownButtonFormField<CommunityVoiceMode>(
+            key: const ValueKey('community_voice_mode_dropdown'),
+            initialValue: appState.communityVoiceMode,
+            isExpanded: true,
+            decoration: const InputDecoration(
+              labelText: 'Community Human Voice Mode',
+              isDense: true,
+              border: OutlineInputBorder(),
+            ),
+            items: CommunityVoiceMode.values
+                .map(
+                  (m) => DropdownMenuItem(
+                    value: m,
+                    child: Text(m.label, overflow: TextOverflow.ellipsis),
+                  ),
+                )
+                .toList(),
+            onChanged: (val) {
+              if (val != null) {
+                appState.setCommunityVoiceMode(val);
+              }
+            },
+          ),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,

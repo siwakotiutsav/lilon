@@ -1,0 +1,790 @@
+{
+  "schema_version": 1,
+  "catalog_version": 1,
+  "project": "LILON — Learn Indigenous Languages of Nepal",
+  "owner": "siwakotiutsav",
+  "updated_at_utc": "2026-12-26T02:21:56.184494Z",
+  "policy": {
+    "coverage_metric": "unique_vocabulary_ids_per_language_and_dialect",
+    "no_ai_voice_training": true,
+    "publication_status_default": "COMMUNITY_CONTRIBUTED"
+  },
+  "languages": [
+    {
+      "language_id": "ne",
+      "language_name": "Nepali",
+      "native_name": "नेपाली",
+      "iso_code": "ne",
+      "repository": "siwakotiutsav/lilon-lang-nepali",
+      "available_dialects": [
+        {
+          "dialect_id": "ne-NP",
+          "name": "Standard Nepali (Kathmandu)",
+          "verified_vocabulary_count": 32,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 32,
+      "lesson_count": 4,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-nepali/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-nepali/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-nepali/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "4a21925517b00469a701d387c5ffedd6eb4551ab423cdd80adf00d13a286ce90",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    },
+    {
+      "language_id": "tamang",
+      "language_name": "Tamang",
+      "native_name": "तामाङ",
+      "iso_code": "tdg/taj",
+      "repository": "siwakotiutsav/lilon-lang-tamang",
+      "available_dialects": [
+        {
+          "dialect_id": "tamang_western",
+          "name": "Western Tamang (Sahu, tdg)",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        },
+        {
+          "dialect_id": "tamang_eastern",
+          "name": "Eastern Tamang (taj)",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 0,
+      "lesson_count": 77,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-tamang/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-tamang/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-tamang/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "8c65bd07603ba0deb857b397124804fb778c518ad4e5fbe9e50411c9569875ae",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    },
+    {
+      "language_id": "nepal_bhasa",
+      "language_name": "Nepal Bhasa (Newari)",
+      "native_name": "नेपाल भाषा",
+      "iso_code": "new",
+      "repository": "siwakotiutsav/lilon-lang-nepal-bhasa",
+      "available_dialects": [
+        {
+          "dialect_id": "new_kathmandu_patan",
+          "name": "Kathmandu–Patan (Yen–Yala)",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        },
+        {
+          "dialect_id": "new_bhaktapur",
+          "name": "Bhaktapur (Khwopa)",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        },
+        {
+          "dialect_id": "new_dolakha",
+          "name": "Dolakha Newar",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 0,
+      "lesson_count": 93,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-nepal-bhasa/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-nepal-bhasa/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-nepal-bhasa/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "d50e2210bd83884ab4ab4ab2c39c125f03b805f343592e48172c8c8e37586544",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    },
+    {
+      "language_id": "maithili",
+      "language_name": "Maithili",
+      "native_name": "मैथिली",
+      "iso_code": "mai",
+      "repository": "siwakotiutsav/lilon-lang-maithili",
+      "available_dialects": [
+        {
+          "dialect_id": "mai_nepal_standard",
+          "name": "Nepal Maithili (Janakpur)",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 0,
+      "lesson_count": 39,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-maithili/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-maithili/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-maithili/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "ea5ed640ee38ef2f762b2fb20f8b63a7c920c9457f1040a10d864522770c0e7e",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    },
+    {
+      "language_id": "bhojpuri",
+      "language_name": "Bhojpuri",
+      "native_name": "भोजपुरी",
+      "iso_code": "bho",
+      "repository": "siwakotiutsav/lilon-lang-bhojpuri",
+      "available_dialects": [
+        {
+          "dialect_id": "bho_nepal",
+          "name": "Nepal Bhojpuri",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 0,
+      "lesson_count": 0,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-bhojpuri/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-bhojpuri/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-bhojpuri/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "759add35301808c1f3a7293e12b48b18eb5e592575a5fe6fdf724adfa0db02b7",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    },
+    {
+      "language_id": "awadhi",
+      "language_name": "Awadhi",
+      "native_name": "अवधी",
+      "iso_code": "awa",
+      "repository": "siwakotiutsav/lilon-lang-awadhi",
+      "available_dialects": [
+        {
+          "dialect_id": "awa_nepal",
+          "name": "Nepal Awadhi",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 0,
+      "lesson_count": 0,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-awadhi/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-awadhi/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-awadhi/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "5366991bc5b4c5c6d1a52ba7b538e70d5fb96b0b82fec3a3337399c416ec75dd",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    },
+    {
+      "language_id": "tharu",
+      "language_name": "Tharu",
+      "native_name": "थारू",
+      "iso_code": "tkt/thl/thr/the/thq",
+      "repository": "siwakotiutsav/lilon-lang-tharu",
+      "available_dialects": [
+        {
+          "dialect_id": "tharu_kathoriya",
+          "name": "Kathoriya Tharu (Kailali, tkt)",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        },
+        {
+          "dialect_id": "tharu_dangaura",
+          "name": "Dangaura Tharu (Dang, thl)",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        },
+        {
+          "dialect_id": "tharu_rana",
+          "name": "Rana Tharu (thr)",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        },
+        {
+          "dialect_id": "tharu_chitwania",
+          "name": "Chitwania Tharu (the)",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        },
+        {
+          "dialect_id": "tharu_kochila",
+          "name": "Kochila / Eastern Tharu (thq)",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 0,
+      "lesson_count": 17,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-tharu/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-tharu/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-tharu/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "16250f26615ea40d5124336083894073c527353b32a0cdb0763c22329478647f",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    },
+    {
+      "language_id": "limbu",
+      "language_name": "Limbu (Yakthung)",
+      "native_name": "लिम्बु / ᤕᤠᤰᤌᤢᤱ",
+      "iso_code": "lif",
+      "repository": "siwakotiutsav/lilon-lang-limbu",
+      "available_dialects": [
+        {
+          "dialect_id": "limbu_panthare",
+          "name": "Panthare Limbu",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        },
+        {
+          "dialect_id": "limbu_phedappe",
+          "name": "Phedappe Limbu",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 0,
+      "lesson_count": 0,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-limbu/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-limbu/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-limbu/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "43e2af8e7c4bc7028f20d90af293dc5fc681ca1d129be90266edb0effdc8a88d",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    },
+    {
+      "language_id": "gurung",
+      "language_name": "Gurung (Tamu)",
+      "native_name": "गुरुङ / तमु क्यी",
+      "iso_code": "gvr",
+      "repository": "siwakotiutsav/lilon-lang-gurung",
+      "available_dialects": [
+        {
+          "dialect_id": "gurung_western",
+          "name": "Western Gurung (Kaski/Syangja)",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        },
+        {
+          "dialect_id": "gurung_eastern",
+          "name": "Eastern Gurung (Lamjung/Gorkha)",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 0,
+      "lesson_count": 0,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-gurung/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-gurung/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-gurung/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "71041fb8e428eedae3e532b43c792a569509da0733db171b915a380af8400dde",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    },
+    {
+      "language_id": "magar",
+      "language_name": "Magar",
+      "native_name": "मगर",
+      "iso_code": "mgp/mrd/kjl",
+      "repository": "siwakotiutsav/lilon-lang-magar",
+      "available_dialects": [
+        {
+          "dialect_id": "magar_eastern_dhut",
+          "name": "Eastern Magar (Dhut, mgp)",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        },
+        {
+          "dialect_id": "magar_western_dhut",
+          "name": "Western Magar (Dhut, mrd)",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        },
+        {
+          "dialect_id": "magar_kham",
+          "name": "Kham Magar (kjl)",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 0,
+      "lesson_count": 0,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-magar/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-magar/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-magar/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "d262f0e3d0f2df5b0f9ee6e8f8fd0268e5c2db981d5ea6ad98fe6efeeeaa316e",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    },
+    {
+      "language_id": "sherpa",
+      "language_name": "Sherpa",
+      "native_name": "शेर्पा",
+      "iso_code": "xsr",
+      "repository": "siwakotiutsav/lilon-lang-sherpa",
+      "available_dialects": [
+        {
+          "dialect_id": "sherpa_solukhumbu",
+          "name": "Solukhumbu Sherpa",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 0,
+      "lesson_count": 0,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-sherpa/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-sherpa/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-sherpa/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "97279e73b41d4e693e0e434172f7dd491c0d4c71ebc054e0be79e894f193fd27",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    },
+    {
+      "language_id": "doteli",
+      "language_name": "Doteli",
+      "native_name": "डोटेली",
+      "iso_code": "dty",
+      "repository": "siwakotiutsav/lilon-lang-doteli",
+      "available_dialects": [
+        {
+          "dialect_id": "doteli_standard",
+          "name": "Standard Doteli",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 0,
+      "lesson_count": 0,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-doteli/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-doteli/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-doteli/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "f04d5fa79a0c0cf70b7fcc2dbae237445b6a6964f0375b88701868aa26389744",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    },
+    {
+      "language_id": "santali",
+      "language_name": "Santali",
+      "native_name": "सन्ताली / ᱥᱟᱱᱛᱟᱲᱤ",
+      "iso_code": "sat",
+      "repository": "siwakotiutsav/lilon-lang-santali",
+      "available_dialects": [
+        {
+          "dialect_id": "santali_nepal",
+          "name": "Nepal Santali (Jhapa/Morang)",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 0,
+      "lesson_count": 0,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-santali/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-santali/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-santali/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "4fff0000301de502e09f5abc84b98dd9c0dcb8a50c641190a4e05fa321c10f60",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    },
+    {
+      "language_id": "rajbanshi",
+      "language_name": "Rajbanshi",
+      "native_name": "राजवंशी",
+      "iso_code": "rjs",
+      "repository": "siwakotiutsav/lilon-lang-rajbanshi",
+      "available_dialects": [
+        {
+          "dialect_id": "rajbanshi_nepal",
+          "name": "Nepal Rajbanshi",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 0,
+      "lesson_count": 0,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-rajbanshi/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-rajbanshi/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-rajbanshi/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "6962f83a72b79261036feafb01df01ecab1a61c2cedc5071f8676f81546a8340",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    },
+    {
+      "language_id": "bantawa",
+      "language_name": "Bantawa (Rai)",
+      "native_name": "बान्तवा राई",
+      "iso_code": "bap",
+      "repository": "siwakotiutsav/lilon-lang-bantawa",
+      "available_dialects": [
+        {
+          "dialect_id": "bantawa_bhojpur",
+          "name": "Bhojpur Bantawa",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 0,
+      "lesson_count": 0,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-bantawa/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-bantawa/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-bantawa/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "ba91a799b3b3a7476e741e2ae2d0b8b047da79072fb45b90558bf4cc6ffeaea2",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    },
+    {
+      "language_id": "sunuwar",
+      "language_name": "Sunuwar (Koints)",
+      "native_name": "सुनुवार / कोइँच",
+      "iso_code": "suz",
+      "repository": "siwakotiutsav/lilon-lang-sunuwar",
+      "available_dialects": [
+        {
+          "dialect_id": "sunuwar_koints",
+          "name": "Koints Sunuwar",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 0,
+      "lesson_count": 0,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-sunuwar/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-sunuwar/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-sunuwar/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "40b751ca7536f45a91151bdd7d012efa864020cf41b7b1f353ee546f394726b3",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    },
+    {
+      "language_id": "chepang",
+      "language_name": "Chepang",
+      "native_name": "चेपाङ",
+      "iso_code": "cdm",
+      "repository": "siwakotiutsav/lilon-lang-chepang",
+      "available_dialects": [
+        {
+          "dialect_id": "chepang_central",
+          "name": "Central Chepang",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 0,
+      "lesson_count": 0,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-chepang/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-chepang/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-chepang/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "6a89876ecb1a4c369b739cd678d8c463eb27ade1e80585a907e9e95d50733ff3",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    },
+    {
+      "language_id": "dhimal",
+      "language_name": "Dhimal",
+      "native_name": "धिमाल",
+      "iso_code": "dhi",
+      "repository": "siwakotiutsav/lilon-lang-dhimal",
+      "available_dialects": [
+        {
+          "dialect_id": "dhimal_eastern",
+          "name": "Eastern Dhimal",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        },
+        {
+          "dialect_id": "dhimal_western",
+          "name": "Western Dhimal",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 0,
+      "lesson_count": 0,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-dhimal/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-dhimal/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-dhimal/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "33dd1f65eddab035df18d2ea97e6116158104f5158f75ee6ce13b3f059658afd",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    },
+    {
+      "language_id": "thakali",
+      "language_name": "Thakali",
+      "native_name": "थकाली",
+      "iso_code": "ths",
+      "repository": "siwakotiutsav/lilon-lang-thakali",
+      "available_dialects": [
+        {
+          "dialect_id": "thakali_thak_khola",
+          "name": "Thak Khola Thakali",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 0,
+      "lesson_count": 0,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-thakali/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-thakali/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-thakali/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "80957873e6f74136a5d8686549d2769c4afb320ef00be9fce69d415ef3ab378f",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    },
+    {
+      "language_id": "sanskrit",
+      "language_name": "Sanskrit",
+      "native_name": "संस्कृतम्",
+      "iso_code": "sa",
+      "repository": "siwakotiutsav/lilon-lang-sanskrit",
+      "available_dialects": [
+        {
+          "dialect_id": "sanskrit_classical",
+          "name": "Classical Sanskrit",
+          "verified_vocabulary_count": 0,
+          "covered_unique_words": 0,
+          "published_recording_count": 0,
+          "pronunciation_coverage_percent": 0.0
+        }
+      ],
+      "latest_content_version": "1.0.0",
+      "latest_audio_version": "1.0.0",
+      "vocabulary_count": 0,
+      "lesson_count": 0,
+      "published_recording_count": 0,
+      "covered_unique_word_count": 0,
+      "pronunciation_coverage_percent": 0.0,
+      "download": {
+        "pronunciations_manifest_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-sanskrit/main/language/pronunciations.json",
+        "vocabulary_url": "https://raw.githubusercontent.com/siwakotiutsav/lilon-lang-sanskrit/main/language/vocabulary.json",
+        "latest_release_api_url": "https://api.github.com/repos/siwakotiutsav/lilon-lang-sanskrit/releases/latest"
+      },
+      "checksums": {
+        "pronunciations_json_sha256": "dae11f259bf9d7938d635ceb632b4df7898cd5e884eb82667b5a1723d08bc29f",
+        "audio_pack_zip_sha256": ""
+      },
+      "updated_at_utc": "2026-12-26T02:21:56.184494Z"
+    }
+  ]
+}

@@ -4,12 +4,15 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/lilon_strings.dart';
+import '../models/community_pronunciation_models.dart';
 import '../models/curriculum_models.dart';
 import '../models/language_models.dart';
 import '../models/user_progress_models.dart';
 import '../services/ai_tutor_service.dart';
 import '../services/audio_pack_manager.dart';
 import '../services/audio_service.dart';
+import '../services/community_catalog_service.dart';
+import '../services/community_submission_service.dart';
 import '../services/curriculum_repository.dart';
 import '../services/database_service.dart';
 import '../services/google_cloud_tts_service.dart';
@@ -24,8 +27,17 @@ class AppState extends ChangeNotifier {
   final AudioService audio;
   final LanguagePackManager packManager;
   final AudioPackManager audioPacks;
+  final CommunityCatalogService communityCatalog;
+  final CommunitySubmissionService communitySubmissions;
   final AiTutorService tutor;
   final WordHintLookup wordHints = WordHintLookup();
+
+  CommunityVoiceMode _communityVoiceMode = CommunityVoiceMode.consistent;
+  String? _preferredCommunityContributorId;
+  String? _learnerMascotOverrideId;
+  CommunityRecordingEntry? _lastPlayedCommunityRecording;
+  final ValueNotifier<bool> isPlayingPronunciationNotifier =
+      ValueNotifier<bool>(false);
 
   bool _isLoaded = false;
   String? _loadError;
@@ -49,10 +61,78 @@ class AppState extends ChangeNotifier {
     required this.audio,
     LanguagePackManager? packManager,
     AudioPackManager? audioPacks,
+    CommunityCatalogService? communityCatalog,
+    CommunitySubmissionService? communitySubmissions,
     AiTutorService? tutor,
   })  : packManager = packManager ?? LanguagePackManager(),
         audioPacks = audioPacks ?? AudioPackManager(),
+        communityCatalog = communityCatalog ?? CommunityCatalogService(),
+        communitySubmissions =
+            communitySubmissions ?? CommunitySubmissionService(),
         tutor = tutor ?? AiTutorService();
+
+  CommunityVoiceMode get communityVoiceMode => _communityVoiceMode;
+  String? get preferredCommunityContributorId =>
+      _preferredCommunityContributorId;
+  String? get learnerMascotOverrideId => _learnerMascotOverrideId;
+  CommunityRecordingEntry? get lastPlayedCommunityRecording =>
+      _lastPlayedCommunityRecording;
+
+  /// Resolves which mascot animates during pronunciation playback (Section 19):
+  /// 1. Learner's explicit mascot override (if set)
+  /// 2. Active community recording's contributor-preferred presentation mascot
+  /// 3. Gopi the Parrot as the primary pronunciation companion
+  /// Never assigns mascots by speaker gender and never claims the mascot is the contributor.
+  String get activePronunciationMascotId {
+    if (_learnerMascotOverrideId != null && _learnerMascotOverrideId!.isNotEmpty) {
+      return _learnerMascotOverrideId!;
+    }
+    if (_lastPlayedCommunityRecording != null &&
+        _lastPlayedCommunityRecording!.preferredMascotId.isNotEmpty) {
+      return _lastPlayedCommunityRecording!.preferredMascotId;
+    }
+    return 'parrot';
+  }
+
+  void setCommunityVoiceMode(CommunityVoiceMode mode) {
+    _communityVoiceMode = mode;
+    notifyListeners();
+  }
+
+  void setPreferredCommunityContributor(String? contributorId) {
+    _preferredCommunityContributorId =
+        (contributorId == null || contributorId.isEmpty) ? null : contributorId;
+    notifyListeners();
+  }
+
+  void setLearnerMascotOverride(String? mascotId) {
+    _learnerMascotOverrideId =
+        (mascotId == null || mascotId.isEmpty) ? null : mascotId;
+    notifyListeners();
+  }
+
+  Future<MasterLanguageCatalog?> refreshCommunityCatalog({
+    bool forceRefresh = false,
+  }) async {
+    try {
+      final cat = await communityCatalog.fetchMasterCatalog(
+        forceRefresh: forceRefresh,
+      );
+      await communityCatalog.loadLocalRecordings(activeLanguageId);
+      notifyListeners();
+      return cat;
+    } catch (_) {
+      return communityCatalog.cachedCatalog;
+    }
+  }
+
+  Future<IncrementalSyncResult> syncActiveLanguageCommunityAudio() async {
+    final res = await communityCatalog.syncLanguageAudioIncremental(
+      activeLanguageId,
+    );
+    notifyListeners();
+    return res;
+  }
 
   bool get isLoaded => _isLoaded;
   String? get loadError => _loadError;
@@ -161,6 +241,7 @@ class AppState extends ChangeNotifier {
       final ttsLocale = activeSpeechCapabilities.ttsLocale ?? _profile.ttsLocale;
       await audio.init(locale: ttsLocale);
       await refreshAudioPacks();
+      await refreshCommunityCatalog();
       _isLoaded = true;
       _loadError = null;
     } catch (e) {
@@ -169,25 +250,62 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Universal audio router respecting the 5-tier priority chain:
-  /// 1. Verified native recording -> 2. Installed sherpa-onnx offline TTS ->
-  /// 3. Strictly validated Android TTS -> 4. Optional online TTS -> 5. Honest
-  /// unavailable status (NEVER substitutes another language's voice!).
+  /// Universal audio router honoring published offline community human
+  /// recordings first (Consistent / Random / Preferred Contributor strictly
+  /// within the same language & dialect), then Google Android TTS -> Optional
+  /// Google Cloud TTS -> Offline Packs -> Unavailable.
   Future<AudioPlaybackResult> speakTargetText(
     String text, {
     bool slow = false,
     double? speed,
     AudioClipMetadata? audioClip,
+    String? wordId,
+    String lessonScopeKey = 'default',
   }) async {
     audio.setActiveCapabilities(activeSpeechCapabilities);
-    return audio.speakUniversal(
-      text: text,
-      languageId: activeLanguageId,
-      capabilities: activeSpeechCapabilities,
-      audioClip: audioClip,
-      slow: slow,
-      speed: speed,
-    );
+    isPlayingPronunciationNotifier.value = true;
+    try {
+      final resolvedWordId = wordId ?? audioClip?.wordId;
+      if (resolvedWordId != null && resolvedWordId.isNotEmpty) {
+        final communityRec = communityCatalog.selectCommunityRecordingFromMemory(
+          languageId: activeLanguageId,
+          dialectId: activeDialect.dialectId,
+          wordId: resolvedWordId,
+          mode: _communityVoiceMode,
+          preferredContributorId: _preferredCommunityContributorId,
+          lessonScopeKey: lessonScopeKey,
+        );
+        if (communityRec != null && communityRec.localPath != null) {
+          _lastPlayedCommunityRecording = communityRec;
+          final effectiveSpeed = slow ? 0.75 : (speed ?? playbackSpeed);
+          await audio.stopSpeaking();
+          await audio.playbackEngine.playLocalFile(
+            communityRec.localPath!,
+            speed: effectiveSpeed,
+          );
+          notifyListeners();
+          return AudioPlaybackResult(
+            played: true,
+            source: AudioPlaybackSource.nativeRecording,
+            providerType: AudioVoiceProvider.humanRecording,
+            voiceIdentifier: communityRec.recordingId,
+            message:
+                'Community voice (${communityRec.contributorPseudonym} • ${communityRec.publicationStatus.wire})',
+          );
+        }
+      }
+
+      return await audio.speakUniversal(
+        text: text,
+        languageId: activeLanguageId,
+        capabilities: activeSpeechCapabilities,
+        audioClip: audioClip,
+        slow: slow,
+        speed: speed,
+      );
+    } finally {
+      isPlayingPronunciationNotifier.value = false;
+    }
   }
 
   /// Allows tests to index loaded vocabulary cleanly without full asset bundle load.
@@ -1069,6 +1187,7 @@ class AppState extends ChangeNotifier {
 
   @override
   void dispose() {
+    isPlayingPronunciationNotifier.dispose();
     audio.dispose();
     super.dispose();
   }
