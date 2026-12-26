@@ -978,15 +978,19 @@ void main() {
     test(
         'UpdateService strictly targets public releases repo, compares semver, and handles rate limits/timeouts',
         () async {
-      // 1. Public URL verification (NEVER private repo!)
+      // 1. Public URL verification (points directly to public siwakotiutsav/lilon!)
       expect(
         UpdateService.latestReleaseEndpoint,
         equals(
-          'https://api.github.com/repos/siwakotiutsav/spanish-lingo-releases/releases/latest',
+          'https://api.github.com/repos/siwakotiutsav/lilon/releases/latest',
         ),
       );
       expect(
         UpdateService.latestReleaseEndpoint.contains('spanish-lingo-offline'),
+        isFalse,
+      );
+      expect(
+        UpdateService.latestReleaseEndpoint.contains('spanish-lingo-releases'),
         isFalse,
       );
 

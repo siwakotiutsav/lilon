@@ -50,12 +50,11 @@ class UpdateCheckResult {
   });
 }
 
-/// Strictly manual, zero-token updater targeting the PUBLIC releases-only repo:
-/// https://api.github.com/repos/siwakotiutsav/spanish-lingo-releases/releases/latest
-/// Never points to the private source repo, never makes background requests,
-/// and never stores any GitHub token/PAT.
+/// Strictly manual, zero-token updater targeting the public LILON repo:
+/// https://api.github.com/repos/siwakotiutsav/lilon/releases/latest
+/// Never makes background requests and never stores any GitHub token/PAT.
 class UpdateService {
-  static const String publicReleasesRepo = 'siwakotiutsav/spanish-lingo-releases';
+  static const String publicReleasesRepo = 'siwakotiutsav/lilon';
   static const String latestReleaseEndpoint =
       'https://api.github.com/repos/$publicReleasesRepo/releases/latest';
 
@@ -76,7 +75,7 @@ class UpdateService {
       final info = await PackageInfo.fromPlatform();
       return info.version;
     } catch (_) {
-      return '2.0.0';
+      return '3.9.1';
     }
   }
 
@@ -91,7 +90,7 @@ class UpdateService {
             Uri.parse(latestReleaseEndpoint),
             headers: const {
               'Accept': 'application/vnd.github+json',
-              'User-Agent': 'SpanishLingoOffline-Android/2.0.0',
+              'User-Agent': 'LILON-Android/3.9.1',
             },
           )
           .timeout(const Duration(seconds: 12));
@@ -175,7 +174,7 @@ class UpdateService {
         releaseNotes:
             body.isEmpty ? 'Bug fixes and curriculum improvements.' : body,
         apkDownloadUrl: apkAsset['browser_download_url'] as String,
-        apkFileName: (apkAsset['name'] as String?) ?? 'spanish-lingo-update.apk',
+        apkFileName: (apkAsset['name'] as String?) ?? 'lilon-update.apk',
         apkSizeBytes: (apkAsset['size'] as int?) ?? 0,
         htmlUrl: htmlUrl,
       );
@@ -230,7 +229,7 @@ class UpdateService {
     final client = _injectedClient ?? http.Client();
     try {
       final request = http.Request('GET', Uri.parse(release.apkDownloadUrl));
-      request.headers['User-Agent'] = 'SpanishLingoOffline-Android/2.0.0';
+      request.headers['User-Agent'] = 'LILON-Android/3.9.1';
       final response = await client.send(request).timeout(
             const Duration(seconds: 30),
           );

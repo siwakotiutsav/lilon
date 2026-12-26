@@ -270,6 +270,7 @@ def _publish_batch_to_main_repo(
             ),
             "draft": False,
             "prerelease": False,
+            "make_latest": "false",
         },
     )
     if rel_status not in (200, 201):

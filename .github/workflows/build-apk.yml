@@ -54,58 +54,23 @@ jobs:
       - name: Upload APK workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: spanish-lingo-offline-apk
+          name: lilon-android-apk
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
 
-      - name: Create or update private repo Release (latest)
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git tag -f latest
-          git push origin -f refs/tags/latest
-
-          if gh release view latest >/dev/null 2>&1; then
-            gh release upload latest build/app/outputs/flutter-apk/app-release.apk --clobber
-            gh release edit latest \
-              --title "LILON (${{ steps.version.outputs.tag }})" \
-              --notes "LILON — Learn Indigenous Languages of Nepal (\"Speak Your Roots.\"). Offline-first multilingual learning platform preserving the complete Spanish A1–C1 course & Whisper speaking engine. Built from commit \`${{ github.sha }}\`."
-          else
-            gh release create latest build/app/outputs/flutter-apk/app-release.apk \
-              --title "LILON (${{ steps.version.outputs.tag }})" \
-              --notes "LILON — Learn Indigenous Languages of Nepal (\"Speak Your Roots.\"). Offline-first multilingual learning platform preserving the complete Spanish A1–C1 course & Whisper speaking engine. Built from commit \`${{ github.sha }}\`."
-          fi
-
-      - name: Check if RELEASE_REPO_TOKEN secret is configured
-        id: check_release_token
-        env:
-          RELEASE_TOKEN: ${{ secrets.RELEASE_REPO_TOKEN }}
-        run: |
-          if [ -n "$RELEASE_TOKEN" ]; then
-            echo "configured=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Set repository secret RELEASE_REPO_TOKEN (a fine-grained PAT with Contents: Read & Write on siwakotiutsav/spanish-lingo-releases) to enable automatic publishing to the public releases repo."
-          fi
-
-      - name: Publish binary-only APK to public spanish-lingo-releases repo
-        if: steps.check_release_token.outputs.configured == 'true'
+      - name: Publish signed APK Release directly to public lilon repo
         uses: softprops/action-gh-release@v2
         with:
-          repository: siwakotiutsav/spanish-lingo-releases
-          token: ${{ secrets.RELEASE_REPO_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
           tag_name: ${{ steps.version.outputs.tag }}
           name: "LILON ${{ steps.version.outputs.tag }}"
           body: |
             ## LILON — Learn Indigenous Languages of Nepal (${{ steps.version.outputs.tag }})
             *"Speak Your Roots."*
-            - **Simplified Single-Repository Architecture (`siwakotiutsav/lilon`):** Consolidated all 20 Nepal language packs & `language_packs/catalog.json` into the single main repo (all 21 obsolete multi-repos safely archived)
+            - **Single-Repository Architecture (`siwakotiutsav/lilon`):** All language packs, catalog, source code, and public APK releases now live directly inside `siwakotiutsav/lilon` with zero external release repos or extra tokens required
             - **Clear Language Selection (`AVAILABLE TO LEARN` vs. `COMING SOON`):** Playable validated courses appear first (Nepali, Tamang, Nepal Bhasa, Maithili, Tharu, Spanish) while placeholder languages appear cleanly under Coming Soon with zero broken download buttons
-            - **Dedicated `Train Voice` Bottom Navigation Tab:** Welcome screen (*"Help LILON Speak Your Language"*), simple `LILON-Name` + private email identification (emails never published!), real existing lesson vocabulary prompts (`RECORD / STOP / LISTEN / RERECORD / ACCEPT / SKIP`), 20-word batches, and *"Would you like to record 20 more?"* flow
-            - **Automatic Single-Repo Audio Updates & Lesson Playback:** ETag incremental downloads from `siwakotiutsav/lilon` + Consistent / Random / Preferred Contributor community human voices + animated mascot sync
+            - **Dedicated `Train Voice` Bottom Navigation Tab:** Welcome screen (*"Help LILON Speak Your Language"*), simple `LILON-Name` + private email identification (emails never published), verified lesson vocabulary prompts (`RECORD / STOP / LISTEN / RERECORD / ACCEPT / SKIP`), 20-word batches, and *"Would you like to record 20 more?"* flow
             - Preserves 100% of Spanish A1–C1, Nepali Foundations, Tamang, Maithili, Tharu, Nepal Bhasa, Google Android TTS + optional Cloud TTS proxy, 6 mascots, `sherpa-onnx` Whisper ASR, and independent SQLite v4 progress
-            - Built from public repo commit `${{ github.sha }}` (binary APK only)
+            - Built from commit `${{ github.sha }}`
           files: build/app/outputs/flutter-apk/app-release.apk
           make_latest: true
