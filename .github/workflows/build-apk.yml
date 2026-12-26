@@ -1,4 +1,4 @@
-name: Build & Release LILON (Android, Windows, Linux, macOS)
+name: Build & Release LILON (Android APK & Native Desktop Installers)
 
 on:
   push:
@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.version.outputs.tag }}
+      semver: ${{ steps.version.outputs.semver }}
       raw: ${{ steps.version.outputs.raw }}
     steps:
       - name: Checkout repository
@@ -30,6 +31,7 @@ jobs:
           RAW_VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}')
           SEMVER=$(echo "$RAW_VERSION" | cut -d'+' -f1)
           echo "raw=$RAW_VERSION" >> "$GITHUB_OUTPUT"
+          echo "semver=$SEMVER" >> "$GITHUB_OUTPUT"
           echo "tag=v$SEMVER" >> "$GITHUB_OUTPUT"
 
       - name: Install dependencies
@@ -88,10 +90,9 @@ jobs:
           path: release_assets/*
           if-no-files-found: error
 
-  build-windows-x64:
+  build-windows-installer:
     needs: validate-and-test
     runs-on: windows-latest
-    continue-on-error: true
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -110,57 +111,27 @@ jobs:
       - name: Build Windows x64 release
         run: flutter build windows --release
 
-      - name: Package Windows x64 zip
+      - name: Build native Windows Setup Installer (.exe via Inno Setup 6)
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path release_assets | Out-Null
-          Compress-Archive -Path "build/windows/x64/runner/Release/*" -DestinationPath "release_assets/lilon-${{ needs.validate-and-test.outputs.tag }}-windows-x64.zip" -Force
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          & $iscc "/DMyAppVersion=${{ needs.validate-and-test.outputs.semver }}" "installers\windows\lilon_setup.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Upload Windows x64 artifact
+      - name: Upload Windows Installer (.exe) artifact
         uses: actions/upload-artifact@v4
         with:
-          name: lilon-windows-x64
-          path: release_assets/*.zip
+          name: lilon-windows-installer
+          path: release_assets/*-windows-x64-setup.exe
+          if-no-files-found: error
 
-  build-windows-arm64:
-    needs: validate-and-test
-    runs-on: windows-11-arm
-    continue-on-error: true
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Flutter (stable)
-        uses: subosito/flutter-action@v2
-        with:
-          channel: 'stable'
-          cache: true
-
-      - name: Enable Windows desktop & fetch packages
-        run: |
-          flutter config --enable-windows-desktop
-          flutter pub get
-
-      - name: Build Windows ARM64 release
-        run: flutter build windows --release
-
-      - name: Package Windows ARM64 zip
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path release_assets | Out-Null
-          $releaseDir = if (Test-Path "build/windows/arm64/runner/Release") { "build/windows/arm64/runner/Release/*" } else { "build/windows/x64/runner/Release/*" }
-          Compress-Archive -Path $releaseDir -DestinationPath "release_assets/lilon-${{ needs.validate-and-test.outputs.tag }}-windows-arm64.zip" -Force
-
-      - name: Upload Windows ARM64 artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: lilon-windows-arm64
-          path: release_assets/*.zip
-
-  build-linux-x64:
+  build-linux-installer:
     needs: validate-and-test
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -168,7 +139,7 @@ jobs:
       - name: Install Linux GTK & audio build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev libsqlite3-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev libsqlite3-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev dpkg-dev
 
       - name: Set up Flutter (stable)
         uses: subosito/flutter-action@v2
@@ -184,21 +155,21 @@ jobs:
       - name: Build Linux x64 release
         run: flutter build linux --release
 
-      - name: Package Linux x64 tar.gz
+      - name: Build native Debian/Ubuntu Installer (.deb)
         run: |
-          mkdir -p release_assets
-          tar -czf "release_assets/lilon-${{ needs.validate-and-test.outputs.tag }}-linux-x64.tar.gz" -C build/linux/x64/release/bundle .
+          chmod +x installers/linux/build_deb.sh
+          bash installers/linux/build_deb.sh "${{ needs.validate-and-test.outputs.semver }}"
 
-      - name: Upload Linux x64 artifact
+      - name: Upload Linux Installer (.deb) artifact
         uses: actions/upload-artifact@v4
         with:
-          name: lilon-linux-x64
-          path: release_assets/*.tar.gz
+          name: lilon-linux-installer
+          path: release_assets/*-linux-x64.deb
+          if-no-files-found: error
 
-  build-macos:
+  build-macos-installer:
     needs: validate-and-test
     runs-on: macos-latest
-    continue-on-error: true
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -214,33 +185,42 @@ jobs:
           flutter config --enable-macos-desktop
           flutter pub get
 
-      - name: Build macOS release (universal / arm64+x64)
+      - name: Build macOS release
         run: flutter build macos --release
 
-      - name: Package macOS zip
+      - name: Build native macOS Disk Image Installer (.dmg)
         run: |
-          mkdir -p release_assets
-          cd build/macos/Build/Products/Release
-          zip -r "$GITHUB_WORKSPACE/release_assets/lilon-${{ needs.validate-and-test.outputs.tag }}-macos-universal.zip" *.app
+          chmod +x installers/macos/build_dmg.sh
+          bash installers/macos/build_dmg.sh "${{ needs.validate-and-test.outputs.semver }}"
 
-      - name: Upload macOS artifact
+      - name: Upload macOS Installer (.dmg) artifact
         uses: actions/upload-artifact@v4
         with:
-          name: lilon-macos-universal
-          path: release_assets/*.zip
+          name: lilon-macos-installer
+          path: release_assets/*-macos.dmg
+          if-no-files-found: error
 
   publish-release:
-    needs: [validate-and-test, build-android, build-windows-x64, build-windows-arm64, build-linux-x64, build-macos]
+    needs: [validate-and-test, build-android, build-windows-installer, build-linux-installer, build-macos-installer]
     if: always() && needs.validate-and-test.result == 'success' && needs.build-android.result == 'success'
     runs-on: ubuntu-latest
     steps:
-      - name: Download all built platform artifacts
+      - name: Download all built native installers
         uses: actions/download-artifact@v4
         with:
           path: dist
           merge-multiple: true
 
-      - name: Publish multi-platform Release directly to public siwakotiutsav/lilon
+      - name: Remove any legacy portable desktop archives from release tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ needs.validate-and-test.outputs.tag }}"
+          for OLD in "lilon-${TAG}-windows-x64.zip" "lilon-${TAG}-windows-arm64.zip" "lilon-${TAG}-linux-x64.tar.gz" "lilon-${TAG}-macos-universal.zip"; do
+            gh release delete-asset "$TAG" "$OLD" --yes >/dev/null 2>&1 || true
+          done
+
+      - name: Publish Release with Native Installers directly to public siwakotiutsav/lilon
         uses: softprops/action-gh-release@v2
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -250,13 +230,19 @@ jobs:
             ## LILON — Learn Indigenous Languages of Nepal (${{ needs.validate-and-test.outputs.tag }})
             *"Speak Your Roots."*
 
-            ### What's New in v4.0.0
-            - **Community Course & Language Builder (Single-Repo):** Contributors can bootstrap new `COMING_SOON` or custom dialect courses directly from LILON's canonical English/Nepali lesson skeleton (strictly locking out the 6 complete courses: Spanish, Nepali, Nepal Bhasa, Tamang, Maithili, Tharu) with `origin: "community_created"` and `PENDING_REVIEW` / `COMMUNITY_CREATED` status.
-            - **Contributor Attribution, Mascot Pairing & Welcome Screen:** Displays both the contributor's chosen LILON mascot and `Voiced by LILON-<Name>` during playback, plus a skip-able Community Contributors Welcome screen and live batch milestone badges (emails strictly private).
-            - **Weekly Automatic Database Sync & Honest Disclaimers:** Conditional ETag sync runs automatically every 7 days (`last_catalog_check_at`) alongside manual updates, with clear community-contributed disclaimers.
-            - **Binary 👍/👎 Feedback & Self-Healing Curation:** Compact thumbs up/down on community voices & translations, actionable 👎 sheet (*Fix just this word*, *20-word batch*, *Report issue*, or *Skip & move forward*), and automated consensus promotion.
-            - **Smart Voice Capping & Diversity Pruning (`tool/prune_community_voices.py`):** Retains top 3 male, top 3 female, top 2 child, and top 1 other/mascot voice per word (never deletes the last recording).
-            - **Cross-Platform Desktop Support:** Adds Windows (x64/arm64), Linux (x64), and macOS builds with `sqflite_common_ffi` and platform-guarded native audio bridges.
+            **Official & Exclusive GitHub Release** — Non-commercial, unpaid, voluntary community project. Not distributed on Google Play, Apple App Store, F-Droid, or any third-party store.
+
+            ### Native Installers Included
+            - **Android:** `lilon-${{ needs.validate-and-test.outputs.tag }}-android.apk` *(also attached as `app-release.apk` for in-app updates)*
+            - **Windows (x64 Installer):** `lilon-${{ needs.validate-and-test.outputs.tag }}-windows-x64-setup.exe` *(Inno Setup wizard with Start Menu, Desktop shortcut & Add/Remove Programs uninstaller)*
+            - **Linux (x64 Installer):** `lilon-${{ needs.validate-and-test.outputs.tag }}-linux-x64.deb` *(install via `sudo apt install ./lilon-${{ needs.validate-and-test.outputs.tag }}-linux-x64.deb`)*
+            - **macOS (Installer):** `lilon-${{ needs.validate-and-test.outputs.tag }}-macos.dmg` *(open DMG and drag `LILON.app` to `Applications`)*
+
+            ### Highlights in v4.1.0
+            - **Strict GitHub-Only, Non-Commercial Policy:** Explicit `LICENSE`, `NOTICE`, and `README.md` prohibiting app-store re-uploads and affirming 100% unpaid voluntary collaboration & zero AI voice training.
+            - **Full Nepali (`ne-NP`) A1–C1 Curriculum Expansion:** Preserves all 16 verified Nepali Foundations entries & 32 offline WAV clips untouched while expanding to 5 CEFR sections, 29 units, 120 lessons, 286 vocab, and 833 exercises with honest `DRAFT_NEEDS_REVIEW` tags.
+            - **Subtle Nepal-Inspired Multicolor UI Polish:** Restrained Nepal Crimson (`#DC143C`), Deep Himalayan Blue (`#003893`), and muted Marigold/Prayer-Flag accents across crisp light & dark modes.
+            - **Flexible 20+ Batch Submissions & Zero-Cost Render Backend (`render.yaml`)** + **v4.0.0 Community Course Builder, Binary 👍/👎 Curation, Voice Diversity Pruning & Contributor Attribution**.
             - Built from commit `${{ github.sha }}`
           files: dist/*
           make_latest: true

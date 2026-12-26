@@ -4301,6 +4301,15 @@ void main() {
       expect(dark.colorScheme.secondary, equals(AppColors.himalayanBlueLight));
       expect(light.scaffoldBackgroundColor, equals(AppColors.lightBg));
       expect(dark.scaffoldBackgroundColor, equals(AppColors.darkBg));
+
+      // 4. Native desktop installer configs exist (installable .exe, .deb, .dmg — not portable archives)
+      expect(File('installers/windows/lilon_setup.iss').existsSync(), isTrue);
+      expect(File('installers/linux/build_deb.sh').existsSync(), isTrue);
+      expect(File('installers/macos/build_dmg.sh').existsSync(), isTrue);
+      final workflow = File('.github/workflows/build-apk.yml').readAsStringSync();
+      expect(workflow, contains('-windows-x64-setup.exe'));
+      expect(workflow, contains('-linux-x64.deb'));
+      expect(workflow, contains('-macos.dmg'));
     });
   });
 }
