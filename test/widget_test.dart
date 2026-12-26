@@ -23,6 +23,8 @@ import 'package:spanish_lingo_offline/services/audio_playback_engine.dart';
 import 'package:spanish_lingo_offline/services/audio_service.dart';
 import 'package:spanish_lingo_offline/services/curriculum_repository.dart';
 import 'package:spanish_lingo_offline/services/database_service.dart';
+import 'package:spanish_lingo_offline/services/google_android_tts_service.dart';
+import 'package:spanish_lingo_offline/services/google_cloud_tts_service.dart';
 import 'package:spanish_lingo_offline/services/language_pack_manager.dart';
 import 'package:spanish_lingo_offline/services/native_recording_store.dart';
 import 'package:spanish_lingo_offline/services/sherpa_tts_engine.dart';
@@ -2004,19 +2006,20 @@ void main() {
         expect(fakePlayer.playedFiles.last, nativeWav.path);
         expect(fakePlayer.playedRates.last, 0.75);
 
-        // Priority 3: Strictly validated Android ne-NP TTS plays Nepali when no native/offline model installed
-        final p3 = await svc.speakUniversal(
+        // Priority 2 (Phase 9): Strictly validated Android ne-NP TTS plays Nepali automatically!
+        final p2 = await svc.speakUniversal(
           text: 'धन्यवाद',
           languageId: 'ne',
           capabilities: neCaps,
           speed: 1.25,
         );
-        expect(p3.played, isTrue);
-        expect(p3.source, AudioPlaybackSource.androidSystemTts);
+        expect(p2.played, isTrue);
+        expect(p2.source, AudioPlaybackSource.androidSystemTts);
         expect(fakeSysTts.spoken.last, 'धन्यवाद');
         expect(fakeSysTts.usedLocales.last, 'ne-NP');
 
-        // Priority 2: Once offline Nepali sherpa-onnx model is installed, it takes precedence over Android TTS!
+        // Priority 4 / Open-Source Offline mode: Once offline Nepali sherpa-onnx model is installed,
+        // selecting openSourceOffline (or when Android ne-NP is absent) plays offline sherpa-onnx!
         final neSpec = TtsModelManager.primarySpecForLanguage('ne')!;
         final neModelDir = await ttsMgr.modelDirectory(neSpec);
         await neModelDir.create(recursive: true);
@@ -2025,16 +2028,18 @@ void main() {
         await File('${neModelDir.path}/tokens.txt')
             .writeAsString('_ 0\n^ 1\n\$ 2\na 14\nb 15\n');
 
-        final p2 = await svc.speakUniversal(
+        svc.setProviderPreference(SpeechProviderPreference.openSourceOffline);
+        final p4 = await svc.speakUniversal(
           text: 'पानी',
           languageId: 'ne',
           capabilities: neCaps,
           speed: 1.0,
         );
-        expect(p2.played, isTrue);
-        expect(p2.source, AudioPlaybackSource.offlineSherpaTts);
+        expect(p4.played, isTrue);
+        expect(p4.source, AudioPlaybackSource.offlineSherpaTts);
         expect(fakeSherpa.synthesizedTexts.last, 'पानी');
         expect(fakePlayer.playedFiles.last, synthWav.path);
+        svc.setProviderPreference(SpeechProviderPreference.automatic);
 
         // Priority 5 (Strict anti-fallback): Tamang/Maithili/Tharu/Newar NEVER use Hindi/Spanish/Nepali TTS!
         final spokenBefore = fakeSysTts.spoken.length;
@@ -2593,4 +2598,441 @@ void main() {
       }
     });
   });
+
+  group('LILON v3.6.0 Official Google Android TTS, Optional Cloud TTS Proxy, Cost Controls & Voice Settings', () {
+    test('GoogleAndroidTtsService prefers Google Speech Services, enumerates voices for ES/EN/HI/ZH/NE & blocks unsupported languages', () async {
+      final fakeBackend = _FakeGoogleAndroidTtsBackend(
+        availableLocales: {'es-MX', 'es-ES', 'en-US', 'hi-IN', 'zh-CN', 'ne-NP'},
+        voices: const [
+          AndroidTtsVoiceInfo(
+            name: 'ne-np-x-nep-local',
+            locale: 'ne-NP',
+            language: 'ne',
+            country: 'NP',
+            quality: 400,
+            networkRequired: false,
+            engine: GoogleAndroidTtsService.googleTtsPackage,
+          ),
+          AndroidTtsVoiceInfo(
+            name: 'ne-np-x-nep-network',
+            locale: 'ne-NP',
+            language: 'ne',
+            country: 'NP',
+            quality: 500,
+            networkRequired: true,
+            engine: GoogleAndroidTtsService.googleTtsPackage,
+          ),
+          AndroidTtsVoiceInfo(
+            name: 'es-mx-x-sfb-local',
+            locale: 'es-MX',
+            language: 'es',
+            country: 'MX',
+            quality: 400,
+            networkRequired: false,
+            engine: GoogleAndroidTtsService.googleTtsPackage,
+          ),
+          AndroidTtsVoiceInfo(
+            name: 'en-us-x-sfg-local',
+            locale: 'en-US',
+            language: 'en',
+            country: 'US',
+            quality: 400,
+            networkRequired: false,
+            engine: GoogleAndroidTtsService.googleTtsPackage,
+          ),
+          AndroidTtsVoiceInfo(
+            name: 'hi-in-x-hia-local',
+            locale: 'hi-IN',
+            language: 'hi',
+            country: 'IN',
+            quality: 400,
+            networkRequired: false,
+            engine: GoogleAndroidTtsService.googleTtsPackage,
+          ),
+          AndroidTtsVoiceInfo(
+            name: 'cmn-cn-x-ccc-local',
+            locale: 'zh-CN',
+            language: 'zh',
+            country: 'CN',
+            quality: 400,
+            networkRequired: false,
+            engine: GoogleAndroidTtsService.googleTtsPackage,
+          ),
+        ],
+      );
+
+      final googleAndroid = GoogleAndroidTtsService(backend: fakeBackend);
+      expect(await googleAndroid.initialize(preferGoogle: true), isTrue);
+      expect(googleAndroid.isGoogleEngine, isTrue);
+
+      // Spanish, English, Hindi, Mandarin, Nepali all work with exact language voices!
+      for (final entry in {
+        'es': ('es-MX', '¡Hola!'),
+        'en': ('en-US', 'Hello'),
+        'hi': ('hi-IN', 'नमस्ते'),
+        'zh': ('zh-CN', '你好'),
+        'ne': ('ne-NP', 'नमस्ते'),
+      }.entries) {
+        final res = await googleAndroid.speak(
+          text: entry.value.$2,
+          languageId: entry.key,
+          preferredLocale: entry.value.$1,
+          offlineOnly: true,
+        );
+        expect(res.played, isTrue, reason: '${entry.key} should play via Google Android TTS');
+        expect(res.voiceUsed, endsWith('-local'));
+      }
+
+      // Unsupported Nepal indigenous languages MUST NEVER substitute Hindi or Nepali!
+      final spokenCountBefore = fakeBackend.spokenHistory.length;
+      for (final unsupported in ['tamang', 'maithili', 'tharu', 'nepal_bhasa', 'limbu', 'gurung', 'sanskrit']) {
+        expect(googleAndroid.voicesForLanguage(unsupported), isEmpty);
+        final res = await googleAndroid.speak(
+          text: 'test',
+          languageId: unsupported,
+          preferredLocale: 'hi-IN',
+        );
+        expect(res.played, isFalse);
+        expect(res.status, 'unsupported_language');
+      }
+      expect(fakeBackend.spokenHistory.length, spokenCountBefore);
+
+      // Install voice data intent triggers cleanly
+      expect(await googleAndroid.openInstallVoiceData(), isTrue);
+      expect(fakeBackend.installIntentOpened, isTrue);
+    });
+
+    test('GoogleCloudTtsService is disabled by default, validates languages, caches locally, and enforces quotas', () async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_cloud_tts_');
+      try {
+        int networkCalls = 0;
+        final mockHttp = MockClient((req) async {
+          networkCalls++;
+          expect(req.url.path, '/api/v1/tts/synthesize');
+          expect(req.headers['Authorization'], 'Bearer test-proxy-token');
+          final body = jsonDecode(req.body) as Map<String, dynamic>;
+          expect(body['language_code'], 'ne-NP');
+          expect(body['model_name'], 'gemini-2.5-flash-tts');
+          return http.Response(
+            jsonEncode({'audioContent': base64Encode(List<int>.filled(64, 7))}),
+            200,
+          );
+        });
+
+        // 1. Disabled by default ($0 cost, 0 network calls)
+        final svc = GoogleCloudTtsService(
+          httpClient: mockHttp,
+          directoryResolver: () async => tmpDir,
+        );
+        expect(svc.isEnabled, isFalse);
+        await expectLater(
+          svc.synthesize(text: 'नमस्ते', languageId: 'ne'),
+          throwsA(
+            isA<CloudTtsException>().having((e) => e.code, 'code', 'disabled'),
+          ),
+        );
+        expect(networkCalls, 0);
+
+        // 2. Enable secure backend proxy with strict daily cap (10 chars)
+        svc.updateConfig(
+          const CloudTtsConfig(
+            enabled: true,
+            proxyBaseUrl: 'https://lilon-tts-proxy.example.com',
+            clientAccessToken: 'test-proxy-token',
+            dailyCharLimit: 10,
+            monthlyCharLimit: 50,
+          ),
+        );
+
+        // 3. Unsupported indigenous language rejected BEFORE any network call
+        await expectLater(
+          svc.synthesize(text: 'ngā', languageId: 'tamang'),
+          throwsA(
+            isA<CloudTtsException>()
+                .having((e) => e.code, 'code', 'unsupported_language'),
+          ),
+        );
+        expect(networkCalls, 0);
+
+        // 4. First Nepali synthesis hits proxy & saves MP3 locally
+        final first = await svc.synthesize(text: 'नमस्ते', languageId: 'ne');
+        expect(first.fromCache, isFalse);
+        expect(first.charactersBilled, 6);
+        expect(File(first.audioFilePath).existsSync(), isTrue);
+        expect(networkCalls, 1);
+
+        // 5. Repeat tap hits local cache (0 extra network calls, 0 extra quota!)
+        final second = await svc.synthesize(text: 'नमस्ते', languageId: 'ne');
+        expect(second.fromCache, isTrue);
+        expect(second.charactersBilled, 0);
+        expect(networkCalls, 1);
+
+        // 6. Exceeding daily character cap is cleanly blocked
+        await expectLater(
+          svc.synthesize(text: 'धन्यवाद छ', languageId: 'ne'),
+          throwsA(
+            isA<CloudTtsException>()
+                .having((e) => e.code, 'code', 'daily_quota_exceeded'),
+          ),
+        );
+        expect(networkCalls, 1);
+      } finally {
+        if (tmpDir.existsSync()) {
+          tmpDir.deleteSync(recursive: true);
+        }
+      }
+    });
+
+    test('AudioService enforces Phase 9 priority (Human -> Google Android -> Google Cloud -> Open-Source) & AudioClipMetadata provenance', () async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_p9_priority_');
+      try {
+        final fakePlayer = _FakeAudioPlayerBackend();
+        final fakeAndroidBackend = _FakeGoogleAndroidTtsBackend(
+          availableLocales: {'ne-NP'},
+          voices: const [
+            AndroidTtsVoiceInfo(
+              name: 'ne-np-x-nep-local',
+              locale: 'ne-NP',
+              language: 'ne',
+              country: 'NP',
+              quality: 400,
+              networkRequired: false,
+              engine: GoogleAndroidTtsService.googleTtsPackage,
+            ),
+          ],
+        );
+        final googleAndroid = GoogleAndroidTtsService(backend: fakeAndroidBackend);
+        await googleAndroid.initialize(preferGoogle: true);
+
+        final mockCloudHttp = MockClient((req) async {
+          return http.Response(
+            jsonEncode({'audioContent': base64Encode(List<int>.filled(32, 3))}),
+            200,
+          );
+        });
+        final cloudTts = GoogleCloudTtsService(
+          config: const CloudTtsConfig(
+            enabled: true,
+            proxyBaseUrl: 'https://lilon-tts-proxy.example.com',
+          ),
+          httpClient: mockCloudHttp,
+          directoryResolver: () async => tmpDir,
+        );
+
+        final svc = AudioService(
+          googleAndroidTts: googleAndroid,
+          googleCloudTts: cloudTts,
+          systemTts: _FakeSystemTtsBackend(const {}),
+          playbackEngine: AudioPlaybackEngine(backend: fakePlayer),
+          ttsModels: TtsModelManager(directoryResolver: () async => tmpDir),
+          sherpaTts: _FakeOfflineTtsSynthesizer(''),
+          whisperModels: _FakeWhisperModelManager(),
+          whisperEngine: _FakeWhisperTranscriber(),
+        );
+        final neCaps = LilonLanguageCatalog.byId('ne').dialectById('ne-NP').capabilities;
+
+        // Automatic mode chooses Google Android TTS over synthetic audio pack clip
+        final syntheticClip = const AudioClipMetadata(
+          languageId: 'ne',
+          dialect: 'ne-NP',
+          wordId: 'ne_v1',
+          text: 'नमस्ते',
+          audioPath: 'assets/audio_packs/nepali/words/ne_v1.wav',
+          ttsModel: 'vits-piper-ne_NP-chitwan-medium-int8',
+          isSynthetic: true,
+          voiceVerified: false,
+          audioAvailable: true,
+        );
+        expect(syntheticClip.isVerifiedHumanRecording, isFalse);
+        expect(syntheticClip.effectiveProvider, AudioVoiceProvider.openSourceTts);
+
+        final autoRes = await svc.speakUniversal(
+          text: 'नमस्ते',
+          languageId: 'ne',
+          capabilities: neCaps,
+          audioClip: syntheticClip,
+        );
+        expect(autoRes.played, isTrue);
+        expect(autoRes.source, AudioPlaybackSource.googleAndroidTts);
+        expect(autoRes.providerType, AudioVoiceProvider.googleAndroidTts);
+
+        // Switching to Cloud Preferred plays via configured Google Cloud TTS proxy
+        svc.setProviderPreference(SpeechProviderPreference.cloudPreferred);
+        final cloudRes = await svc.speakUniversal(
+          text: 'नमस्ते',
+          languageId: 'ne',
+          capabilities: neCaps,
+          audioClip: syntheticClip,
+        );
+        expect(cloudRes.played, isTrue);
+        expect(cloudRes.source, AudioPlaybackSource.googleCloudTts);
+        expect(cloudRes.providerType, AudioVoiceProvider.googleCloudTts);
+
+        // Switching to Open-Source Offline plays the bundled WAV clip
+        svc.setProviderPreference(SpeechProviderPreference.openSourceOffline);
+        final openRes = await svc.speakUniversal(
+          text: 'नमस्ते',
+          languageId: 'ne',
+          capabilities: neCaps,
+          audioClip: syntheticClip,
+        );
+        expect(openRes.played, isTrue);
+        expect(openRes.source, AudioPlaybackSource.audioPackClip);
+        expect(openRes.providerType, AudioVoiceProvider.openSourceTts);
+
+        // Docs & backend artifacts exist and evaluation suite is valid JSON
+        expect(File('docs/GOOGLE_TTS_VOICE_AUDIT.md').existsSync(), isTrue);
+        expect(File('cloud_tts_backend/server.py').existsSync(), isTrue);
+        final evalJson = jsonDecode(
+          File('docs/voice_evaluation_samples.json').readAsStringSync(),
+        ) as Map<String, dynamic>;
+        expect((evalJson['languages'] as List).length, greaterThanOrEqualTo(5));
+      } finally {
+        if (tmpDir.existsSync()) {
+          tmpDir.deleteSync(recursive: true);
+        }
+      }
+    });
+
+    testWidgets('ProfileScreen minimal Voice Settings renders available voices and Test Voice works', (tester) async {
+      final fakeAndroidBackend = _FakeGoogleAndroidTtsBackend(
+        availableLocales: {'es-MX'},
+        voices: const [
+          AndroidTtsVoiceInfo(
+            name: 'es-mx-x-sfb-local',
+            locale: 'es-MX',
+            language: 'es',
+            country: 'MX',
+            quality: 400,
+            networkRequired: false,
+            engine: GoogleAndroidTtsService.googleTtsPackage,
+          ),
+        ],
+      );
+      final googleAndroid = GoogleAndroidTtsService(backend: fakeAndroidBackend);
+      await googleAndroid.initialize(preferGoogle: true);
+
+      final audio = AudioService(
+        googleAndroidTts: googleAndroid,
+        systemTts: _FakeSystemTtsBackend({'es-MX'}),
+        playbackEngine: AudioPlaybackEngine(backend: _FakeAudioPlayerBackend()),
+        whisperModels: _FakeWhisperModelManager(),
+        whisperEngine: _FakeWhisperTranscriber(),
+      );
+      final appState = AppState(
+        db: _InMemoryDatabaseService(),
+        curriculum: CurriculumRepository(),
+        audio: audio,
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light(),
+          home: Scaffold(
+            body: ProfileScreen(appState: appState),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+
+      // Scroll to the Voice Settings section inside Settings & Audio card
+      final testBtn = find.byKey(const ValueKey('voice_settings_test_btn'));
+      await tester.scrollUntilVisible(
+        testBtn,
+        350,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pump();
+
+      expect(find.byKey(const ValueKey('voice_provider_dropdown')), findsOneWidget);
+      expect(find.byKey(const ValueKey('android_voice_picker_dropdown')), findsOneWidget);
+      expect(find.byKey(const ValueKey('voice_settings_install_android_btn')), findsOneWidget);
+      expect(find.byKey(const ValueKey('voice_settings_cloud_btn')), findsOneWidget);
+
+      await tester.tap(testBtn);
+      await tester.pump();
+      expect(find.byKey(const ValueKey('voice_test_status_text')), findsOneWidget);
+      expect(fakeAndroidBackend.spokenHistory, isNotEmpty);
+    });
+  });
+}
+
+class _FakeGoogleAndroidTtsBackend implements GoogleAndroidTtsBackend {
+  final Set<String> availableLocales;
+  final List<AndroidTtsVoiceInfo> voices;
+  final List<({String text, String locale, String? voiceName})> spokenHistory = [];
+  bool installIntentOpened = false;
+
+  _FakeGoogleAndroidTtsBackend({
+    required this.availableLocales,
+    required this.voices,
+  });
+
+  @override
+  Future<({bool initialized, String engine, bool isGoogleEngine})> initEngine({
+    bool preferGoogle = true,
+    String? enginePackage,
+  }) async {
+    return (
+      initialized: true,
+      engine: GoogleAndroidTtsService.googleTtsPackage,
+      isGoogleEngine: true,
+    );
+  }
+
+  @override
+  Future<List<AndroidTtsEngineInfo>> getEngines() async => const [
+        AndroidTtsEngineInfo(
+          packageName: GoogleAndroidTtsService.googleTtsPackage,
+          label: 'Speech Recognition and Synthesis from Google',
+          isDefault: true,
+          isGoogle: true,
+          isActive: true,
+        ),
+      ];
+
+  @override
+  Future<List<AndroidTtsVoiceInfo>> getVoices() async => voices;
+
+  @override
+  Future<AndroidLanguageStatus> checkLanguageAvailability(String locale) async {
+    final ok = availableLocales.contains(locale);
+    return AndroidLanguageStatus(
+      locale: locale,
+      available: ok,
+      missingData: !ok,
+      status: ok ? 'country_available' : 'missing_data',
+    );
+  }
+
+  @override
+  Future<AndroidTtsSpeakResult> speak({
+    required String text,
+    required String locale,
+    String? voiceName,
+    double speechRate = 1.0,
+  }) async {
+    if (!availableLocales.contains(locale)) {
+      return const AndroidTtsSpeakResult(played: false, status: 'missing_data');
+    }
+    spokenHistory.add((text: text, locale: locale, voiceName: voiceName));
+    return AndroidTtsSpeakResult(
+      played: true,
+      status: 'done',
+      voiceUsed: voiceName ?? locale,
+      engineUsed: GoogleAndroidTtsService.googleTtsPackage,
+    );
+  }
+
+  @override
+  Future<void> stop() async {}
+
+  @override
+  Future<bool> openInstallVoiceData() async {
+    installIntentOpened = true;
+    return true;
+  }
+
+  @override
+  Future<void> dispose() async {}
 }

@@ -10,6 +10,12 @@ LILON (*working brand name pending final trademark clearance*) is a **noncommerc
 
 ---
 
+## Official Google Android TTS, Optional Cloud TTS Proxy & Multilingual Speech (v3.6.0)
+- **Google-Preferred Android `TextToSpeech` Native Bridge (`MainActivity.kt` + `GoogleAndroidTtsService`):** Uses Android's official `TextToSpeech` API (`com.google.android.tts` preferred when installed), dynamically enumerates real installed voices (`getVoices()`), enforces strict exact-language matching (never substitutes Hindi for Nepali or Nepali for Tamang), respects offline-only preference, and offers a one-tap **Install Voice Data** shortcut (`ACTION_INSTALL_TTS_DATA`) for missing offline Google voices (e.g. `ne-NP`).
+- **Optional Google Cloud TTS Backend Proxy & Cost Guardrails (`GoogleCloudTtsService` + `cloud_tts_backend/server.py`):** **Disabled by default** (`$0/mo`), zero embedded credentials in the Flutter app, strict server-side allowlist (`ne-NP` Gemini-TTS Preview + `es-US`/`es-ES`/`en-US`/`hi-IN`/`cmn-CN` Neural2/WaveNet/Chirp 3 HD), daily/monthly character budgets, cost estimation, and local MP3 caching.
+- **Configurable 5-Tier Speech Priority & Minimal Voice Settings (`Profile → Settings`):** `HUMAN_RECORDING` → `GOOGLE_ANDROID_TTS` → `GOOGLE_CLOUD_TTS` (optional) → `OPEN_SOURCE_TTS` (82 pre-generated Nepali/Maithili/Nepal Bhasa WAV clips + `sherpa-onnx` Piper) → honest `UNAVAILABLE` status, with automatic/offline/cloud/open-source mode switching, available device voice picker, and **Test Voice** preview.
+- **Voice Quality Evaluation & Official Google Audit:** See [`docs/GOOGLE_TTS_VOICE_AUDIT.md`](docs/GOOGLE_TTS_VOICE_AUDIT.md) and [`docs/voice_evaluation_samples.json`](docs/voice_evaluation_samples.json).
+
 ## Universal Multilingual Audio, 82 Real Offline WAV Clips, Audio Pack Manager & Recording Studio (v3.5.0)
 - **82 Real Synthesized Offline WAV Pronunciation Clips across 3 Nepal Languages** (silence-trimmed, `-1.5 dBFS` normalized, honestly marked `is_synthetic: true`, `AWAITING_NATIVE_REVIEW`):
   - **Nepali (`ne-NP`):** **32 WAV clips** (16 words + 16 example sentences, `641.2 KB`) via `sherpa-onnx` v2.0.4 Piper Chitwan int8 (`CC0-1.0`) + **2 offline Nepali Listening Comprehension exercises** (`ne_u1_l1_e6` & `ne_u2_l1_e6`).

@@ -101,15 +101,11 @@ jobs:
           body: |
             ## LILON — Learn Indigenous Languages of Nepal (${{ steps.version.outputs.tag }})
             *"Speak Your Roots."*
-            - **82 Real Synthesized Offline WAV Pronunciation Clips (3 Nepal Languages):**
-              - **Nepali (`ne-NP`):** 32 clips (16 words + 16 sentences, 641 KB, Piper Chitwan int8 `CC0-1.0`) + **2 offline Nepali Listening Comprehension exercises**
-              - **Maithili (`mai`):** 25 Devanagari clips (888 KB, Meta MMS-TTS `mai`, `CC-BY-NC-4.0`)
-              - **Nepal Bhasa (`new`):** 25 Devanagari Kathmandu–Patan clips (1.74 MB, Meta MMS-TTS `new`, `CC-BY-NC-4.0`)
-              - All 82 clips silence-trimmed, normalized to `-1.5 dBFS`, and honestly labeled `AWAITING_NATIVE_REVIEW` (zero fake audio in the remaining 17 Nepal languages; zero wrong-language fallback)
-            - **Downloadable Offline Audio Pack Manager:** Install, verify (per-clip SHA-256), update, or remove pronunciation Audio Packs in Settings without touching lesson progress
-            - **Dedicated Replay Buttons & Playback Speeds (`0.75x` / `1.0x` / `1.25x`):** Across Teach-First cards, Listening prompts, Word Bank, and Gopi the Parrot Record → Replay → Compare
-            - **Native-Speaker Recording & Review Studio:** Consent-verified contributor recordings, `PENDING_REVIEW` queue, reviewer Approve/Reject workflow, and approved manifest export
-            - Preserves 100% of Spanish A1–C1, Nepali Foundations, Tamang, Maithili, Tharu, Nepal Bhasa, 6 mascots, Whisper ASR, and independent SQLite v4 progress
+            - **Google-Preferred Android `TextToSpeech` Native Bridge:** Explicitly detects & prefers Google Speech Services (`com.google.android.tts`), enumerates real device voices via `TextToSpeech.getVoices()`, prioritizes official `ne-NP`, `es-MX`/`es-ES`, `en-US`, `hi-IN`, `zh-CN` voices with strict zero-wrong-language protection, and adds one-tap **Install Voice Data** (`ACTION_INSTALL_TTS_DATA`)
+            - **Optional Google Cloud TTS Proxy & Cost Guardrails:** Disabled by default (`$0` cost), zero embedded keys, strict official voice allowlist (`ne-NP` Gemini-TTS Preview, Neural2/WaveNet/Chirp 3 HD for Spanish/English/Hindi/Mandarin), daily/monthly char quotas, and local MP3 caching
+            - **Configurable 5-Tier Speech Priority & Minimal Voice Settings:** `HUMAN_RECORDING` → `GOOGLE_ANDROID_TTS` → `GOOGLE_CLOUD_TTS` → `OPEN_SOURCE_TTS` (82 offline Nepali/Maithili/Nepal Bhasa WAV clips + `sherpa-onnx` Piper) → honest `UNAVAILABLE`, with **Voice Mode**, available device voice picker, and **Test Voice** in Profile Settings
+            - **Voice Quality Evaluation Suite & 20-Language Google Voice Audit:** `docs/GOOGLE_TTS_VOICE_AUDIT.md` & `docs/voice_evaluation_samples.json`
+            - Preserves 100% of Spanish A1–C1, Nepali Foundations, Tamang, Maithili, Tharu, Nepal Bhasa, 6 mascots, `sherpa-onnx` Whisper ASR, Native Recording Studio, and independent SQLite v4 progress
             - Built from public repo commit `${{ github.sha }}` (binary APK only)
           files: build/app/outputs/flutter-apk/app-release.apk
           make_latest: true

@@ -3,6 +3,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/language_models.dart';
 import '../services/audio_pack_manager.dart';
+import '../services/audio_service.dart';
+import '../services/google_android_tts_service.dart';
+import '../services/google_cloud_tts_service.dart';
 import '../services/tts_model_manager.dart';
 import '../services/update_service.dart';
 import '../services/whisper_model_manager.dart';
@@ -30,7 +33,7 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   late final UpdateService _updateService;
 
-  String _installedVersion = '3.5.0';
+  String _installedVersion = '3.6.0';
   bool _checkingUpdates = false;
   UpdateCheckResult? _updateResult;
   bool _downloadingApk = false;
@@ -50,15 +53,100 @@ class _ProfileScreenState extends State<ProfileScreen> {
   double _audioPackProgress = 0.0;
   String? _audioPackStatusText;
 
+  String? _voiceTestStatus;
+  final TextEditingController _cloudProxyController = TextEditingController();
+
   AppState get appState => widget.appState;
 
   @override
   void initState() {
     super.initState();
     _updateService = widget.updateService ?? UpdateService();
+    _cloudProxyController.text = appState.audio.googleCloudTts.config.proxyBaseUrl;
     _loadInstalledVersion();
     appState.audio.refreshWhisperStatus();
     appState.audio.refreshTtsModelStatus();
+  }
+
+  @override
+  void dispose() {
+    _cloudProxyController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _testActiveVoice() async {
+    appState.hapticLight();
+    setState(() => _voiceTestStatus = 'Testing voice...');
+    final res = await appState.testActiveVoice();
+    if (!mounted) return;
+    setState(() {
+      _voiceTestStatus = res.played
+          ? 'Played via: ${res.message}'
+          : res.message;
+    });
+  }
+
+  Future<void> _openCloudTtsConfigDialog() async {
+    final current = appState.audio.googleCloudTts.config;
+    _cloudProxyController.text = current.proxyBaseUrl;
+    bool enabled = current.enabled;
+    final saved = await showDialog<CloudTtsConfig>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          title: const Text('Optional Google Cloud TTS'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Disabled by default (\$0 cost). Uses your own secure HTTPS backend proxy — never embeds Google Cloud credentials in the app. Client budget cap: 5,000 chars/day (50,000/month) with local caching.',
+                  style: TextStyle(fontSize: 12.5, height: 1.35),
+                ),
+                const SizedBox(height: 12),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('Enable Cloud TTS Proxy'),
+                  value: enabled,
+                  onChanged: (v) => setDialogState(() => enabled = v),
+                ),
+                TextField(
+                  controller: _cloudProxyController,
+                  decoration: const InputDecoration(
+                    labelText: 'Secure Proxy Base URL (https://...)',
+                    hintText: 'https://your-lilon-tts-proxy.run.app',
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(ctx).pop(
+                current.copyWith(
+                  enabled: enabled,
+                  proxyBaseUrl: _cloudProxyController.text.trim(),
+                ),
+              ),
+              child: const Text('Save'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (saved != null && mounted) {
+      appState.configureGoogleCloudTts(saved);
+      setState(() {
+        _voiceTestStatus = saved.isConfiguredAndEnabled
+            ? 'Optional Google Cloud TTS proxy enabled (daily cap: ${saved.dailyCharLimit} chars).'
+            : 'Google Cloud TTS disabled (offline/device voices active).';
+      });
+    }
   }
 
   Future<void> _downloadAudioPack(AudioPackSpec spec) async {
@@ -1067,6 +1155,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 value: profile.hapticsEnabled,
                 onChanged: appState.toggleHaptics,
               ),
+              const Divider(height: 1),
+              _buildVoiceEngineSettingsSection(context),
             ],
           ),
         ),
@@ -1779,6 +1869,187 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildVoiceEngineSettingsSection(BuildContext context) {
+    final activeLang = appState.profile.activeLanguageId;
+    final activeCourseName = appState.activeCourse.name;
+    final androidSupported =
+        GoogleAndroidTtsService.allowedAndroidBaseLanguages.containsKey(activeLang);
+    final cloudSupported = GoogleCloudTtsCatalog.isLanguageSupported(activeLang);
+    final androidVoices = appState.audio.availableAndroidVoicesFor(activeLang);
+    final selectedAndroidVoice = appState.audio.selectedAndroidVoiceFor(activeLang);
+    final cloudConfig = appState.audio.googleCloudTts.config;
+    final isGoogleEngine = appState.audio.googleAndroidTts.isGoogleEngine;
+
+    final allowedPrefs = [
+      SpeechProviderPreference.automatic,
+      SpeechProviderPreference.offlinePreferred,
+      if (cloudSupported) SpeechProviderPreference.cloudPreferred,
+      SpeechProviderPreference.openSourceOffline,
+    ];
+    final currentPref = allowedPrefs.contains(appState.audio.providerPreference)
+        ? appState.audio.providerPreference
+        : SpeechProviderPreference.automatic;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.spatial_audio_off_rounded, color: AppColors.sky, size: 20),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Voice Settings ($activeCourseName)',
+                  style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14.5),
+                ),
+              ),
+              if (androidSupported)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: (isGoogleEngine ? AppColors.emerald : AppColors.sky)
+                        .withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
+                    isGoogleEngine ? 'Google Android TTS' : 'Android TTS',
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w800,
+                      color: isGoogleEngine ? AppColors.emerald : AppColors.sky,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            androidSupported
+                ? 'Priority: Native Recording -> Google Android TTS -> Optional Cloud -> Offline Pack.'
+                : 'Google Android/Cloud TTS does not support $activeCourseName yet. LILON uses verified recordings or local packs only — never a wrong language.',
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 12),
+          ),
+          const SizedBox(height: 10),
+          DropdownButtonFormField<SpeechProviderPreference>(
+            key: const ValueKey('voice_provider_dropdown'),
+            initialValue: currentPref,
+            isExpanded: true,
+            decoration: const InputDecoration(
+              labelText: 'Voice Mode',
+              isDense: true,
+              border: OutlineInputBorder(),
+            ),
+            items: allowedPrefs
+                .map(
+                  (p) => DropdownMenuItem(
+                    value: p,
+                    child: Text(p.label, overflow: TextOverflow.ellipsis),
+                  ),
+                )
+                .toList(),
+            onChanged: (val) {
+              if (val != null) {
+                appState.setSpeechProviderPreference(val);
+              }
+            },
+          ),
+          if (androidVoices.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            DropdownButtonFormField<String>(
+              key: const ValueKey('android_voice_picker_dropdown'),
+              initialValue: selectedAndroidVoice != null &&
+                      androidVoices.any((v) => v.name == selectedAndroidVoice)
+                  ? selectedAndroidVoice
+                  : '',
+              isExpanded: true,
+              decoration: const InputDecoration(
+                labelText: 'Available Device Voice',
+                isDense: true,
+                border: OutlineInputBorder(),
+              ),
+              items: [
+                const DropdownMenuItem(
+                  value: '',
+                  child: Text('Automatic (Best available)'),
+                ),
+                ...androidVoices.map(
+                  (v) => DropdownMenuItem(
+                    value: v.name,
+                    child: Text(v.displayName, overflow: TextOverflow.ellipsis),
+                  ),
+                ),
+              ],
+              onChanged: (val) {
+                appState.setPreferredAndroidVoice(
+                  activeLang,
+                  (val == null || val.isEmpty) ? null : val,
+                );
+              },
+            ),
+          ],
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              FilledButton.tonalIcon(
+                key: const ValueKey('voice_settings_test_btn'),
+                onPressed: _testActiveVoice,
+                icon: const Icon(Icons.volume_up_rounded, size: 18),
+                label: const Text('Test Voice'),
+              ),
+              if (androidSupported)
+                OutlinedButton.icon(
+                  key: const ValueKey('voice_settings_install_android_btn'),
+                  onPressed: () async {
+                    final opened = await appState.openAndroidVoiceDataSettings();
+                    if (!mounted) return;
+                    setState(() {
+                      _voiceTestStatus = opened
+                          ? 'Opened Android Speech Settings -> Install voice data.'
+                          : 'Open Android Settings -> Text-to-speech -> Install voice data.';
+                    });
+                  },
+                  icon: const Icon(Icons.download_for_offline_outlined, size: 18),
+                  label: const Text('Install Voice Data'),
+                ),
+              if (cloudSupported)
+                OutlinedButton.icon(
+                  key: const ValueKey('voice_settings_cloud_btn'),
+                  onPressed: _openCloudTtsConfigDialog,
+                  icon: Icon(
+                    cloudConfig.isConfiguredAndEnabled
+                        ? Icons.cloud_done_rounded
+                        : Icons.cloud_off_rounded,
+                    size: 18,
+                  ),
+                  label: Text(
+                    cloudConfig.isConfiguredAndEnabled
+                        ? 'Cloud TTS: On'
+                        : 'Cloud TTS: Off',
+                  ),
+                ),
+            ],
+          ),
+          if (_voiceTestStatus != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              _voiceTestStatus!,
+              key: const ValueKey('voice_test_status_text'),
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.emerald,
+                  ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

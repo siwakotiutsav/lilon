@@ -139,17 +139,50 @@ class InterfaceLanguage {
   });
 }
 
+/// Explicitly distinguishes the provenance of every pronunciation audio entry
+/// so synthetic speech is NEVER mislabeled as a human native-speaker recording.
+enum AudioVoiceProvider {
+  humanRecording('HUMAN_RECORDING'),
+  googleAndroidTts('GOOGLE_ANDROID_TTS'),
+  googleCloudTts('GOOGLE_CLOUD_TTS'),
+  openSourceTts('OPEN_SOURCE_TTS'),
+  unknown('UNKNOWN');
+
+  final String wire;
+  const AudioVoiceProvider(this.wire);
+
+  static AudioVoiceProvider fromWire(String? value, {bool isSynthetic = false}) {
+    switch ((value ?? '').toUpperCase()) {
+      case 'HUMAN_RECORDING':
+        return isSynthetic ? AudioVoiceProvider.openSourceTts : AudioVoiceProvider.humanRecording;
+      case 'GOOGLE_ANDROID_TTS':
+        return AudioVoiceProvider.googleAndroidTts;
+      case 'GOOGLE_CLOUD_TTS':
+        return AudioVoiceProvider.googleCloudTts;
+      case 'OPEN_SOURCE_TTS':
+        return AudioVoiceProvider.openSourceTts;
+      default:
+        return isSynthetic
+            ? AudioVoiceProvider.openSourceTts
+            : AudioVoiceProvider.unknown;
+    }
+  }
+}
+
 /// Structured per-word / per-sentence pronunciation audio metadata.
 /// Every audio asset explicitly declares its language, dialect, source,
-/// license, and verification status.
+/// voice provider, model version, license, and verification status.
 class AudioClipMetadata {
   final String languageId;
   final String dialect;
   final String wordId;
   final String text;
   final String? audioSource;
+  final AudioVoiceProvider voiceProvider;
+  final String? voiceIdentifier;
   final String? audioPath;
   final String? ttsModel;
+  final String? modelVersion;
   final bool isSynthetic;
   final bool voiceVerified;
   final bool audioAvailable;
@@ -162,8 +195,11 @@ class AudioClipMetadata {
     required this.wordId,
     required this.text,
     this.audioSource,
+    this.voiceProvider = AudioVoiceProvider.unknown,
+    this.voiceIdentifier,
     this.audioPath,
     this.ttsModel,
+    this.modelVersion,
     this.isSynthetic = false,
     this.voiceVerified = false,
     this.audioAvailable = false,
@@ -171,14 +207,38 @@ class AudioClipMetadata {
     this.verificationStatus = 'pending',
   });
 
+  /// Guarantees synthetic speech is never treated as a human native recording.
+  bool get isVerifiedHumanRecording =>
+      !isSynthetic &&
+      voiceVerified &&
+      (voiceProvider == AudioVoiceProvider.humanRecording ||
+          voiceProvider == AudioVoiceProvider.unknown);
+
+  AudioVoiceProvider get effectiveProvider {
+    if (voiceProvider != AudioVoiceProvider.unknown) {
+      if (isSynthetic && voiceProvider == AudioVoiceProvider.humanRecording) {
+        return AudioVoiceProvider.openSourceTts;
+      }
+      return voiceProvider;
+    }
+    if (isSynthetic) return AudioVoiceProvider.openSourceTts;
+    if (voiceVerified && audioAvailable) {
+      return AudioVoiceProvider.humanRecording;
+    }
+    return AudioVoiceProvider.unknown;
+  }
+
   Map<String, dynamic> toJson() => {
         'language_id': languageId,
         'dialect': dialect,
         'word_id': wordId,
         'text': text,
         'audio_source': audioSource,
+        'voice_provider': effectiveProvider.wire,
+        'voice_identifier': voiceIdentifier ?? ttsModel,
         'audio_path': audioPath,
         'tts_model': ttsModel,
+        'model_version': modelVersion,
         'is_synthetic': isSynthetic,
         'voice_verified': voiceVerified,
         'audio_available': audioAvailable,
@@ -187,16 +247,30 @@ class AudioClipMetadata {
       };
 
   factory AudioClipMetadata.fromJson(Map<String, dynamic> json) {
+    final synthetic = (json['is_synthetic'] as bool?) ?? false;
+    final verified = (json['voice_verified'] as bool?) ?? false;
+    final rawProvider = json['voice_provider'] as String?;
+    final resolvedProvider = rawProvider != null
+        ? AudioVoiceProvider.fromWire(rawProvider, isSynthetic: synthetic)
+        : (synthetic
+            ? AudioVoiceProvider.openSourceTts
+            : (verified
+                ? AudioVoiceProvider.humanRecording
+                : AudioVoiceProvider.unknown));
     return AudioClipMetadata(
       languageId: (json['language_id'] as String?) ?? '',
       dialect: (json['dialect'] as String?) ?? '',
       wordId: (json['word_id'] as String?) ?? '',
       text: (json['text'] as String?) ?? '',
       audioSource: json['audio_source'] as String?,
+      voiceProvider: resolvedProvider,
+      voiceIdentifier:
+          (json['voice_identifier'] as String?) ?? (json['tts_model'] as String?),
       audioPath: json['audio_path'] as String?,
       ttsModel: json['tts_model'] as String?,
-      isSynthetic: (json['is_synthetic'] as bool?) ?? false,
-      voiceVerified: (json['voice_verified'] as bool?) ?? false,
+      modelVersion: json['model_version'] as String?,
+      isSynthetic: synthetic,
+      voiceVerified: verified,
       audioAvailable: (json['audio_available'] as bool?) ?? false,
       license: (json['license'] as String?) ?? '',
       verificationStatus: (json['verification_status'] as String?) ?? 'pending',

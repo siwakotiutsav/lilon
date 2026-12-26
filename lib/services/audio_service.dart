@@ -9,6 +9,8 @@ import 'package:record/record.dart';
 
 import '../models/language_models.dart';
 import 'audio_playback_engine.dart';
+import 'google_android_tts_service.dart';
+import 'google_cloud_tts_service.dart';
 import 'sherpa_tts_engine.dart';
 import 'tts_model_manager.dart';
 import 'whisper_isolate_engine.dart';
@@ -16,29 +18,83 @@ import 'whisper_model_manager.dart';
 
 enum AudioPlaybackSource {
   nativeRecording,
+  googleAndroidTts,
+  androidSystemTts,
+  googleCloudTts,
   audioPackClip,
   offlineSherpaTts,
-  androidSystemTts,
   onlineTts,
   unavailable,
+}
+
+/// Configurable speech provider selection mode (Phase 9 & Phase 14).
+enum SpeechProviderPreference {
+  automatic(
+    id: 'automatic',
+    label: 'Automatic (Recommended)',
+    description:
+        'Native Recording -> Google Android TTS -> Optional Cloud TTS -> Offline Audio Pack / sherpa-onnx',
+  ),
+  offlinePreferred(
+    id: 'offline_preferred',
+    label: 'Offline Only',
+    description:
+        'Uses only installed offline Google Android voices, offline WAV packs, and sherpa-onnx (zero network)',
+  ),
+  cloudPreferred(
+    id: 'cloud_preferred',
+    label: 'Google Cloud TTS Preferred',
+    description:
+        'Prefers configured Google Cloud TTS proxy (with local cache & quotas) before offline fallbacks',
+  ),
+  openSourceOffline(
+    id: 'open_source_offline',
+    label: 'Open-Source Offline Voices',
+    description:
+        'Uses bundled/downloaded WAV audio packs and local sherpa-onnx Piper voices first',
+  );
+
+  final String id;
+  final String label;
+  final String description;
+
+  const SpeechProviderPreference({
+    required this.id,
+    required this.label,
+    required this.description,
+  });
+
+  static SpeechProviderPreference fromId(String? id) {
+    for (final v in values) {
+      if (v.id == id) return v;
+    }
+    return SpeechProviderPreference.automatic;
+  }
 }
 
 class AudioPlaybackResult {
   final bool played;
   final AudioPlaybackSource source;
+  final AudioVoiceProvider providerType;
+  final String? voiceIdentifier;
   final String message;
+  final bool missingAndroidVoiceData;
   final TtsVoiceModelSpec? downloadableVoice;
 
   const AudioPlaybackResult({
     required this.played,
     required this.source,
+    this.providerType = AudioVoiceProvider.unknown,
+    this.voiceIdentifier,
     this.message = '',
+    this.missingAndroidVoiceData = false,
     this.downloadableVoice,
   });
 
   static const AudioPlaybackResult unavailableDefault = AudioPlaybackResult(
     played: false,
     source: AudioPlaybackSource.unavailable,
+    providerType: AudioVoiceProvider.unknown,
     message: 'Pronunciation audio is not available for this lesson yet.',
   );
 }
@@ -144,21 +200,24 @@ class DeviceVoiceComparisonRecorder implements VoiceComparisonRecorder {
 
 /// Universal offline-first multilingual Audio Coordinator for LILON.
 ///
-/// Strictly separates 4 independent subsystems:
-/// 1. AUDIO PLAYBACK ENGINE ([AudioPlaybackEngine]) — native recordings, WAVs, user replay
-/// 2. OFFLINE TTS ENGINE ([TtsModelManager] + [OfflineTtsSynthesizer] via `sherpa_onnx`)
-/// 3. ANDROID SYSTEM TTS ([SystemTtsBackend] via `flutter_tts`)
-/// 4. ASR ENGINE ([WhisperModelManager] + [WhisperTranscriber] via `sherpa_onnx`)
+/// Strictly separates independent speech subsystems:
+/// 1. AUDIO PLAYBACK ENGINE ([AudioPlaybackEngine]) — native recordings, WAV/MP3 cache, replay
+/// 2. GOOGLE ANDROID TTS ([GoogleAndroidTtsService] + fallback [SystemTtsBackend])
+/// 3. OPTIONAL GOOGLE CLOUD TTS ([GoogleCloudTtsService]) — disabled by default, quota-guarded
+/// 4. OFFLINE OPEN-SOURCE TTS ([TtsModelManager] + [OfflineTtsSynthesizer] via `sherpa_onnx`)
+/// 5. ASR ENGINE ([WhisperModelManager] + [WhisperTranscriber] via `sherpa_onnx`)
 ///
-/// Playback Priority Chain (NEVER falls back to an unrelated language!):
-///   1. Verified native-speaker recording (`audio.audioAvailable && audio.voiceVerified`)
-///   2. Installed language-specific offline `sherpa-onnx` neural TTS voice
-///   3. Strictly validated Android System TTS matching the exact active language
-///   4. Optional online TTS (disabled by default for offline-first privacy)
-///   5. Honest unavailable status: "Pronunciation audio is not available for this lesson yet."
+/// Default Automatic Priority Chain (NEVER falls back to an unrelated language!):
+///   1. `HUMAN_RECORDING` — Verified native-speaker recording
+///   2. `GOOGLE_ANDROID_TTS` — Validated Google Android TTS (exact language only)
+///   3. `GOOGLE_CLOUD_TTS` — Optional, disabled-by-default Google Cloud TTS proxy
+///   4. `OPEN_SOURCE_TTS` — Validated offline audio pack WAV or `sherpa-onnx` Piper TTS
+///   5. `UNAVAILABLE` — Honest unavailable status
 class AudioService {
   static const List<double> supportedSpeeds = [0.75, 1.0, 1.25];
 
+  final GoogleAndroidTtsService googleAndroidTts;
+  final GoogleCloudTtsService googleCloudTts;
   final SystemTtsBackend _systemTts;
   final AudioPlaybackEngine playbackEngine;
   final TtsModelManager ttsModels;
@@ -176,6 +235,15 @@ class AudioService {
   final ValueNotifier<double> playbackSpeedNotifier = ValueNotifier<double>(1.0);
   final ValueNotifier<bool> isRecordingComparisonNotifier =
       ValueNotifier<bool>(false);
+  final ValueNotifier<SpeechProviderPreference> providerPreferenceNotifier =
+      ValueNotifier<SpeechProviderPreference>(
+    SpeechProviderPreference.automatic,
+  );
+  final ValueNotifier<String?> lastActiveProviderLabelNotifier =
+      ValueNotifier<String?>(null);
+
+  final Map<String, String> _selectedAndroidVoiceByLang = {};
+  final Map<String, String> _selectedCloudVoiceByLang = {};
 
   String _locale = 'es-MX';
   String _activeLanguageId = 'es';
@@ -185,6 +253,8 @@ class AudioService {
   String? _lastComparisonRecordingPath;
 
   AudioService({
+    GoogleAndroidTtsService? googleAndroidTts,
+    GoogleCloudTtsService? googleCloudTts,
     SystemTtsBackend? systemTts,
     AudioPlaybackEngine? playbackEngine,
     TtsModelManager? ttsModels,
@@ -192,7 +262,9 @@ class AudioService {
     WhisperModelManager? whisperModels,
     WhisperTranscriber? whisperEngine,
     VoiceComparisonRecorder? comparisonRecorder,
-  })  : _systemTts = systemTts ?? FlutterSystemTtsBackend(),
+  })  : googleAndroidTts = googleAndroidTts ?? GoogleAndroidTtsService(),
+        googleCloudTts = googleCloudTts ?? GoogleCloudTtsService(),
+        _systemTts = systemTts ?? FlutterSystemTtsBackend(),
         playbackEngine = playbackEngine ?? AudioPlaybackEngine(),
         ttsModels = ttsModels ?? TtsModelManager(),
         sherpaTts = sherpaTts ?? SherpaOnnxTtsEngine(),
@@ -204,6 +276,8 @@ class AudioService {
   String get locale => _locale;
   String get activeLanguageId => _activeLanguageId;
   double get playbackSpeed => playbackSpeedNotifier.value;
+  SpeechProviderPreference get providerPreference =>
+      providerPreferenceNotifier.value;
   bool get isWhisperInstalled => whisperInstalledNotifier.value;
   Set<WhisperModelTier> get installedTiers => installedTiersNotifier.value;
   Set<String> get installedTtsModelIds => installedTtsModelIdsNotifier.value;
@@ -213,6 +287,53 @@ class AudioService {
     final clamped = speed.clamp(0.65, 1.35);
     playbackSpeedNotifier.value = clamped;
   }
+
+  void setProviderPreference(SpeechProviderPreference pref) {
+    providerPreferenceNotifier.value = pref;
+  }
+
+  void setSelectedAndroidVoice(String languageId, String? voiceName) {
+    if (voiceName == null || voiceName.isEmpty) {
+      _selectedAndroidVoiceByLang.remove(languageId);
+    } else {
+      _selectedAndroidVoiceByLang[languageId] = voiceName;
+    }
+  }
+
+  String? selectedAndroidVoiceFor(String languageId) =>
+      _selectedAndroidVoiceByLang[languageId];
+
+  void setSelectedCloudVoice(String languageId, String? voiceName) {
+    if (voiceName == null || voiceName.isEmpty) {
+      _selectedCloudVoiceByLang.remove(languageId);
+    } else {
+      _selectedCloudVoiceByLang[languageId] = voiceName;
+    }
+  }
+
+  String? selectedCloudVoiceFor(String languageId) =>
+      _selectedCloudVoiceByLang[languageId];
+
+  void configureCloudTts(CloudTtsConfig config) {
+    googleCloudTts.updateConfig(config);
+  }
+
+  List<AndroidTtsVoiceInfo> availableAndroidVoicesFor(
+    String languageId, {
+    bool offlineOnly = false,
+  }) {
+    return googleAndroidTts.voicesForLanguage(
+      languageId,
+      offlineOnly: offlineOnly,
+    );
+  }
+
+  List<GoogleCloudVoiceSpec> availableCloudVoicesFor(String languageId) {
+    return GoogleCloudTtsCatalog.voicesForLanguage(languageId);
+  }
+
+  Future<bool> openInstallAndroidVoiceData() =>
+      googleAndroidTts.openInstallVoiceData();
 
   /// Synchronizes active language & speech capabilities whenever the user
   /// starts the app or switches courses.
@@ -227,6 +348,11 @@ class AudioService {
 
   Future<void> init({String locale = 'es-MX'}) async {
     _locale = locale;
+    try {
+      await googleAndroidTts.initialize(preferGoogle: true);
+    } catch (e) {
+      debugPrint('Google Android TTS init notice: $e');
+    }
     try {
       await _systemTts.init();
       await setLocale(locale);
@@ -355,6 +481,171 @@ class AudioService {
     }
   }
 
+  Future<AudioPlaybackResult?> _tryGoogleAndroidTts({
+    required String cleaned,
+    required String langId,
+    required SpeechCapabilities? caps,
+    required double effectiveSpeed,
+    required bool offlineOnly,
+    required void Function() onMissingVoiceData,
+  }) async {
+    final allowAndroidTts =
+        caps?.androidTtsAvailable ?? (langId == 'es' && ttsEnabled);
+    final targetLocale = caps?.ttsLocale ?? (langId == 'es' ? _locale : null);
+    if (!allowAndroidTts || targetLocale == null || targetLocale.isEmpty) {
+      return null;
+    }
+
+    // 1. Prefer native Google-aware Android TTS bridge (com.google.android.tts)
+    final nativeRes = await googleAndroidTts.speak(
+      text: cleaned,
+      languageId: langId,
+      preferredLocale: targetLocale,
+      preferredVoiceName: _selectedAndroidVoiceByLang[langId],
+      offlineOnly: offlineOnly,
+      speechRate: effectiveSpeed,
+    );
+    if (nativeRes.played) {
+      final voiceLabel = nativeRes.voiceUsed?.isNotEmpty == true
+          ? nativeRes.voiceUsed!
+          : targetLocale;
+      final label = googleAndroidTts.isGoogleEngine
+          ? 'Google Android TTS ($voiceLabel)'
+          : 'Android TTS ($voiceLabel)';
+      lastActiveProviderLabelNotifier.value = label;
+      return AudioPlaybackResult(
+        played: true,
+        source: googleAndroidTts.isGoogleEngine
+            ? AudioPlaybackSource.googleAndroidTts
+            : AudioPlaybackSource.androidSystemTts,
+        providerType: AudioVoiceProvider.googleAndroidTts,
+        voiceIdentifier: voiceLabel,
+        message: label,
+      );
+    }
+    if (nativeRes.status == 'missing_data') {
+      onMissingVoiceData();
+    }
+
+    // 2. Fallback to flutter_tts backend (also preserves full compatibility in unit tests)
+    if (!_ttsInitialized) {
+      try {
+        await _systemTts.init();
+        _ttsInitialized = true;
+      } catch (_) {}
+    }
+    final localeAvailable = await setLocale(targetLocale);
+    if (localeAvailable) {
+      final androidRate = (0.50 * effectiveSpeed).clamp(0.30, 0.70);
+      await _systemTts.setSpeechRate(androidRate);
+      await _systemTts.speak(cleaned);
+      lastActiveProviderLabelNotifier.value = 'Android TTS ($targetLocale)';
+      return AudioPlaybackResult(
+        played: true,
+        source: AudioPlaybackSource.androidSystemTts,
+        providerType: AudioVoiceProvider.googleAndroidTts,
+        voiceIdentifier: targetLocale,
+        message: 'Android TTS ($targetLocale)',
+      );
+    }
+    return null;
+  }
+
+  Future<AudioPlaybackResult?> _tryGoogleCloudTts({
+    required String cleaned,
+    required String langId,
+    required String? targetLocale,
+    required double effectiveSpeed,
+  }) async {
+    if (!googleCloudTts.isEnabled) return null;
+    if (!GoogleCloudTtsCatalog.isLanguageSupported(langId)) return null;
+    try {
+      final res = await googleCloudTts.synthesize(
+        text: cleaned,
+        languageId: langId,
+        preferredLocale: targetLocale,
+        preferredVoiceName: _selectedCloudVoiceByLang[langId],
+        speakingRate: effectiveSpeed,
+      );
+      await playbackEngine.playLocalFile(res.audioFilePath, speed: 1.0);
+      final cacheTag = res.fromCache ? 'cached' : 'cloud';
+      final label = 'Google Cloud TTS (${res.voice.voiceName} • $cacheTag)';
+      lastActiveProviderLabelNotifier.value = label;
+      return AudioPlaybackResult(
+        played: true,
+        source: AudioPlaybackSource.googleCloudTts,
+        providerType: AudioVoiceProvider.googleCloudTts,
+        voiceIdentifier: res.voice.voiceName,
+        message: label,
+      );
+    } catch (e) {
+      debugPrint('Google Cloud TTS notice ($langId): $e');
+      return null;
+    }
+  }
+
+  Future<AudioPlaybackResult?> _tryOpenSourceOffline({
+    required String cleaned,
+    required String langId,
+    required AudioClipMetadata? audioClip,
+    required double effectiveSpeed,
+  }) async {
+    // 4a. Pre-generated offline language audio pack WAV clip
+    if (audioClip != null &&
+        audioClip.audioAvailable &&
+        audioClip.audioPath != null &&
+        audioClip.audioPath!.isNotEmpty &&
+        audioClip.isSynthetic) {
+      final path = audioClip.audioPath!;
+      try {
+        if (path.startsWith('assets/')) {
+          await playbackEngine.playBundledAsset(path, speed: effectiveSpeed);
+        } else if (await File(path).exists()) {
+          await playbackEngine.playLocalFile(path, speed: effectiveSpeed);
+        } else {
+          throw FileSystemException('Missing audio clip', path);
+        }
+        final voiceId = audioClip.voiceIdentifier ?? audioClip.ttsModel ?? 'synthetic';
+        final label = 'Offline audio pack ($voiceId • awaiting native review)';
+        lastActiveProviderLabelNotifier.value = label;
+        return AudioPlaybackResult(
+          played: true,
+          source: AudioPlaybackSource.audioPackClip,
+          providerType: AudioVoiceProvider.openSourceTts,
+          voiceIdentifier: voiceId,
+          message: label,
+        );
+      } catch (e) {
+        debugPrint('Audio pack clip playback notice: $e');
+      }
+    }
+
+    // 4b. Installed language-specific offline sherpa-onnx neural TTS voice
+    final installedOfflineTts = await ttsModels.getInstalledModel(langId);
+    if (installedOfflineTts != null) {
+      try {
+        final wavPath = await sherpaTts.synthesizeToWav(
+          modelPaths: installedOfflineTts,
+          text: cleaned,
+          speed: effectiveSpeed,
+        );
+        await playbackEngine.playLocalFile(wavPath, speed: 1.0);
+        final label = 'Offline neural voice (${installedOfflineTts.spec.displayName})';
+        lastActiveProviderLabelNotifier.value = label;
+        return AudioPlaybackResult(
+          played: true,
+          source: AudioPlaybackSource.offlineSherpaTts,
+          providerType: AudioVoiceProvider.openSourceTts,
+          voiceIdentifier: installedOfflineTts.spec.modelId,
+          message: label,
+        );
+      } catch (e) {
+        debugPrint('Offline sherpa-onnx TTS notice ($langId): $e');
+      }
+    }
+    return null;
+  }
+
   /// Universal 5-tier multilingual pronunciation playback interface.
   Future<AudioPlaybackResult> speakUniversal({
     required String text,
@@ -371,7 +662,10 @@ class AudioService {
 
     final caps = capabilities ?? _activeCapabilities;
     final langId = languageId ?? caps?.language ?? _activeLanguageId;
+    final targetLocale = caps?.ttsLocale ?? (langId == 'es' ? _locale : null);
     final effectiveSpeed = slow ? 0.75 : (speed ?? playbackSpeedNotifier.value);
+    final pref = providerPreferenceNotifier.value;
+    bool missingAndroidData = false;
 
     // Stop any previous audio so playback never overlaps
     await stopSpeaking();
@@ -379,13 +673,13 @@ class AudioService {
 
     try {
       // -----------------------------------------------------------------------
-      // PRIORITY 1: Verified native-speaker recording OR pre-generated audio pack clip
+      // PRIORITY 1: Verified HUMAN_RECORDING (native speaker audio — always #1)
       // -----------------------------------------------------------------------
       if (audioClip != null &&
           audioClip.audioAvailable &&
           audioClip.audioPath != null &&
           audioClip.audioPath!.isNotEmpty &&
-          (audioClip.voiceVerified || audioClip.isSynthetic)) {
+          audioClip.isVerifiedHumanRecording) {
         final path = audioClip.audioPath!;
         try {
           if (path.startsWith('assets/')) {
@@ -393,81 +687,116 @@ class AudioService {
           } else if (await File(path).exists()) {
             await playbackEngine.playLocalFile(path, speed: effectiveSpeed);
           } else {
-            throw FileSystemException('Missing audio clip', path);
+            throw FileSystemException('Missing native recording', path);
           }
-          if (audioClip.voiceVerified && !audioClip.isSynthetic) {
-            return const AudioPlaybackResult(
-              played: true,
-              source: AudioPlaybackSource.nativeRecording,
-              message: 'Playing verified native recording',
-            );
-          }
+          lastActiveProviderLabelNotifier.value = 'Verified Native Recording';
           return AudioPlaybackResult(
             played: true,
-            source: AudioPlaybackSource.audioPackClip,
-            message:
-                'Playing offline audio pack (${audioClip.ttsModel ?? "synthetic"} • awaiting native review)',
+            source: AudioPlaybackSource.nativeRecording,
+            providerType: AudioVoiceProvider.humanRecording,
+            voiceIdentifier: audioClip.voiceIdentifier ?? audioClip.wordId,
+            message: 'Playing verified native recording',
           );
         } catch (e) {
-          debugPrint('Audio pack clip playback fallback notice: $e');
+          debugPrint('Native recording playback notice: $e');
         }
       }
 
       // -----------------------------------------------------------------------
-      // PRIORITY 2: Installed language-specific offline sherpa-onnx TTS voice
+      // Configurable Speech Provider Priority Routing (Phase 9)
       // -----------------------------------------------------------------------
-      final installedOfflineTts = await ttsModels.getInstalledModel(langId);
-      if (installedOfflineTts != null) {
-        try {
-          final wavPath = await sherpaTts.synthesizeToWav(
-            modelPaths: installedOfflineTts,
-            text: cleaned,
-            speed: effectiveSpeed,
-          );
-          await playbackEngine.playLocalFile(wavPath, speed: 1.0);
-          return AudioPlaybackResult(
-            played: true,
-            source: AudioPlaybackSource.offlineSherpaTts,
-            message: 'Offline neural voice (${installedOfflineTts.spec.displayName})',
-          );
-        } catch (e) {
-          debugPrint('Offline sherpa-onnx TTS notice ($langId): $e');
-        }
+      if (pref == SpeechProviderPreference.openSourceOffline) {
+        final openRes = await _tryOpenSourceOffline(
+          cleaned: cleaned,
+          langId: langId,
+          audioClip: audioClip,
+          effectiveSpeed: effectiveSpeed,
+        );
+        if (openRes != null) return openRes;
+
+        final androidRes = await _tryGoogleAndroidTts(
+          cleaned: cleaned,
+          langId: langId,
+          caps: caps,
+          effectiveSpeed: effectiveSpeed,
+          offlineOnly: true,
+          onMissingVoiceData: () => missingAndroidData = true,
+        );
+        if (androidRes != null) return androidRes;
+      } else if (pref == SpeechProviderPreference.cloudPreferred) {
+        final cloudRes = await _tryGoogleCloudTts(
+          cleaned: cleaned,
+          langId: langId,
+          targetLocale: targetLocale,
+          effectiveSpeed: effectiveSpeed,
+        );
+        if (cloudRes != null) return cloudRes;
+
+        final androidRes = await _tryGoogleAndroidTts(
+          cleaned: cleaned,
+          langId: langId,
+          caps: caps,
+          effectiveSpeed: effectiveSpeed,
+          offlineOnly: false,
+          onMissingVoiceData: () => missingAndroidData = true,
+        );
+        if (androidRes != null) return androidRes;
+
+        final openRes = await _tryOpenSourceOffline(
+          cleaned: cleaned,
+          langId: langId,
+          audioClip: audioClip,
+          effectiveSpeed: effectiveSpeed,
+        );
+        if (openRes != null) return openRes;
+      } else if (pref == SpeechProviderPreference.offlinePreferred) {
+        // Offline Google Android TTS first, then offline open-source WAV / sherpa-onnx (zero Cloud calls!)
+        final androidRes = await _tryGoogleAndroidTts(
+          cleaned: cleaned,
+          langId: langId,
+          caps: caps,
+          effectiveSpeed: effectiveSpeed,
+          offlineOnly: true,
+          onMissingVoiceData: () => missingAndroidData = true,
+        );
+        if (androidRes != null) return androidRes;
+
+        final openRes = await _tryOpenSourceOffline(
+          cleaned: cleaned,
+          langId: langId,
+          audioClip: audioClip,
+          effectiveSpeed: effectiveSpeed,
+        );
+        if (openRes != null) return openRes;
+      } else {
+        // AUTOMATIC (Default Phase 9 Order):
+        // 2. Validated Google Android TTS -> 3. Optional Google Cloud TTS -> 4. Open-Source Offline TTS
+        final androidRes = await _tryGoogleAndroidTts(
+          cleaned: cleaned,
+          langId: langId,
+          caps: caps,
+          effectiveSpeed: effectiveSpeed,
+          offlineOnly: false,
+          onMissingVoiceData: () => missingAndroidData = true,
+        );
+        if (androidRes != null) return androidRes;
+
+        final cloudRes = await _tryGoogleCloudTts(
+          cleaned: cleaned,
+          langId: langId,
+          targetLocale: targetLocale,
+          effectiveSpeed: effectiveSpeed,
+        );
+        if (cloudRes != null) return cloudRes;
+
+        final openRes = await _tryOpenSourceOffline(
+          cleaned: cleaned,
+          langId: langId,
+          audioClip: audioClip,
+          effectiveSpeed: effectiveSpeed,
+        );
+        if (openRes != null) return openRes;
       }
-
-      // -----------------------------------------------------------------------
-      // PRIORITY 3: Strictly validated Android System TTS (exact language only!)
-      // -----------------------------------------------------------------------
-      final allowAndroidTts =
-          caps?.androidTtsAvailable ?? (langId == 'es' && ttsEnabled);
-      final targetLocale = caps?.ttsLocale ?? (langId == 'es' ? _locale : null);
-
-      if (allowAndroidTts && targetLocale != null && targetLocale.isNotEmpty) {
-        if (!_ttsInitialized) {
-          try {
-            await _systemTts.init();
-            _ttsInitialized = true;
-          } catch (_) {}
-        }
-        final localeAvailable = await setLocale(targetLocale);
-        if (localeAvailable) {
-          // Android flutter_tts normal speech rate is ~0.50; scale cleanly
-          // across 0.75x (0.36), 1.0x (0.50), and 1.25x (0.62) without distortion.
-          final androidRate = (0.50 * effectiveSpeed).clamp(0.30, 0.70);
-          await _systemTts.setSpeechRate(androidRate);
-          await _systemTts.speak(cleaned);
-          return AudioPlaybackResult(
-            played: true,
-            source: AudioPlaybackSource.androidSystemTts,
-            message: 'Android TTS ($targetLocale)',
-          );
-        }
-      }
-
-      // -----------------------------------------------------------------------
-      // PRIORITY 4: Optional Online TTS (strictly off by default)
-      // -----------------------------------------------------------------------
-      // Intentionally not called automatically so LILON remains offline-first.
 
       // -----------------------------------------------------------------------
       // PRIORITY 5: Honest Unavailable Status (ZERO wrong-language fallback!)
@@ -477,12 +806,20 @@ class AudioService {
         return AudioPlaybackResult(
           played: false,
           source: AudioPlaybackSource.unavailable,
+          providerType: AudioVoiceProvider.unknown,
+          missingAndroidVoiceData: missingAndroidData,
           message:
-              'Install the offline ${downloadable.displayName} (${downloadable.sizeLabel}) or enable Android $targetLocale voice to hear pronunciation.',
+              'Install Android $targetLocale voice data (Google Speech Services) or the offline ${downloadable.displayName} (${downloadable.sizeLabel}) to hear pronunciation.',
           downloadableVoice: downloadable,
         );
       }
-      return AudioPlaybackResult.unavailableDefault;
+      return AudioPlaybackResult(
+        played: false,
+        source: AudioPlaybackSource.unavailable,
+        providerType: AudioVoiceProvider.unknown,
+        missingAndroidVoiceData: missingAndroidData,
+        message: 'Pronunciation audio is not available for this lesson yet.',
+      );
     } finally {
       isAudioLoadingNotifier.value = false;
     }
@@ -507,6 +844,9 @@ class AudioService {
   Future<void> stopSpeaking() async {
     try {
       await playbackEngine.stop();
+    } catch (_) {}
+    try {
+      await googleAndroidTts.stop();
     } catch (_) {}
     try {
       await _systemTts.stop();
@@ -550,6 +890,7 @@ class AudioService {
 
   Future<void> dispose() async {
     await stopSpeaking();
+    await googleAndroidTts.dispose();
     await playbackEngine.dispose();
     await sherpaTts.dispose();
     await whisperEngine.dispose();
@@ -560,5 +901,7 @@ class AudioService {
     isAudioLoadingNotifier.dispose();
     playbackSpeedNotifier.dispose();
     isRecordingComparisonNotifier.dispose();
+    providerPreferenceNotifier.dispose();
+    lastActiveProviderLabelNotifier.dispose();
   }
 }

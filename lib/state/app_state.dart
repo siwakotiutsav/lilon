@@ -12,6 +12,7 @@ import '../services/audio_pack_manager.dart';
 import '../services/audio_service.dart';
 import '../services/curriculum_repository.dart';
 import '../services/database_service.dart';
+import '../services/google_cloud_tts_service.dart';
 import '../services/language_pack_manager.dart';
 import '../services/tts_model_manager.dart';
 import '../utils/lesson_vocab_helper.dart';
@@ -979,6 +980,56 @@ class AppState extends ChangeNotifier {
     await db.saveProfile(_profile);
     await audio.setLocale(locale);
     notifyListeners();
+  }
+
+  void setSpeechProviderPreference(SpeechProviderPreference pref) {
+    audio.setProviderPreference(pref);
+    notifyListeners();
+  }
+
+  void setPreferredAndroidVoice(String languageId, String? voiceName) {
+    audio.setSelectedAndroidVoice(languageId, voiceName);
+    notifyListeners();
+  }
+
+  void setPreferredCloudVoice(String languageId, String? voiceName) {
+    audio.setSelectedCloudVoice(languageId, voiceName);
+    notifyListeners();
+  }
+
+  void configureGoogleCloudTts(CloudTtsConfig config) {
+    audio.configureCloudTts(config);
+    notifyListeners();
+  }
+
+  Future<bool> openAndroidVoiceDataSettings() =>
+      audio.openInstallAndroidVoiceData();
+
+  /// Speaks a verified sample sentence for the active language so learners can
+  /// preview available Google Android / Cloud / Offline voices directly.
+  Future<AudioPlaybackResult> testActiveVoice() async {
+    final langId = _profile.activeLanguageId;
+    final sampleText = switch (langId) {
+      'ne' => 'नमस्ते, तपाईंलाई कस्तो छ?',
+      'es' => '¡Hola! ¿Cómo estás hoy?',
+      'en' => 'Hello, welcome to LILON.',
+      'hi' => 'नमस्ते, आप कैसे हैं?',
+      'zh' => '你好，很高兴认识你。',
+      _ => curriculum.allVocab.isNotEmpty
+          ? curriculum.allVocab.first.spanish
+          : activeCourse.nativeName,
+    };
+    final sampleClip = curriculum.allVocab.isNotEmpty
+        ? curriculum.allVocab.first.audio
+        : null;
+    return audio.speakUniversal(
+      text: sampleText,
+      languageId: langId,
+      capabilities: activeSpeechCapabilities,
+      audioClip: (langId == 'maithili' || langId == 'nepal_bhasa')
+          ? sampleClip
+          : null,
+    );
   }
 
   Future<void> toggleHaptics(bool value) async {

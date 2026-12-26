@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "project": "LILON — Voice Quality Evaluation Suite (Phase 8)",
+  "policy": {
+    "do_not_claim_native_quality_without_native_evaluation": true,
+    "prioritize_linguistic_correctness_over_naturalness": true,
+    "rubric_dimensions": [
+      "pronunciation_accuracy",
+      "naturalness",
+      "intonation",
+      "speaking_speed",
+      "dialect_compatibility",
+      "word_clarity",
+      "sentence_clarity"
+    ]
+  },
+  "languages": [
+    {
+      "language_id": "ne",
+      "language_name": "Nepali",
+      "dialect": "ne-NP (Standard Kathmandu Nepali)",
+      "candidate_providers": [
+        "GOOGLE_ANDROID_TTS (com.google.android.tts ne-NP)",
+        "GOOGLE_CLOUD_TTS (gemini-2.5-flash-tts Kore/Puck ne-NP Preview)",
+        "OPEN_SOURCE_TTS (vits-piper-ne_NP-chitwan-medium-int8)"
+      ],
+      "native_speaker_evaluated": false,
+      "verification_status": "AWAITING_NATIVE_REVIEW",
+      "samples": [
+        {"category": "greeting", "text": "नमस्ते", "gloss": "Hello / Respectful greeting", "source": "ne_np_beginner_v1"},
+        {"category": "vocabulary", "text": "धन्यवाद", "gloss": "Thank you", "source": "ne_np_beginner_v1"},
+        {"category": "vocabulary", "text": "पानी", "gloss": "Water", "source": "ne_np_beginner_v1"},
+        {"category": "numbers", "text": "एक, दुई, तीन, चार, पाँच", "gloss": "One, two, three, four, five", "source": "ne_np_beginner_v1"},
+        {"category": "question", "text": "तपाईंलाई कस्तो छ?", "gloss": "How are you? (polite)", "source": "ne_np_beginner_v1"},
+        {"category": "short_sentence", "text": "मलाई पानी चाहिन्छ।", "gloss": "I need water.", "source": "ne_np_beginner_v1"},
+        {"category": "longer_sentence", "text": "नमस्ते, मेरो नाम राम हो र म नेपालको भाषाहरू सिक्दै छु।", "gloss": "Hello, my name is Ram and I am learning languages of Nepal.", "source": "lilon_eval_ne"}
+      ]
+    },
+    {
+      "language_id": "es",
+      "language_name": "Spanish",
+      "dialect": "es-MX / es-ES / es-US",
+      "candidate_providers": [
+        "GOOGLE_ANDROID_TTS (com.google.android.tts es-MX / es-ES)",
+        "GOOGLE_CLOUD_TTS (es-US-Neural2-A / es-ES-Neural2-A / es-US-Chirp3-HD-Aoede)",
+        "OPEN_SOURCE_TTS (vits-piper-es_MX-ald-medium-int8)"
+      ],
+      "native_speaker_evaluated": false,
+      "verification_status": "WORKING",
+      "samples": [
+        {"category": "greeting", "text": "¡Hola! Buenos días.", "gloss": "Hello! Good morning.", "source": "section1_a1"},
+        {"category": "vocabulary", "text": "Gracias, por favor.", "gloss": "Thank you, please.", "source": "section1_a1"},
+        {"category": "numbers", "text": "Uno, dos, tres, cuatro, cinco.", "gloss": "One, two, three, four, five.", "source": "section1_a1"},
+        {"category": "question", "text": "¿Cómo estás hoy?", "gloss": "How are you today?", "source": "section1_a1"},
+        {"category": "short_sentence", "text": "Quiero un café con leche.", "gloss": "I want a coffee with milk.", "source": "section1_a1"},
+        {"category": "longer_sentence", "text": "Me gusta practicar español todos los días con amigos.", "gloss": "I like practicing Spanish every day with friends.", "source": "section1_a1"}
+      ]
+    },
+    {
+      "language_id": "en",
+      "language_name": "English",
+      "dialect": "en-US",
+      "candidate_providers": [
+        "GOOGLE_ANDROID_TTS (com.google.android.tts en-US)",
+        "GOOGLE_CLOUD_TTS (en-US-Neural2-F / en-US-Chirp3-HD-Aoede)"
+      ],
+      "native_speaker_evaluated": false,
+      "verification_status": "WORKING",
+      "samples": [
+        {"category": "greeting", "text": "Hello, welcome to LILON.", "gloss": "Greeting", "source": "lilon_eval_en"},
+        {"category": "numbers", "text": "One, two, three, four, five.", "gloss": "Numbers", "source": "lilon_eval_en"},
+        {"category": "question", "text": "Which language would you like to learn today?", "gloss": "Question", "source": "lilon_eval_en"}
+      ]
+    },
+    {
+      "language_id": "hi",
+      "language_name": "Hindi",
+      "dialect": "hi-IN",
+      "candidate_providers": [
+        "GOOGLE_ANDROID_TTS (com.google.android.tts hi-IN)",
+        "GOOGLE_CLOUD_TTS (hi-IN-Neural2-A / hi-IN-Chirp3-HD-Aoede)"
+      ],
+      "native_speaker_evaluated": false,
+      "verification_status": "EXPERIMENTAL",
+      "samples": [
+        {"category": "greeting", "text": "नमस्ते, आप कैसे हैं?", "gloss": "Hello, how are you?", "source": "lilon_eval_hi"},
+        {"category": "numbers", "text": "एक, दो, तीन, चार, पाँच", "gloss": "One, two, three, four, five", "source": "lilon_eval_hi"},
+        {"category": "short_sentence", "text": "मैं आज एक नई भाषा सीख रहा हूँ।", "gloss": "I am learning a new language today.", "source": "lilon_eval_hi"}
+      ]
+    },
+    {
+      "language_id": "zh",
+      "language_name": "Mandarin Chinese",
+      "dialect": "cmn-CN / zh-CN",
+      "candidate_providers": [
+        "GOOGLE_ANDROID_TTS (com.google.android.tts zh-CN)",
+        "GOOGLE_CLOUD_TTS (cmn-CN-Wavenet-A / cmn-CN-Chirp3-HD-Aoede)"
+      ],
+      "native_speaker_evaluated": false,
+      "verification_status": "EXPERIMENTAL",
+      "samples": [
+        {"category": "greeting", "text": "你好，很高兴认识你。", "gloss": "Hello, nice to meet you.", "source": "lilon_eval_zh"},
+        {"category": "numbers", "text": "一、二、三、四、五", "gloss": "One, two, three, four, five", "source": "lilon_eval_zh"},
+        {"category": "question", "text": "你今天想学什么语言？", "gloss": "Which language would you like to learn today?", "source": "lilon_eval_zh"}
+      ]
+    },
+    {
+      "language_id": "maithili",
+      "language_name": "Maithili",
+      "dialect": "mai_nepal_standard",
+      "candidate_providers": [
+        "OPEN_SOURCE_TTS (Meta MMS-TTS mai 25-clip offline pack; Google Android/Cloud TTS UNAVAILABLE)"
+      ],
+      "native_speaker_evaluated": false,
+      "verification_status": "AWAITING_NATIVE_REVIEW",
+      "samples": [
+        {"category": "greeting", "text": "नमस्कार", "gloss": "Hello (Tatoeba)", "source": "maithili_mai_beginner_v1"},
+        {"category": "question", "text": "अहाँ कोना छी?", "gloss": "How are you? (Tatoeba)", "source": "maithili_mai_beginner_v1"}
+      ]
+    },
+    {
+      "language_id": "nepal_bhasa",
+      "language_name": "Nepal Bhasa (Newari)",
+      "dialect": "new_kathmandu_patan",
+      "candidate_providers": [
+        "OPEN_SOURCE_TTS (Meta MMS-TTS new 25-clip offline pack; Google Android/Cloud TTS UNAVAILABLE)"
+      ],
+      "native_speaker_evaluated": false,
+      "verification_status": "AWAITING_NATIVE_REVIEW",
+      "samples": [
+        {"category": "vocabulary", "text": "लः", "gloss": "Water", "source": "nepal_bhasa_new_beginner_v1"},
+        {"category": "vocabulary", "text": "छेँ", "gloss": "House", "source": "nepal_bhasa_new_beginner_v1"}
+      ]
+    }
+  ]
+}
