@@ -313,10 +313,11 @@ jobs:
             - **macOS (Installer):** `lilon-${{ needs.validate-and-test.outputs.tag }}-macos.dmg` *(ad-hoc signed for Apple Silicon: right-click → **Open** or `xattr -dr com.apple.quarantine /Applications/LILON.app` — see `INSTALL.md`)*
             - **Integrity Verification:** `SHA256SUMS.txt` *(verify every installer is authentic from `siwakotiutsav/lilon`)*
 
-            ### What's New in v4.5.1
-            - **Unmodified Full-Length Raw `.wav` Playback (No Custom Resampling):** Removed custom Dart `16 kHz -> 44.1 kHz` PCM resampling and silence padding from `AudioPlaybackEngine`. Every OS audio stack (Windows MediaFoundation/WASAPI, Android AudioTrack, macOS AVFoundation, Linux GStreamer) now decodes the original unmodified `.wav` file directly while `WavAudioInspector` stays strictly read-only for `RIFF`/`WAVE` & `sha256` validation and pre-playback diagnostics.
-            - **Koshira-Style Auto-Stop on Silence in `Train Voice`:** Added Voice Activity Detection (`TrainVoiceAutoStopController`) that waits for speech onset first (preserving natural pauses before speaking), automatically stops after ~1.7s of continuous silence, enforces an 11s hard safety cap, and includes a clean **`Auto-stop on silence`** toggle (default ON) for noisy rooms.
-            - **CI Hardening (Gradle Cache + Maven 429 Retry):** Added Gradle caching and automatic retry backoff on Android APK builds so transient Maven Central `429 Too Many Requests` errors don't block releases.
+            ### What's New in v4.5.3
+            - **Fixed Silent / Fraction-Second Community `.wav` Playback:** Added zero-dependency native Windows `winmm.dll` (`PlaySoundW`) playback for unmodified `1.0x` `.wav` files (eliminating Windows MediaFoundation `IMFMediaEngine` silent clicks), removed stalling `seek(Duration.zero)` on `audioplayers`, enforced `ReleaseMode.stop` + `volume: 1.0`, stopped TTS without double-stopping `AudioPlayer`, and added full WAV + `AudioPlayer` state/log diagnostics.
+            - **Voice Cache & Audition Inspector:** Added **"Browse / Test Downloaded Voices"** inside **Voice Packs & Updates** so learners can inspect (`vocab_id`, word, contributor, KB, sample rate, duration) and directly play every cached `.wav` clip for their active language.
+            - **Strict Per-Language Voice Isolation & On-Demand Lesson Audio:** Voice downloads, daily syncs, UI clip counts, and automatic lesson-open voice checks strictly fetch and cache clips **only for the currently active learning language**.
+            - **Strict Automatic Community Voice Priority:** Automatically plays the highest-rated verified/community human voice first (downloading on demand if available in the active language manifest) before falling back to bundled offline WAV → exact-language Device TTS → honest unavailable notice.
             - Built from commit `${{ github.sha }}`
           files: dist/*
           make_latest: true

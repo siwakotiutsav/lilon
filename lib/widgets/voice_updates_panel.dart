@@ -4,12 +4,8 @@ import '../services/community_catalog_service.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 
-/// Dedicated, easy-to-find "Voice Packs & Updates" panel (v4.4.0 Section 4.2).
-///
-/// Displays installed vs. available clips on GitHub, last checked timestamp,
-/// `"Auto-check for new voices daily"` toggle, and a one-tap `"Check & Update Voices"`
-/// button with live progress bar (downloads only missing/updated SHA-256 clips
-/// and refreshes playback immediately without restart).
+/// Dedicated "Voice Packs & Updates" panel with strictly active-language sync
+/// counts AND an inline "Browse / Test Downloaded Voices" cache auditioner.
 class VoiceUpdatesPanel extends StatefulWidget {
   final AppState appState;
   final bool compact;
@@ -26,6 +22,10 @@ class VoiceUpdatesPanel extends StatefulWidget {
 
 class _VoiceUpdatesPanelState extends State<VoiceUpdatesPanel> {
   VoicePackSyncSnapshot? _snapshot;
+  List<CachedVoiceAuditionItem> _cachedVoices = const [];
+  bool _showCacheBrowser = false;
+  String? _playingRecId;
+  String? _auditionStatus;
   bool _updating = false;
   double _progress = 0.0;
   String? _statusText;
@@ -38,27 +38,43 @@ class _VoiceUpdatesPanelState extends State<VoiceUpdatesPanel> {
     _loadSnapshot();
   }
 
+  @override
+  void didUpdateWidget(covariant VoiceUpdatesPanel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.appState.activeLanguageId != appState.activeLanguageId) {
+      _loadSnapshot();
+    }
+  }
+
   Future<void> _loadSnapshot() async {
     try {
+      final langId = appState.activeLanguageId;
       final snap = await appState.communityCatalog.getVoicePackSyncSnapshot(
-        appState.activeLanguageId,
+        langId,
       );
-      if (mounted) setState(() => _snapshot = snap);
+      final cached = await appState.communityCatalog
+          .listAuditionableCachedVoices(langId);
+      if (mounted) {
+        setState(() {
+          _snapshot = snap;
+          _cachedVoices = cached;
+        });
+      }
     } catch (_) {}
   }
 
   Future<void> _runUpdate() async {
     appState.hapticLight();
+    final langId = appState.activeLanguageId;
+    final langName = appState.activeCourse.name;
     setState(() {
       _updating = true;
       _progress = 0.08;
-      _statusText = 'Checking community voice catalog...';
+      _statusText = 'Checking $langName community voices...';
     });
+    // Strictly isolate download to the active learning language ONLY!
     final res = await appState.communityCatalog.updateVoicesNow(
-      languageIds: [
-        appState.activeLanguageId,
-        ...appState.enrolledLanguages.keys,
-      ],
+      languageIds: [langId],
       onProgress: (p, msg) {
         if (mounted) {
           setState(() {
@@ -77,6 +93,39 @@ class _VoiceUpdatesPanelState extends State<VoiceUpdatesPanel> {
     });
   }
 
+  Future<void> _auditionClip(CachedVoiceAuditionItem item) async {
+    appState.hapticLight();
+    setState(() {
+      _playingRecId = item.recording.recordingId;
+      _auditionStatus =
+          'Playing ${item.recording.wordId} (${item.durationSeconds.toStringAsFixed(2)}s, ${item.sampleRate}Hz)...';
+    });
+    try {
+      await appState.audio.stopTtsOnly();
+      await appState.audio.playbackEngine.playLocalFile(
+        item.localPath,
+        speed: 1.0,
+      );
+      if (!mounted) return;
+      setState(() {
+        _auditionStatus =
+            'Played ${item.recording.wordId} ("${item.recording.text}") • '
+            '${(item.fileSizeBytes / 1024).toStringAsFixed(1)} KB, '
+            '${item.sampleRate}Hz, ${item.durationSeconds.toStringAsFixed(2)}s';
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _auditionStatus =
+            'Playback failed for ${item.recording.wordId}: $e';
+      });
+    } finally {
+      if (mounted) {
+        setState(() => _playingRecId = null);
+      }
+    }
+  }
+
   String _formatTimestamp(DateTime? utc) {
     if (utc == null) return 'Never checked';
     final local = utc.toLocal();
@@ -90,6 +139,9 @@ class _VoiceUpdatesPanelState extends State<VoiceUpdatesPanel> {
     final snap = _snapshot;
     final installed = snap?.installedClipsCount ?? 0;
     final available = snap?.availableOnGitHubCount ?? 0;
+    final totalVocab = snap?.totalLanguageVocabCount ?? 0;
+    final langName = appState.activeCourse.name;
+    final denom = totalVocab > 0 ? totalVocab : available;
 
     return Card(
       key: const ValueKey('voice_packs_updates_panel'),
@@ -116,9 +168,10 @@ class _VoiceUpdatesPanelState extends State<VoiceUpdatesPanel> {
                   ),
                 ),
                 Chip(
+                  key: const ValueKey('voice_panel_active_lang_count_chip'),
                   visualDensity: VisualDensity.compact,
                   label: Text(
-                    '$installed / $available clips',
+                    '$installed / $denom $langName',
                     style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w800,
@@ -129,7 +182,7 @@ class _VoiceUpdatesPanelState extends State<VoiceUpdatesPanel> {
             ),
             const SizedBox(height: 6),
             Text(
-              'Active language: ${appState.activeCourse.name} • Last checked: ${_formatTimestamp(snap?.lastCheckedAtUtc)}',
+              'Active language: $langName ($installed voices installed • $available published) • Last checked: ${_formatTimestamp(snap?.lastCheckedAtUtc)}',
               style: Theme.of(context)
                   .textTheme
                   .bodyMedium
@@ -145,9 +198,9 @@ class _VoiceUpdatesPanelState extends State<VoiceUpdatesPanel> {
                   'Auto-check for new voices daily',
                   style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
                 ),
-                subtitle: const Text(
-                  'Lightweight 24h ETag check; zero downloads when OFF.',
-                  style: TextStyle(fontSize: 11.5),
+                subtitle: Text(
+                  'Lightweight 24h ETag check for $langName only; zero downloads when OFF.',
+                  style: const TextStyle(fontSize: 11.5),
                 ),
                 value: appState.autoCheckVoicesDaily,
                 onChanged: (v) async {
@@ -165,28 +218,33 @@ class _VoiceUpdatesPanelState extends State<VoiceUpdatesPanel> {
               ),
             ],
             const SizedBox(height: 10),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                key: const ValueKey('check_and_update_voices_btn'),
-                style: FilledButton.styleFrom(
-                  backgroundColor: AppColors.prayerTeal,
+            Row(
+              children: [
+                Expanded(
+                  child: FilledButton.icon(
+                    key: const ValueKey('check_and_update_voices_btn'),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppColors.prayerTeal,
+                    ),
+                    onPressed: _updating ? null : _runUpdate,
+                    icon: _updating
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                        : const Icon(Icons.sync_rounded, size: 18),
+                    label: Text(
+                      _updating
+                          ? 'Syncing $langName...'
+                          : 'Check & Update $langName Voices',
+                    ),
+                  ),
                 ),
-                onPressed: _updating ? null : _runUpdate,
-                icon: _updating
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
-                      )
-                    : const Icon(Icons.sync_rounded, size: 18),
-                label: Text(
-                  _updating ? 'Syncing Voices...' : 'Check & Update Voices',
-                ),
-              ),
+              ],
             ),
             if (_statusText != null) ...[
               const SizedBox(height: 8),
@@ -199,6 +257,116 @@ class _VoiceUpdatesPanelState extends State<VoiceUpdatesPanel> {
                   color: AppColors.prayerTeal,
                 ),
               ),
+            ],
+            const SizedBox(height: 8),
+            // Browse / Test Downloaded Voices (strictly active language)
+            OutlinedButton.icon(
+              key: const ValueKey('voice_cache_audition_toggle_btn'),
+              style: OutlinedButton.styleFrom(
+                visualDensity: VisualDensity.compact,
+              ),
+              onPressed: () async {
+                if (!_showCacheBrowser) {
+                  await _loadSnapshot();
+                }
+                if (mounted) {
+                  setState(() => _showCacheBrowser = !_showCacheBrowser);
+                }
+              },
+              icon: Icon(
+                _showCacheBrowser
+                    ? Icons.expand_less_rounded
+                    : Icons.playlist_play_rounded,
+                size: 18,
+              ),
+              label: Text(
+                'Browse / Test Downloaded $langName Voices (${_cachedVoices.length})',
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            if (_showCacheBrowser) ...[
+              const SizedBox(height: 8),
+              if (_auditionStatus != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Text(
+                    _auditionStatus!,
+                    key: const ValueKey('voice_audition_status_text'),
+                    style: const TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.himalayanBlue,
+                    ),
+                  ),
+                ),
+              if (_cachedVoices.isEmpty)
+                Text(
+                  'No offline $langName community voice clips cached yet. Tap "Check & Update $langName Voices" above to download.',
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodyMedium
+                      ?.copyWith(fontSize: 12),
+                )
+              else
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 240),
+                  child: ListView.separated(
+                    key: const ValueKey('voice_cache_audition_list'),
+                    shrinkWrap: true,
+                    itemCount: _cachedVoices.length,
+                    separatorBuilder: (_, __) => const Divider(height: 1),
+                    itemBuilder: (ctx, idx) {
+                      final item = _cachedVoices[idx];
+                      final rec = item.recording;
+                      final isPlaying = _playingRecId == rec.recordingId;
+                      final kb = (item.fileSizeBytes / 1024).toStringAsFixed(1);
+                      return ListTile(
+                        dense: true,
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(
+                          '${rec.text.isNotEmpty ? rec.text : rec.wordId}  (${rec.wordId})',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w800,
+                            fontSize: 12.5,
+                          ),
+                        ),
+                        subtitle: Text(
+                          item.validationError != null
+                              ? 'Corrupt WAV: ${item.validationError}'
+                              : '${rec.displayAttributionName} • $kb KB • ${item.sampleRate}Hz • ${item.durationSeconds.toStringAsFixed(2)}s',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: item.validationError != null
+                                ? AppColors.coral
+                                : null,
+                          ),
+                        ),
+                        trailing: IconButton(
+                          key: ValueKey('audition_play_${rec.recordingId}'),
+                          tooltip: 'Play cached WAV directly from disk',
+                          icon: Icon(
+                            isPlaying
+                                ? Icons.graphic_eq_rounded
+                                : Icons.play_circle_fill_rounded,
+                            color: item.isPlayable
+                                ? AppColors.prayerTeal
+                                : AppColors.coral,
+                          ),
+                          onPressed: item.isPlayable
+                              ? () => _auditionClip(item)
+                              : null,
+                        ),
+                      );
+                    },
+                  ),
+                ),
             ],
           ],
         ),

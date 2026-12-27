@@ -202,6 +202,9 @@ class _RecordingAudioService extends AudioService {
   }
 
   @override
+  Future<void> stopTtsOnly() async {}
+
+  @override
   Future<void> stopSpeaking() async {}
 
   @override
@@ -5076,6 +5079,180 @@ void main() {
         isTrue,
       );
       expect(vad.phase, equals(TrainVoiceVadPhase.autoStoppedMaxDuration));
+    });
+
+    test('v4.5.3 Strict per-language voice isolation: syncing Nepali NEVER downloads Maithili/Tamang & reports Nepali-only counts', () async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_v453_iso_');
+      try {
+        final neWav = buildPcm16Wav(sampleRate: 16000, durationSec: 1.62);
+        final neSha = sha256.convert(neWav).toString();
+        final requestedUrls = <String>[];
+
+        final mockHttp = MockClient((req) async {
+          requestedUrls.add(req.url.toString());
+          if (req.url.toString().endsWith('catalog.json')) {
+            return http.Response.bytes(
+              utf8.encode(jsonEncode({
+                'catalog_version': 7,
+                'updated_at_utc': '2026-12-26T23:00:00Z',
+                'languages': [
+                  {
+                    'language_id': 'ne',
+                    'language_name': 'Nepali',
+                    'native_name': 'नेपाली',
+                    'repository': 'siwakotiutsav/lilon',
+                    'vocabulary_count': 286,
+                    'published_recording_count': 1,
+                    'download': {
+                      'pronunciations_manifest_url': 'https://example.com/ne/pronunciations.json',
+                    },
+                  },
+                  {
+                    'language_id': 'maithili',
+                    'language_name': 'Maithili',
+                    'native_name': 'मैथिली',
+                    'repository': 'siwakotiutsav/lilon',
+                    'vocabulary_count': 181,
+                    'published_recording_count': 5,
+                    'download': {
+                      'pronunciations_manifest_url': 'https://example.com/maithili/pronunciations.json',
+                    },
+                  },
+                ],
+              })),
+              200,
+              headers: {'content-type': 'application/json; charset=utf-8'},
+            );
+          }
+          if (req.url.toString() == 'https://example.com/ne/pronunciations.json') {
+            return http.Response.bytes(
+              utf8.encode(jsonEncode({
+                'audio_pack_version': '1.0.2',
+                'recordings': [
+                  {
+                    'recording_id': 'ne_a1_u1_v1',
+                    'contributor_id': 'c_ne',
+                    'contributor_pseudonym': 'LILON-upopdada',
+                    'language_id': 'ne',
+                    'dialect_id': 'ne-NP',
+                    'word_id': 'a1_u1_v1',
+                    'text': 'नमस्कार',
+                    'sha256': neSha,
+                    'download_url': 'https://example.com/ne_a1_u1_v1.wav',
+                    'publication_status': 'COMMUNITY_CONTRIBUTED',
+                  },
+                  // Stray wrong-language clip must be strictly filtered out!
+                  {
+                    'recording_id': 'mai_stray_1',
+                    'contributor_id': 'c_mai',
+                    'contributor_pseudonym': 'LILON-Other',
+                    'language_id': 'maithili',
+                    'dialect_id': 'mai_nepal_standard',
+                    'word_id': 'mai_v1',
+                    'text': 'प्रणाम',
+                    'download_url': 'https://example.com/mai_stray_1.wav',
+                    'publication_status': 'COMMUNITY_CONTRIBUTED',
+                  },
+                ],
+              })),
+              200,
+              headers: {'content-type': 'application/json; charset=utf-8'},
+            );
+          }
+          if (req.url.toString() == 'https://example.com/ne_a1_u1_v1.wav') {
+            return http.Response.bytes(neWav, 200);
+          }
+          return http.Response('Not found', 404);
+        });
+
+        final catalog = CommunityCatalogService(
+          httpClient: mockHttp,
+          directoryResolver: () async => tmpDir,
+        );
+
+        final res = await catalog.syncLanguageAudioIncremental('ne');
+        expect(res.newlyDownloadedCount, equals(1));
+        expect(res.totalPublishedRecordings, equals(1));
+        // Maithili URL must NEVER be fetched when syncing Nepali!
+        expect(requestedUrls.any((u) => u.contains('maithili') || u.contains('mai_stray')), isFalse);
+
+        final snap = await catalog.getVoicePackSyncSnapshot('ne');
+        expect(snap.installedClipsCount, equals(1));
+        expect(snap.totalLanguageVocabCount, equals(286));
+
+        final audition = await catalog.listAuditionableCachedVoices('ne');
+        expect(audition.length, equals(1));
+        expect(audition.first.recording.wordId, equals('a1_u1_v1'));
+        expect(audition.first.sampleRate, equals(16000));
+        expect(audition.first.durationSeconds, closeTo(1.62, 0.02));
+        expect(audition.first.isPlayable, isTrue);
+
+        // Diagnostic describe includes first12 hex and vocab_id
+        final info = WavAudioInspector.inspectFile(audition.first.localPath);
+        expect(info.first12BytesHex, startsWith('52 49 46 46'));
+        expect(info.describe(vocabId: 'a1_u1_v1'), contains('vocab_id=a1_u1_v1'));
+      } finally {
+        if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
+      }
+    });
+
+    testWidgets('v4.5.3 VoiceUpdatesPanel Browse / Test Downloaded Voices lists active language cached WAVs and plays directly', (tester) async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_v453_audition_');
+      try {
+        final wavBytes = buildPcm16Wav(sampleRate: 16000, durationSec: 1.75);
+        final wavFile = File('${tmpDir.path}/es_a1_u1_v1.wav')..writeAsBytesSync(wavBytes);
+        final catalog = CommunityCatalogService(directoryResolver: () async => tmpDir);
+        await catalog.mergeLocalRecordings('es', [
+          CommunityRecordingEntry(
+            recordingId: 'es_a1_u1_v1',
+            contributorId: 'c_sita',
+            contributorPseudonym: 'LILON-Sita',
+            languageId: 'es',
+            dialectId: 'es-MX',
+            wordId: 'a1_u1_v1',
+            text: 'Hola',
+            localPath: wavFile.path,
+            publicationStatus: PublicationStatus.communityContributed,
+          ),
+        ]);
+
+        final fakePlayer = _FakeSlowAudioPlayerBackend();
+        final audio = _RecordingAudioService(
+          playbackEngine: AudioPlaybackEngine(backend: fakePlayer),
+        );
+        final appState = AppState(
+          db: _InMemoryDatabaseService(),
+          curriculum: CurriculumRepository(),
+          audio: audio,
+          communityCatalog: catalog,
+        );
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light(),
+            home: Scaffold(body: SingleChildScrollView(child: VoiceUpdatesPanel(appState: appState))),
+          ),
+        );
+        await tester.pump(const Duration(milliseconds: 200));
+
+        // Open Browse / Test Downloaded Voices section
+        expect(find.byKey(const ValueKey('voice_cache_audition_toggle_btn')), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('voice_cache_audition_toggle_btn')));
+        await tester.pump(const Duration(milliseconds: 200));
+
+        expect(find.byKey(const ValueKey('voice_cache_audition_list')), findsOneWidget);
+        expect(find.textContaining('a1_u1_v1'), findsOneWidget);
+        expect(find.textContaining('16000Hz'), findsOneWidget);
+
+        // Tap direct Play button -> plays exact cached WAV from disk
+        await tester.tap(find.byKey(const ValueKey('audition_play_es_a1_u1_v1')));
+        await tester.pump(const Duration(milliseconds: 200));
+        expect(fakePlayer.playedFiles.length, equals(1));
+        expect(fakePlayer.playedFiles.first, endsWith('es_a1_u1_v1.wav'));
+        expect(find.byKey(const ValueKey('voice_audition_status_text')), findsOneWidget);
+      } finally {
+        if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
+      }
     });
   });
 }

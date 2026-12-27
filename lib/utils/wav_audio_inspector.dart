@@ -29,6 +29,7 @@ class WavAudioInfo {
   final int dataOffset;
   final int dataSizeBytes;
   final double durationSeconds;
+  final String first12BytesHex;
 
   const WavAudioInfo({
     required this.path,
@@ -44,6 +45,7 @@ class WavAudioInfo {
     required this.dataOffset,
     required this.dataSizeBytes,
     required this.durationSeconds,
+    this.first12BytesHex = '',
   });
 
   bool get isValidPcm =>
@@ -61,10 +63,14 @@ class WavAudioInfo {
       dataSizeBytes > 0 &&
       durationSeconds >= 0.05;
 
-  String describe() {
-    return 'WAV[$path]: ${fileSizeBytes}B, duration=${durationSeconds.toStringAsFixed(2)}s, '
-        'header=$riffHeader/$waveHeader, fmt=$audioFormat, ch=$channels, '
-        'sr=${sampleRate}Hz, bps=${bitsPerSample}bit, data=${dataSizeBytes}B';
+  String describe({String? vocabId}) {
+    final prefix = vocabId != null && vocabId.isNotEmpty
+        ? 'vocab_id=$vocabId '
+        : '';
+    return 'WAV[${prefix}path=$path exists=true bytes=$fileSizeBytes '
+        'first12=($first12BytesHex) header=$riffHeader/$waveHeader fmt=$audioFormat '
+        'ch=$channels sr=${sampleRate}Hz bps=${bitsPerSample}bit '
+        'data=${dataSizeBytes}B duration=${durationSeconds.toStringAsFixed(2)}s]';
   }
 }
 
@@ -172,6 +178,10 @@ class WavAudioInspector {
     }
 
     final duration = dataSize / effectiveByteRate;
+    final first12Hex = bytes
+        .sublist(0, 12)
+        .map((b) => b.toRadixString(16).padLeft(2, '0').toUpperCase())
+        .join(' ');
     final info = WavAudioInfo(
       path: path,
       fileSizeBytes: bytes.length,
@@ -186,6 +196,7 @@ class WavAudioInspector {
       dataOffset: dataOffset,
       dataSizeBytes: dataSize,
       durationSeconds: duration,
+      first12BytesHex: first12Hex,
     );
     if (!info.isValidPcm) {
       throw WavValidationException(

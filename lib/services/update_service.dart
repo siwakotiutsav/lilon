@@ -118,7 +118,7 @@ class UpdateService {
       final info = await PackageInfo.fromPlatform();
       return info.version;
     } catch (_) {
-      return '4.5.1';
+      return '4.5.3';
     }
   }
 
@@ -133,7 +133,7 @@ class UpdateService {
             Uri.parse(latestReleaseEndpoint),
             headers: const {
               'Accept': 'application/vnd.github+json',
-              'User-Agent': 'LILON-Client/4.5.1',
+              'User-Agent': 'LILON-Client/4.5.3',
             },
           )
           .timeout(const Duration(seconds: 12));

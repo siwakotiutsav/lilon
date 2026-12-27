@@ -99,6 +99,7 @@ class VoicePackSyncSnapshot {
   final String languageId;
   final int installedClipsCount;
   final int availableOnGitHubCount;
+  final int totalLanguageVocabCount;
   final DateTime? lastCheckedAtUtc;
   final bool autoCheckDaily;
 
@@ -106,9 +107,38 @@ class VoicePackSyncSnapshot {
     required this.languageId,
     required this.installedClipsCount,
     required this.availableOnGitHubCount,
+    this.totalLanguageVocabCount = 0,
     this.lastCheckedAtUtc,
     this.autoCheckDaily = false,
   });
+}
+
+/// Inspected metadata for a locally cached community voice clip shown in the
+/// "Browse / Test Downloaded Voices" audition panel.
+class CachedVoiceAuditionItem {
+  final CommunityRecordingEntry recording;
+  final String localPath;
+  final bool exists;
+  final int fileSizeBytes;
+  final int sampleRate;
+  final int channels;
+  final int bitsPerSample;
+  final double durationSeconds;
+  final String? validationError;
+
+  const CachedVoiceAuditionItem({
+    required this.recording,
+    required this.localPath,
+    required this.exists,
+    required this.fileSizeBytes,
+    required this.sampleRate,
+    required this.channels,
+    required this.bitsPerSample,
+    required this.durationSeconds,
+    this.validationError,
+  });
+
+  bool get isPlayable => exists && validationError == null && fileSizeBytes > 44;
 }
 
 class ManualVoiceUpdateResult {
@@ -291,18 +321,20 @@ class CommunityCatalogService {
   }
 
   /// Verifies a cached community `.wav` clip's RIFF/WAVE header and optional
-  /// SHA-256 digest right before playback. If the cached file is truncated or
-  /// corrupted, deletes it and attempts an automatic clean re-download.
+  /// SHA-256 digest right before playback. If the clip is missing on disk or
+  /// fails validation, downloads & caches it cleanly from `audioUrl`.
   Future<String?> verifyOrRepairCachedClip(CommunityRecordingEntry rec) async {
-    final localPath = rec.localPath;
-    if (localPath == null || localPath.isEmpty) return null;
-    final file = File(localPath);
+    final root = await _rootDir();
+    final targetPath = (rec.localPath != null && rec.localPath!.isNotEmpty)
+        ? rec.localPath!
+        : p.join(root.path, rec.languageId, 'clips', '${rec.recordingId}.wav');
+    final file = File(targetPath);
 
     bool valid = false;
     if (await file.exists()) {
       try {
         final bytes = await file.readAsBytes();
-        WavAudioInspector.inspectBytes(bytes, path: localPath);
+        WavAudioInspector.inspectBytes(bytes, path: targetPath);
         if (rec.sha256.isEmpty || sha256.convert(bytes).toString() == rec.sha256) {
           valid = true;
         }
@@ -310,7 +342,7 @@ class CommunityCatalogService {
         valid = false;
       }
     }
-    if (valid) return localPath;
+    if (valid) return targetPath;
 
     // Delete corrupt cached file and re-download cleanly if audioUrl is available
     try {
@@ -324,14 +356,25 @@ class CommunityCatalogService {
           .timeout(const Duration(seconds: 15));
       if (resp.statusCode != 200) return null;
       final bytes = resp.bodyBytes;
-      WavAudioInspector.inspectBytes(bytes, path: localPath);
+      WavAudioInspector.inspectBytes(bytes, path: targetPath);
       if (rec.sha256.isNotEmpty &&
           sha256.convert(bytes).toString() != rec.sha256) {
         return null;
       }
       await file.parent.create(recursive: true);
       await file.writeAsBytes(bytes, flush: true);
-      return localPath;
+      // Persist hydrated localPath in memory so future taps are instant
+      final list = _recordingsByLang[rec.languageId];
+      if (list != null) {
+        _recordingsByLang[rec.languageId] = list
+            .map(
+              (e) => e.recordingId == rec.recordingId
+                  ? e.copyWith(localPath: targetPath)
+                  : e,
+            )
+            .toList();
+      }
+      return targetPath;
     } catch (_) {
       return null;
     }
@@ -401,20 +444,72 @@ class CommunityCatalogService {
   ) async {
     final local = await loadLocalRecordings(languageId);
     final installed = local
-        .where((r) =>
-            r.isEligibleForPlayback &&
-            r.localPath != null &&
-            File(r.localPath!).existsSync())
+        .where(
+          (r) =>
+              r.languageId == languageId &&
+              r.isEligibleForPlayback &&
+              r.localPath != null &&
+              File(r.localPath!).existsSync(),
+        )
         .length;
-    final available =
-        _cachedCatalog?.byLanguageId(languageId)?.publishedRecordingCount ?? 0;
+    final summary = _cachedCatalog?.byLanguageId(languageId);
+    final available = summary?.publishedRecordingCount ?? 0;
+    final totalVocab = summary?.vocabularyCount ?? 0;
     return VoicePackSyncSnapshot(
       languageId: languageId,
       installedClipsCount: installed,
       availableOnGitHubCount: math.max(available, installed),
+      totalLanguageVocabCount: totalVocab,
       lastCheckedAtUtc: await getLastCatalogCheckAt(),
       autoCheckDaily: await getAutoCheckVoicesDaily(),
     );
+  }
+
+  /// Lists every locally cached voice clip STRICTLY for [languageId],
+  /// inspected read-only via [WavAudioInspector] for the Voice Cache & Audition panel.
+  Future<List<CachedVoiceAuditionItem>> listAuditionableCachedVoices(
+    String languageId,
+  ) async {
+    final local = await loadLocalRecordings(languageId);
+    final items = <CachedVoiceAuditionItem>[];
+    for (final rec in local) {
+      if (rec.languageId != languageId || !rec.isEligibleForPlayback) continue;
+      final path = rec.localPath;
+      if (path == null || path.isEmpty) continue;
+      final file = File(path);
+      final exists = file.existsSync();
+      if (!exists) continue;
+      try {
+        final info = WavAudioInspector.inspectFile(path);
+        items.add(
+          CachedVoiceAuditionItem(
+            recording: rec,
+            localPath: info.path,
+            exists: true,
+            fileSizeBytes: info.fileSizeBytes,
+            sampleRate: info.sampleRate,
+            channels: info.channels,
+            bitsPerSample: info.bitsPerSample,
+            durationSeconds: info.durationSeconds,
+          ),
+        );
+      } catch (e) {
+        items.add(
+          CachedVoiceAuditionItem(
+            recording: rec,
+            localPath: path,
+            exists: true,
+            fileSizeBytes: file.lengthSync(),
+            sampleRate: 0,
+            channels: 0,
+            bitsPerSample: 0,
+            durationSeconds: 0.0,
+            validationError: e.toString(),
+          ),
+        );
+      }
+    }
+    return items;
   }
 
   /// Explicit one-tap `"Update Voices"` action: ignores ETag cooldown, fetches
@@ -957,7 +1052,8 @@ class CommunityCatalogService {
     final remoteEntries = CommunityRecordingEntry.deduplicateAndRank(
       (manifestJson['recordings'] as List<dynamic>? ?? const [])
           .map((e) => CommunityRecordingEntry.fromJson(e as Map<String, dynamic>))
-          .where((e) => e.isEligibleForPlayback)
+          // Strictly isolate by active languageId — never download or cache another language!
+          .where((e) => e.languageId == languageId && e.isEligibleForPlayback)
           .toList(),
     );
 
@@ -1175,8 +1271,8 @@ class CommunityCatalogService {
                 r.dialectId == dialectId &&
                 r.wordId == wordId &&
                 r.isEligibleForPlayback &&
-                r.localPath != null &&
-                File(r.localPath!).existsSync(),
+                ((r.localPath != null && File(r.localPath!).existsSync()) ||
+                    r.audioUrl.isNotEmpty),
           )
           .toList(),
     );

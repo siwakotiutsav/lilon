@@ -40,6 +40,8 @@ class AppState extends ChangeNotifier {
   CommunityRecordingEntry? _lastPlayedCommunityRecording;
   bool _autoCheckVoicesDaily = false;
   final Set<String> _dismissedVoiceBanners = {};
+  final Set<String> _sessionVoiceSyncedLangs = {};
+  final Set<String> _inFlightVoiceSyncLangs = {};
   final ValueNotifier<bool> isPlayingPronunciationNotifier =
       ValueNotifier<bool>(false);
 
@@ -123,19 +125,46 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Strictly updates community voices ONLY for the currently active learning
+  /// language (never downloads clips from other languages).
   Future<ManualVoiceUpdateResult> updateVoicesNow({
     void Function(String status)? onStatus,
   }) async {
-    final langIds = <String>{
-      activeLanguageId,
-      ..._enrolledLanguages.keys,
-    }.toList();
     final res = await communityCatalog.updateVoicesNow(
-      languageIds: langIds,
+      languageIds: [activeLanguageId],
       onStatus: onStatus,
     );
+    _sessionVoiceSyncedLangs.add(activeLanguageId);
     notifyListeners();
     return res;
+  }
+
+  /// On-demand lesson voice check: when opening or selecting a lesson for the
+  /// active language, automatically fetches missing/updated SHA-256-verified
+  /// community voices strictly for [activeLanguageId] once per session if online.
+  Future<void> ensureActiveLanguageVoicesFresh() async {
+    final langId = activeLanguageId;
+    if (_sessionVoiceSyncedLangs.contains(langId) ||
+        _inFlightVoiceSyncLangs.contains(langId)) {
+      return;
+    }
+    _inFlightVoiceSyncLangs.add(langId);
+    try {
+      await communityCatalog.loadLocalRecordings(langId);
+      final cat = communityCatalog.cachedCatalog ??
+          await communityCatalog.fetchMasterCatalog(forceRefresh: false);
+      final summary = cat.byLanguageId(langId);
+      if (summary != null && summary.publishedRecordingCount > 0) {
+        await communityCatalog.syncLanguageAudioIncremental(langId);
+        await communityCatalog.loadLocalRecordings(langId);
+      }
+      _sessionVoiceSyncedLangs.add(langId);
+      notifyListeners();
+    } catch (_) {
+      // Offline or unreachable — cached voices remain ready without blocking lesson UI
+    } finally {
+      _inFlightVoiceSyncLangs.remove(langId);
+    }
   }
 
   /// Resolves which mascot animates during pronunciation playback (Section 19):
@@ -312,11 +341,11 @@ class AppState extends ChangeNotifier {
       if (await communityCatalog.isVoiceBannerDismissed(activeLanguageId)) {
         _dismissedVoiceBanners.add(activeLanguageId);
       }
-      // Optional daily ETag voice check (runs ONLY when user toggled it ON)
+      // Optional daily ETag voice check (strictly active language only, when ON)
       if (_autoCheckVoicesDaily) {
         try {
           await communityCatalog.checkDailyVoicesIfEnabled(
-            activeLanguageIds: [activeLanguageId, ..._enrolledLanguages.keys],
+            activeLanguageIds: [activeLanguageId],
           );
         } catch (_) {}
       }
@@ -356,15 +385,21 @@ class AppState extends ChangeNotifier {
           preferredContributorId: _preferredCommunityContributorId,
           lessonScopeKey: lessonScopeKey,
         );
-        if (communityRec != null && communityRec.localPath != null) {
+        if (communityRec != null) {
           final verifiedPath =
               await communityCatalog.verifyOrRepairCachedClip(communityRec);
+          debugPrint(
+            'LILON Community Voice Lookup -> vocab_id=${resolvedWordId ?? communityRec.wordId} '
+            'rec_id=${communityRec.recordingId} resolved_path=$verifiedPath '
+            'exists=${verifiedPath != null && File(verifiedPath).existsSync()}',
+          );
           if (verifiedPath != null) {
             try {
               _lastPlayedCommunityRecording =
                   communityRec.copyWith(localPath: verifiedPath);
               final effectiveSpeed = slow ? 0.75 : (speed ?? playbackSpeed);
-              await audio.stopSpeaking();
+              // Stop TTS only so AudioPlayer isn't double-stopped before playLocalFile
+              await audio.stopTtsOnly();
               await audio.playbackEngine.playLocalFile(
                 verifiedPath,
                 speed: effectiveSpeed,
@@ -379,7 +414,9 @@ class AppState extends ChangeNotifier {
                     'Community voice (${communityRec.displayAttributionName} • ${communityRec.publicationStatus.wire})',
               );
             } catch (e) {
-              debugPrint('Community voice playback fallback notice: $e');
+              debugPrint(
+                'LILON Community voice playback error (vocab_id=${communityRec.wordId}): $e',
+              );
             }
           }
         }

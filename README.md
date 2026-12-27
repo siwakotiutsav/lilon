@@ -16,6 +16,14 @@ LILON (*working brand name pending final trademark clearance*) is a **noncommerc
 
 ---
 
+## Native Windows WAV Fix, Voice Cache Audition Inspector, Strict Per-Language Sync & On-Demand Lesson Audio (v4.5.3)
+- **Fixed Silent / Fraction-Second Community `.wav` Playback (`WindowsNativeWavPlayer`, `DeviceAudioPlayerBackend`, `WavAudioInspector`):**
+  - On Windows (`1.0x` `.wav` clips), plays unmodified PCM `.wav` files directly through native `winmm.dll` (`PlaySoundW`), completely bypassing `audioplayers_windows` / Windows MediaFoundation `IMFMediaEngine` silent-click & `seek(0)` stall bugs.
+  - Across Android, macOS, Linux, and variable-speed desktop playback, removed the stalling `seek(Duration.zero)` call after `setSource`, enforced `ReleaseMode.stop` and `volume: 1.0`, stopped TTS without double-stopping `AudioPlayer`, and attached `onPlayerStateChanged` / `onPlayerComplete` / `onLog` plus full pre-playback `RIFF`/`WAVE` header diagnostics (`vocab_id`, path, size, first 12 bytes, sample rate, channels, bits-per-sample, duration).
+- **Voice Cache & Audition Inspector (`VoiceUpdatesPanel`):** Added a **"Browse / Test Downloaded Voices"** section inside **Voice Packs & Updates** listing every cached `.wav` clip strictly for the active learning language (`vocab_id`, word text, contributor, KB size, sample rate, duration) with a direct **Play** button and clear status/error readout.
+- **Strictly Isolated Per-Language Voice Downloads & On-Demand Lesson Audio:** Syncing voices (`Check & Update Voices`, daily ETag sync, and automatic on-demand check when opening a lesson) strictly filters and caches clips **only for the active learning language** — studying Nepali never downloads Maithili, Tamang, Tharu, or Nepal Bhasa clips.
+- **Strict Automatic Community Voice Priority:** Automatically defaults to the highest-rated verified/community human recording (fetching on demand if listed in the active language manifest before falling back to bundled offline WAV → exact-language Device TTS → honest unavailable notice).
+
 ## Unmodified Full-Length Raw `.wav` Playback, Train Voice Auto-Stop VAD & CI Hardening (v4.5.1)
 - **Raw Full-Length Community `.wav` Playback (`WavAudioInspector`, `AudioPlaybackEngine`):** Removed custom Dart `16 kHz -> 44.1 kHz` PCM resampling and trailing silence padding. `WavAudioInspector` is now strictly read-only (`RIFF`/`WAVE` & `sha256` validation + pre-playback diagnostics), and every OS audio stack (Windows MediaFoundation/WASAPI, Android AudioTrack, macOS AVFoundation, Linux GStreamer) decodes the exact unmodified cached `.wav` file natively.
 - **Koshira-Style Auto-Stop on Silence in `Train Voice` (`TrainVoiceAutoStopController`):** Waits for speech onset first (never cuts off natural leading pauses), automatically stops recording after ~1.7s of continuous silence, enforces an 11s hard safety cap, and includes a clean **`Auto-stop on silence`** toggle (default ON) for noisy rooms.

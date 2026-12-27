@@ -895,16 +895,20 @@ class AudioService {
     );
   }
 
-  Future<void> stopSpeaking() async {
-    try {
-      await playbackEngine.stop();
-    } catch (_) {}
+  Future<void> stopTtsOnly() async {
     try {
       await googleAndroidTts.stop();
     } catch (_) {}
     try {
       await _systemTts.stop();
     } catch (_) {}
+  }
+
+  Future<void> stopSpeaking() async {
+    try {
+      await playbackEngine.stop();
+    } catch (_) {}
+    await stopTtsOnly();
   }
 
   // -------------------------------------------------------------------------

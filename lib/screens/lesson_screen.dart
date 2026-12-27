@@ -113,6 +113,8 @@ class _LessonScreenState extends State<LessonScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    // On-demand lesson audio check strictly for the active learning language
+    unawaited(widget.appState.ensureActiveLanguageVoicesFresh());
 
     _teachCards = LessonVocabHelper.buildTeachCards(widget.unit, widget.lesson);
     _lessonVocabKeys = {
