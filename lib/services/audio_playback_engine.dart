@@ -19,19 +19,18 @@ abstract class AudioPlayerBackend {
 
 /// Production cross-platform implementation powered by `audioplayers`.
 ///
-/// Reliability & full-duration guarantees (Windows MediaFoundation, macOS
-/// AVFoundation, Linux GStreamer, Android MediaPlayer):
+/// Full-length raw playback guarantees (Windows MediaFoundation/WASAPI,
+/// Android AudioTrack, macOS AVFoundation, Linux GStreamer):
 /// - Strictly async and non-blocking on the UI isolate.
 /// - Serializes playback requests with a monotonic token so rapid double-taps
 ///   or switching words mid-playback never deadlock native audio threads.
-/// - Validates & logs every `.wav` file's `RIFF`/`WAVE` header, PCM format,
-///   sample rate, channels, bits-per-sample, and duration before touching the
-///   OS media engine.
-/// - Uses `ReleaseMode.stop` (never `ReleaseMode.release`) so Windows
-///   `audioplayers_windows` does NOT tear down `IMFMediaSource` mid-buffer.
-/// - Normalizes low-rate (<44.1 kHz) community PCM WAV clips on desktop to
-///   44.1 kHz with 350ms trailing silence padding so WASAPI/MediaFoundation
-///   never clips the spoken word after ~1 second or introduces resampler hiss.
+/// - Read-only RIFF/WAVE validation & diagnostic logging (file path, byte size,
+///   sample rate, channels, bits-per-sample, duration) right before playback.
+/// - Passes the unmodified, full-length cached `.wav` file directly via
+///   `DeviceFileSource` so each OS handles sample-rate conversion natively
+///   without custom Dart resampling, padding, or truncation.
+/// - Uses `ReleaseMode.stop` (never `ReleaseMode.release`) and never calls
+///   premature `stop()` or `dispose()` while a clip is playing.
 class DeviceAudioPlayerBackend implements AudioPlayerBackend {
   AudioPlayer? _player;
   bool _isActive = false;
@@ -93,14 +92,11 @@ class DeviceAudioPlayerBackend implements AudioPlayerBackend {
       );
     }
 
-    String effectivePlayPath = normalizedPath;
     final isWav = normalizedPath.toLowerCase().endsWith('.wav');
     if (isWav) {
-      final prepared = await WavAudioInspector.preparePlaybackFile(
-        normalizedPath,
-        normalizeForDesktopSink: PlatformSupport.isDesktop,
-      );
-      effectivePlayPath = prepared.playbackPath;
+      // Strictly read-only RIFF/WAVE validation & diagnostic log (never modifies bytes!)
+      final info = WavAudioInspector.inspectFile(normalizedPath);
+      debugPrint('LILON Play Raw WAV -> ${info.describe()}');
     }
 
     if (token != _playEpoch) return;
@@ -113,14 +109,15 @@ class DeviceAudioPlayerBackend implements AudioPlayerBackend {
       if (token != _playEpoch) return;
       _isActive = true;
 
+      // Pass the exact unmodified cached local file directly to the OS audio stack
       final source = DeviceFileSource(
-        effectivePlayPath,
+        normalizedPath,
         mimeType: isWav ? 'audio/wav' : null,
       );
       await player.setSource(source).timeout(const Duration(seconds: 5));
       if (token != _playEpoch) return;
 
-      // Reset position to 0 so repeated taps on the same clip always play from start
+      // Reset cursor to 0 so repeated taps on the same clip play from start
       try {
         await player.seek(Duration.zero).timeout(const Duration(seconds: 2));
       } catch (_) {}
@@ -129,7 +126,7 @@ class DeviceAudioPlayerBackend implements AudioPlayerBackend {
       await player.resume().timeout(const Duration(seconds: 5));
       if (token != _playEpoch) return;
 
-      // Keep 1.0x default completely untouched to avoid distorting sample rate
+      // Leave 1.0x default completely untouched so OS native decoding stays pure
       if ((clampedRate - 1.0).abs() > 0.02) {
         try {
           await player

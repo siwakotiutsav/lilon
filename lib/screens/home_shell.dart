@@ -662,7 +662,7 @@ class _HomeShellState extends State<HomeShell> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
                   child: Text(
-                    'LILON Desktop v4.5.0 • Offline-First',
+                    'LILON Desktop v4.5.1 • Offline-First',
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           fontSize: 10.5,
                           color: (isDark

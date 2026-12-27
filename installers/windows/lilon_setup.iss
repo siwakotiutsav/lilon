@@ -3,7 +3,7 @@
 ; Strictly GitHub-only, non-commercial distribution: https://github.com/siwakotiutsav/lilon
 
 #ifndef MyAppVersion
-  #define MyAppVersion "4.5.0"
+  #define MyAppVersion "4.5.1"
 #endif
 
 #define MyAppName "LILON"

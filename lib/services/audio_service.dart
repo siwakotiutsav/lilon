@@ -194,6 +194,7 @@ abstract class VoiceComparisonRecorder {
   Future<bool> hasPermission();
   Future<String> startRecording();
   Future<String?> stopRecording();
+  Future<double?> getAmplitudeDb() async => null;
   Future<void> dispose();
 }
 
@@ -230,6 +231,17 @@ class DeviceVoiceComparisonRecorder implements VoiceComparisonRecorder {
     if (_recorder == null) return _currentPath;
     final stopped = await _recorder!.stop();
     return stopped ?? _currentPath;
+  }
+
+  @override
+  Future<double?> getAmplitudeDb() async {
+    if (_recorder == null) return null;
+    try {
+      final amp = await _recorder!.getAmplitude();
+      return amp.current;
+    } catch (_) {
+      return null;
+    }
   }
 
   @override
@@ -914,6 +926,10 @@ class AudioService {
       _lastComparisonRecordingPath = path;
     }
     return _lastComparisonRecordingPath;
+  }
+
+  Future<double?> getComparisonRecordingAmplitudeDb() {
+    return _comparisonRecorder.getAmplitudeDb();
   }
 
   Future<bool> replayComparisonRecording({double speed = 1.0}) async {

@@ -93,8 +93,29 @@ jobs:
             echo "Configure \`ANDROID_KEYSTORE_BASE64\`, \`ANDROID_KEYSTORE_PASSWORD\`, \`ANDROID_KEY_ALIAS\`, and \`ANDROID_KEY_PASSWORD\` (see \`docs/RELEASE_SIGNING.md\`) so every future APK shares the same persistent signature." >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Build release Android APK
-        run: flutter build apk --release
+      - name: Cache Gradle dependencies (reduces Maven Central rate-limit hits)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties', 'android/build.gradle.kts', 'android/app/build.gradle.kts') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Build release Android APK (with transient Maven 429 retry)
+        run: |
+          for attempt in 1 2 3; do
+            echo "Android APK build attempt $attempt/3..."
+            if flutter build apk --release; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Gradle/network error on attempt $attempt — retrying in 20s..."
+              sleep 20
+            fi
+          done
+          exit 1
 
       - name: Clean up transient keystore files
         if: always()
@@ -292,11 +313,10 @@ jobs:
             - **macOS (Installer):** `lilon-${{ needs.validate-and-test.outputs.tag }}-macos.dmg` *(ad-hoc signed for Apple Silicon: right-click → **Open** or `xattr -dr com.apple.quarantine /Applications/LILON.app` — see `INSTALL.md`)*
             - **Integrity Verification:** `SHA256SUMS.txt` *(verify every installer is authentic from `siwakotiutsav/lilon`)*
 
-            ### What's New in v4.5.0
-            - **Full-Duration Community `.wav` Audio Playback Fix (Zero 1-Second Hiss):** Validates `RIFF`/`WAVE` headers, PCM format, sample rate, channels, bits-per-sample, duration, and SHA-256 before playback (auto-repairing corrupt cached clips), switches `audioplayers` to `ReleaseMode.stop`, and cleanly normalizes 16 kHz community WAVs to 44.1 kHz with 350ms trailing silence padding so Windows MediaFoundation / WASAPI, Linux GStreamer, macOS AVFoundation, and Android play the complete human utterance cleanly.
-            - **Official LILON Windows Desktop Icon Everywhere:** Regenerated `windows/runner/resources/app_icon.ico` with classic uncompressed 32-bit BGRA DIB frames (16–128px) + 256px HiDPI PNG, bound both `ICON_BIG` & `ICON_SMALL` in `win32_window.cpp`, and updated `installers/windows/lilon_setup.iss` to bundle `lilon_app_icon.ico` for Start Menu, Desktop shortcuts, taskbar, titlebar, and installer wizard.
-            - **Major PC-First Desktop UI Redesign (`>= 900px`):** Fixed left sidebar (`248px`) with LILON branding, language pill & Voice Packs shortcut, **Desktop Top Utility Bar** (breadcrumbs, quick Dictionary search, interactive **Voice Source pill**, compact stats), 2-column desktop Learn unit dashboard grid, 3-column Practice Hub, split master-detail Dictionary, compact non-stretched action buttons, and full keyboard shortcuts (`Space`/`R`, `1–4`, `Enter`, `Esc`).
-            - **Automatic Best Community Voice Default + Switch Voice Banner:** Automatically defaults to the highest-rated verified/community human voice across lessons, quizzes, flashcards, and dictionary (with zero manual setup and text-fallback matching), plus a dismissible **Community Voices Available** banner with one-tap **Switch Voice** selector.
+            ### What's New in v4.5.1
+            - **Unmodified Full-Length Raw `.wav` Playback (No Custom Resampling):** Removed custom Dart `16 kHz -> 44.1 kHz` PCM resampling and silence padding from `AudioPlaybackEngine`. Every OS audio stack (Windows MediaFoundation/WASAPI, Android AudioTrack, macOS AVFoundation, Linux GStreamer) now decodes the original unmodified `.wav` file directly while `WavAudioInspector` stays strictly read-only for `RIFF`/`WAVE` & `sha256` validation and pre-playback diagnostics.
+            - **Koshira-Style Auto-Stop on Silence in `Train Voice`:** Added Voice Activity Detection (`TrainVoiceAutoStopController`) that waits for speech onset first (preserving natural pauses before speaking), automatically stops after ~1.7s of continuous silence, enforces an 11s hard safety cap, and includes a clean **`Auto-stop on silence`** toggle (default ON) for noisy rooms.
+            - **CI Hardening (Gradle Cache + Maven 429 Retry):** Added Gradle caching and automatic retry backoff on Android APK builds so transient Maven Central `429 Too Many Requests` errors don't block releases.
             - Built from commit `${{ github.sha }}`
           files: dist/*
           make_latest: true

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -9,6 +10,7 @@ import '../services/community_catalog_service.dart';
 import '../services/community_submission_service.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
+import '../utils/train_voice_vad.dart';
 import '../widgets/mascot_avatar.dart';
 import '../widgets/tactile_button.dart';
 import 'community_course_builder_screen.dart';
@@ -79,8 +81,13 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
   final Set<String> _sessionCompletedWordIds = {};
   int _currentIdx = 0;
 
-  // Single-word recorder state (Section 11)
+  // Single-word recorder state (Section 11) + Koshira-style VAD auto-stop
   bool _recording = false;
+  bool _autoStopOnSilence = true;
+  bool _stoppingInProgress = false;
+  Timer? _vadPollTimer;
+  final TrainVoiceAutoStopController _vadController =
+      TrainVoiceAutoStopController();
   bool _listening = false;
   bool _serverBusy = false;
   String? _serverHealthMessage;
@@ -217,6 +224,7 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
 
   @override
   void dispose() {
+    _vadPollTimer?.cancel();
     _nameCtrl.dispose();
     _emailCtrl.dispose();
     _pseudonymCtrl.dispose();
@@ -383,6 +391,8 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
 
   Future<void> _startRecording() async {
     appState.hapticMedium();
+    _vadPollTimer?.cancel();
+    _vadController.reset();
     final ok = await appState.audio.startComparisonRecording();
     if (!mounted) return;
     if (!ok) {
@@ -393,13 +403,52 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
     }
     setState(() {
       _recording = true;
+      _stoppingInProgress = false;
       _capturedTempPath = null;
       _capturedValidation = null;
-      _statusMsg = 'Recording... Speak clearly, then tap STOP.';
+      _statusMsg = _autoStopOnSilence
+          ? 'Listening — speak when ready (auto-stops after ~1.7s of silence, max 11s).'
+          : 'Recording... Speak clearly, then tap STOP.';
     });
+
+    if (_autoStopOnSilence) {
+      _vadController.start();
+      _vadPollTimer = Timer.periodic(
+        const Duration(milliseconds: 100),
+        (_) async {
+          if (!mounted || !_recording || _stoppingInProgress) return;
+          final db = await appState.audio.getComparisonRecordingAmplitudeDb();
+          if (!mounted || !_recording || _stoppingInProgress) return;
+          final prevPhase = _vadController.phase;
+          final shouldStop = _vadController.feedAmplitudeDb(db);
+          if (shouldStop) {
+            final reason =
+                _vadController.phase == TrainVoiceVadPhase.autoStoppedMaxDuration
+                    ? 'Auto-stopped at 11s safety limit.'
+                    : 'Auto-stopped after silence.';
+            await _stopRecording(autoStopReason: reason);
+          } else if (prevPhase != _vadController.phase && mounted) {
+            setState(() {
+              if (_vadController.phase == TrainVoiceVadPhase.speechDetected) {
+                _statusMsg =
+                    'Voice detected — keep speaking (auto-stops after ~1.7s of silence).';
+              } else if (_vadController.phase ==
+                  TrainVoiceVadPhase.silenceAfterSpeech) {
+                _statusMsg = 'Finishing clip on silence...';
+              }
+            });
+          }
+        },
+      );
+    }
   }
 
-  Future<void> _stopRecording() async {
+  Future<void> _stopRecording({String? autoStopReason}) async {
+    if (_stoppingInProgress) return;
+    _stoppingInProgress = true;
+    _vadPollTimer?.cancel();
+    _vadPollTimer = null;
+    _vadController.reset();
     appState.hapticMedium();
     final path = await appState.audio.stopComparisonRecording();
     if (!mounted) return;
@@ -415,15 +464,17 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
       );
     }
     if (!mounted) return;
+    final prefix = autoStopReason != null ? '$autoStopReason ' : '';
     setState(() {
       _recording = false;
+      _stoppingInProgress = false;
       _capturedTempPath = path;
       _capturedValidation = check;
       _statusMsg = check == null
-          ? 'Recording stopped.'
+          ? '${prefix}Recording stopped.'
           : (check.isValid
-              ? 'Recorded (${check.durationSec.toStringAsFixed(2)}s). Tap LISTEN, then ACCEPT or RERECORD.'
-              : 'Please record again: ${check.errorMessage}');
+              ? '${prefix}Recorded (${check.durationSec.toStringAsFixed(2)}s). Tap LISTEN, then ACCEPT or RERECORD.'
+              : '${prefix}Please record again: ${check.errorMessage}');
     });
   }
 
@@ -1193,7 +1244,25 @@ class _TrainVoiceScreenState extends State<TrainVoiceScreen> {
                 ] else ...[
                   const Text('No verified lesson words available in this category.'),
                 ],
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
+                SwitchListTile(
+                  key: const ValueKey('tv_auto_stop_silence_switch'),
+                  contentPadding: EdgeInsets.zero,
+                  dense: true,
+                  title: const Text(
+                    'Auto-stop on silence',
+                    style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
+                  ),
+                  subtitle: const Text(
+                    'Waits for your voice, then stops automatically after ~1.7s of silence (11s max). Turn OFF in noisy rooms.',
+                    style: TextStyle(fontSize: 11.5),
+                  ),
+                  value: _autoStopOnSilence,
+                  onChanged: _recording
+                      ? null
+                      : (v) => setState(() => _autoStopOnSilence = v),
+                ),
+                const SizedBox(height: 8),
                 // Exact 6 controls: RECORD, STOP, LISTEN, RERECORD, ACCEPT, SKIP
                 Wrap(
                   spacing: 8,

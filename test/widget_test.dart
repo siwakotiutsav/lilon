@@ -50,6 +50,7 @@ import 'package:spanish_lingo_offline/utils/platform_support.dart';
 import 'package:spanish_lingo_offline/widgets/community_attribution_bar.dart';
 import 'package:spanish_lingo_offline/utils/nepali_phonemizer.dart';
 import 'package:spanish_lingo_offline/utils/speech_grader.dart';
+import 'package:spanish_lingo_offline/utils/train_voice_vad.dart';
 import 'package:spanish_lingo_offline/utils/vad_state_machine.dart';
 import 'package:spanish_lingo_offline/utils/wav_audio_inspector.dart';
 import 'package:spanish_lingo_offline/widgets/hintable_spanish_text.dart';
@@ -317,6 +318,9 @@ class _FakeComparisonRecorder implements VoiceComparisonRecorder {
     stopped = true;
     return recordedFilePath;
   }
+
+  @override
+  Future<double?> getAmplitudeDb() async => null;
 
   @override
   Future<void> dispose() async {}
@@ -1665,7 +1669,9 @@ void main() {
         // Tap direct Download Nepali button -> installs offline & flips to Start Learning!
         await tester.runAsync(() async {
           await tester.tap(find.byKey(const ValueKey('card_download_ne')));
-          await Future<void>.delayed(const Duration(milliseconds: 150));
+          for (int i = 0; i < 30 && !appState.isPackInstalled('ne'); i++) {
+            await Future<void>.delayed(const Duration(milliseconds: 50));
+          }
         });
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 200));
@@ -4873,8 +4879,9 @@ void main() {
       return out;
     }
 
-    test('Multi-second 16kHz community WAV validates cleanly & normalizes to 44.1kHz + 350ms tail without truncation', () async {
+    test('Multi-second 16kHz community WAV validates read-only without rewriting or resampling bytes on disk', () async {
       final rawBytes = buildPcm16Wav(sampleRate: 16000, durationSec: 2.4);
+      final rawShaBefore = sha256.convert(rawBytes).toString();
       final info = WavAudioInspector.inspectBytes(rawBytes, path: 'nepali_sample.wav');
       expect(info.isValidPcm, isTrue);
       expect(info.riffHeader, equals('RIFF'));
@@ -4883,16 +4890,8 @@ void main() {
       expect(info.channels, equals(1));
       expect(info.bitsPerSample, equals(16));
       expect(info.durationSeconds, closeTo(2.4, 0.02));
-
-      // Normalized desktop WAV upgrades cleanly to 44.1kHz + 350ms silence tail (~2.75s)
-      final normBytes = WavAudioInspector.buildNormalizedPlaybackWavBytes(
-        rawBytes,
-        info: info,
-      );
-      final normInfo = WavAudioInspector.inspectBytes(normBytes, path: 'norm.wav');
-      expect(normInfo.isValidPcm, isTrue);
-      expect(normInfo.sampleRate, equals(44100));
-      expect(normInfo.durationSeconds, closeTo(2.75, 0.03));
+      expect(info.describe(), contains('16000Hz'));
+      expect(info.describe(), contains('2.40s'));
 
       // Corrupt/non-RIFF bytes are rejected loudly
       expect(
@@ -4900,10 +4899,9 @@ void main() {
         throwsA(isA<WavValidationException>()),
       );
 
-      // Corrupt cached clip auto-repairs via verifyOrRepairCachedClip
+      // Corrupt cached clip auto-repairs via verifyOrRepairCachedClip and preserves exact original bytes
       final tmpDir = Directory.systemTemp.createTempSync('lilon_v45_wav_repair_');
       try {
-        final goodSha = sha256.convert(rawBytes).toString();
         final cachedFile = File('${tmpDir.path}/rec_1.wav')
           ..writeAsBytesSync(Uint8List.fromList([1, 2, 3, 4, 5, 6]));
         final mockHttp = MockClient((req) async => http.Response.bytes(rawBytes, 200));
@@ -4920,11 +4918,14 @@ void main() {
           text: 'नमस्कार',
           audioUrl: 'https://github.com/siwakotiutsav/lilon/releases/download/audio-nepali-v1.0.2/rec_1.wav',
           localPath: cachedFile.path,
-          sha256: goodSha,
+          sha256: rawShaBefore,
         );
         final repairedPath = await catalog.verifyOrRepairCachedClip(rec);
         expect(repairedPath, equals(cachedFile.path));
-        final repairedInfo = WavAudioInspector.inspectFile(repairedPath!);
+        final repairedBytes = File(repairedPath!).readAsBytesSync();
+        expect(sha256.convert(repairedBytes).toString(), equals(rawShaBefore));
+        final repairedInfo = WavAudioInspector.inspectFile(repairedPath);
+        expect(repairedInfo.sampleRate, equals(16000));
         expect(repairedInfo.durationSeconds, closeTo(2.4, 0.02));
       } finally {
         if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
@@ -5012,6 +5013,69 @@ void main() {
       } finally {
         if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
       }
+    });
+
+    test('v4.5.1 TrainVoiceAutoStopController waits for speech onset, stops after ~1.7s silence & enforces 11s safety cap', () {
+      final vad = TrainVoiceAutoStopController();
+      final t0 = DateTime.utc(2026, 12, 26, 18, 0, 0);
+      vad.start(now: t0);
+      expect(vad.phase, equals(TrainVoiceVadPhase.waitingForSpeech));
+
+      // 1. 4 seconds of quiet BEFORE user speaks -> must NEVER auto-stop!
+      for (int ms = 200; ms <= 4000; ms += 200) {
+        expect(
+          vad.feedAmplitudeDb(-52.0, now: t0.add(Duration(milliseconds: ms))),
+          isFalse,
+        );
+      }
+      expect(vad.hasDetectedSpeech, isFalse);
+      expect(vad.phase, equals(TrainVoiceVadPhase.waitingForSpeech));
+
+      // 2. User speaks loudly at t+4.2s -> speech onset detected!
+      expect(
+        vad.feedAmplitudeDb(-18.0, now: t0.add(const Duration(milliseconds: 4200))),
+        isFalse,
+      );
+      expect(vad.hasDetectedSpeech, isTrue);
+      expect(vad.phase, equals(TrainVoiceVadPhase.speechDetected));
+
+      // 3. Brief 0.6s pause mid-phrase -> still recording, then resumes speech
+      expect(
+        vad.feedAmplitudeDb(-48.0, now: t0.add(const Duration(milliseconds: 4800))),
+        isFalse,
+      );
+      expect(
+        vad.feedAmplitudeDb(-20.0, now: t0.add(const Duration(milliseconds: 5200))),
+        isFalse,
+      );
+      expect(vad.phase, equals(TrainVoiceVadPhase.speechDetected));
+
+      // 4. Continuous silence starting at t+5.5s -> still recording at +1.5s, auto-stops at +1.7s!
+      expect(
+        vad.feedAmplitudeDb(-50.0, now: t0.add(const Duration(milliseconds: 5500))),
+        isFalse,
+      );
+      expect(
+        vad.feedAmplitudeDb(-50.0, now: t0.add(const Duration(milliseconds: 7000))),
+        isFalse,
+      );
+      expect(
+        vad.feedAmplitudeDb(-50.0, now: t0.add(const Duration(milliseconds: 7200))),
+        isTrue,
+      );
+      expect(vad.phase, equals(TrainVoiceVadPhase.autoStoppedSilence));
+
+      // 5. Hard safety cap (11s) stops even in continuous background noise
+      vad.start(now: t0);
+      expect(
+        vad.feedAmplitudeDb(-22.0, now: t0.add(const Duration(seconds: 5))),
+        isFalse,
+      );
+      expect(
+        vad.feedAmplitudeDb(-22.0, now: t0.add(const Duration(seconds: 11))),
+        isTrue,
+      );
+      expect(vad.phase, equals(TrainVoiceVadPhase.autoStoppedMaxDuration));
     });
   });
 }
