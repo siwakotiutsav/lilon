@@ -380,7 +380,12 @@ class _SrsQuizScreenState extends State<SrsQuizScreen> {
     if (res.isCorrect) {
       _score++;
       widget.appState.hapticMedium();
-      widget.appState.audio.speak(item.spanish);
+      widget.appState.speakTargetText(
+        item.spanish,
+        wordId: item.id,
+        audioClip: item.audio,
+        source: 'flashcard',
+      );
     } else {
       widget.appState.hapticHeavy();
     }
@@ -550,8 +555,12 @@ class _SrsQuizScreenState extends State<SrsQuizScreen> {
                           ),
                         ),
                         IconButton(
-                          onPressed: () =>
-                              widget.appState.audio.speak(item.spanish),
+                          onPressed: () => widget.appState.speakTargetText(
+                            item.spanish,
+                            wordId: item.id,
+                            audioClip: item.audio,
+                            source: 'flashcard',
+                          ),
                           icon: const Icon(Icons.volume_up_rounded),
                         ),
                       ],
@@ -864,8 +873,10 @@ class _ConjugationTrainerScreenState extends State<_ConjugationTrainerScreen> {
                             ),
                             const Spacer(),
                             IconButton(
-                              onPressed: () =>
-                                  widget.appState.audio.speak(table.verb),
+                              onPressed: () => widget.appState.speakTargetText(
+                                table.verb,
+                                source: 'practice',
+                              ),
                               icon: const Icon(
                                 Icons.volume_up_rounded,
                                 color: AppColors.sky,

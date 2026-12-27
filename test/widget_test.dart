@@ -187,6 +187,7 @@ class _RecordingAudioService extends AudioService {
     AudioClipMetadata? audioClip,
     double? speed,
     bool slow = false,
+    bool preferDeviceTtsOverride = false,
   }) async {
     if (capabilities != null && !capabilities.hasAnyValidatedAudio) {
       return AudioPlaybackResult.unavailableDefault;
@@ -1987,10 +1988,32 @@ void main() {
     test('Universal AudioService enforces 5-tier priority, fixes Nepali TTS, and NEVER falls back to wrong languages', () async {
       final tmpDir = await Directory.systemTemp.createTemp('lilon_audio_prio_');
       try {
+        // Valid minimal PCM16 WAV (16kHz mono, 0.1s) so RIFF/WAVE guard accepts it
+        Uint8List makeValidWav() {
+          const sampleRate = 16000;
+          const numSamples = 1600;
+          const dataSize = numSamples * 2;
+          final bd = ByteData(44 + dataSize);
+          final bytes = bd.buffer.asUint8List();
+          bytes.setAll(0, 'RIFF'.codeUnits);
+          bd.setUint32(4, 36 + dataSize, Endian.little);
+          bytes.setAll(8, 'WAVE'.codeUnits);
+          bytes.setAll(12, 'fmt '.codeUnits);
+          bd.setUint32(16, 16, Endian.little);
+          bd.setUint16(20, 1, Endian.little);
+          bd.setUint16(22, 1, Endian.little);
+          bd.setUint32(24, sampleRate, Endian.little);
+          bd.setUint32(28, sampleRate * 2, Endian.little);
+          bd.setUint16(32, 2, Endian.little);
+          bd.setUint16(34, 16, Endian.little);
+          bytes.setAll(36, 'data'.codeUnits);
+          bd.setUint32(40, dataSize, Endian.little);
+          return bytes;
+        }
         final nativeWav = File('${tmpDir.path}/native_namaste.wav')
-          ..writeAsBytesSync(List<int>.filled(64, 1));
+          ..writeAsBytesSync(makeValidWav());
         final synthWav = File('${tmpDir.path}/synth_ne.wav')
-          ..writeAsBytesSync(List<int>.filled(64, 2));
+          ..writeAsBytesSync(makeValidWav());
 
         final fakePlayer = _FakeAudioPlayerBackend();
         final fakeSysTts = _FakeSystemTtsBackend({'es-MX', 'ne-NP'});
@@ -2887,7 +2910,7 @@ void main() {
         );
         final neCaps = LilonLanguageCatalog.byId('ne').dialectById('ne-NP').capabilities;
 
-        // Automatic mode chooses Google Android TTS over synthetic audio pack clip
+        // v4.5.5 Automatic fallback order: Bundled offline WAV clip (exact language) -> Google Android TTS -> Cloud TTS -> sherpa-onnx
         final syntheticClip = const AudioClipMetadata(
           languageId: 'ne',
           dialect: 'ne-NP',
@@ -2902,11 +2925,23 @@ void main() {
         expect(syntheticClip.isVerifiedHumanRecording, isFalse);
         expect(syntheticClip.effectiveProvider, AudioVoiceProvider.openSourceTts);
 
+        // Step 2: With valid bundled offline WAV for exact language, automatic plays bundled WAV
+        final bundledAutoRes = await svc.speakUniversal(
+          text: 'नमस्ते',
+          languageId: 'ne',
+          capabilities: neCaps,
+          audioClip: syntheticClip,
+        );
+        expect(bundledAutoRes.played, isTrue);
+        expect(bundledAutoRes.source, AudioPlaybackSource.audioPackClip);
+
+        // Step 3: When no bundled WAV exists (or user forced Device TTS override), plays Google Android TTS
         final autoRes = await svc.speakUniversal(
           text: 'नमस्ते',
           languageId: 'ne',
           capabilities: neCaps,
           audioClip: syntheticClip,
+          preferDeviceTtsOverride: true,
         );
         expect(autoRes.played, isTrue);
         expect(autoRes.source, AudioPlaybackSource.googleAndroidTts);
@@ -5313,6 +5348,323 @@ void main() {
         expect(fakeBackend.playedFiles[0], equals(fakeBackend.playedFiles[1]));
       } finally {
         if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
+      }
+    });
+
+    test('v4.5.5 Default Community Voice, persistent Settings override & corrupt WAV clean fallback', () async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_v455_fallback_');
+      try {
+        // 1. Default Community Voice preference is ON & Best/Highest-Rated without setup
+        final catalog = CommunityCatalogService(directoryResolver: () async => tmpDir);
+        expect(await catalog.getPreferCommunityVoice(), isTrue);
+        expect(await catalog.getCommunityVoiceMode(), equals(CommunityVoiceMode.consistent));
+
+        // 2. Explicit Settings override persists across reloads
+        await catalog.setPreferCommunityVoice(false);
+        await catalog.setPreferredCommunityContributorId('c_ram');
+        final reloadedCatalog = CommunityCatalogService(directoryResolver: () async => tmpDir);
+        expect(await reloadedCatalog.getPreferCommunityVoice(), isFalse);
+        expect(await reloadedCatalog.getPreferredCommunityContributorId(), equals('c_ram'));
+
+        // Reset back to default Community Voice ON for fallback chain verification
+        await reloadedCatalog.setPreferCommunityVoice(true);
+
+        // 3. Corrupt community WAV must NEVER be played -> deletes corrupt file & falls through cleanly
+        final corruptFile = File('${tmpDir.path}/corrupt_clip.wav')
+          ..writeAsBytesSync(List<int>.filled(64, 0xAB)); // Invalid RIFF/WAVE bytes
+        await reloadedCatalog.mergeLocalRecordings('es', [
+          CommunityRecordingEntry(
+            recordingId: 'es_corrupt_1',
+            contributorId: 'c_bad',
+            contributorPseudonym: 'LILON-Bad',
+            languageId: 'es',
+            dialectId: 'es-MX',
+            wordId: 'a1_u1_v1',
+            text: 'Hola',
+            localPath: corruptFile.path,
+            publicationStatus: PublicationStatus.communityContributed,
+          ),
+        ]);
+
+        final fakePlayer = _FakeSlowAudioPlayerBackend();
+        final fakeSysTts = _FakeSystemTtsBackend({'es-MX'});
+        final audio = AudioService(
+          systemTts: fakeSysTts,
+          playbackEngine: AudioPlaybackEngine(backend: fakePlayer),
+          ttsModels: TtsModelManager(
+            directoryResolver: () async => Directory('${tmpDir.path}/no_tts'),
+          ),
+          whisperModels: _FakeWhisperModelManager(),
+          whisperEngine: _FakeWhisperTranscriber(),
+        );
+        final appState = AppState(
+          db: _InMemoryDatabaseService(),
+          curriculum: CurriculumRepository(),
+          audio: audio,
+          communityCatalog: reloadedCatalog,
+        );
+
+        // With corrupt community WAV and no bundled clip -> falls cleanly to exact-language Device TTS!
+        final fallbackRes = await appState.speakTargetText(
+          'Hola',
+          wordId: 'a1_u1_v1',
+          source: 'lesson',
+        );
+        expect(fallbackRes.played, isTrue);
+        expect(fallbackRes.source, equals(AudioPlaybackSource.androidSystemTts));
+        expect(fakePlayer.playedFiles, isEmpty); // Corrupt WAV was NEVER sent to audioplayers!
+        expect(corruptFile.existsSync(), isFalse); // Corrupt WAV was purged!
+        expect(fakeSysTts.spoken, contains('Hola'));
+
+        // With valid bundled offline WAV for exact language -> Step 2 plays bundled WAV before TTS!
+        final bundledWav = File('${tmpDir.path}/es_bundled.wav')
+          ..writeAsBytesSync(buildPcm16Wav(sampleRate: 22050, durationSec: 0.6));
+        final bundledRes = await appState.speakTargetText(
+          'Hola',
+          wordId: 'a1_u1_v1',
+          audioClip: AudioClipMetadata(
+            languageId: 'es',
+            dialect: 'es-MX',
+            wordId: 'a1_u1_v1',
+            text: 'Hola',
+            audioPath: bundledWav.path,
+            audioAvailable: true,
+            isSynthetic: true,
+          ),
+          source: 'lesson',
+        );
+        expect(bundledRes.played, isTrue);
+        expect(bundledRes.source, equals(AudioPlaybackSource.audioPackClip));
+        expect(fakePlayer.playedFiles, contains(bundledWav.path));
+
+        // Explicit Device TTS override in Settings skips community & bundled WAV -> uses Device TTS!
+        appState.setPreferCommunityVoice(false);
+        final overrideRes = await appState.speakTargetText(
+          'Adiós',
+          wordId: 'a1_u1_v2',
+          audioClip: AudioClipMetadata(
+            languageId: 'es',
+            dialect: 'es-MX',
+            wordId: 'a1_u1_v2',
+            text: 'Adiós',
+            audioPath: bundledWav.path,
+            audioAvailable: true,
+            isSynthetic: true,
+          ),
+          source: 'lesson',
+        );
+        expect(overrideRes.played, isTrue);
+        expect(overrideRes.source, equals(AudioPlaybackSource.androidSystemTts));
+        expect(fakeSysTts.spoken.last, equals('Adiós'));
+      } finally {
+        if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
+      }
+    });
+
+    testWidgets('v4.5.5 Lesson voice download prompt checks active language strictly, downloads verified WAVs & refreshes in-place', (tester) async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_v455_prompt_');
+      try {
+        final wavBytes = buildPcm16Wav(sampleRate: 16000, durationSec: 1.4);
+        final wavSha = sha256.convert(wavBytes).toString();
+        final requestedUrls = <String>[];
+
+        final mockClient = MockClient((req) async {
+          final url = req.url.toString();
+          requestedUrls.add(url);
+          if (url.endsWith('/catalog.json')) {
+            return http.Response(
+              jsonEncode({
+                'schema_version': 1,
+                'languages': [
+                  {
+                    'language_id': 'es',
+                    'name': 'Spanish',
+                    'published_recording_count': 1,
+                    'latest_audio_version': '1.0.1',
+                    'download': {
+                      'pronunciations_manifest_url':
+                          'https://example.test/es/pronunciations.json',
+                    },
+                  },
+                  {
+                    'language_id': 'maithili',
+                    'name': 'Maithili',
+                    'published_recording_count': 5,
+                    'latest_audio_version': '1.0.1',
+                    'download': {
+                      'pronunciations_manifest_url':
+                          'https://example.test/maithili/pronunciations.json',
+                    },
+                  },
+                ],
+              }),
+              200,
+            );
+          }
+          if (url == 'https://example.test/es/pronunciations.json') {
+            return http.Response(
+              jsonEncode({
+                'audio_pack_version': '1.0.1',
+                'recordings': [
+                  {
+                    'recording_id': 'es_rec_hola',
+                    'contributor_id': 'c_maya',
+                    'contributor_pseudonym': 'LILON-Maya',
+                    'language_id': 'es',
+                    'dialect_id': 'es-MX',
+                    'word_id': 'v_hola',
+                    'text': 'Hola',
+                    'download_url': 'https://example.test/es/es_rec_hola.wav',
+                    'sha256': wavSha,
+                    'publication_status': 'COMMUNITY_CONTRIBUTED',
+                  },
+                ],
+              }),
+              200,
+            );
+          }
+          if (url == 'https://example.test/es/es_rec_hola.wav') {
+            return http.Response.bytes(wavBytes, 200);
+          }
+          return http.Response('Not found', 404);
+        });
+
+        final catalog = CommunityCatalogService(
+          masterCatalogUrl: 'https://example.test/catalog.json',
+          httpClient: mockClient,
+          directoryResolver: () async => tmpDir,
+        );
+        final fakePlayer = _FakeSlowAudioPlayerBackend();
+        final audio = _RecordingAudioService(
+          playbackEngine: AudioPlaybackEngine(backend: fakePlayer),
+        );
+        final appState = AppState(
+          db: _InMemoryDatabaseService(),
+          curriculum: CurriculumRepository(),
+          audio: audio,
+          communityCatalog: catalog,
+        );
+
+        const vocab = VocabItem(
+          id: 'v_hola',
+          unitId: 'u_test_1',
+          spanish: 'Hola',
+          english: 'Hello',
+          pronunciation: 'OH-lah',
+          exampleEs: 'Hola, amigo.',
+          exampleEn: 'Hello, friend.',
+          partOfSpeech: 'greeting',
+          cefr: 'A1',
+        );
+        const lesson = Lesson(
+          id: 'l_test_1',
+          unitId: 'u_test_1',
+          order: 1,
+          title: 'Greetings 1',
+          subtitle: 'Core greetings',
+          xpReward: 15,
+          exercises: [
+            Exercise(
+              id: 'ex_1',
+              type: ExerciseType.multipleChoice,
+              prompt: 'How do you say Hello?',
+              options: ['Hola', 'Adiós'],
+              correctAnswer: 'Hola',
+              vocabId: 'v_hola',
+            ),
+          ],
+        );
+        const unit = CurriculumUnit(
+          id: 'u_test_1',
+          sectionCode: 'A1',
+          order: 1,
+          title: 'Basics',
+          description: 'Core greetings',
+          colorHex: '#10B981',
+          icon: 'waving_hand',
+          guidebook: UnitGuidebook(
+            overview: 'Basic greetings',
+            grammarRules: [],
+            conjugationTables: [],
+            keyPhrases: [],
+            tips: [],
+          ),
+          vocabulary: [vocab],
+          lessons: [lesson],
+        );
+
+        await tester.pumpWidget(
+          MaterialApp(
+            home: LessonScreen(
+              appState: appState,
+              unit: unit,
+              lesson: lesson,
+            ),
+          ),
+        );
+        // Wait deterministically for async disk/HTTP check inside initState
+        for (int i = 0; i < 40; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 50)),
+          );
+          await tester.pump();
+          if (find
+              .byKey(const ValueKey('lesson_voice_download_banner'))
+              .evaluate()
+              .isNotEmpty) {
+            break;
+          }
+        }
+        await tester.pump(const Duration(milliseconds: 450));
+
+        // Non-blocking prompt banner appears with exact clip count & action buttons
+        expect(find.byKey(const ValueKey('lesson_voice_download_banner')), findsOneWidget);
+        expect(find.textContaining('Community voices are available for this lesson (1 clip)'), findsOneWidget);
+        expect(find.byKey(const ValueKey('lesson_voice_download_now_btn')), findsOneWidget);
+        expect(find.byKey(const ValueKey('lesson_voice_not_now_btn')), findsOneWidget);
+
+        // Strictly isolated to active language ('es') — never fetches Maithili!
+        expect(requestedUrls.any((u) => u.contains('maithili')), isFalse);
+
+        // Tap Download Now -> verifies WAV + SHA-256 & refreshes playback immediately
+        await tester.tap(find.byKey(const ValueKey('lesson_voice_download_now_btn')));
+        await tester.pump();
+        for (int i = 0; i < 40; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 50)),
+          );
+          await tester.pump();
+          if (find
+              .textContaining('Downloaded 1 verified voice clip')
+              .evaluate()
+              .isNotEmpty) {
+            break;
+          }
+        }
+
+        expect(find.textContaining('Downloaded 1 verified voice clip'), findsOneWidget);
+
+        // Immediate playback inside the same lesson plays the newly downloaded community WAV!
+        AudioPlaybackResult? playRes;
+        unawaited(
+          appState
+              .speakTargetText('Hola', wordId: 'v_hola', source: 'lesson')
+              .then((r) => playRes = r),
+        );
+        for (int i = 0; i < 40; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 50)),
+          );
+          await tester.pump();
+          if (playRes != null) break;
+        }
+        expect(playRes?.played, isTrue);
+        expect(playRes?.source, equals(AudioPlaybackSource.nativeRecording));
+        expect(fakePlayer.playedFiles.length, equals(1));
+      } finally {
+        try {
+          if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
+        } catch (_) {}
       }
     });
   });

@@ -216,8 +216,10 @@ class _HintableSpanishTextState extends State<HintableSpanishText> {
                   child: WordHintTooltipCard(
                     hint: _activeHint!,
                     isNewWord: _activeIsNew,
-                    onSpeak: () =>
-                        widget.appState.audio.speak(_activeHint!.spanish),
+                    onSpeak: () => widget.appState.speakTargetText(
+                      _activeHint!.spanish,
+                      source: 'hint',
+                    ),
                     onClose: () => setState(() => _activeHint = null),
                   ),
                 ),

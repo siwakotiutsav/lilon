@@ -204,7 +204,11 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
     if (!widget.appState.isActiveLanguageTtsSupported) return;
     widget.appState.hapticLight();
     _controller.stopSession().then((_) async {
-      await widget.appState.audio.speak(widget.targetSentence, slow: slow);
+      await widget.appState.speakTargetText(
+        widget.targetSentence,
+        slow: slow,
+        source: 'speaking',
+      );
       if (mounted && !widget.locked) {
         await _controller.startForTarget(
           widget.targetSentence,
@@ -410,8 +414,10 @@ class _SpeakingExercisePanelState extends State<SpeakingExercisePanel>
                   WordHintTooltipCard(
                     hint: _activeHint!,
                     isNewWord: _activeHintIsNew,
-                    onSpeak: () =>
-                        widget.appState.audio.speak(_activeHint!.spanish),
+                    onSpeak: () => widget.appState.speakTargetText(
+                      _activeHint!.spanish,
+                      source: 'hint',
+                    ),
                     onClose: () => setState(() => _activeHint = null),
                   ),
                 ],

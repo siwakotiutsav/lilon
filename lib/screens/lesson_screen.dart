@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/curriculum_models.dart';
 import '../models/language_models.dart';
 import '../models/user_progress_models.dart';
+import '../services/community_catalog_service.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../utils/answer_checker.dart';
@@ -69,6 +70,13 @@ class _LessonScreenState extends State<LessonScreen>
   WordHintInfo? _wordBankHint;
   bool _wordBankHintIsNew = false;
 
+  // Non-blocking lesson community voice download prompt state (v4.5.5)
+  LessonVoiceAvailability? _voiceAvailability;
+  bool _downloadingLessonVoices = false;
+  double _voiceDownloadProgress = 0.0;
+  String? _voiceDownloadBannerStatus;
+  bool _voiceDownloadPromptDismissed = false;
+
   // Feedback drawer state
   bool _checked = false;
   bool _lastCorrect = false;
@@ -113,8 +121,9 @@ class _LessonScreenState extends State<LessonScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    // On-demand lesson audio check strictly for the active learning language
-    unawaited(widget.appState.ensureActiveLanguageVoicesFresh());
+    // Non-blocking check for available community voices strictly for the
+    // active learning language (prompts learner with Download Now / Not Now)
+    unawaited(_checkLessonVoicesAvailability());
 
     _teachCards = LessonVocabHelper.buildTeachCards(widget.unit, widget.lesson);
     _lessonVocabKeys = {
@@ -155,6 +164,209 @@ class _LessonScreenState extends State<LessonScreen>
         if (mounted) _saveCheckpoint();
       });
     }
+  }
+
+  Future<void> _checkLessonVoicesAvailability() async {
+    final avail = await widget.appState.checkMissingVoicesForLesson(
+      widget.unit,
+      widget.lesson,
+    );
+    if (!mounted) return;
+    if (avail.hasDownloadableVoices) {
+      setState(() {
+        _voiceAvailability = avail;
+      });
+    }
+  }
+
+  Future<void> _downloadLessonVoices() async {
+    widget.appState.hapticLight();
+    setState(() {
+      _downloadingLessonVoices = true;
+      _voiceDownloadProgress = 0.08;
+      _voiceDownloadBannerStatus =
+          'Downloading verified ${widget.appState.activeCourse.name} voices...';
+    });
+    try {
+      final res = await widget.appState.downloadMissingVoicesForLesson(
+        widget.unit,
+        widget.lesson,
+        onClipProgress: (done, total) {
+          if (!mounted) return;
+          setState(() {
+            _voiceDownloadProgress =
+                total > 0 ? (done / total).clamp(0.08, 0.98) : 0.9;
+            _voiceDownloadBannerStatus =
+                'Verifying & saving voices ($done / $total)...';
+          });
+        },
+      );
+      if (!mounted) return;
+      final downloaded = res.newlyDownloadedCount;
+      setState(() {
+        _downloadingLessonVoices = false;
+        _voiceDownloadProgress = 1.0;
+        _voiceAvailability = null;
+        _voiceDownloadBannerStatus = downloaded > 0
+            ? 'Downloaded $downloaded verified voice clip${downloaded == 1 ? '' : 's'} — ready to play!'
+            : 'Community voices are already up to date!';
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _downloadingLessonVoices = false;
+        _voiceDownloadBannerStatus =
+            'Could not download voices right now — using clean fallback audio.';
+      });
+    }
+  }
+
+  Widget _buildLessonVoicePromptBanner() {
+    if (_voiceDownloadPromptDismissed) return const SizedBox.shrink();
+    final avail = _voiceAvailability;
+    final showPrompt = avail != null && avail.hasDownloadableVoices;
+    final showProgressOrStatus =
+        _downloadingLessonVoices || _voiceDownloadBannerStatus != null;
+    if (!showPrompt && !showProgressOrStatus) {
+      return const SizedBox.shrink();
+    }
+
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final langName = widget.appState.activeCourse.name;
+    final count = avail?.promptClipCount ?? 0;
+    final scopeLabel = (avail?.isLessonSpecific ?? true)
+        ? 'this lesson'
+        : langName;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 4, 18, 6),
+      child: ResponsiveCenterContainer(
+        maxWidth: ResponsiveLayout.maxLessonWidth,
+        child: Container(
+          key: const ValueKey('lesson_voice_download_banner'),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+          decoration: BoxDecoration(
+            color: isDark
+                ? AppColors.prayerTeal.withValues(alpha: 0.16)
+                : AppColors.prayerTeal.withValues(alpha: 0.09),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: AppColors.prayerTeal.withValues(alpha: 0.45),
+              width: 1.4,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(
+                    Icons.record_voice_over_rounded,
+                    color: AppColors.prayerTeal,
+                    size: 20,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      showPrompt
+                          ? 'Community voices are available for $scopeLabel ($count clip${count == 1 ? '' : 's'}). Download now for real human pronunciation?'
+                          : (_voiceDownloadBannerStatus ?? ''),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 12.5,
+                        height: 1.35,
+                      ),
+                    ),
+                  ),
+                  if (!showPrompt && !_downloadingLessonVoices)
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(),
+                      tooltip: 'Dismiss',
+                      icon: const Icon(Icons.close_rounded, size: 18),
+                      onPressed: () => setState(() {
+                        _voiceDownloadBannerStatus = null;
+                      }),
+                    ),
+                ],
+              ),
+              if (_downloadingLessonVoices) ...[
+                const SizedBox(height: 8),
+                LinearProgressIndicator(
+                  key: const ValueKey('lesson_voice_download_progress'),
+                  value: _voiceDownloadProgress.clamp(0.0, 1.0),
+                  minHeight: 6,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                if (_voiceDownloadBannerStatus != null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    _voiceDownloadBannerStatus!,
+                    style: const TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.prayerTeal,
+                    ),
+                  ),
+                ],
+              ] else if (showPrompt) ...[
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    FilledButton.icon(
+                      key: const ValueKey('lesson_voice_download_now_btn'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.prayerTeal,
+                        visualDensity: VisualDensity.compact,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
+                      ),
+                      onPressed: _downloadLessonVoices,
+                      icon: const Icon(Icons.download_rounded, size: 16),
+                      label: const Text(
+                        'Download Now',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      key: const ValueKey('lesson_voice_not_now_btn'),
+                      style: TextButton.styleFrom(
+                        visualDensity: VisualDensity.compact,
+                      ),
+                      onPressed: () {
+                        widget.appState.hapticLight();
+                        widget.appState
+                            .declineLessonVoicePromptForActiveLanguage();
+                        setState(() {
+                          _voiceDownloadPromptDismissed = true;
+                          _voiceAvailability = null;
+                        });
+                      },
+                      child: const Text(
+                        'Not Now / Use Fallback',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   void _restoreFromSession(ActiveLessonSession saved) {
@@ -487,15 +699,26 @@ class _LessonScreenState extends State<LessonScreen>
                                     ),
                                     IconButton(
                                       onPressed: () =>
-                                          widget.appState.audio.speak(v.spanish),
+                                          widget.appState.speakTargetText(
+                                        v.spanish,
+                                        wordId: v.id,
+                                        audioClip: v.audio,
+                                        lessonScopeKey: widget.lesson.id,
+                                      ),
                                       icon: const Icon(
                                         Icons.volume_up_rounded,
                                         color: AppColors.sky,
                                       ),
                                     ),
                                     IconButton(
-                                      onPressed: () => widget.appState.audio
-                                          .speak(v.spanish, slow: true),
+                                      onPressed: () =>
+                                          widget.appState.speakTargetText(
+                                        v.spanish,
+                                        slow: true,
+                                        wordId: v.id,
+                                        audioClip: v.audio,
+                                        lessonScopeKey: widget.lesson.id,
+                                      ),
                                       icon: const Text(
                                         '🐢',
                                         style: TextStyle(fontSize: 18),
@@ -506,8 +729,11 @@ class _LessonScreenState extends State<LessonScreen>
                                 if (v.exampleEs.isNotEmpty) ...[
                                   const Divider(height: 14),
                                   InkWell(
-                                    onTap: () => widget.appState.audio
-                                        .speak(v.exampleEs),
+                                    onTap: () =>
+                                        widget.appState.speakTargetText(
+                                      v.exampleEs,
+                                      lessonScopeKey: widget.lesson.id,
+                                    ),
                                     child: Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
@@ -1108,6 +1334,7 @@ class _LessonScreenState extends State<LessonScreen>
             ),
 
             _buildResumeChip(),
+            _buildLessonVoicePromptBanner(),
 
             Padding(
               padding: const EdgeInsets.fromLTRB(18, 2, 18, 6),
@@ -1650,6 +1877,7 @@ class _LessonScreenState extends State<LessonScreen>
               ),
 
             _buildResumeChip(),
+            _buildLessonVoicePromptBanner(),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 18),
               child: ResponsiveCenterContainer(
@@ -2115,7 +2343,10 @@ class _LessonScreenState extends State<LessonScreen>
             ? null
             : () {
                 if (isSpanishTile) {
-                  widget.appState.audio.speak(word);
+                  widget.appState.speakTargetText(
+                    word,
+                    lessonScopeKey: widget.lesson.id,
+                  );
                 }
                 setState(() => _selectedBankIndices.add(index));
               },
@@ -2225,8 +2456,10 @@ class _LessonScreenState extends State<LessonScreen>
                   child: WordHintTooltipCard(
                     hint: _wordBankHint!,
                     isNewWord: _wordBankHintIsNew,
-                    onSpeak: () =>
-                        widget.appState.audio.speak(_wordBankHint!.spanish),
+                    onSpeak: () => widget.appState.speakTargetText(
+                      _wordBankHint!.spanish,
+                      lessonScopeKey: widget.lesson.id,
+                    ),
                     onClose: () => setState(() => _wordBankHint = null),
                   ),
                 ),
@@ -2338,8 +2571,10 @@ class _LessonScreenState extends State<LessonScreen>
             child: WordHintTooltipCard(
               hint: _wordBankHint!,
               isNewWord: _wordBankHintIsNew,
-              onSpeak: () =>
-                  widget.appState.audio.speak(_wordBankHint!.spanish),
+              onSpeak: () => widget.appState.speakTargetText(
+                _wordBankHint!.spanish,
+                lessonScopeKey: widget.lesson.id,
+              ),
               onClose: () => setState(() => _wordBankHint = null),
             ),
           ),
@@ -2494,7 +2729,10 @@ class _LessonScreenState extends State<LessonScreen>
               onTap: _checked
                   ? null
                   : () {
-                      widget.appState.audio.speak(opt);
+                      widget.appState.speakTargetText(
+                        opt,
+                        lessonScopeKey: widget.lesson.id,
+                      );
                       setState(() => _selectedBlankOption = opt);
                     },
               child: Center(
@@ -2648,7 +2886,10 @@ class _LessonScreenState extends State<LessonScreen>
                 ),
                 const Spacer(),
                 IconButton(
-                  onPressed: () => widget.appState.audio.speak(ex.verb),
+                  onPressed: () => widget.appState.speakTargetText(
+                    ex.verb,
+                    lessonScopeKey: widget.lesson.id,
+                  ),
                   icon: const Icon(
                     Icons.volume_up_rounded,
                     color: AppColors.sky,
@@ -2784,7 +3025,10 @@ class _LessonScreenState extends State<LessonScreen>
               onTap: (_checked || used)
                   ? null
                   : () {
-                      widget.appState.audio.speak(choice);
+                      widget.appState.speakTargetText(
+                        choice,
+                        lessonScopeKey: widget.lesson.id,
+                      );
                       setState(() {
                         final target = _activeConjugationBlank ??
                             ex.blankIndices.firstWhere(

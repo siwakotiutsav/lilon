@@ -40,6 +40,7 @@ class AppState extends ChangeNotifier {
   CommunityRecordingEntry? _lastPlayedCommunityRecording;
   bool _autoCheckVoicesDaily = false;
   final Set<String> _dismissedVoiceBanners = {};
+  final Set<String> _declinedLessonVoicePromptLangs = {};
   final Set<String> _sessionVoiceSyncedLangs = {};
   final Set<String> _inFlightVoiceSyncLangs = {};
   final ValueNotifier<bool> isPlayingPronunciationNotifier =
@@ -110,7 +111,92 @@ class AppState extends ChangeNotifier {
 
   void setPreferCommunityVoice(bool prefer) {
     _preferCommunityVoice = prefer;
+    communityCatalog.setPreferCommunityVoice(prefer).catchError((_) {});
     notifyListeners();
+  }
+
+  bool isLessonVoicePromptDeclinedForActiveLanguage() =>
+      _declinedLessonVoicePromptLangs.contains(activeLanguageId);
+
+  void declineLessonVoicePromptForActiveLanguage() {
+    _declinedLessonVoicePromptLangs.add(activeLanguageId);
+    notifyListeners();
+  }
+
+  /// Collects canonical `vocab_id`s and target texts belonging to a specific
+  /// lesson so we can check/prioritize community voices strictly for that
+  /// lesson and active learning language.
+  ({Set<String> vocabIds, Set<String> texts}) _lessonVocabTargets(
+    CurriculumUnit unit,
+    Lesson lesson,
+  ) {
+    final ids = <String>{};
+    final texts = <String>{};
+    final cards = LessonVocabHelper.buildTeachCards(unit, lesson);
+    for (final c in cards) {
+      if (c.vocab.id.isNotEmpty) ids.add(c.vocab.id);
+      if (c.vocab.spanish.trim().isNotEmpty) texts.add(c.vocab.spanish.trim());
+    }
+    for (final ex in lesson.exercises) {
+      if (ex.vocabId.isNotEmpty) ids.add(ex.vocabId);
+      if (ex.audioText.trim().isNotEmpty) texts.add(ex.audioText.trim());
+      if (ex.correctAnswer.trim().isNotEmpty) {
+        texts.add(ex.correctAnswer.trim());
+      }
+    }
+    return (vocabIds: ids, texts: texts);
+  }
+
+  /// Non-blocking check when a learner selects/opens a Lesson: strictly
+  /// isolated to [activeLanguageId], checks if published community voice clips
+  /// are available and not yet cached on disk.
+  Future<LessonVoiceAvailability> checkMissingVoicesForLesson(
+    CurriculumUnit unit,
+    Lesson lesson,
+  ) async {
+    final langId = activeLanguageId;
+    if (!_preferCommunityVoice) return LessonVoiceAvailability.none;
+    if (_declinedLessonVoicePromptLangs.contains(langId)) {
+      return LessonVoiceAvailability.none;
+    }
+    if (!_isLoaded && !communityCatalog.hasCustomDirectoryResolver) {
+      return LessonVoiceAvailability.none;
+    }
+    try {
+      final targets = _lessonVocabTargets(unit, lesson);
+      return await communityCatalog.checkMissingVoicesForLesson(
+        languageId: langId,
+        dialectId: activeDialect.dialectId,
+        lessonVocabIds: targets.vocabIds,
+        lessonTexts: targets.texts,
+      );
+    } catch (_) {
+      return LessonVoiceAvailability.none;
+    }
+  }
+
+  /// Downloads missing verified community `.wav` clips strictly for
+  /// [activeLanguageId] (prioritizing the opened lesson's words first),
+  /// validating RIFF/WAVE + SHA-256 on every clip and refreshing playback
+  /// immediately without restarting the lesson.
+  Future<IncrementalSyncResult> downloadMissingVoicesForLesson(
+    CurriculumUnit unit,
+    Lesson lesson, {
+    void Function(int processed, int total)? onClipProgress,
+  }) async {
+    final langId = activeLanguageId;
+    _declinedLessonVoicePromptLangs.remove(langId);
+    final targets = _lessonVocabTargets(unit, lesson);
+    final res = await communityCatalog.downloadMissingVoicesForLesson(
+      languageId: langId,
+      priorityVocabIds: targets.vocabIds,
+      priorityTexts: targets.texts,
+      onClipProgress: onClipProgress,
+    );
+    await communityCatalog.loadLocalRecordings(langId);
+    _sessionVoiceSyncedLangs.add(langId);
+    notifyListeners();
+    return res;
   }
 
   Future<void> dismissCommunityVoiceBannerForActiveLanguage() async {
@@ -185,12 +271,16 @@ class AppState extends ChangeNotifier {
 
   void setCommunityVoiceMode(CommunityVoiceMode mode) {
     _communityVoiceMode = mode;
+    communityCatalog.setCommunityVoiceMode(mode).catchError((_) {});
     notifyListeners();
   }
 
   void setPreferredCommunityContributor(String? contributorId) {
     _preferredCommunityContributorId =
         (contributorId == null || contributorId.isEmpty) ? null : contributorId;
+    communityCatalog
+        .setPreferredCommunityContributorId(_preferredCommunityContributorId)
+        .catchError((_) {});
     notifyListeners();
   }
 
@@ -342,6 +432,11 @@ class AppState extends ChangeNotifier {
       await audio.init(locale: ttsLocale);
       await refreshAudioPacks();
       await refreshCommunityCatalog();
+      // Restore persisted voice override (defaults to Best Community Voice ON)
+      _preferCommunityVoice = await communityCatalog.getPreferCommunityVoice();
+      _communityVoiceMode = await communityCatalog.getCommunityVoiceMode();
+      _preferredCommunityContributorId =
+          await communityCatalog.getPreferredCommunityContributorId();
       _autoCheckVoicesDaily = await communityCatalog.getAutoCheckVoicesDaily();
       if (await communityCatalog.isVoiceBannerDismissed(activeLanguageId)) {
         _dismissedVoiceBanners.add(activeLanguageId);
@@ -362,10 +457,14 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Universal audio router honoring published offline community human
-  /// recordings first (using the exact same `playVerifiedLocalWav` path as
-  /// Preview / Voice Cache Inspector), then bundled offline WAV -> exact-
-  /// language Device TTS -> Unavailable.
+  /// Universal audio router honoring LILON v4.5.5 fallback chain:
+  ///   1. Verified Community `.wav` clip for exact `language` + `vocab_id`
+  ///      (via `playVerifiedLocalWav`, guarded by RIFF/WAVE + SHA-256 — any
+  ///      missing/corrupt clip or playback error immediately falls through!)
+  ///   2. Bundled offline WAV clip for exact `language` (validated PCM)
+  ///   3. Android / Device / Platform TTS (strictly exact-language only, or
+  ///      `sherpa-onnx` offline TTS if installed)
+  ///   4. Clear honest unavailable notice (never hiss, static, or silent click)
   Future<AudioPlaybackResult> speakTargetText(
     String text, {
     bool slow = false,
@@ -400,12 +499,14 @@ class AppState extends ChangeNotifier {
           lessonScopeKey: lessonScopeKey,
         );
         if (communityRec != null) {
-          final verifiedPath =
-              await communityCatalog.verifyOrRepairCachedClip(communityRec);
+          final allowRepair =
+              !_declinedLessonVoicePromptLangs.contains(activeLanguageId);
+          final verifiedPath = await communityCatalog.verifyOrRepairCachedClip(
+            communityRec,
+            allowNetworkRepair: allowRepair,
+          );
           if (verifiedPath != null) {
             try {
-              _lastPlayedCommunityRecording =
-                  communityRec.copyWith(localPath: verifiedPath);
               final effectiveSpeed = slow ? 0.75 : (speed ?? playbackSpeed);
               await audio.stopTtsOnly();
               // Identical single playback path shared with Preview / Voice Cache Inspector
@@ -415,6 +516,8 @@ class AppState extends ChangeNotifier {
                 vocabId: resolvedWordId ?? communityRec.wordId,
                 speed: effectiveSpeed,
               );
+              _lastPlayedCommunityRecording =
+                  communityRec.copyWith(localPath: verifiedPath);
               notifyListeners();
               return AudioPlaybackResult(
                 played: true,
@@ -427,9 +530,15 @@ class AppState extends ChangeNotifier {
             } catch (e) {
               debugPrint(
                 'LILON AudioPlay | source=$source vocab_id=${resolvedWordId ?? communityRec.wordId} '
-                'local_path=$verifiedPath byte_size=0 duration_ms=0 player_error=$e',
+                'local_path=$verifiedPath byte_size=0 duration_ms=0 player_error=$e (falling back)',
               );
             }
+          } else {
+            debugPrint(
+              'LILON AudioPlay | source=$source vocab_id=${resolvedWordId ?? communityRec.wordId} '
+              'local_path=${communityRec.localPath ?? "none"} byte_size=0 duration_ms=0 '
+              'player_error=community_clip_invalid_or_missing (falling back)',
+            );
           }
         } else {
           debugPrint(
@@ -446,6 +555,7 @@ class AppState extends ChangeNotifier {
         audioClip: audioClip,
         slow: slow,
         speed: speed,
+        preferDeviceTtsOverride: !_preferCommunityVoice,
       );
     } catch (e) {
       debugPrint('Audio playback error handled safely: $e');

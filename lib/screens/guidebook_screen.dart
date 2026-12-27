@@ -343,7 +343,10 @@ class GuidebookScreen extends StatelessWidget {
                       const SizedBox(height: 10),
                       ...table.rows.map((r) {
                         return InkWell(
-                          onTap: () => appState.audio.speak(r.form),
+                          onTap: () => appState.speakTargetText(
+                            r.form,
+                            source: 'guidebook',
+                          ),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(vertical: 7),
                             child: Row(

@@ -9,6 +9,7 @@ import 'package:record/record.dart';
 
 import '../models/language_models.dart';
 import '../utils/platform_support.dart';
+import '../utils/wav_audio_inspector.dart';
 import 'audio_playback_engine.dart';
 import 'google_android_tts_service.dart';
 import 'google_cloud_tts_service.dart';
@@ -638,43 +639,81 @@ class AudioService {
     }
   }
 
-  Future<AudioPlaybackResult?> _tryOpenSourceOffline({
-    required String cleaned,
+  /// Plays a bundled offline WAV clip ONLY if it belongs strictly to [langId]
+  /// and passes read-only `RIFF`/`WAVE` PCM validation. Any corrupt/missing
+  /// file or playback error immediately returns `null` so the caller falls
+  /// through cleanly to Device TTS / sherpa-onnx without hiss or silence.
+  Future<AudioPlaybackResult?> _tryBundledAudioClip({
     required String langId,
     required AudioClipMetadata? audioClip,
     required double effectiveSpeed,
   }) async {
-    // 4a. Pre-generated offline language audio pack WAV clip
-    if (audioClip != null &&
-        audioClip.audioAvailable &&
-        audioClip.audioPath != null &&
-        audioClip.audioPath!.isNotEmpty &&
-        audioClip.isSynthetic) {
-      final path = audioClip.audioPath!;
-      try {
-        if (path.startsWith('assets/')) {
-          await playbackEngine.playBundledAsset(path, speed: effectiveSpeed);
-        } else if (await File(path).exists()) {
-          await playbackEngine.playLocalFile(path, speed: effectiveSpeed);
-        } else {
-          throw FileSystemException('Missing audio clip', path);
-        }
-        final voiceId = audioClip.voiceIdentifier ?? audioClip.ttsModel ?? 'synthetic';
-        final label = 'Offline audio pack ($voiceId • awaiting native review)';
-        lastActiveProviderLabelNotifier.value = label;
-        return AudioPlaybackResult(
-          played: true,
-          source: AudioPlaybackSource.audioPackClip,
-          providerType: AudioVoiceProvider.openSourceTts,
-          voiceIdentifier: voiceId,
-          message: label,
-        );
-      } catch (e) {
-        debugPrint('Audio pack clip playback notice: $e');
-      }
+    if (audioClip == null ||
+        !audioClip.audioAvailable ||
+        audioClip.audioPath == null ||
+        audioClip.audioPath!.isEmpty) {
+      return null;
+    }
+    // Strict exact-language guard — never play another language's bundled clip!
+    if (audioClip.languageId.isNotEmpty && audioClip.languageId != langId) {
+      return null;
     }
 
-    // 4b. Installed language-specific offline sherpa-onnx neural TTS voice
+    final path = audioClip.audioPath!;
+    try {
+      if (path.startsWith('assets/')) {
+        if (playbackEngine.isUsingDeviceBackend) {
+          final byteData = await rootBundle.load(path);
+          final bytes = byteData.buffer.asUint8List(
+            byteData.offsetInBytes,
+            byteData.lengthInBytes,
+          );
+          WavAudioInspector.inspectBytes(bytes, path: path);
+        }
+        await playbackEngine.playBundledAsset(path, speed: effectiveSpeed);
+      } else {
+        final f = File(path);
+        if (!await f.exists()) {
+          throw FileSystemException('Missing bundled audio clip', path);
+        }
+        if (path.toLowerCase().endsWith('.wav')) {
+          WavAudioInspector.inspectFile(path);
+        }
+        await playbackEngine.playLocalFile(path, speed: effectiveSpeed);
+      }
+
+      if (audioClip.isVerifiedHumanRecording) {
+        lastActiveProviderLabelNotifier.value = 'Verified Native Recording';
+        return AudioPlaybackResult(
+          played: true,
+          source: AudioPlaybackSource.nativeRecording,
+          providerType: AudioVoiceProvider.humanRecording,
+          voiceIdentifier: audioClip.voiceIdentifier ?? audioClip.wordId,
+          message: 'Playing verified native recording',
+        );
+      }
+      final voiceId =
+          audioClip.voiceIdentifier ?? audioClip.ttsModel ?? 'bundled_offline';
+      final label = 'Offline audio pack ($voiceId)';
+      lastActiveProviderLabelNotifier.value = label;
+      return AudioPlaybackResult(
+        played: true,
+        source: AudioPlaybackSource.audioPackClip,
+        providerType: AudioVoiceProvider.openSourceTts,
+        voiceIdentifier: voiceId,
+        message: label,
+      );
+    } catch (e) {
+      debugPrint('Bundled offline WAV fallback notice ($langId / $path): $e');
+      return null;
+    }
+  }
+
+  Future<AudioPlaybackResult?> _tryOfflineSherpaTts({
+    required String cleaned,
+    required String langId,
+    required double effectiveSpeed,
+  }) async {
     final installedOfflineTts = await ttsModels.getInstalledModel(langId);
     if (installedOfflineTts != null) {
       try {
@@ -684,7 +723,8 @@ class AudioService {
           speed: effectiveSpeed,
         );
         await playbackEngine.playLocalFile(wavPath, speed: 1.0);
-        final label = 'Offline neural voice (${installedOfflineTts.spec.displayName})';
+        final label =
+            'Offline neural voice (${installedOfflineTts.spec.displayName})';
         lastActiveProviderLabelNotifier.value = label;
         return AudioPlaybackResult(
           played: true,
@@ -700,7 +740,36 @@ class AudioService {
     return null;
   }
 
-  /// Universal 5-tier multilingual pronunciation playback interface.
+  Future<AudioPlaybackResult?> _tryOpenSourceOffline({
+    required String cleaned,
+    required String langId,
+    required AudioClipMetadata? audioClip,
+    required double effectiveSpeed,
+  }) async {
+    final bundledRes = await _tryBundledAudioClip(
+      langId: langId,
+      audioClip: audioClip,
+      effectiveSpeed: effectiveSpeed,
+    );
+    if (bundledRes != null) return bundledRes;
+
+    return _tryOfflineSherpaTts(
+      cleaned: cleaned,
+      langId: langId,
+      effectiveSpeed: effectiveSpeed,
+    );
+  }
+
+  /// Universal multilingual pronunciation fallback router:
+  ///   1. Verified Community `.wav` clip (handled upstream by `AppState.speakTargetText`
+  ///      via `playVerifiedLocalWav`, falling straight into this method on miss/error)
+  ///   2. Bundled offline WAV clip for exact [languageId] (validated non-corrupt PCM)
+  ///   3. Android / Device / Platform TTS (exact language only, plus optional Cloud
+  ///      TTS or `sherpa-onnx` offline TTS if installed)
+  ///   4. Clear honest unavailable notice (never corrupt bytes, hiss, or silent click)
+  ///
+  /// When [preferDeviceTtsOverride] is true (explicit Settings override to force
+  /// Device TTS), Step 3 runs before synthetic bundled WAV clips.
   Future<AudioPlaybackResult> speakUniversal({
     required String text,
     String? languageId,
@@ -708,6 +777,7 @@ class AudioService {
     AudioClipMetadata? audioClip,
     double? speed,
     bool slow = false,
+    bool preferDeviceTtsOverride = false,
   }) async {
     final cleaned = text.trim();
     if (cleaned.isEmpty) {
@@ -729,35 +799,19 @@ class AudioService {
       // -----------------------------------------------------------------------
       // PRIORITY 1: Verified HUMAN_RECORDING (native speaker audio — always #1)
       // -----------------------------------------------------------------------
-      if (audioClip != null &&
-          audioClip.audioAvailable &&
-          audioClip.audioPath != null &&
-          audioClip.audioPath!.isNotEmpty &&
+      if (!preferDeviceTtsOverride &&
+          audioClip != null &&
           audioClip.isVerifiedHumanRecording) {
-        final path = audioClip.audioPath!;
-        try {
-          if (path.startsWith('assets/')) {
-            await playbackEngine.playBundledAsset(path, speed: effectiveSpeed);
-          } else if (await File(path).exists()) {
-            await playbackEngine.playLocalFile(path, speed: effectiveSpeed);
-          } else {
-            throw FileSystemException('Missing native recording', path);
-          }
-          lastActiveProviderLabelNotifier.value = 'Verified Native Recording';
-          return AudioPlaybackResult(
-            played: true,
-            source: AudioPlaybackSource.nativeRecording,
-            providerType: AudioVoiceProvider.humanRecording,
-            voiceIdentifier: audioClip.voiceIdentifier ?? audioClip.wordId,
-            message: 'Playing verified native recording',
-          );
-        } catch (e) {
-          debugPrint('Native recording playback notice: $e');
-        }
+        final nativeRes = await _tryBundledAudioClip(
+          langId: langId,
+          audioClip: audioClip,
+          effectiveSpeed: effectiveSpeed,
+        );
+        if (nativeRes != null) return nativeRes;
       }
 
       // -----------------------------------------------------------------------
-      // Configurable Speech Provider Priority Routing (Phase 9)
+      // Configurable Speech Provider Priority Routing
       // -----------------------------------------------------------------------
       if (pref == SpeechProviderPreference.openSourceOffline) {
         final openRes = await _tryOpenSourceOffline(
@@ -804,7 +858,16 @@ class AudioService {
         );
         if (openRes != null) return openRes;
       } else if (pref == SpeechProviderPreference.offlinePreferred) {
-        // Offline Google Android TTS first, then offline open-source WAV / sherpa-onnx (zero Cloud calls!)
+        // Offline Bundled WAV -> Offline Google Android TTS -> Offline sherpa-onnx
+        if (!preferDeviceTtsOverride) {
+          final bundledRes = await _tryBundledAudioClip(
+            langId: langId,
+            audioClip: audioClip,
+            effectiveSpeed: effectiveSpeed,
+          );
+          if (bundledRes != null) return bundledRes;
+        }
+
         final androidRes = await _tryGoogleAndroidTts(
           cleaned: cleaned,
           langId: langId,
@@ -823,8 +886,18 @@ class AudioService {
         );
         if (openRes != null) return openRes;
       } else {
-        // AUTOMATIC (Default Phase 9 Order):
-        // 2. Validated Google Android TTS -> 3. Optional Google Cloud TTS -> 4. Open-Source Offline TTS
+        // AUTOMATIC (v4.5.5 Seamless Fallback Order):
+        // Step 2: Bundled offline WAV clip for exact language (validated non-corrupt)
+        if (!preferDeviceTtsOverride) {
+          final bundledRes = await _tryBundledAudioClip(
+            langId: langId,
+            audioClip: audioClip,
+            effectiveSpeed: effectiveSpeed,
+          );
+          if (bundledRes != null) return bundledRes;
+        }
+
+        // Step 3: Android / Device / Platform TTS (exact language only)
         final androidRes = await _tryGoogleAndroidTts(
           cleaned: cleaned,
           langId: langId,
@@ -843,13 +916,23 @@ class AudioService {
         );
         if (cloudRes != null) return cloudRes;
 
-        final openRes = await _tryOpenSourceOffline(
+        // If user forced Device TTS and Device/Cloud TTS were unavailable, still
+        // gracefully check bundled offline WAV & sherpa-onnx before giving up
+        if (preferDeviceTtsOverride) {
+          final bundledRes = await _tryBundledAudioClip(
+            langId: langId,
+            audioClip: audioClip,
+            effectiveSpeed: effectiveSpeed,
+          );
+          if (bundledRes != null) return bundledRes;
+        }
+
+        final sherpaRes = await _tryOfflineSherpaTts(
           cleaned: cleaned,
           langId: langId,
-          audioClip: audioClip,
           effectiveSpeed: effectiveSpeed,
         );
-        if (openRes != null) return openRes;
+        if (sherpaRes != null) return sherpaRes;
       }
 
       // -----------------------------------------------------------------------

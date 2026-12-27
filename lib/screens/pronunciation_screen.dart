@@ -214,7 +214,10 @@ class PronunciationScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   InkWell(
-                    onTap: () => appState.audio.speak(r['example']!),
+                    onTap: () => appState.speakTargetText(
+                      r['example']!,
+                      source: 'pronunciation',
+                    ),
                     borderRadius: BorderRadius.circular(10),
                     child: Container(
                       padding: const EdgeInsets.symmetric(
@@ -347,7 +350,7 @@ class _SoundCard extends StatelessWidget {
                 return TactileTile(
                   onTap: () {
                     appState.hapticLight();
-                    appState.audio.speak(word);
+                    appState.speakTargetText(word, source: 'pronunciation');
                   },
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
@@ -369,7 +372,11 @@ class _SoundCard extends StatelessWidget {
                       GestureDetector(
                         onTap: () {
                           appState.hapticLight();
-                          appState.audio.speak(word, slow: true);
+                          appState.speakTargetText(
+                            word,
+                            slow: true,
+                            source: 'pronunciation',
+                          );
                         },
                         child: const Text('🐢', style: TextStyle(fontSize: 13)),
                       ),

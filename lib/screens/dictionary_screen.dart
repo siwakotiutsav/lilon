@@ -56,6 +56,7 @@ class _DictionaryScreenState extends State<DictionaryScreen> {
       slow: slow,
       wordId: wordId,
       audioClip: audioClip,
+      source: 'dictionary',
     );
     if (mounted) setState(() {});
     if (!res.played && context.mounted) {

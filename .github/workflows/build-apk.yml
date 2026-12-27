@@ -313,10 +313,10 @@ jobs:
             - **macOS (Installer):** `lilon-${{ needs.validate-and-test.outputs.tag }}-macos.dmg` *(ad-hoc signed for Apple Silicon: right-click → **Open** or `xattr -dr com.apple.quarantine /Applications/LILON.app` — see `INSTALL.md`)*
             - **Integrity Verification:** `SHA256SUMS.txt` *(verify every installer is authentic from `siwakotiutsav/lilon`)*
 
-            ### What's New in v4.5.4
-            - **Unified Lesson & Preview Playback Path (`playVerifiedLocalWav`):** Lessons, Quizzes, Flashcards, Dictionary, and Preview / Voice Cache Inspector now all call the exact same `audioplayers` helper (`DeviceFileSource(localPath)` + `ReleaseMode.stop` + `volume: 1.0`), playing the unmodified, full-length `.wav` file directly (removed the separate Windows `PlaySoundW` path and fixed disk hydration so Lessons always find cached community clips even before opening Voice Packs).
-            - **Zero End-of-Clip Truncation & Android Silent-Playback Fix:** Added Android `AudioContext` (`speech` / `media` / `gainTransientMayDuck`), clean `onPlayerComplete` tracking without premature `stop()` or timer cutoffs, and passed explicit `wordId` on Quiz audio prompt buttons.
-            - **One-Line Diagnostic Log:** Every playback logs `LILON AudioPlay | source=lesson|preview vocab_id=... local_path=... byte_size=... duration_ms=... player_error=...`.
+            ### What's New in v4.5.5
+            - **Default Community Voice Everywhere:** Automatically defaults to the highest-rated community human voice across Lessons, Quizzes, Flashcards, Dictionary, Guidebook, and Hints with zero manual setup, while keeping persistent Settings overrides (Device TTS or specific contributor).
+            - **Non-Blocking Lesson Voice Download Prompt:** Opening a lesson checks strictly the active learning language and offers a compact banner (*"Community voices are available for this lesson (X clips). Download now for real human pronunciation?"*) with **Download Now** (live progress bar + `RIFF`/`WAVE` & `sha256` verification + instant playback refresh without restarting the lesson) and **Not Now / Use Fallback**.
+            - **Seamless Automatic Fallback (Zero Hiss / Zero Silence):** Enforces `Verified Community .wav (playVerifiedLocalWav) → Bundled offline WAV (exact language, validated PCM) → Android / Device / Platform TTS (exact language only, or sherpa-onnx) → Clear honest notice`, guarding against corrupt/missing files so they never play hiss or silence.
             - Built from commit `${{ github.sha }}`
           files: dist/*
           make_latest: true

@@ -267,6 +267,8 @@ class AudioPlaybackEngine {
   AudioPlaybackEngine({AudioPlayerBackend? backend})
       : _backend = backend ?? DeviceAudioPlayerBackend();
 
+  bool get isUsingDeviceBackend => _backend is DeviceAudioPlayerBackend;
+
   Future<void> _enqueue(
     int token,
     Future<void> Function() action,

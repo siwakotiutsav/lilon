@@ -141,6 +141,42 @@ class CachedVoiceAuditionItem {
   bool get isPlayable => exists && validationError == null && fileSizeBytes > 44;
 }
 
+/// Result of checking whether community voice clips are available to download
+/// for a specific opened lesson / active language (strictly language-isolated).
+class LessonVoiceAvailability {
+  final String languageId;
+  final int missingForLessonCount;
+  final int missingForLanguageCount;
+  final int totalPublishedForLanguage;
+  final int installedForLanguageCount;
+
+  const LessonVoiceAvailability({
+    required this.languageId,
+    required this.missingForLessonCount,
+    required this.missingForLanguageCount,
+    required this.totalPublishedForLanguage,
+    required this.installedForLanguageCount,
+  });
+
+  static const LessonVoiceAvailability none = LessonVoiceAvailability(
+    languageId: '',
+    missingForLessonCount: 0,
+    missingForLanguageCount: 0,
+    totalPublishedForLanguage: 0,
+    installedForLanguageCount: 0,
+  );
+
+  /// Exact clip count to present in the non-blocking lesson download banner.
+  /// Prefers lesson-specific missing clips; falls back to language-level
+  /// missing clips when the active language has published voices but 0 cached yet.
+  int get promptClipCount => missingForLessonCount > 0
+      ? missingForLessonCount
+      : (installedForLanguageCount == 0 ? missingForLanguageCount : 0);
+
+  bool get hasDownloadableVoices => promptClipCount > 0;
+  bool get isLessonSpecific => missingForLessonCount > 0;
+}
+
 class ManualVoiceUpdateResult {
   final int newlyDownloadedCount;
   final int alreadyCachedCount;
@@ -179,6 +215,7 @@ class CommunityCatalogService {
   final Set<String> _flaggedRecordingIds = {};
   final Set<String> _flaggedContributorIds = {};
   final Map<String, ScoredCommunityEntry> _feedbackScores = {};
+  final Map<String, List<CommunityRecordingEntry>> _remoteManifestCache = {};
 
   CommunityCatalogService({
     this.masterCatalogUrl = defaultMasterCatalogUrl,
@@ -296,6 +333,46 @@ class CommunityCatalogService {
     await _writeSyncStateMap(map);
   }
 
+  /// Persisted voice preference — defaults to `true` (Community Voice Best /
+  /// Highest-Rated) for every user unless explicitly overridden in Settings.
+  Future<bool> getPreferCommunityVoice() async {
+    final map = await _readSyncStateMap();
+    return (map['prefer_community_voice'] as bool?) ?? true;
+  }
+
+  Future<void> setPreferCommunityVoice(bool prefer) async {
+    final map = await _readSyncStateMap();
+    map['prefer_community_voice'] = prefer;
+    await _writeSyncStateMap(map);
+  }
+
+  Future<CommunityVoiceMode> getCommunityVoiceMode() async {
+    final map = await _readSyncStateMap();
+    return CommunityVoiceMode.fromId(map['community_voice_mode'] as String?);
+  }
+
+  Future<void> setCommunityVoiceMode(CommunityVoiceMode mode) async {
+    final map = await _readSyncStateMap();
+    map['community_voice_mode'] = mode.id;
+    await _writeSyncStateMap(map);
+  }
+
+  Future<String?> getPreferredCommunityContributorId() async {
+    final map = await _readSyncStateMap();
+    final id = (map['preferred_community_contributor_id'] as String?)?.trim();
+    return (id == null || id.isEmpty) ? null : id;
+  }
+
+  Future<void> setPreferredCommunityContributorId(String? contributorId) async {
+    final map = await _readSyncStateMap();
+    if (contributorId == null || contributorId.trim().isEmpty) {
+      map.remove('preferred_community_contributor_id');
+    } else {
+      map['preferred_community_contributor_id'] = contributorId.trim();
+    }
+    await _writeSyncStateMap(map);
+  }
+
   Future<bool> isVoiceBannerDismissed(String languageId) async {
     final map = await _readSyncStateMap();
     final dismissed =
@@ -327,8 +404,13 @@ class CommunityCatalogService {
 
   /// Verifies a cached community `.wav` clip's RIFF/WAVE header and optional
   /// SHA-256 digest right before playback. If the clip is missing on disk or
-  /// fails validation, downloads & caches it cleanly from `audioUrl`.
-  Future<String?> verifyOrRepairCachedClip(CommunityRecordingEntry rec) async {
+  /// fails validation, deletes any corrupt file and (when [allowNetworkRepair]
+  /// is true) attempts a fast re-download from `audioUrl`. Never returns a
+  /// corrupt or unverified path!
+  Future<String?> verifyOrRepairCachedClip(
+    CommunityRecordingEntry rec, {
+    bool allowNetworkRepair = true,
+  }) async {
     final root = await _rootDir();
     final targetPath = (rec.localPath != null && rec.localPath!.isNotEmpty)
         ? rec.localPath!
@@ -349,16 +431,16 @@ class CommunityCatalogService {
     }
     if (valid) return targetPath;
 
-    // Delete corrupt cached file and re-download cleanly if audioUrl is available
+    // Delete corrupt cached file immediately so corrupt bytes are NEVER played
     try {
       if (await file.exists()) await file.delete();
     } catch (_) {}
 
-    if (rec.audioUrl.isEmpty) return null;
+    if (!allowNetworkRepair || rec.audioUrl.isEmpty) return null;
     try {
       final resp = await _http
           .get(Uri.parse(rec.audioUrl))
-          .timeout(const Duration(seconds: 15));
+          .timeout(const Duration(seconds: 5));
       if (resp.statusCode != 200) return null;
       final bytes = resp.bodyBytes;
       WavAudioInspector.inspectBytes(bytes, path: targetPath);
@@ -383,6 +465,140 @@ class CommunityCatalogService {
     } catch (_) {
       return null;
     }
+  }
+
+  /// Checks whether published community voice clips exist for [languageId]
+  /// (strictly isolated to [languageId] ONLY — never touches other languages)
+  /// that are not yet validly cached on disk for the opened lesson.
+  Future<LessonVoiceAvailability> checkMissingVoicesForLesson({
+    required String languageId,
+    required String dialectId,
+    Set<String> lessonVocabIds = const {},
+    Set<String> lessonTexts = const {},
+    bool forceRefreshManifest = false,
+  }) async {
+    if (languageId.isEmpty) return LessonVoiceAvailability.none;
+    final local = await loadLocalRecordings(languageId);
+    final validCachedIds = <String>{};
+    for (final rec in local) {
+      if (rec.languageId != languageId || !rec.isEligibleForPlayback) continue;
+      final lp = rec.localPath;
+      if (lp == null || lp.isEmpty) continue;
+      final f = File(lp);
+      if (!f.existsSync()) continue;
+      try {
+        WavAudioInspector.inspectFile(lp);
+        validCachedIds.add(rec.recordingId);
+      } catch (_) {}
+    }
+
+    MasterLanguageCatalog? catalog = _cachedCatalog;
+    try {
+      catalog ??= await fetchMasterCatalog(forceRefresh: false);
+    } catch (_) {
+      catalog = _cachedCatalog;
+    }
+    final summary = catalog?.byLanguageId(languageId);
+    if (summary == null || summary.publishedRecordingCount <= 0) {
+      return LessonVoiceAvailability(
+        languageId: languageId,
+        missingForLessonCount: 0,
+        missingForLanguageCount: 0,
+        totalPublishedForLanguage: 0,
+        installedForLanguageCount: validCachedIds.length,
+      );
+    }
+
+    List<CommunityRecordingEntry>? remoteEntries =
+        forceRefreshManifest ? null : _remoteManifestCache[languageId];
+    if (remoteEntries == null && summary.pronunciationsManifestUrl.isNotEmpty) {
+      try {
+        final resp = await _http
+            .get(Uri.parse(summary.pronunciationsManifestUrl))
+            .timeout(const Duration(seconds: 8));
+        if (resp.statusCode == 200) {
+          final manifestJson = jsonDecode(resp.body) as Map<String, dynamic>;
+          remoteEntries = CommunityRecordingEntry.deduplicateAndRank(
+            (manifestJson['recordings'] as List<dynamic>? ?? const [])
+                .map(
+                  (e) => CommunityRecordingEntry.fromJson(
+                    e as Map<String, dynamic>,
+                  ),
+                )
+                .where(
+                  (e) =>
+                      e.languageId == languageId &&
+                      e.isEligibleForPlayback &&
+                      e.audioUrl.isNotEmpty,
+                )
+                .toList(),
+          );
+          _remoteManifestCache[languageId] = remoteEntries;
+        }
+      } catch (_) {
+        // Offline or unreachable — fall back gracefully without blocking lesson UI
+      }
+    }
+
+    if (remoteEntries == null || remoteEntries.isEmpty) {
+      final fallbackMissing =
+          math.max(0, summary.publishedRecordingCount - validCachedIds.length);
+      return LessonVoiceAvailability(
+        languageId: languageId,
+        missingForLessonCount: 0,
+        missingForLanguageCount: fallbackMissing,
+        totalPublishedForLanguage: summary.publishedRecordingCount,
+        installedForLanguageCount: validCachedIds.length,
+      );
+    }
+
+    final normLessonTexts = lessonTexts
+        .map(_normalizeMatchText)
+        .where((s) => s.isNotEmpty)
+        .toSet();
+    final missingLanguage = <CommunityRecordingEntry>[];
+    final missingLesson = <CommunityRecordingEntry>[];
+    for (final rec in remoteEntries) {
+      if (rec.languageId != languageId) continue;
+      if (validCachedIds.contains(rec.recordingId)) continue;
+      missingLanguage.add(rec);
+      final dialectMatches =
+          dialectId.isEmpty || rec.dialectId.isEmpty || rec.dialectId == dialectId;
+      if (!dialectMatches) continue;
+      final idMatch =
+          rec.wordId.isNotEmpty && lessonVocabIds.contains(rec.wordId);
+      final textMatch = rec.text.isNotEmpty &&
+          normLessonTexts.contains(_normalizeMatchText(rec.text));
+      if (idMatch || textMatch) {
+        missingLesson.add(rec);
+      }
+    }
+
+    return LessonVoiceAvailability(
+      languageId: languageId,
+      missingForLessonCount: missingLesson.length,
+      missingForLanguageCount: missingLanguage.length,
+      totalPublishedForLanguage: remoteEntries.length,
+      installedForLanguageCount: validCachedIds.length,
+    );
+  }
+
+  /// Downloads missing SHA-256 & RIFF/WAVE-verified community clips strictly
+  /// for [languageId], prioritizing [priorityVocabIds]/[priorityTexts] first so
+  /// the opened lesson gets real human pronunciation immediately without
+  /// restarting the lesson.
+  Future<IncrementalSyncResult> downloadMissingVoicesForLesson({
+    required String languageId,
+    Set<String> priorityVocabIds = const {},
+    Set<String> priorityTexts = const {},
+    void Function(int processed, int total)? onClipProgress,
+  }) async {
+    return syncLanguageAudioIncremental(
+      languageId,
+      priorityVocabIds: priorityVocabIds,
+      priorityTexts: priorityTexts,
+      onClipProgress: onClipProgress,
+    );
   }
 
   Future<DateTime?> getLastDailyVoiceCheckAt() async {
@@ -1028,6 +1244,8 @@ class CommunityCatalogService {
   Future<IncrementalSyncResult> syncLanguageAudioIncremental(
     String languageId, {
     String? manifestUrlOverride,
+    Set<String> priorityVocabIds = const {},
+    Set<String> priorityTexts = const {},
     void Function(int processed, int total)? onClipProgress,
   }) async {
     final catalog = _cachedCatalog ?? await fetchMasterCatalog();
@@ -1057,13 +1275,35 @@ class CommunityCatalogService {
     final manifestJson = jsonDecode(resp.body) as Map<String, dynamic>;
     final audioVersion =
         (manifestJson['audio_pack_version'] as String?) ?? '1.0.0';
-    final remoteEntries = CommunityRecordingEntry.deduplicateAndRank(
+    var remoteEntries = CommunityRecordingEntry.deduplicateAndRank(
       (manifestJson['recordings'] as List<dynamic>? ?? const [])
           .map((e) => CommunityRecordingEntry.fromJson(e as Map<String, dynamic>))
           // Strictly isolate by active languageId — never download or cache another language!
           .where((e) => e.languageId == languageId && e.isEligibleForPlayback)
           .toList(),
     );
+    _remoteManifestCache[languageId] = remoteEntries;
+
+    if (priorityVocabIds.isNotEmpty || priorityTexts.isNotEmpty) {
+      final normPriorityTexts = priorityTexts
+          .map(_normalizeMatchText)
+          .where((s) => s.isNotEmpty)
+          .toSet();
+      final high = <CommunityRecordingEntry>[];
+      final rest = <CommunityRecordingEntry>[];
+      for (final rec in remoteEntries) {
+        final isPri = (rec.wordId.isNotEmpty &&
+                priorityVocabIds.contains(rec.wordId)) ||
+            (rec.text.isNotEmpty &&
+                normPriorityTexts.contains(_normalizeMatchText(rec.text)));
+        if (isPri) {
+          high.add(rec);
+        } else {
+          rest.add(rec);
+        }
+      }
+      remoteEntries = [...high, ...rest];
+    }
 
     final root = await _rootDir();
     final audioDir = Directory(p.join(root.path, languageId, 'clips'));
