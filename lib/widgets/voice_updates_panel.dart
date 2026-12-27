@@ -102,16 +102,19 @@ class _VoiceUpdatesPanelState extends State<VoiceUpdatesPanel> {
     });
     try {
       await appState.audio.stopTtsOnly();
-      await appState.audio.playbackEngine.playLocalFile(
-        item.localPath,
+      // Uses the EXACT same unified playback helper as Lessons & Flashcards!
+      final info = await appState.audio.playbackEngine.playVerifiedLocalWav(
+        localPath: item.localPath,
+        source: 'preview',
+        vocabId: item.recording.wordId,
         speed: 1.0,
       );
       if (!mounted) return;
       setState(() {
         _auditionStatus =
             'Played ${item.recording.wordId} ("${item.recording.text}") • '
-            '${(item.fileSizeBytes / 1024).toStringAsFixed(1)} KB, '
-            '${item.sampleRate}Hz, ${item.durationSeconds.toStringAsFixed(2)}s';
+            '${(info.fileSizeBytes / 1024).toStringAsFixed(1)} KB, '
+            '${info.sampleRate}Hz, ${info.durationSeconds.toStringAsFixed(2)}s';
       });
     } catch (e) {
       if (!mounted) return;

@@ -16,6 +16,11 @@ LILON (*working brand name pending final trademark clearance*) is a **noncommerc
 
 ---
 
+## Unified Raw `audioplayers` Playback (Lessons = Preview), Full-Clip Completion & Android AudioContext Fix (v4.5.4)
+- **One Exact Playback Path Everywhere (`AudioPlaybackEngine.playVerifiedLocalWav`):** Unified Preview / Voice Cache Inspector, Lessons, Quizzes, Flashcards, and Dictionary onto a single `audioplayers` helper passing the unmodified, full-length downloaded `.wav` via `DeviceFileSource(localPath)` with `ReleaseMode.stop` and `volume: 1.0` (removed the separate Windows `PlaySoundW` branch and fixed `AppState.speakTargetText` / `refreshCommunityCatalog` to always hydrate cached `.wav` files from disk before lookup so Lessons always resolve the exact same cached files as Preview).
+- **Zero End-of-Clip Truncation & Android Audio Fix:** Configured Android `AudioContext` (`AndroidContentType.speech` + `AndroidUsageType.media` + `AndroidAudioFocus.gainTransientMayDuck`), tracked natural playback completion via `onPlayerComplete` without redundant `stop()` calls or premature timers, and routed Quiz audio prompt buttons with explicit `wordId`.
+- **One-Line Playback Diagnostic Log:** Every Play logs `LILON AudioPlay | source=lesson|preview vocab_id=... local_path=... byte_size=... duration_ms=... player_error=...`.
+
 ## Native Windows WAV Fix, Voice Cache Audition Inspector, Strict Per-Language Sync & On-Demand Lesson Audio (v4.5.3)
 - **Fixed Silent / Fraction-Second Community `.wav` Playback (`WindowsNativeWavPlayer`, `DeviceAudioPlayerBackend`, `WavAudioInspector`):**
   - On Windows (`1.0x` `.wav` clips), plays unmodified PCM `.wav` files directly through native `winmm.dll` (`PlaySoundW`), completely bypassing `audioplayers_windows` / Windows MediaFoundation `IMFMediaEngine` silent-click & `seek(0)` stall bugs.

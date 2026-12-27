@@ -313,11 +313,10 @@ jobs:
             - **macOS (Installer):** `lilon-${{ needs.validate-and-test.outputs.tag }}-macos.dmg` *(ad-hoc signed for Apple Silicon: right-click → **Open** or `xattr -dr com.apple.quarantine /Applications/LILON.app` — see `INSTALL.md`)*
             - **Integrity Verification:** `SHA256SUMS.txt` *(verify every installer is authentic from `siwakotiutsav/lilon`)*
 
-            ### What's New in v4.5.3
-            - **Fixed Silent / Fraction-Second Community `.wav` Playback:** Added zero-dependency native Windows `winmm.dll` (`PlaySoundW`) playback for unmodified `1.0x` `.wav` files (eliminating Windows MediaFoundation `IMFMediaEngine` silent clicks), removed stalling `seek(Duration.zero)` on `audioplayers`, enforced `ReleaseMode.stop` + `volume: 1.0`, stopped TTS without double-stopping `AudioPlayer`, and added full WAV + `AudioPlayer` state/log diagnostics.
-            - **Voice Cache & Audition Inspector:** Added **"Browse / Test Downloaded Voices"** inside **Voice Packs & Updates** so learners can inspect (`vocab_id`, word, contributor, KB, sample rate, duration) and directly play every cached `.wav` clip for their active language.
-            - **Strict Per-Language Voice Isolation & On-Demand Lesson Audio:** Voice downloads, daily syncs, UI clip counts, and automatic lesson-open voice checks strictly fetch and cache clips **only for the currently active learning language**.
-            - **Strict Automatic Community Voice Priority:** Automatically plays the highest-rated verified/community human voice first (downloading on demand if available in the active language manifest) before falling back to bundled offline WAV → exact-language Device TTS → honest unavailable notice.
+            ### What's New in v4.5.4
+            - **Unified Lesson & Preview Playback Path (`playVerifiedLocalWav`):** Lessons, Quizzes, Flashcards, Dictionary, and Preview / Voice Cache Inspector now all call the exact same `audioplayers` helper (`DeviceFileSource(localPath)` + `ReleaseMode.stop` + `volume: 1.0`), playing the unmodified, full-length `.wav` file directly (removed the separate Windows `PlaySoundW` path and fixed disk hydration so Lessons always find cached community clips even before opening Voice Packs).
+            - **Zero End-of-Clip Truncation & Android Silent-Playback Fix:** Added Android `AudioContext` (`speech` / `media` / `gainTransientMayDuck`), clean `onPlayerComplete` tracking without premature `stop()` or timer cutoffs, and passed explicit `wordId` on Quiz audio prompt buttons.
+            - **One-Line Diagnostic Log:** Every playback logs `LILON AudioPlay | source=lesson|preview vocab_id=... local_path=... byte_size=... duration_ms=... player_error=...`.
             - Built from commit `${{ github.sha }}`
           files: dist/*
           make_latest: true

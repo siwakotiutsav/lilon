@@ -7,7 +7,6 @@ import 'package:path/path.dart' as p;
 
 import '../utils/platform_support.dart';
 import '../utils/wav_audio_inspector.dart';
-import '../utils/windows_wav_player.dart';
 
 /// Injectable backend interface for local & bundled audio file playback
 /// (separate from TTS and ASR engines).
@@ -18,72 +17,113 @@ abstract class AudioPlayerBackend {
   Future<void> dispose();
 }
 
-/// Production cross-platform implementation for unmodified full-length audio
-/// playback across Windows, Android, macOS, and Linux.
+/// Unified cross-platform `audioplayers` backend shared identically by
+/// Preview / Voice Cache Inspector, Lessons, Quizzes, Flashcards & Dictionary.
 ///
-/// Key guarantees:
-/// - Strictly read-only RIFF/WAVE validation & full diagnostic logging
-///   (`resolved_file_path`, `exists`, `byte_size`, `first_12_bytes`,
-///   `sample_rate`, `channels`, `bits_per_sample`, `duration`) before playback.
-/// - On Windows at default `1.0x` speed for `.wav` files, plays directly via
-///   native `winmm.dll` (`PlaySoundW`) to completely bypass Windows
-///   MediaFoundation `IMFMediaEngine` silent-click/16kHz-truncation bugs.
-/// - On Android, macOS, Linux (and variable-speed playback on Windows), uses
-///   `audioplayers` with `ReleaseMode.stop`, explicit `volume: 1.0`, NO
-///   stalling `seek(Duration.zero)` after `setSource`, and attached
-///   `onPlayerStateChanged` / `onPlayerComplete` / `onLog` diagnostic callbacks.
+/// Full-duration & zero-truncation guarantees (Windows, Android, macOS, Linux):
+/// - Always passes the exact unmodified, full-length downloaded `.wav` file
+///   directly via `DeviceFileSource(localPath)`.
+/// - Sets `ReleaseMode.stop` and `volume: 1.0` once on initialization, and
+///   configures Android `AudioContext` (`AndroidContentType.speech` +
+///   `AndroidUsageType.media`) so Android plays aloud cleanly without silence.
+/// - Never cuts off or stops playback on a timer or UI rebuild; waits cleanly
+///   for native `onPlayerComplete` before marking playback idle.
+/// - Never calls `setPlaybackRate` before `setSource`, never stalls on
+///   `seek(Duration.zero)`, and never mutates or resamples audio bytes.
 class DeviceAudioPlayerBackend implements AudioPlayerBackend {
   AudioPlayer? _player;
   StreamSubscription<PlayerState>? _stateSub;
   StreamSubscription<void>? _completeSub;
   StreamSubscription<String>? _logSub;
+  Completer<void>? _activePlaybackCompleter;
   bool _isActive = false;
   int _playEpoch = 0;
+
+  bool get isPlaying => _isActive;
+
+  /// Optional future that resolves when the current native clip emits
+  /// `onPlayerComplete` (or is intentionally stopped by a newer request).
+  Future<void> get currentPlaybackCompletion =>
+      _activePlaybackCompleter?.future ?? Future<void>.value();
 
   Future<AudioPlayer> _ensurePlayer() async {
     if (_player != null) return _player!;
     final created = AudioPlayer();
+
     _stateSub = created.onPlayerStateChanged.listen((state) {
       debugPrint('LILON AudioPlayer state -> $state');
       if (state == PlayerState.completed || state == PlayerState.stopped) {
         _isActive = false;
+        if (_activePlaybackCompleter != null &&
+            !_activePlaybackCompleter!.isCompleted) {
+          _activePlaybackCompleter!.complete();
+        }
       }
     });
     _completeSub = created.onPlayerComplete.listen((_) {
-      debugPrint('LILON AudioPlayer complete');
+      debugPrint('LILON AudioPlayer onPlayerComplete');
       _isActive = false;
+      if (_activePlaybackCompleter != null &&
+          !_activePlaybackCompleter!.isCompleted) {
+        _activePlaybackCompleter!.complete();
+      }
     });
     _logSub = created.onLog.listen((msg) {
       debugPrint('LILON AudioPlayer log -> $msg');
     });
+
     try {
       await created
           .setReleaseMode(ReleaseMode.stop)
           .timeout(const Duration(seconds: 2));
       await created.setVolume(1.0).timeout(const Duration(seconds: 2));
+      if (PlatformSupport.isAndroid) {
+        await created
+            .setAudioContext(
+              AudioContext(
+                android: const AudioContextAndroid(
+                  isSpeakerphoneOn: false,
+                  stayAwake: false,
+                  contentType: AndroidContentType.speech,
+                  usageType: AndroidUsageType.media,
+                  audioFocus: AndroidAudioFocus.gainTransientMayDuck,
+                ),
+              ),
+            )
+            .timeout(const Duration(seconds: 2));
+      }
     } catch (e) {
-      debugPrint('Audio init config notice: $e');
+      debugPrint('LILON AudioPlayer init config notice: $e');
     }
+
     _player = created;
     return created;
   }
 
-  Future<void> _safeStopInternal() async {
-    if (PlatformSupport.isWindows) {
-      WindowsNativeWavPlayer.stop();
+  void _completePendingTracker() {
+    if (_activePlaybackCompleter != null &&
+        !_activePlaybackCompleter!.isCompleted) {
+      _activePlaybackCompleter!.complete();
     }
+    _activePlaybackCompleter = null;
+  }
+
+  Future<void> _safeStopInternal() async {
     final player = _player;
     if (player == null) return;
-    if (!_isActive && PlatformSupport.isDesktop) {
+    // Never send a redundant stop() once the previous clip finished naturally
+    if (!_isActive) {
+      _completePendingTracker();
       return;
     }
     try {
       await player.stop().timeout(const Duration(seconds: 2));
     } catch (e) {
-      debugPrint('Audio stop notice: $e');
+      debugPrint('LILON AudioPlayer stop notice: $e');
       await _resetPlayerSafely();
     } finally {
       _isActive = false;
+      _completePendingTracker();
     }
   }
 
@@ -94,9 +134,10 @@ class DeviceAudioPlayerBackend implements AudioPlayerBackend {
     _stateSub = null;
     _completeSub = null;
     _logSub = null;
+    _isActive = false;
+    _completePendingTracker();
     final stale = _player;
     _player = null;
-    _isActive = false;
     if (stale == null) return;
     try {
       await stale.dispose().timeout(const Duration(seconds: 2));
@@ -108,16 +149,11 @@ class DeviceAudioPlayerBackend implements AudioPlayerBackend {
     final token = ++_playEpoch;
     final normalizedPath = p.normalize(File(filePath).absolute.path);
     final file = File(normalizedPath);
-    final exists = await file.exists();
-    if (!exists) {
-      debugPrint('LILON Audio ERROR -> path=$normalizedPath exists=false');
+    if (!await file.exists()) {
       throw FileSystemException('Audio file not found', normalizedPath);
     }
     final size = await file.length();
     if (size < 44) {
-      debugPrint(
-        'LILON Audio ERROR -> path=$normalizedPath exists=true bytes=$size (<44)',
-      );
       throw FileSystemException(
         'Audio file is empty or corrupted ($size bytes)',
         normalizedPath,
@@ -126,13 +162,8 @@ class DeviceAudioPlayerBackend implements AudioPlayerBackend {
 
     final isWav = normalizedPath.toLowerCase().endsWith('.wav');
     if (isWav) {
-      // Strictly read-only RIFF/WAVE validation & full diagnostic log
-      final info = WavAudioInspector.inspectFile(normalizedPath);
-      debugPrint('LILON Play Raw WAV -> ${info.describe()}');
-    } else {
-      debugPrint(
-        'LILON Play Local Audio -> path=$normalizedPath exists=true bytes=$size',
-      );
+      // Strictly read-only RIFF/WAVE validation (never rewrites or resamples)
+      WavAudioInspector.inspectFile(normalizedPath);
     }
 
     if (token != _playEpoch) return;
@@ -140,51 +171,33 @@ class DeviceAudioPlayerBackend implements AudioPlayerBackend {
     if (token != _playEpoch) return;
 
     final clampedRate = playbackRate.clamp(0.5, 1.5);
-
-    // On Windows at normal 1.0x speed, use native WinMM PlaySoundW for
-    // unmodified PCM .wav files (zero MediaFoundation silent-click/truncation!)
-    if (isWav &&
-        PlatformSupport.isWindows &&
-        (clampedRate - 1.0).abs() <= 0.02 &&
-        WindowsNativeWavPlayer.isSupported) {
-      final started = WindowsNativeWavPlayer.playWavFileAsync(normalizedPath);
-      if (started) {
-        return;
-      }
-      debugPrint(
-        'LILON WinMM PlaySoundW returned false; falling back to audioplayers.',
-      );
-    }
-
     try {
       final player = await _ensurePlayer();
       if (token != _playEpoch) return;
+      _activePlaybackCompleter = Completer<void>();
       _isActive = true;
 
-      // Single clean play() call with explicit volume=1.0 and NO stalling seek(0)
+      // Single unified path across PC & Mobile: exact unmodified local file
+      // directly into audioplayers with ReleaseMode.stop and volume 1.0.
       await player
           .play(
-            DeviceFileSource(
-              normalizedPath,
-              mimeType: isWav ? 'audio/wav' : null,
-            ),
+            DeviceFileSource(normalizedPath),
             volume: 1.0,
           )
           .timeout(const Duration(seconds: 6));
       if (token != _playEpoch) return;
 
-      // Leave 1.0x default completely untouched so OS native decoding stays pure
+      // Only adjust playbackRate AFTER source is set & playing, and never touch 1.0x
       if ((clampedRate - 1.0).abs() > 0.02) {
         try {
           await player
               .setPlaybackRate(clampedRate)
               .timeout(const Duration(seconds: 2));
         } catch (e) {
-          debugPrint('Playback rate notice: $e');
+          debugPrint('LILON AudioPlayer playbackRate notice: $e');
         }
       }
     } catch (e) {
-      debugPrint('LILON AudioPlayer playFile error: $e');
       await _resetPlayerSafely();
       rethrow;
     }
@@ -207,15 +220,11 @@ class DeviceAudioPlayerBackend implements AudioPlayerBackend {
     try {
       final player = await _ensurePlayer();
       if (token != _playEpoch) return;
+      _activePlaybackCompleter = Completer<void>();
       _isActive = true;
       await player
           .play(
-            AssetSource(
-              normalized,
-              mimeType: normalized.toLowerCase().endsWith('.wav')
-                  ? 'audio/wav'
-                  : null,
-            ),
+            AssetSource(normalized),
             volume: 1.0,
           )
           .timeout(const Duration(seconds: 6));
@@ -226,11 +235,10 @@ class DeviceAudioPlayerBackend implements AudioPlayerBackend {
               .setPlaybackRate(clampedRate)
               .timeout(const Duration(seconds: 2));
         } catch (e) {
-          debugPrint('Asset playback rate notice: $e');
+          debugPrint('LILON AudioPlayer asset playbackRate notice: $e');
         }
       }
     } catch (e) {
-      debugPrint('LILON AudioPlayer playAsset error: $e');
       await _resetPlayerSafely();
       rethrow;
     }
@@ -245,15 +253,12 @@ class DeviceAudioPlayerBackend implements AudioPlayerBackend {
   @override
   Future<void> dispose() async {
     _playEpoch++;
-    if (PlatformSupport.isWindows) {
-      WindowsNativeWavPlayer.stop();
-    }
     await _resetPlayerSafely();
   }
 }
 
-/// Reusable Audio Playback Engine coordinating file/asset playback,
-/// non-overlapping replay, rapid-tap protection, and playback speeds (0.75x–1.25x).
+/// Unified Audio Playback Engine shared by Preview / Voice Cache Inspector,
+/// Lessons, Quizzes, Flashcards, and Dictionary.
 class AudioPlaybackEngine {
   final AudioPlayerBackend _backend;
   Future<void> _serialQueue = Future<void>.value();
@@ -272,6 +277,37 @@ class AudioPlaybackEngine {
     });
     _serialQueue = next.catchError((_) {});
     return next;
+  }
+
+  /// Single canonical helper for playing an unmodified downloaded `.wav` clip
+  /// from BOTH Preview and Lessons/Flashcards/Dictionary with a guaranteed
+  /// one-line diagnostic log (`source`, `vocab_id`, `local_path`, `byte_size`,
+  /// `duration_ms`, `player_error`).
+  Future<WavAudioInfo> playVerifiedLocalWav({
+    required String localPath,
+    required String source,
+    String? vocabId,
+    double speed = 1.0,
+  }) async {
+    final normalizedPath = p.normalize(File(localPath).absolute.path);
+    final info = WavAudioInspector.inspectFile(normalizedPath);
+    final durationMs = (info.durationSeconds * 1000).round();
+    try {
+      await playLocalFile(normalizedPath, speed: speed);
+      debugPrint(
+        'LILON AudioPlay | source=$source vocab_id=${vocabId ?? ""} '
+        'local_path=$normalizedPath byte_size=${info.fileSizeBytes} '
+        'duration_ms=$durationMs player_error=none',
+      );
+      return info;
+    } catch (e) {
+      debugPrint(
+        'LILON AudioPlay | source=$source vocab_id=${vocabId ?? ""} '
+        'local_path=$normalizedPath byte_size=${info.fileSizeBytes} '
+        'duration_ms=$durationMs player_error=$e',
+      );
+      rethrow;
+    }
   }
 
   Future<void> playLocalFile(String path, {double speed = 1.0}) {

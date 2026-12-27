@@ -1908,17 +1908,29 @@ class _LessonScreenState extends State<LessonScreen>
           children: [
             PulsingAudioButton(
               label: 'Normal 1.0x',
-              onPressed: () => _playTeachAudio(spanishText, audioClip: clip),
+              onPressed: () => _playTeachAudio(
+                spanishText,
+                audioClip: clip,
+                wordId: _exercise.vocabId,
+              ),
             ),
             PulsingAudioButton(
               slow: true,
               label: 'Slow 0.65x',
-              onPressed: () =>
-                  _playTeachAudio(spanishText, slow: true, audioClip: clip),
+              onPressed: () => _playTeachAudio(
+                spanishText,
+                slow: true,
+                audioClip: clip,
+                wordId: _exercise.vocabId,
+              ),
             ),
             IconButton.outlined(
               tooltip: 'Replay',
-              onPressed: () => _playTeachAudio(spanishText, audioClip: clip),
+              onPressed: () => _playTeachAudio(
+                spanishText,
+                audioClip: clip,
+                wordId: _exercise.vocabId,
+              ),
               icon: const Icon(Icons.replay_rounded, size: 20),
             ),
           ],

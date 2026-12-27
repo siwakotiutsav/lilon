@@ -5254,6 +5254,67 @@ void main() {
         if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
       }
     });
+
+    test('v4.5.4 Unified Lesson & Preview playback hydrates cached WAV from disk & plays identical path without truncation', () async {
+      final tmpDir = Directory.systemTemp.createTempSync('lilon_v454_unified_');
+      try {
+        final wavBytes = buildPcm16Wav(sampleRate: 16000, durationSec: 1.9);
+        final wavFile = File('${tmpDir.path}/ne_a1_u1_v1.wav')
+          ..writeAsBytesSync(wavBytes);
+
+        // Save to disk via writerCatalog, then open a FRESH cold catalog with empty memory!
+        final writerCatalog = CommunityCatalogService(directoryResolver: () async => tmpDir);
+        await writerCatalog.mergeLocalRecordings('es', [
+          CommunityRecordingEntry(
+            recordingId: 'es_cold_1',
+            contributorId: 'c_sita',
+            contributorPseudonym: 'LILON-Sita',
+            languageId: 'es',
+            dialectId: 'es-MX',
+            wordId: 'a1_u1_v1',
+            text: 'Hola',
+            localPath: wavFile.path,
+            publicationStatus: PublicationStatus.communityContributed,
+          ),
+        ]);
+
+        // Cold catalog has empty in-memory map — simulates opening Lesson before Voice Packs!
+        final coldCatalog = CommunityCatalogService(directoryResolver: () async => tmpDir);
+        expect(coldCatalog.cachedRecordingsFor('es'), isEmpty);
+
+        final fakeBackend = _FakeSlowAudioPlayerBackend();
+        final audio = _RecordingAudioService(
+          playbackEngine: AudioPlaybackEngine(backend: fakeBackend),
+        );
+        final appState = AppState(
+          db: _InMemoryDatabaseService(),
+          curriculum: CurriculumRepository(),
+          audio: audio,
+          communityCatalog: coldCatalog,
+        );
+
+        // 1. Lesson playback automatically hydrates disk cache & plays exact cached WAV
+        final lessonRes = await appState.speakTargetText(
+          'Hola',
+          wordId: 'a1_u1_v1',
+          source: 'lesson',
+        );
+        expect(lessonRes.played, isTrue);
+        expect(lessonRes.source, equals(AudioPlaybackSource.nativeRecording));
+
+        // 2. Preview playback via playVerifiedLocalWav plays the EXACT same normalized path
+        final previewInfo = await audio.playbackEngine.playVerifiedLocalWav(
+          localPath: wavFile.path,
+          source: 'preview',
+          vocabId: 'a1_u1_v1',
+        );
+        expect(previewInfo.durationSeconds, closeTo(1.9, 0.02));
+        expect(fakeBackend.playedFiles.length, equals(2));
+        expect(fakeBackend.playedFiles[0], equals(fakeBackend.playedFiles[1]));
+      } finally {
+        if (tmpDir.existsSync()) tmpDir.deleteSync(recursive: true);
+      }
+    });
   });
 }
 

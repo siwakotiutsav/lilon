@@ -195,6 +195,11 @@ class CommunityCatalogService {
 
   MasterLanguageCatalog? get cachedCatalog => _cachedCatalog;
 
+  bool get hasCustomDirectoryResolver => _dirResolver != null;
+
+  bool isLanguageLoadedInMemory(String languageId) =>
+      _recordingsByLang.containsKey(languageId);
+
   List<CommunityRecordingEntry> cachedRecordingsFor(String languageId) {
     return List.unmodifiable(_recordingsByLang[languageId] ?? const []);
   }
@@ -961,7 +966,10 @@ class CommunityCatalogService {
       return _applyLocalFlags(_recordingsByLang[languageId]!);
     }
     final file = await _langManifestFile(languageId);
-    if (!file.existsSync()) return const [];
+    if (!file.existsSync()) {
+      _recordingsByLang[languageId] = const [];
+      return const [];
+    }
     try {
       final decoded = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
       final list = (decoded['recordings'] as List<dynamic>? ?? const [])

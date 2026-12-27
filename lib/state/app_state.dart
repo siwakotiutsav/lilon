@@ -203,6 +203,11 @@ class AppState extends ChangeNotifier {
   Future<MasterLanguageCatalog?> refreshCommunityCatalog({
     bool forceRefresh = false,
   }) async {
+    // Always load locally cached recordings from disk FIRST so offline/startup
+    // Lesson playback immediately sees the exact same clips as Preview!
+    try {
+      await communityCatalog.loadLocalRecordings(activeLanguageId);
+    } catch (_) {}
     try {
       final cat = await communityCatalog.fetchMasterCatalog(
         forceRefresh: forceRefresh,
@@ -358,9 +363,9 @@ class AppState extends ChangeNotifier {
   }
 
   /// Universal audio router honoring published offline community human
-  /// recordings first (Consistent / Random / Preferred Contributor strictly
-  /// within the same language & dialect), then Google Android TTS -> Optional
-  /// Google Cloud TTS -> Offline Packs -> Unavailable.
+  /// recordings first (using the exact same `playVerifiedLocalWav` path as
+  /// Preview / Voice Cache Inspector), then bundled offline WAV -> exact-
+  /// language Device TTS -> Unavailable.
   Future<AudioPlaybackResult> speakTargetText(
     String text, {
     bool slow = false,
@@ -368,6 +373,7 @@ class AppState extends ChangeNotifier {
     AudioClipMetadata? audioClip,
     String? wordId,
     String lessonScopeKey = 'default',
+    String source = 'lesson',
   }) async {
     audio.setActiveCapabilities(activeSpeechCapabilities);
     isPlayingPronunciationNotifier.value = true;
@@ -376,6 +382,14 @@ class AppState extends ChangeNotifier {
       if (_preferCommunityVoice &&
           ((resolvedWordId != null && resolvedWordId.isNotEmpty) ||
               text.trim().isNotEmpty)) {
+        // Guarantee cached recordings are loaded from disk even if Lesson opened
+        // before Voice Packs or offline before catalog fetch completed!
+        if (!communityCatalog.isLanguageLoadedInMemory(activeLanguageId) &&
+            (_isLoaded || communityCatalog.hasCustomDirectoryResolver)) {
+          try {
+            await communityCatalog.loadLocalRecordings(activeLanguageId);
+          } catch (_) {}
+        }
         final communityRec = communityCatalog.selectCommunityRecordingFromMemory(
           languageId: activeLanguageId,
           dialectId: activeDialect.dialectId,
@@ -388,20 +402,17 @@ class AppState extends ChangeNotifier {
         if (communityRec != null) {
           final verifiedPath =
               await communityCatalog.verifyOrRepairCachedClip(communityRec);
-          debugPrint(
-            'LILON Community Voice Lookup -> vocab_id=${resolvedWordId ?? communityRec.wordId} '
-            'rec_id=${communityRec.recordingId} resolved_path=$verifiedPath '
-            'exists=${verifiedPath != null && File(verifiedPath).existsSync()}',
-          );
           if (verifiedPath != null) {
             try {
               _lastPlayedCommunityRecording =
                   communityRec.copyWith(localPath: verifiedPath);
               final effectiveSpeed = slow ? 0.75 : (speed ?? playbackSpeed);
-              // Stop TTS only so AudioPlayer isn't double-stopped before playLocalFile
               await audio.stopTtsOnly();
-              await audio.playbackEngine.playLocalFile(
-                verifiedPath,
+              // Identical single playback path shared with Preview / Voice Cache Inspector
+              await audio.playbackEngine.playVerifiedLocalWav(
+                localPath: verifiedPath,
+                source: source,
+                vocabId: resolvedWordId ?? communityRec.wordId,
                 speed: effectiveSpeed,
               );
               notifyListeners();
@@ -415,10 +426,16 @@ class AppState extends ChangeNotifier {
               );
             } catch (e) {
               debugPrint(
-                'LILON Community voice playback error (vocab_id=${communityRec.wordId}): $e',
+                'LILON AudioPlay | source=$source vocab_id=${resolvedWordId ?? communityRec.wordId} '
+                'local_path=$verifiedPath byte_size=0 duration_ms=0 player_error=$e',
               );
             }
           }
+        } else {
+          debugPrint(
+            'LILON AudioPlay | source=$source vocab_id=${resolvedWordId ?? ""} '
+            'local_path=none byte_size=0 duration_ms=0 player_error=no_community_clip_for_word',
+          );
         }
       }
 
